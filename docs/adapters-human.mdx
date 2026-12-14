@@ -17,10 +17,30 @@ Do not use the tutorial below as your source of truth.
 
 <Callout title="Need help or want to contribute?">
 
-Join our [Discord](https://discord.com/invite/6xWPKhGDbA) (`#adapters-announcements`) and reach out to [Xiangning Lin](mailto:rosielin.xl@gmail.com). Check the [Adapter List](https://docs.google.com/spreadsheets/d/1mJbiASPm32DDNzEnV6eDGwpEf3FlMUe5dhkZmFjjSoo/edit?gid=0#gid=0) for available benchmarks. We cover API costs for parity experiments.
+Join our [Discord](https://discord.com/invite/6xWPKhGDbA) (`#adapter-spam`) and reach out to [Xiangning Lin](mailto:rosielin.xl@gmail.com). We cover API costs for parity experiments.
 </Callout>
 
 This walkthrough follows [Adapter contract v1](./adapters#contract-version-and-compatibility), including its pinned Harbor compatibility reference and stable requirement IDs. The agent guide takes precedence over generated scaffolds and external templates.
+
+## Pick a Benchmark
+
+<Callout title="Update · Dec 1">
+
+- Every benchmark in the first batch has been claimed. Keep the [v2.0 adapter list](https://docs.google.com/spreadsheets/d/1mJbiASPm32DDNzEnV6eDGwpEf3FlMUe5dhkZmFjjSoo/edit?gid=621022018#gid=621022018) as a reference, but don't pick one that is already taken.
+- Pick your benchmark from the [bench-pool board](https://harbor-index.github.io/bench-pool/#/board), our list of candidate benchmarks. Benchmarks outside the board are not accepted. Start with the ones marked **Recommend**. It should also meet the criteria below.
+- Claim it by posting your proposal in `#adapter-spam` on [Discord](https://discord.com/invite/6xWPKhGDbA) and tagging Xiangning Lin (`@rosierosie_77359`) before you start, so two people don't build the same adapter.
+- Already claimed a benchmark but don't see your name on the list? Let us know in `#adapter-spam` and we'll update it.
+- Submissions are still welcome after Dec 15. They will be considered for v3.0.
+
+</Callout>
+
+What makes a good benchmark:
+
+- **Publicly available.** Anyone can get the tasks and run them.
+- **Not already in Harbor format.** If it already is, there is nothing to adapt.
+- **Still challenging.** The latest models are far from saturating it. A good example is a benchmark where the latest models solve only 20–30% of the tasks.
+- **Recent or influential.** We especially want benchmarks from the past six months, or ones that are widely used.
+- **Documented.** Your proposal links to a paper, project page, or blog post that describes the methodology and reports baseline results.
 
 ## Quick Start
 
@@ -192,7 +212,7 @@ If things become more complicated than this, please reach out to the team on Dis
 
 ## 4. Plan Parity & Implement Agents
 
-Reach out to the team (e.g., **Lin Shi**) on [Discord](https://discord.com/invite/6xWPKhGDbA) **before** running parity experiments. They will help decide:
+Reach out to the team (e.g., **Xiangning Lin**) on [Discord](https://discord.com/invite/6xWPKhGDbA) **before** running parity experiments. They will help decide:
 - Which agents and models to use
 - How many runs are needed
 - API key provisioning
@@ -377,4 +397,4 @@ Migration checklist:
 - [Harbor docs](https://harborframework.com/docs/getting-started): Running tasks and jobs
 - [Harbor repo](https://github.com/harbor-framework/harbor): Examples and configs
 - [Agent tutorial](https://harborframework.com/docs/agents): Creating custom agents
-- [Discord](https://discord.com/invite/6xWPKhGDbA): Ask questions in `#adapters-spam`
+- [Discord](https://discord.com/invite/6xWPKhGDbA): Ask questions in `#adapter-spam`

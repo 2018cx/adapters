@@ -13,7 +13,27 @@ This page is the comprehensive spec optimized for AI agents. For a concise walkt
 
 An adapter translates an existing benchmark into Harbor's task format. This document is the authoritative reference for building one. Follow steps 1-9 in order.
 
-Check the [Adapter List](https://docs.google.com/spreadsheets/d/1mJbiASPm32DDNzEnV6eDGwpEf3FlMUe5dhkZmFjjSoo/edit?gid=0#gid=0) for available benchmarks. Contact [Lin Shi](mailto:ls2282@cornell.edu) or join [Discord](https://discord.com/invite/6xWPKhGDbA) `#adapters-announcements` for coordination. The team covers API costs for parity experiments.
+Contact [Xiangning Lin](mailto:rosielin.xl@gmail.com) or join [Discord](https://discord.com/invite/6xWPKhGDbA) `#adapter-spam` for coordination. The team covers API costs for parity experiments.
+
+## Pick a Benchmark
+
+<Callout title="Update · Dec 1">
+
+- Every benchmark in the first batch has been claimed. Keep the [v2.0 adapter list](https://docs.google.com/spreadsheets/d/1mJbiASPm32DDNzEnV6eDGwpEf3FlMUe5dhkZmFjjSoo/edit?gid=621022018#gid=621022018) as a reference, but don't pick one that is already taken.
+- Pick your benchmark from the [bench-pool board](https://harbor-index.github.io/bench-pool/#/board), our list of candidate benchmarks. Benchmarks outside the board are not accepted. Start with the ones marked **Recommend**. It should also meet the criteria below.
+- Claim it by posting your proposal in `#adapter-spam` on [Discord](https://discord.com/invite/6xWPKhGDbA) and tagging Xiangning Lin (`@rosierosie_77359`) before you start, so two people don't build the same adapter.
+- Already claimed a benchmark but don't see your name on the list? Let us know in `#adapter-spam` and we'll update it.
+- Submissions are still welcome after Dec 15. They will be considered for v3.0.
+
+</Callout>
+
+What makes a good benchmark:
+
+- **Publicly available.** Anyone can get the tasks and run them.
+- **Not already in Harbor format.** If it already is, there is nothing to adapt.
+- **Still challenging.** The latest models are far from saturating it. A good example is a benchmark where the latest models solve only 20–30% of the tasks.
+- **Recent or influential.** We especially want benchmarks from the past six months, or ones that are widely used.
+- **Documented.** Your proposal links to a paper, project page, or blog post that describes the methodology and reports baseline results.
 
 ## Contract version and compatibility
 
@@ -309,7 +329,7 @@ A recommended approach is to use a cheap agent and model to do a pass over all t
 
 ## Step 4. Discuss Parity Plans and Implement Agents
 
-Contact the team (e.g., **Lin Shi** on [Discord](https://discord.com/invite/6xWPKhGDbA)) **before** running parity experiments. They determine agents, models, number of runs, and API key provisioning.
+Contact the team (e.g., **Xiangning Lin** on [Discord](https://discord.com/invite/6xWPKhGDbA)) **before** running parity experiments. They determine agents, models, number of runs, and API key provisioning.
 
 ### Agent implementation scenarios
 
@@ -558,7 +578,7 @@ harbor run -p /path/to/your/dataset
 
 **Note:** Registry testing (`-d`) is only available after publishing. Use `-p` for all pre-publish testing.
 
-**Step 5.** Open a PR to `harbor-datasets` with the tasks directory and `dataset.toml`. Request `@Slimshilin` for review. The Harbor team publishes the dataset to the registry after approval.
+**Step 5.** Open a PR to `harbor-datasets` with the tasks directory and `dataset.toml`. Request `@XiangningLin` for review. The Harbor team publishes the dataset to the registry after approval.
 
 **Step 6.** After publishing, verify the dataset loads and runs from the registry:
 
@@ -729,9 +749,9 @@ If parity ran across three systems (Harbor ↔ Terminal-Bench ↔ Original), inc
 ### Submit
 
 1. Change PR title from `[WIP] Adapter: {adapter_name}` to `[Ready for Review] Adapter: {adapter_name}`.
-2. Request review from `@Slimshilin`.
+2. Request review from `@XiangningLin`.
 
-**Step complete when:** PR title is `[Ready for Review] Adapter: {adapter_name}`, README covers all required sections, `adapter_metadata.json` passes schema validation, and review is requested from `@Slimshilin`.
+**Step complete when:** PR title is `[Ready for Review] Adapter: {adapter_name}`, README covers all required sections, `adapter_metadata.json` passes schema validation, and review is requested from `@XiangningLin`.
 
 ---
 
@@ -858,4 +878,4 @@ Key differences:
 - [Harbor docs](https://harborframework.com/docs/getting-started): running tasks and jobs
 - [Harbor repo](https://github.com/harbor-framework/harbor): examples and configs
 - [Agent tutorial](https://harborframework.com/docs/agents): creating custom agents
-- [Discord](https://discord.com/invite/6xWPKhGDbA): `#adapters-spam` for questions
+- [Discord](https://discord.com/invite/6xWPKhGDbA): `#adapter-spam` for questions
