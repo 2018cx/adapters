@@ -8,7 +8,7 @@ The [New API](https://docs.newapi.pro/) provides endpoints for running [Harbor A
 
 To obtain API keys for parity experiments:
 
-1. Contact **Lin Shi** (Adapters Team Lead) on [Discord](https://discord.gg/QVvyhRw5UQ)
+1. Contact **Xiangning Lin** (Adapters Team) on [Discord](https://discord.gg/QVvyhRw5UQ)
 2. Discuss your parity experiment plans
 3. Receive API keys with model access and budget based on your adapter requirements
 
@@ -39,7 +39,7 @@ export LLM_BASE_URL="https://app.ppapi.ai/v1"
 export LLM_BASE_URL="https://app.ppapi.ai"
 ```
 
-**Note:** There are other agents and models that are supported by Harbor and New API, but they are not yet validated. You are welcome to test out the commands and potential code modification to run them after discussion with Lin.
+**Note:** There are other agents and models that are supported by Harbor and New API, but they are not yet validated. You are welcome to test out the commands and potential code modification to run them after discussion with Xiangning.
 
 ## Supported Models
 

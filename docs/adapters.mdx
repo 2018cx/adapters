@@ -13,7 +13,7 @@ This page is the comprehensive spec optimized for AI agents. For a concise walkt
 
 An adapter translates an existing benchmark into Harbor's task format. This document is the authoritative reference for building one. Follow steps 1-9 in order.
 
-Check the [Adapter List](https://docs.google.com/spreadsheets/d/1mJbiASPm32DDNzEnV6eDGwpEf3FlMUe5dhkZmFjjSoo/edit?gid=0#gid=0) for available benchmarks. Contact [Lin Shi](mailto:ls2282@cornell.edu) or join [Discord](https://discord.com/invite/6xWPKhGDbA) `#adapters-announcements` for coordination. The team covers API costs for parity experiments.
+Check the [Adapter List](https://docs.google.com/spreadsheets/d/1mJbiASPm32DDNzEnV6eDGwpEf3FlMUe5dhkZmFjjSoo/edit?gid=0#gid=0) for available benchmarks. Contact [Xiangning Lin](https://github.com/XiangningLin) or join [Discord](https://discord.com/invite/6xWPKhGDbA) `#adapters-announcements` for coordination. The team covers API costs for parity experiments.
 
 ## Contract version and compatibility
 
@@ -309,7 +309,7 @@ A recommended approach is to use a cheap agent and model to do a pass over all t
 
 ## Step 4. Discuss Parity Plans and Implement Agents
 
-Contact the team (e.g., **Lin Shi** on [Discord](https://discord.com/invite/6xWPKhGDbA)) **before** running parity experiments. They determine agents, models, number of runs, and API key provisioning.
+Contact the team (e.g., **Xiangning Lin** on [Discord](https://discord.com/invite/6xWPKhGDbA)) **before** running parity experiments. They determine agents, models, number of runs, and API key provisioning.
 
 ### Agent implementation scenarios
 
@@ -558,7 +558,7 @@ harbor run -p /path/to/your/dataset
 
 **Note:** Registry testing (`-d`) is only available after publishing. Use `-p` for all pre-publish testing.
 
-**Step 5.** Open a PR to `harbor-datasets` with the tasks directory and `dataset.toml`. Request `@Slimshilin` for review. The Harbor team publishes the dataset to the registry after approval.
+**Step 5.** Open a PR to `harbor-datasets` with the tasks directory and `dataset.toml`. Request `@XiangningLin` for review. The Harbor team publishes the dataset to the registry after approval.
 
 **Step 6.** After publishing, verify the dataset loads and runs from the registry:
 
@@ -729,9 +729,9 @@ If parity ran across three systems (Harbor ↔ Terminal-Bench ↔ Original), inc
 ### Submit
 
 1. Change PR title from `[WIP] Adapter: {adapter_name}` to `[Ready for Review] Adapter: {adapter_name}`.
-2. Request review from `@Slimshilin`.
+2. Request review from `@XiangningLin`.
 
-**Step complete when:** PR title is `[Ready for Review] Adapter: {adapter_name}`, README covers all required sections, `adapter_metadata.json` passes schema validation, and review is requested from `@Slimshilin`.
+**Step complete when:** PR title is `[Ready for Review] Adapter: {adapter_name}`, README covers all required sections, `adapter_metadata.json` passes schema validation, and review is requested from `@XiangningLin`.
 
 ---
 
