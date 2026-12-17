@@ -1,8 +1,9 @@
 const CORE = new Set(['xiangninglin', 'audreina17', 'crystalxyz']);
 const COLORS = {
-  "reviewers: 0": "ffe2a8",
-  "reviewers: 1": "dcd0ff",
-  "reviewers: 2": "b4ebd2",
+  "first reviewer needed": "ffe2a8",
+  "second reviewer needed": "dcd0ff",
+  "first reviewer ✅": "b4ebd2",
+  "second reviewer ✅": "aee8eb",
   "reviewers: 3+": "ffb7c8",
   "waiting on author": "ffcca6",
   "waiting on reviewer": "b9defb"
@@ -28,7 +29,11 @@ function desiredLabels(pr, reviews) {
       decisions.set(login, review.state);
     }
   }
-  const result = [people.size > 2 ? 'reviewers: 3+' : 'reviewers: ' + people.size];
+  const result = [
+    people.size >= 1 ? 'first reviewer ✅' : 'first reviewer needed',
+    people.size >= 2 ? 'second reviewer ✅' : 'second reviewer needed',
+  ];
+  if (people.size > 2) result.push('reviewers: 3+');
   result.push([...decisions.values()].includes('CHANGES_REQUESTED')
     ? 'waiting on author' : 'waiting on reviewer');
   return result;
@@ -41,7 +46,7 @@ async function sync({github, context}) {
     if (!labels.some(label => label.name === name)) {
       await github.rest.issues.createLabel({...repo, name,
         color: COLORS[name],
-        description: name.startsWith('reviewers:')
+        description: !name.startsWith('waiting')
           ? 'Distinct submitted human reviewers, excluding author and final gatekeepers; not a quality score.'
           : 'Review workflow waiting state; not an approval or quality score.'});
     }

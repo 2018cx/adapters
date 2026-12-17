@@ -7,31 +7,31 @@ test('counts distinct submitted humans, excluding core, author, bots and pending
   assert.deepEqual(desiredLabels(pr, [review('alice'), review('ALICE', 'APPROVED', 2),
     review('XiangningLin'), review('Audreina17'), review('crystalxyz'), review('author'),
     review('bot', 'APPROVED', 3, 'Bot'), review('bob', 'PENDING')]),
-  ['reviewers: 1', 'waiting on reviewer']);
+  ['first reviewer ✅', 'second reviewer needed', 'waiting on reviewer']);
 });
 test('two and overflow are distinct, including reviewers whose review was dismissed', () => {
-  assert.equal(desiredLabels(pr, ['a','b'].map(x => review(x)))[0], 'reviewers: 2');
-  assert.equal(desiredLabels(pr, ['a','b','c'].map(x => review(x)))[0], 'reviewers: 3+');
-  assert.equal(desiredLabels(pr, ['a','b','c','d'].map(x => review(x, 'DISMISSED')))[0], 'reviewers: 3+');
+  assert.equal(desiredLabels(pr, ['a','b'].map(x => review(x)))[1], 'second reviewer ✅');
+  assert.equal(desiredLabels(pr, ['a','b','c'].map(x => review(x)))[2], 'reviewers: 3+');
+  assert.equal(desiredLabels(pr, ['a','b','c','d'].map(x => review(x, 'DISMISSED')))[2], 'reviewers: 3+');
 });
 test('comments preserve requests; approval or dismissal clears that reviewer request', () => {
   const changes = review('a', 'CHANGES_REQUESTED', 1);
-  assert.equal(desiredLabels(pr, [changes, review('a', 'COMMENTED', 2)])[1], 'waiting on author');
+  assert.equal(desiredLabels(pr, [changes, review('a', 'COMMENTED', 2)]).at(-1), 'waiting on author');
   for (const state of ['APPROVED', 'DISMISSED']) {
-    assert.equal(desiredLabels(pr, [changes, review('a', state, 2)])[1], 'waiting on reviewer');
+    assert.equal(desiredLabels(pr, [changes, review('a', state, 2)]).at(-1), 'waiting on reviewer');
   }
-  assert.equal(desiredLabels(pr, [review('crystalxyz', 'CHANGES_REQUESTED')])[1], 'waiting on author');
+  assert.equal(desiredLabels(pr, [review('crystalxyz', 'CHANGES_REQUESTED')]).at(-1), 'waiting on author');
 });
 test('only ready titles receive labels; approvals never imply final pass', () => {
   for (const title of ['Adapter', '[WIP] Ready for Review', '[Ready to Review]']) {
     assert.deepEqual(desiredLabels({...pr, title}, [review('a')]), []);
   }
   assert.deepEqual(desiredLabels({...pr, title: 'Adapter [READY FOR REVIEW]'}, []),
-    ['reviewers: 0', 'waiting on reviewer']);
+    ['first reviewer needed', 'second reviewer needed', 'waiting on reviewer']);
   assert.deepEqual(desiredLabels({...pr, draft: true}, []), []);
   assert.deepEqual(desiredLabels({...pr, title: '[WIP] Adapter'}, []), []);
   assert.deepEqual(desiredLabels(pr, ['a','b','crystalxyz'].map(x => review(x, 'APPROVED'))),
-    ['reviewers: 2', 'waiting on reviewer']);
+    ['first reviewer ✅', 'second reviewer ✅', 'waiting on reviewer']);
 });
 
 test('sync paginates reviews, removes only managed labels and leaves unchanged labels alone', async () => {
@@ -42,15 +42,15 @@ test('sync paginates reviews, removes only managed labels and leaves unchanged l
       removeLabel: async x => calls.push(['remove', x.name]),
       addLabels: async x => calls.push(['add', ...x.labels])},
     pulls: {list: 'pulls', listReviews: 'reviews', get: async () => ({data: {...pr, state: 'open',
-      number: 7, labels: [{name: 'documentation'}, {name: 'reviewers: 0'}, {name: 'waiting on reviewer'}]}})},
+      number: 7, labels: [{name: 'documentation'}, {name: 'second reviewer needed'}, {name: 'first reviewer needed'}, {name: 'waiting on reviewer'}]}})},
   };
   const github = {rest: api, paginate: async (method, args) => {
     assert.equal(args.per_page, 100);
-    if (method === 'labels') return ['reviewers: 0','reviewers: 1','reviewers: 2','reviewers: 3+','waiting on author','waiting on reviewer'].map(name => ({name}));
-    if (method === 'pulls') return [{...pr, state: 'open', number: 7, labels: [{name: 'documentation'}, {name: 'reviewers: 0'}, {name: 'waiting on reviewer'}]}];
+    if (method === 'labels') return ['first reviewer needed','second reviewer needed','first reviewer ✅','second reviewer ✅','reviewers: 3+','waiting on author','waiting on reviewer'].map(name => ({name}));
+    if (method === 'pulls') return [{...pr, state: 'open', number: 7, labels: [{name: 'documentation'}, {name: 'second reviewer needed'}, {name: 'first reviewer needed'}, {name: 'waiting on reviewer'}]}];
     return [review('a', 'CHANGES_REQUESTED')];
   }};
   await sync({github, context: {repo: {owner: 'owner', repo: 'repo'}}});
-  assert.deepEqual(calls, [['remove', 'reviewers: 0'], ['remove', 'waiting on reviewer'],
-    ['add', 'reviewers: 1', 'waiting on author']]);
+  assert.deepEqual(calls, [['remove', 'first reviewer needed'], ['remove', 'waiting on reviewer'],
+    ['add', 'first reviewer ✅', 'waiting on author']]);
 });
