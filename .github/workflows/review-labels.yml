@@ -1,5 +1,10 @@
 name: Review Labels
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/review-labels.yml
+      - .github/scripts/review-labels.cjs
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
@@ -10,7 +15,7 @@ on:
     types: [completed]
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
   issues: write
 concurrency:
   group: review-labels
