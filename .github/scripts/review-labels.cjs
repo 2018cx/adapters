@@ -1,7 +1,13 @@
 const CORE = new Set(['xiangninglin', 'audreina17', 'crystalxyz']);
-const COUNTS = ['reviewers: 0', 'reviewers: 1', 'reviewers: 2', 'reviewers: 3', 'reviewers: 4+'];
-const WAITING = ['waiting on author', 'waiting on reviewer'];
-const LABELS = [...COUNTS, ...WAITING];
+const COLORS = {
+  "reviewers: 0": "ffe2a8",
+  "reviewers: 1": "dcd0ff",
+  "reviewers: 2": "b4ebd2",
+  "reviewers: 3+": "ffb7c8",
+  "waiting on author": "ffcca6",
+  "waiting on reviewer": "b9defb"
+};
+const LABELS = Object.keys(COLORS);
 
 function desiredLabels(pr, reviews) {
   const people = new Set();
@@ -16,7 +22,7 @@ function desiredLabels(pr, reviews) {
       decisions.set(login, review.state);
     }
   }
-  const result = [COUNTS[Math.min(people.size, 4)]];
+  const result = [people.size > 2 ? 'reviewers: 3+' : 'reviewers: ' + people.size];
   const ready = !pr.draft && /^\s*\[\s*ready\s+(for|to)\s+review\s*\]/i.test(pr.title);
   if (ready) result.push([...decisions.values()].includes('CHANGES_REQUESTED')
     ? 'waiting on author' : 'waiting on reviewer');
@@ -29,7 +35,7 @@ async function sync({github, context}) {
   for (const name of LABELS) {
     if (!labels.some(label => label.name === name)) {
       await github.rest.issues.createLabel({...repo, name,
-        color: name === 'reviewers: 4+' ? 'd73a4a' : name.startsWith('reviewers:') ? 'd4c5f9' : '008b95',
+        color: COLORS[name],
         description: name.startsWith('reviewers:')
           ? 'Distinct submitted human reviewers, excluding author and final gatekeepers; not a quality score.'
           : 'Review workflow waiting state; not an approval or quality score.'});

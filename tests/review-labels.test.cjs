@@ -9,9 +9,10 @@ test('counts distinct submitted humans, excluding core, author, bots and pending
     review('bot', 'APPROVED', 3, 'Bot'), review('bob', 'PENDING')]),
   ['reviewers: 1', 'waiting on reviewer']);
 });
-test('three and overflow are distinct, including reviewers whose review was dismissed', () => {
-  assert.equal(desiredLabels(pr, ['a','b','c'].map(x => review(x)))[0], 'reviewers: 3');
-  assert.equal(desiredLabels(pr, ['a','b','c','d'].map(x => review(x, 'DISMISSED')))[0], 'reviewers: 4+');
+test('two and overflow are distinct, including reviewers whose review was dismissed', () => {
+  assert.equal(desiredLabels(pr, ['a','b'].map(x => review(x)))[0], 'reviewers: 2');
+  assert.equal(desiredLabels(pr, ['a','b','c'].map(x => review(x)))[0], 'reviewers: 3+');
+  assert.equal(desiredLabels(pr, ['a','b','c','d'].map(x => review(x, 'DISMISSED')))[0], 'reviewers: 3+');
 });
 test('comments preserve requests; approval or dismissal clears that reviewer request', () => {
   const changes = review('a', 'CHANGES_REQUESTED', 1);
@@ -40,8 +41,7 @@ test('sync paginates reviews, removes only managed labels and leaves unchanged l
   };
   const github = {rest: api, paginate: async (method, args) => {
     assert.equal(args.per_page, 100);
-    if (method === 'labels') return ['reviewers: 0','reviewers: 1','reviewers: 2','reviewers: 3',
-      'reviewers: 4+','waiting on author','waiting on reviewer'].map(name => ({name}));
+    if (method === 'labels') return ['reviewers: 0','reviewers: 1','reviewers: 2','reviewers: 3+','waiting on author','waiting on reviewer'].map(name => ({name}));
     if (method === 'pulls') return [{...pr, state: 'open', number: 7, labels: [{name: 'documentation'}, {name: 'reviewers: 0'}, {name: 'waiting on reviewer'}]}];
     return [review('a', 'CHANGES_REQUESTED')];
   }};

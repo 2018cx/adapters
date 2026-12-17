@@ -4,7 +4,7 @@ The same automation is used in harbor-framework/adapters and harbor-index/adapte
 
 ## People and review quality
 
-Two to three ordinary reviewers review an adapter; XiangningLin, audreina17 (Audrey),
+Up to two ordinary reviewers review an adapter; XiangningLin, audreina17 (Audrey),
 and crystalxyz (Crystal) provide the final gatekeeping and do not count toward that number.
 This automation records participation, not review quality or permission to merge.
 Final gatekeeping stays manual; any manually maintained final-approval label is preserved.
@@ -12,11 +12,11 @@ It does not assign reviewers or copy terminal-bench-science's domain/technical/f
 
 ## Automatic labels
 
-- Exactly one of `reviewers: 0`, `reviewers: 1`, `reviewers: 2`, `reviewers: 3`, `reviewers: 4+`.
+- Exactly one of `reviewers: 0`, `reviewers: 1`, `reviewers: 2`, `reviewers: 3+`.
 - Counts distinct GitHub accounts with submitted reviews, including COMMENTED and DISMISSED,
   excluding PENDING, bots, the PR author, and the three final gatekeepers. Account comparison
   is case-insensitive. Conversation comments, requested reviewers and sheet entries do not count.
-- `reviewers: 4+` warns that more than three ordinary people have reviewed; it blocks nothing.
+- `reviewers: 3+` warns that more than two ordinary people have reviewed; it blocks nothing.
 - Non-draft PRs whose titles start with `[Ready for Review]` or `[Ready to Review]` receive
   `waiting on author` if any human's latest decisive review requests changes; otherwise
   `waiting on reviewer`. Gatekeepers' requests for changes also affect the waiting state.
