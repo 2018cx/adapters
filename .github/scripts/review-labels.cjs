@@ -10,7 +10,9 @@ const COLORS = {
   "second reviewer requested changes": "ffb6ce",
   "second reviewer ✅": "cdeb9f",
   "second reviewer dismissed": "e6d4c3",
-  "waiting on reviewer": "c5cdfc",
+  "waiting for first reviewer to approve": "c5cdfc",
+  "waiting for second reviewer to approve": "f6c9de",
+  "waiting for both reviewers to approve": "bfdce0",
   "waiting on author": "ffd4ac",
   "ready for final review": "f4c6f3",
   "final review ✅": "84dbbb",
@@ -54,8 +56,12 @@ function desiredLabels(pr, reviews) {
       return decision?.state === 'APPROVED' && decision.index > lastApproval;
     });
     result.push(signedOff ? 'final review ✅' : 'ready for final review');
-  } else {
-    result.push('waiting on reviewer');
+  } else if (slots.length === 2) {
+    if (slots[0].state === 'APPROVED') result.push('waiting for second reviewer to approve');
+    else if (slots[1].state === 'APPROVED') result.push('waiting for first reviewer to approve');
+    else result.push('waiting for both reviewers to approve');
+  } else if (slots.length && slots[0].state !== 'APPROVED') {
+    result.push('waiting for first reviewer to approve');
   }
   return result;
 }
@@ -78,7 +84,7 @@ async function sync({github, context}) {
     const pr = pull;
     const desired = desiredLabels(pr, reviews);
     const current = pr.labels.map(label => label.name);
-    for (const name of LABELS.filter(name => current.includes(name) && !desired.includes(name))) {
+    for (const name of [...LABELS, 'waiting on reviewer'].filter(name => current.includes(name) && !desired.includes(name))) {
       try {
         await github.rest.issues.removeLabel({...repo, issue_number: pr.number, name});
       } catch (error) { if (error.status !== 404) throw error; }

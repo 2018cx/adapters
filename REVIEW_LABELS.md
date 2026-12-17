@@ -14,7 +14,9 @@ preserve decisions. A dismissed review retains the slot with a dismissed label
 until the reviewer submits again. Repeat reviews never fill another slot.
 
 Any outstanding human change request takes priority with `waiting on author`.
-Otherwise, wait on reviewers until both slots approve, then show
+Otherwise, name the first, second or both existing reviewers still to approve.
+Empty slots show only needed. Remove the old waiting on reviewer label.
+Once both approve, show
 `ready for final review`. Only a subsequent approval by one of the three
 final reviewers yields `final review ✅`. A later ordinary reapproval requires
 fresh final sign-off. GitHub review states govern approvals across pushes.
