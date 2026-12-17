@@ -1,32 +1,24 @@
 # Adapter review labels
 
-The same automation is used in harbor-framework/adapters and harbor-index/adapters.
+Only open, non-draft PRs containing Ready for Review (case-insensitive) without
+a standalone WIP qualify. Other open PRs lose the managed labels.
 
-## People and review quality
+The first two distinct human reviewers in submission order hold the first and
+second slots. Exclude the author, bots, pending reviews, conversation comments
+and final reviewers XiangningLin, audreina17 and crystalxyz. Additional people
+trigger `reviewers: 3+` without replacing either reviewer.
 
-Up to two ordinary reviewers review an adapter; XiangningLin, audreina17 (Audrey),
-and crystalxyz (Crystal) provide the final gatekeeping and do not count toward that number.
-This automation records participation, not review quality or permission to merge.
-Final gatekeeping stays manual; any manually maintained final-approval label is preserved.
-It does not assign reviewers or copy terminal-bench-science's domain/technical/final slots.
+Each slot starts as needed. A formal comment marks it commented. A checkmark
+requires approval. A change request replaces approval. Follow-up comments
+preserve decisions. A dismissed review retains the slot with a dismissed label
+until the reviewer submits again. Repeat reviews never fill another slot.
 
-## Automatic labels
-
-- Each eligible PR starts with `first reviewer needed` and `second reviewer needed`.
-  The first distinct submission replaces the first label with `first reviewer ✅`.
-  The second replaces the other with `second reviewer ✅`. Checks indicate participation only.
-- Counts distinct GitHub accounts with submitted reviews, including COMMENTED and DISMISSED,
-  excluding PENDING, bots, the PR author, and the three final gatekeepers. Account comparison
-  is case-insensitive. Conversation comments, requested reviewers and sheet entries do not count.
-- `reviewers: 3+` warns that more than two ordinary people have reviewed; it blocks nothing.
-- Non-draft PRs whose titles contain `Ready for Review` anywhere (case-insensitive) and no standalone `WIP` receive
-  `waiting on author` if any human's latest decisive review requests changes; otherwise
-  `waiting on reviewer`. Gatekeepers' requests for changes also affect the waiting state.
-- A subsequent COMMENTED review does not erase an approval/request; APPROVED or DISMISSED
-  clears that reviewer's prior request. Other people's outstanding requests still apply.
-- WIP, draft, and untagged PRs have all seven managed labels removed.
-- These labels do not certify testing, review quality, final approval or merge readiness.
-  `waiting on reviewer` can therefore remain after ordinary reviewers approve.
+Any outstanding human change request takes priority with `waiting on author`.
+Otherwise, wait on reviewers until both slots approve, then show
+`ready for final review`. Only a subsequent approval by one of the three
+final reviewers yields `final review ✅`. A later ordinary reapproval requires
+fresh final sign-off. GitHub review states govern approvals across pushes.
+Labels do not enforce merge rules or evaluate the content of reviews.
 
 ## Operation and installation
 

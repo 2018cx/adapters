@@ -1,12 +1,20 @@
 const CORE = new Set(['xiangninglin', 'audreina17', 'crystalxyz']);
 const COLORS = {
-  "first reviewer needed": "ffe2a8",
-  "second reviewer needed": "dcd0ff",
-  "first reviewer ✅": "b4ebd2",
-  "second reviewer ✅": "aee8eb",
-  "reviewers: 3+": "ffb7c8",
-  "waiting on author": "ffcca6",
-  "waiting on reviewer": "b9defb"
+  "first reviewer needed": "ffe49e",
+  "first reviewer commented": "b6dbff",
+  "first reviewer requested changes": "ffb895",
+  "first reviewer ✅": "a6eaca",
+  "first reviewer dismissed": "d7dee8",
+  "second reviewer needed": "ddc6ff",
+  "second reviewer commented": "a7eaef",
+  "second reviewer requested changes": "ffb6ce",
+  "second reviewer ✅": "cdeb9f",
+  "second reviewer dismissed": "e6d4c3",
+  "waiting on reviewer": "c5cdfc",
+  "waiting on author": "ffd4ac",
+  "ready for final review": "f4c6f3",
+  "final review ✅": "84dbbb",
+  "reviewers: 3+": "f99faa"
 };
 const LABELS = Object.keys(COLORS);
 
@@ -19,23 +27,36 @@ function desiredLabels(pr, reviews) {
   if (!ready(pr)) return [];
   const people = new Set();
   const decisions = new Map();
-  for (const review of [...reviews].sort((a, b) => a.id - b.id)) {
+  const ordered = [...reviews].sort((a, b) =>
+    (a.submitted_at || '').localeCompare(b.submitted_at || '') || a.id - b.id);
+  for (const [index, review] of ordered.entries()) {
     const login = review.user?.login?.toLowerCase();
     if (!login || review.user.type !== 'User' || login === pr.user.login.toLowerCase()
         || review.state === 'PENDING') continue;
     if (!CORE.has(login)) people.add(login);
-    // A comment after a decision does not erase it; dismissal does.
-    if (['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'].includes(review.state)) {
-      decisions.set(login, review.state);
-    }
+    // Follow-up comments preserve a decision. Dismissal invalidates it.
+    const previous = decisions.get(login);
+    if (review.state === 'COMMENTED' && previous && previous.state !== 'DISMISSED') continue;
+    decisions.set(login, {state: review.state, index});
   }
-  const result = [
-    people.size >= 1 ? 'first reviewer ✅' : 'first reviewer needed',
-    people.size >= 2 ? 'second reviewer ✅' : 'second reviewer needed',
-  ];
+  const slots = [...people].slice(0, 2).map(login => decisions.get(login));
+  const suffix = {COMMENTED: 'commented', APPROVED: '✅',
+    CHANGES_REQUESTED: 'requested changes', DISMISSED: 'dismissed'};
+  const result = ['first', 'second'].map((position, i) =>
+    position + ' reviewer ' + (suffix[slots[i]?.state] || 'needed'));
   if (people.size > 2) result.push('reviewers: 3+');
-  result.push([...decisions.values()].includes('CHANGES_REQUESTED')
-    ? 'waiting on author' : 'waiting on reviewer');
+  if ([...decisions.values()].some(d => d.state === 'CHANGES_REQUESTED')) {
+    result.push('waiting on author');
+  } else if (slots.length === 2 && slots.every(d => d.state === 'APPROVED')) {
+    const lastApproval = Math.max(...slots.map(d => d.index));
+    const signedOff = [...CORE].some(login => {
+      const decision = decisions.get(login);
+      return decision?.state === 'APPROVED' && decision.index > lastApproval;
+    });
+    result.push(signedOff ? 'final review ✅' : 'ready for final review');
+  } else {
+    result.push('waiting on reviewer');
+  }
   return result;
 }
 
@@ -46,9 +67,7 @@ async function sync({github, context}) {
     if (!labels.some(label => label.name === name)) {
       await github.rest.issues.createLabel({...repo, name,
         color: COLORS[name],
-        description: !name.startsWith('waiting')
-          ? 'Distinct submitted human reviewers, excluding author and final gatekeepers; not a quality score.'
-          : 'Review workflow waiting state; not an approval or quality score.'});
+        description: 'Adapter review progress based on formal GitHub reviews. Checks indicate approval.'});
     }
   }
   const pulls = await github.paginate(github.rest.pulls.list, {...repo, state: 'open', per_page: 100});

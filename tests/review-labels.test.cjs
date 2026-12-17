@@ -3,35 +3,40 @@ const assert = require('node:assert/strict');
 const {desiredLabels} = require('../.github/scripts/review-labels.cjs');
 const pr = {user: {login: 'author'}, title: '[Ready for Review] Adapter', draft: false};
 const review = (login, state = 'COMMENTED', id = 1, type = 'User') => ({id, state, user: {login, type}});
-test('counts distinct submitted humans, excluding core, author, bots and pending', () => {
-  assert.deepEqual(desiredLabels(pr, [review('alice'), review('ALICE', 'APPROVED', 2),
-    review('XiangningLin'), review('Audreina17'), review('crystalxyz'), review('author'),
-    review('bot', 'APPROVED', 3, 'Bot'), review('bob', 'PENDING')]),
-  ['first reviewer ✅', 'second reviewer needed', 'waiting on reviewer']);
+const labels = (...reviews) => desiredLabels(pr, reviews);
+const a = review('a', 'APPROVED', 1);
+const b = review('b', 'APPROVED', 2);
+const final = review('XiangningLin', 'APPROVED', 3);
+test('only distinct submitted ordinary reviewers fill slots', () => {
+  assert.deepEqual(labels(review('author'), review('bot','APPROVED',1,'Bot'),
+    review('audreina17'), review('crystalxyz'), final, review('x','PENDING')),
+    ['first reviewer needed','second reviewer needed','waiting on reviewer']);
+  assert.deepEqual(labels(review('a'),review('A','COMMENTED',2)),
+    ['first reviewer commented','second reviewer needed','waiting on reviewer']);
 });
-test('two and overflow are distinct, including reviewers whose review was dismissed', () => {
-  assert.equal(desiredLabels(pr, ['a','b'].map(x => review(x)))[1], 'second reviewer ✅');
-  assert.equal(desiredLabels(pr, ['a','b','c'].map(x => review(x)))[2], 'reviewers: 3+');
-  assert.equal(desiredLabels(pr, ['a','b','c','d'].map(x => review(x, 'DISMISSED')))[2], 'reviewers: 3+');
+test('submission order wins over draft creation, overflow cannot substitute', () => {
+  assert.deepEqual(labels({...a,submitted_at:'2026-02-02'},
+    {...review('b','COMMENTED',2),submitted_at:'2026-02-01'},
+    {...review('c','APPROVED',3),submitted_at:'2026-02-03'}),
+    ['first reviewer commented','second reviewer ✅','reviewers: 3+','waiting on reviewer']);
 });
-test('comments preserve requests; approval or dismissal clears that reviewer request', () => {
-  const changes = review('a', 'CHANGES_REQUESTED', 1);
-  assert.equal(desiredLabels(pr, [changes, review('a', 'COMMENTED', 2)]).at(-1), 'waiting on author');
-  for (const state of ['APPROVED', 'DISMISSED']) {
-    assert.equal(desiredLabels(pr, [changes, review('a', state, 2)]).at(-1), 'waiting on reviewer');
-  }
-  assert.equal(desiredLabels(pr, [review('crystalxyz', 'CHANGES_REQUESTED')]).at(-1), 'waiting on author');
+test('final approval must follow both ordinary approvals', () => {
+  assert.equal(labels(a,b,{...final,id:0}).at(-1),'ready for final review');
+  assert.deepEqual(labels(a,b,final),['first reviewer ✅','second reviewer ✅','final review ✅']);
+  assert.equal(labels(a,b,final,review('a','DISMISSED',4))[0],'first reviewer dismissed');
+  assert.equal(labels(a,b,final,review('a','APPROVED',5)).at(-1),'ready for final review');
 });
-test('only ready titles receive labels; approvals never imply final pass', () => {
-  for (const title of ['Adapter', '[WIP] Ready for Review', '[Ready to Review]']) {
-    assert.deepEqual(desiredLabels({...pr, title}, [review('a')]), []);
-  }
-  assert.deepEqual(desiredLabels({...pr, title: 'Adapter [READY FOR REVIEW]'}, []),
-    ['first reviewer needed', 'second reviewer needed', 'waiting on reviewer']);
-  assert.deepEqual(desiredLabels({...pr, draft: true}, []), []);
-  assert.deepEqual(desiredLabels({...pr, title: '[WIP] Adapter'}, []), []);
-  assert.deepEqual(desiredLabels(pr, ['a','b','crystalxyz'].map(x => review(x, 'APPROVED'))),
-    ['first reviewer ✅', 'second reviewer ✅', 'waiting on reviewer']);
+test('changes block sign-off and comments preserve decisions', () => {
+  const change = review('b','CHANGES_REQUESTED',4);
+  assert.deepEqual(labels(a,b,final,change,review('b','COMMENTED',5)),
+    ['first reviewer ✅','second reviewer requested changes','waiting on author']);
+  assert.equal(labels(a,b,final,change,review('b','APPROVED',6)).at(-1),'ready for final review');
+  assert.equal(labels(a,b,final,review('crystalxyz','CHANGES_REQUESTED',4)).at(-1),'waiting on author');
+});
+test('skip WIP, untagged and draft PRs', () => {
+  for (const title of ['Adapter','[WIP] Ready for Review','[Ready to Review]'])
+    assert.deepEqual(desiredLabels({...pr,title},[a,b]),[]);
+  assert.deepEqual(desiredLabels({...pr,draft:true},[a]),[]);
 });
 
 test('sync paginates reviews, removes only managed labels and leaves unchanged labels alone', async () => {
@@ -46,11 +51,11 @@ test('sync paginates reviews, removes only managed labels and leaves unchanged l
   };
   const github = {rest: api, paginate: async (method, args) => {
     assert.equal(args.per_page, 100);
-    if (method === 'labels') return ['first reviewer needed','second reviewer needed','first reviewer ✅','second reviewer ✅','reviewers: 3+','waiting on author','waiting on reviewer'].map(name => ({name}));
+    if (method === 'labels') return [];
     if (method === 'pulls') return [{...pr, state: 'open', number: 7, labels: [{name: 'documentation'}, {name: 'second reviewer needed'}, {name: 'first reviewer needed'}, {name: 'waiting on reviewer'}]}];
     return [review('a', 'CHANGES_REQUESTED')];
   }};
   await sync({github, context: {repo: {owner: 'owner', repo: 'repo'}}});
-  assert.deepEqual(calls, [['remove', 'first reviewer needed'], ['remove', 'waiting on reviewer'],
-    ['add', 'first reviewer ✅', 'waiting on author']]);
+  assert.deepEqual(calls.filter(c => c[0] !== 'create'), [['remove', 'first reviewer needed'], ['remove', 'waiting on reviewer'],
+    ['add', 'first reviewer requested changes', 'waiting on author']]);
 });
