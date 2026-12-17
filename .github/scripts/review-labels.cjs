@@ -9,7 +9,13 @@ const COLORS = {
 };
 const LABELS = Object.keys(COLORS);
 
+function ready(pr) {
+  return !pr.draft && /\bready\s+for\s+review\b/i.test(pr.title)
+    && !/\bWIP\b/i.test(pr.title);
+}
+
 function desiredLabels(pr, reviews) {
+  if (!ready(pr)) return [];
   const people = new Set();
   const decisions = new Map();
   for (const review of [...reviews].sort((a, b) => a.id - b.id)) {
@@ -23,8 +29,7 @@ function desiredLabels(pr, reviews) {
     }
   }
   const result = [people.size > 2 ? 'reviewers: 3+' : 'reviewers: ' + people.size];
-  const ready = !pr.draft && /^\s*\[\s*ready\s+(for|to)\s+review\s*\]/i.test(pr.title);
-  if (ready) result.push([...decisions.values()].includes('CHANGES_REQUESTED')
+  result.push([...decisions.values()].includes('CHANGES_REQUESTED')
     ? 'waiting on author' : 'waiting on reviewer');
   return result;
 }
@@ -43,8 +48,8 @@ async function sync({github, context}) {
   }
   const pulls = await github.paginate(github.rest.pulls.list, {...repo, state: 'open', per_page: 100});
   for (const pull of pulls) {
-    const reviews = await github.paginate(github.rest.pulls.listReviews,
-      {...repo, pull_number: pull.number, per_page: 100});
+    const reviews = ready(pull) ? await github.paginate(github.rest.pulls.listReviews,
+      {...repo, pull_number: pull.number, per_page: 100}) : [];
     // Use the open-PR snapshot to keep ten-minute sweeps within API quotas.
     const pr = pull;
     const desired = desiredLabels(pr, reviews);

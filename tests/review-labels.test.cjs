@@ -22,9 +22,14 @@ test('comments preserve requests; approval or dismissal clears that reviewer req
   }
   assert.equal(desiredLabels(pr, [review('crystalxyz', 'CHANGES_REQUESTED')])[1], 'waiting on author');
 });
-test('draft and WIP have counts without waiting states; approvals never imply final pass', () => {
-  assert.deepEqual(desiredLabels({...pr, draft: true}, []), ['reviewers: 0']);
-  assert.deepEqual(desiredLabels({...pr, title: '[WIP] Adapter'}, []), ['reviewers: 0']);
+test('only ready titles receive labels; approvals never imply final pass', () => {
+  for (const title of ['Adapter', '[WIP] Ready for Review', '[Ready to Review]']) {
+    assert.deepEqual(desiredLabels({...pr, title}, [review('a')]), []);
+  }
+  assert.deepEqual(desiredLabels({...pr, title: 'Adapter [READY FOR REVIEW]'}, []),
+    ['reviewers: 0', 'waiting on reviewer']);
+  assert.deepEqual(desiredLabels({...pr, draft: true}, []), []);
+  assert.deepEqual(desiredLabels({...pr, title: '[WIP] Adapter'}, []), []);
   assert.deepEqual(desiredLabels(pr, ['a','b','crystalxyz'].map(x => review(x, 'APPROVED'))),
     ['reviewers: 2', 'waiting on reviewer']);
 });

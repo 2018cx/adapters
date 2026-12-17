@@ -12,17 +12,17 @@ It does not assign reviewers or copy terminal-bench-science's domain/technical/f
 
 ## Automatic labels
 
-- Exactly one of `reviewers: 0`, `reviewers: 1`, `reviewers: 2`, `reviewers: 3+`.
+- Each eligible PR receives one of `reviewers: 0`, `reviewers: 1`, `reviewers: 2`, `reviewers: 3+`.
 - Counts distinct GitHub accounts with submitted reviews, including COMMENTED and DISMISSED,
   excluding PENDING, bots, the PR author, and the three final gatekeepers. Account comparison
   is case-insensitive. Conversation comments, requested reviewers and sheet entries do not count.
 - `reviewers: 3+` warns that more than two ordinary people have reviewed; it blocks nothing.
-- Non-draft PRs whose titles start with `[Ready for Review]` or `[Ready to Review]` receive
+- Non-draft PRs whose titles contain `Ready for Review` anywhere (case-insensitive) and no standalone `WIP` receive
   `waiting on author` if any human's latest decisive review requests changes; otherwise
   `waiting on reviewer`. Gatekeepers' requests for changes also affect the waiting state.
 - A subsequent COMMENTED review does not erase an approval/request; APPROVED or DISMISSED
   clears that reviewer's prior request. Other people's outstanding requests still apply.
-- WIP, draft, and untagged PRs keep the count but have no automated waiting-state label.
+- WIP, draft, and untagged PRs have all six managed labels removed.
 - These labels do not certify testing, review quality, final approval or merge readiness.
   `waiting on reviewer` can therefore remain after ordinary reviewers approve.
 
