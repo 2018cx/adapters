@@ -42,7 +42,7 @@ test('sync paginates reviews, removes only managed labels and leaves unchanged l
     assert.equal(args.per_page, 100);
     if (method === 'labels') return ['reviewers: 0','reviewers: 1','reviewers: 2','reviewers: 3',
       'reviewers: 4+','waiting on author','waiting on reviewer'].map(name => ({name}));
-    if (method === 'pulls') return [{number: 7}];
+    if (method === 'pulls') return [{...pr, state: 'open', number: 7, labels: [{name: 'documentation'}, {name: 'reviewers: 0'}, {name: 'waiting on reviewer'}]}];
     return [review('a', 'CHANGES_REQUESTED')];
   }};
   await sync({github, context: {repo: {owner: 'owner', repo: 'repo'}}});

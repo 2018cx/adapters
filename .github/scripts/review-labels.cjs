@@ -39,9 +39,8 @@ async function sync({github, context}) {
   for (const pull of pulls) {
     const reviews = await github.paginate(github.rest.pulls.listReviews,
       {...repo, pull_number: pull.number, per_page: 100});
-    // Read current metadata after fetching reviews; preserve unrelated labels.
-    const {data: pr} = await github.rest.pulls.get({...repo, pull_number: pull.number});
-    if (pr.state !== 'open') continue;
+    // Use the open-PR snapshot to keep ten-minute sweeps within API quotas.
+    const pr = pull;
     const desired = desiredLabels(pr, reviews);
     const current = pr.labels.map(label => label.name);
     for (const name of LABELS.filter(name => current.includes(name) && !desired.includes(name))) {
