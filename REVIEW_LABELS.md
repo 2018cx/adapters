@@ -3,22 +3,20 @@
 Only open, non-draft PRs containing Ready for Review (case-insensitive) without
 a standalone WIP qualify. Other open PRs lose the managed labels.
 
-The first two distinct human reviewers in submission order hold the first and
-second slots. Exclude the author, bots, pending reviews, conversation comments
-and final reviewers XiangningLin, audreina17 and crystalxyz. Additional people
-trigger `reviewers: 3+` without replacing either reviewer.
+Show the exact number of distinct non-core reviewers and progress toward two
+approvals. Exclude the author, bots, pending reviews, conversation comments and
+XiangningLin, audreina17 and crystalxyz. Submitted comments and dismissed
+reviews count for participation only. Any two distinct current ordinary approvals
+qualify, regardless of submission order. Follow-up comments preserve decisions.
 
-Each slot starts as needed. A formal comment marks it commented. A checkmark
-requires approval. A change request replaces approval. Follow-up comments
-preserve decisions. A dismissed review retains the slot with a dismissed label
-until the reviewer submits again. Repeat reviews never fill another slot.
+Outstanding change requests override final review. A pending re-request for
+every blocker switches the label to waiting for re-review. Ordinary replies do
+not clear requests. Final sign-off requires a core approval after the second
+qualifying approval. Additional approvals leave the progress at 2/2.
 
-Any outstanding human change request takes priority with `waiting on author`.
-Otherwise, wait on reviewers until both slots approve, then show
-`ready for final review`. Only a subsequent approval by one of the three
-final reviewers yields `final review ✅`. A later ordinary reapproval requires
-fresh final sign-off. GitHub review states govern approvals across pushes.
-Labels do not enforce merge rules or evaluate the content of reviews.
+Credit remains separate. Previously credited reviews stand. Going forward only
+the first two distinct ordinary reviewers qualify for credit. This workflow
+does not award credit, reorder the sheet, or change merge protections.
 
 ## Operation and installation
 

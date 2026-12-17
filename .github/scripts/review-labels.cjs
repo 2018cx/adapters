@@ -1,22 +1,48 @@
 const CORE = new Set(['xiangninglin', 'audreina17', 'crystalxyz']);
 const COLORS = {
-  "first reviewer needed": "ffe49e",
-  "first reviewer commented": "b6dbff",
-  "first reviewer requested changes": "ffb895",
-  "first reviewer ✅": "a6eaca",
-  "first reviewer dismissed": "d7dee8",
-  "second reviewer needed": "ddc6ff",
-  "second reviewer commented": "a7eaef",
-  "second reviewer requested changes": "ffb6ce",
-  "second reviewer ✅": "cdeb9f",
-  "second reviewer dismissed": "e6d4c3",
-  "waiting on reviewer": "c5cdfc",
+  "0 reviewers": "ffe49e",
+  "1 reviewer": "ddc6ff",
+  "2 reviewers": "a7eaef",
+  "3 reviewers": "ffd2dd",
+  "4 reviewers": "ffbfcb",
+  "5 reviewers": "ffaebb",
+  "6 reviewers": "f99faa",
+  "2 reviewers needed": "f6c9a8",
+  "1 reviewer needed": "e9c7fa",
+  "0/2 approved": "c5cdfc",
+  "1/2 approved": "b6dbff",
+  "2/2 approved ✅": "cdeb9f",
   "waiting on author": "ffd4ac",
+  "waiting for re-review": "f3e2bc",
   "ready for final review": "f4c6f3",
-  "final review ✅": "84dbbb",
-  "reviewers: 3+": "f99faa"
+  "final review ✅": "84dbbb"
 };
-const LABELS = Object.keys(COLORS);
+const LEGACY = new Set([
+  "first reviewer needed",
+  "first reviewer commented",
+  "first reviewer requested changes",
+  "first reviewer ✅",
+  "first reviewer dismissed",
+  "second reviewer needed",
+  "second reviewer commented",
+  "second reviewer requested changes",
+  "second reviewer ✅",
+  "second reviewer dismissed",
+  "waiting for first reviewer to approve",
+  "waiting for second reviewer to approve",
+  "waiting for both reviewers to approve",
+  "reviewers: 3+",
+  "waiting on reviewer"
+]);
+function managed(name) {
+  return LEGACY.has(name) || Object.hasOwn(COLORS, name) || /^\d+ reviewers$/.test(name);
+}
+function color(name) {
+  if (COLORS[name]) return COLORS[name];
+  const n = parseInt(name, 10);
+  return [175 + n * 37 % 80, 175 + n * 53 % 79, 175 + n * 71 % 77]
+    .map(v => v.toString(16)).join('');
+}
 
 function ready(pr) {
   return !pr.draft && /\bready\s+for\s+review\b/i.test(pr.title)
@@ -39,23 +65,23 @@ function desiredLabels(pr, reviews) {
     if (review.state === 'COMMENTED' && previous && previous.state !== 'DISMISSED') continue;
     decisions.set(login, {state: review.state, index});
   }
-  const slots = [...people].slice(0, 2).map(login => decisions.get(login));
-  const suffix = {COMMENTED: 'commented', APPROVED: '✅',
-    CHANGES_REQUESTED: 'requested changes', DISMISSED: 'dismissed'};
-  const result = ['first', 'second'].map((position, i) =>
-    position + ' reviewer ' + (suffix[slots[i]?.state] || 'needed'));
-  if (people.size > 2) result.push('reviewers: 3+');
-  if ([...decisions.values()].some(d => d.state === 'CHANGES_REQUESTED')) {
-    result.push('waiting on author');
-  } else if (slots.length === 2 && slots.every(d => d.state === 'APPROVED')) {
-    const lastApproval = Math.max(...slots.map(d => d.index));
+  const count = people.size;
+  const approvals = [...people].map(login => decisions.get(login))
+    .filter(d => d.state === 'APPROVED').sort((a, b) => a.index - b.index);
+  const result = [count === 1 ? '1 reviewer' : count + ' reviewers',
+    approvals.length >= 2 ? '2/2 approved ✅' : approvals.length + '/2 approved'];
+  if (count < 2) result.push(count ? '1 reviewer needed' : '2 reviewers needed');
+  const blockers = [...decisions].filter(([, d]) => d.state === 'CHANGES_REQUESTED');
+  if (blockers.length) {
+    const requested = new Set((pr.requested_reviewers || []).map(u => u.login.toLowerCase()));
+    result.push(blockers.every(([login]) => requested.has(login))
+      ? 'waiting for re-review' : 'waiting on author');
+  } else if (approvals.length >= 2) {
     const signedOff = [...CORE].some(login => {
       const decision = decisions.get(login);
-      return decision?.state === 'APPROVED' && decision.index > lastApproval;
+      return decision?.state === 'APPROVED' && decision.index > approvals[1].index;
     });
     result.push(signedOff ? 'final review ✅' : 'ready for final review');
-  } else {
-    result.push('waiting on reviewer');
   }
   return result;
 }
@@ -63,13 +89,7 @@ function desiredLabels(pr, reviews) {
 async function sync({github, context}) {
   const repo = context.repo;
   const labels = await github.paginate(github.rest.issues.listLabelsForRepo, {...repo, per_page: 100});
-  for (const name of LABELS) {
-    if (!labels.some(label => label.name === name)) {
-      await github.rest.issues.createLabel({...repo, name,
-        color: COLORS[name],
-        description: 'Adapter review progress based on formal GitHub reviews. Checks indicate approval.'});
-    }
-  }
+  const known = new Set(labels.map(l => l.name));
   const pulls = await github.paginate(github.rest.pulls.list, {...repo, state: 'open', per_page: 100});
   for (const pull of pulls) {
     const reviews = ready(pull) ? await github.paginate(github.rest.pulls.listReviews,
@@ -77,8 +97,14 @@ async function sync({github, context}) {
     // Use the open-PR snapshot to keep ten-minute sweeps within API quotas.
     const pr = pull;
     const desired = desiredLabels(pr, reviews);
+    for (const name of desired) {
+      if (known.has(name)) continue;
+      await github.rest.issues.createLabel({...repo, name, color: color(name),
+        description: 'Adapter review progress. Approval and reviewer credit are tracked separately.'});
+      known.add(name);
+    }
     const current = pr.labels.map(label => label.name);
-    for (const name of LABELS.filter(name => current.includes(name) && !desired.includes(name))) {
+    for (const name of current.filter(name => managed(name) && !desired.includes(name))) {
       try {
         await github.rest.issues.removeLabel({...repo, issue_number: pr.number, name});
       } catch (error) { if (error.status !== 404) throw error; }
@@ -87,4 +113,4 @@ async function sync({github, context}) {
     if (missing.length) await github.rest.issues.addLabels({...repo, issue_number: pr.number, labels: missing});
   }
 }
-module.exports = {desiredLabels, sync};
+module.exports = {desiredLabels, sync, managed, color};
