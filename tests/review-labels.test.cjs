@@ -9,7 +9,7 @@ const b = review('b', 'APPROVED', 2);
 const final = review('XiangningLin', 'APPROVED', 3);
 test('any two distinct approvals qualify, credit order is irrelevant', () => {
   const five = [review('x'),review('y'),a,review('z'),b];
-  assert.deepEqual(labels(...five), ['5 reviewers','2/2 approved ✅','ready for final review']);
+  assert.deepEqual(labels(...five), ['5 reviewers','2/2 approved ✅','no more reviewers needed','ready for final review']);
   assert.equal(labels(...five,final,review('x','APPROVED',4)).at(-1),'final review ✅');
   assert.equal(labels(...five,{...final,id:0}).at(-1),'ready for final review');
 });
@@ -18,14 +18,14 @@ test('deduplicate users, exclude author, core, pending and bots', () => {
     review('audreina17'),review('author'),review('bot','APPROVED',3,'Bot'),review('x','PENDING')),
     ['1 reviewer','1/2 approved','1 reviewer needed']);
   assert.deepEqual(labels(),['0 reviewers','0/2 approved','2 reviewers needed']);
-  assert.deepEqual(labels(...Array.from('abcdefg',x=>review(x))),['7 reviewers','0/2 approved']);
+  assert.deepEqual(labels(...Array.from('abcdefg',x=>review(x))),['7 reviewers','0/2 approved','no more reviewers needed']);
 });
 test('a change request blocks even with two approvals until resolved', () => {
   const reviews=[a,b,review('c','CHANGES_REQUESTED',4),review('c','COMMENTED',5)];
   assert.equal(labels(...reviews).at(-1),'waiting on author');
   assert.equal(desiredLabels({...pr,requested_reviewers:[{login:'C'}]},reviews).at(-1),'waiting for re-review');
   assert.equal(labels(...reviews,review('c','APPROVED',6)).at(-1),'ready for final review');
-  assert.deepEqual(labels(a,b,final,review('a','DISMISSED',5)),['2 reviewers','1/2 approved']);
+  assert.deepEqual(labels(a,b,final,review('a','DISMISSED',5)),['2 reviewers','1/2 approved','more reviewers needed']);
 });
 test('migration preserves unrelated labels', () => {
   const {managed} = require('../.github/scripts/review-labels.cjs');
@@ -67,3 +67,11 @@ test('only ready PRs fetch reviews and gain labels, WIP loses stale managed labe
     ['remove', 3, 'first reviewer ✅']]);
 });
 
+
+test('recruit through three non-core reviewers unless already approved', () => {
+  const three = [a, review('b'), review('c'), final, review('C')];
+  assert.equal(labels(...three)[2], 'more reviewers needed');
+  assert.equal(labels(...three, review('d'))[2], 'no more reviewers needed');
+  assert.equal(labels(a,b)[2], 'no more reviewers needed');
+  assert.equal(labels(a,b,review('c'))[2], 'no more reviewers needed');
+});
