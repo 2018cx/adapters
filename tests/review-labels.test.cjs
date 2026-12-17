@@ -59,3 +59,31 @@ test('sync paginates reviews, removes only managed labels and leaves unchanged l
   assert.deepEqual(calls.filter(c => c[0] !== 'create'), [['remove', 'first reviewer needed'], ['remove', 'waiting on reviewer'],
     ['add', 'first reviewer requested changes', 'waiting on author']]);
 });
+
+test('only ready PRs fetch reviews and gain labels, WIP loses stale managed labels', async () => {
+  const {sync} = require('../.github/scripts/review-labels.cjs');
+  const calls = [];
+  const pulls = ['[Ready for Review] A', 'B [READY FOR REVIEW]', '[WIP] Ready for Review',
+    'No tag', '[Ready for Review] draft', '[Ready to Review]'].map((title, i) => ({
+      ...pr, title, number: i + 1, draft: i === 4,
+      labels: i === 2 ? [{name: 'first reviewer ✅'}, {name: 'documentation'}] : [],
+    }));
+  const github = {
+    rest: {
+      pulls: {list: 'pulls', listReviews: 'reviews'},
+      issues: {
+        listLabelsForRepo: 'labels', createLabel: async () => {},
+        removeLabel: async x => calls.push(['remove', x.issue_number, x.name]),
+        addLabels: async x => calls.push(['add', x.issue_number]),
+      },
+    },
+    paginate: async (method, args) => {
+      if (method === 'pulls') return pulls;
+      if (method === 'reviews') calls.push(['read', args.pull_number]);
+      return [];
+    },
+  };
+  await sync({github, context: {repo: {owner: 'owner', repo: 'repo'}}});
+  assert.deepEqual(calls, [['read', 1], ['add', 1], ['read', 2], ['add', 2],
+    ['remove', 3, 'first reviewer ✅']]);
+});
