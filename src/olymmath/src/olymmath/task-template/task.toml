@@ -15,6 +15,8 @@ subject = "mathematics"
 
 [agent]
 timeout_sec = 1800.0
+network_mode = "allowlist"
+allowed_hosts = []
 
 [environment]
 build_timeout_sec = 600.0
