@@ -9,6 +9,8 @@ const COLORS = {
   "6 reviewers": "f99faa",
   "2 reviewers needed": "f6c9a8",
   "1 reviewer needed": "e9c7fa",
+  "more reviewers needed": "ffedb8",
+  "no more reviewers needed": "bce8d6",
   "0/2 approved": "c5cdfc",
   "1/2 approved": "b6dbff",
   "2/2 approved ✅": "cdeb9f",
@@ -71,6 +73,8 @@ function desiredLabels(pr, reviews) {
   const result = [count === 1 ? '1 reviewer' : count + ' reviewers',
     approvals.length >= 2 ? '2/2 approved ✅' : approvals.length + '/2 approved'];
   if (count < 2) result.push(count ? '1 reviewer needed' : '2 reviewers needed');
+  else result.push(count > 3 || approvals.length >= 2
+    ? 'no more reviewers needed' : 'more reviewers needed');
   const blockers = [...decisions].filter(([, d]) => d.state === 'CHANGES_REQUESTED');
   if (blockers.length) {
     const requested = new Set((pr.requested_reviewers || []).map(u => u.login.toLowerCase()));
@@ -100,7 +104,9 @@ async function sync({github, context}) {
     for (const name of desired) {
       if (known.has(name)) continue;
       await github.rest.issues.createLabel({...repo, name, color: color(name),
-        description: 'Adapter review progress. Approval and reviewer credit are tracked separately.'});
+        description: name === 'more reviewers needed'
+          ? 'Additional reviews welcome. Only the first two non-core reviewers qualify for credit.'
+          : 'Adapter review progress. Approval and reviewer credit are tracked separately.'});
       known.add(name);
     }
     const current = pr.labels.map(label => label.name);

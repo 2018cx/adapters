@@ -14,6 +14,11 @@ every blocker switches the label to waiting for re-review. Ordinary replies do
 not clear requests. Final sign-off requires a core approval after the second
 qualifying approval. Additional approvals leave the progress at 2/2.
 
+With zero or one non-core reviewer, show the number still needed for two.
+With two or three and fewer than two approvals, show "more reviewers needed".
+At four or more reviewers or two approvals, show "no more reviewers needed".
+This does not change approval requirements or grant extra credit.
+
 Credit remains separate. Previously credited reviews stand. Going forward only
 the first two distinct ordinary reviewers qualify for credit. This workflow
 does not award credit, reorder the sheet, or change merge protections.
