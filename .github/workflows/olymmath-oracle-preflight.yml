@@ -1,0 +1,45 @@
+name: OlymMATH Oracle preflight
+on:
+  push:
+    branches: [olymmath-oracle-ci]
+    paths: [.github/workflows/olymmath-oracle-preflight.yml]
+permissions:
+  contents: read
+jobs:
+  oracle:
+    if: github.repository == '2018cx/adapters'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Generate and test all 400 tasks
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD~2)" = 197a6d264e1a0fa4fd5cb321142d96bd7d0685a2
+          git apply --check olymmath-adapter.patch
+          git apply olymmath-adapter.patch
+          python3 -m venv "$RUNNER_TEMP/harbor-venv"
+          source "$RUNNER_TEMP/harbor-venv/bin/activate"
+          python -m pip install 'harbor==0.29.0' uv
+          docker version
+          harbor --version
+          uv --version
+          out="$RUNNER_TEMP/olymmath"
+          mkdir -p "$out"
+          (cd src/olymmath && uv run --locked olymmath --output-dir "$out/tasks")
+          test "$(find "$out/tasks" -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 400
+          harbor run -p "$out/tasks" -a oracle -n 4 --jobs-dir "$out/jobs" --job-name olymmath-full
+          find "$out/jobs/olymmath-full" -maxdepth 1 -name result.json -exec cat {} \;
+          python - "$out/jobs/olymmath-full" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          results = [json.loads(p.read_text()) for p in root.glob('*/result.json')]
+          scores = [(r.get('verifier_result') or {}).get('rewards', {}).get('reward') for r in results]
+          print(f'Oracle exact passes: {scores.count(1.0)}/{len(results)}; expected 400')
+          if len(results) != 400 or scores.count(1.0) != 400:
+              raise SystemExit(1)
+          PY
