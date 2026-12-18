@@ -43,3 +43,17 @@ updates every ten minutes. Reviewer entries there must use the same submitted-re
 A table entry never creates a GitHub review or label.
 
 Test locally with Node.js 24+: `node --test tests/review-labels.test.cjs`.
+
+## Public dashboard data
+
+The review dashboard reads latest.json from the review-data branch. An hourly
+workflow reads public PR metadata from both adapters repositories using the
+built-in GitHub token. It never checks out a contributor branch. Only the main
+branch runs the collector. Review text is used transiently to flag short
+acknowledgements and is never exported. Core reviewers are tracked separately.
+
+daily/YYYY-MM-DD.json holds the last successful sample that Pacific day. The
+first two samples are from Dec 17 and 18, 2026. Missing dates are unknown.
+Run Review dashboard snapshots manually to retry. An API failure leaves the
+last published snapshot intact. Test with python3 -m unittest discover -s
+.github/scripts -p test_review_snapshot.py from the repository root.
