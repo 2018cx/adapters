@@ -1,0 +1,57 @@
+name: OlymMATH Oracle 40 subset
+on:
+  push:
+    branches: [olymmath-oracle-ci]
+    paths: [.github/workflows/olymmath-oracle-subset.yml]
+permissions:
+  contents: read
+jobs:
+  oracle-subset:
+    if: github.repository == '2018cx/adapters'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - name: Smoke test then score the fixed 40-task subset
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 197a6d264e1a0fa4fd5cb321142d96bd7d0685a2 HEAD
+          git apply --check olymmath-adapter.patch
+          git apply olymmath-adapter.patch
+          python3 -m venv "$RUNNER_TEMP/harbor-venv"
+          source "$RUNNER_TEMP/harbor-venv/bin/activate"
+          python -m pip install 'harbor==0.29.0' uv
+          docker version
+          harbor --version
+          out="$RUNNER_TEMP/olymmath-subset"
+          mkdir -p "$out"
+          (cd src/olymmath && uv run --locked olymmath --split parity --output-dir "$out/tasks")
+          test "$(find "$out/tasks" -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 40
+          job="$out/jobs/olymmath-subset"
+          harbor run -p "$out/tasks" -a oracle -n 4 --jobs-dir "$out/jobs" --job-name olymmath-subset &
+          runner=$!
+          while kill -0 "$runner" 2>/dev/null; do
+            finished=0
+            if test -d "$job"; then
+              finished=$(find "$job" -mindepth 2 -maxdepth 2 -name result.json | wc -l)
+            fi
+            printf '%s trial results: %s/40\n' "$(date -u +%FT%TZ)" "$finished"
+            sleep 15
+          done
+          wait "$runner"
+          python - "$job" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          results = [json.loads(p.read_text()) for p in root.glob('*/result.json')]
+          rewards = [((r.get('verifier_result') or {}).get('rewards') or {}).get('reward') for r in results]
+          for r, reward in zip(results, rewards):
+              if reward != 1.0:
+                  print('Non-pass:', r.get('task_name'), reward, (r.get('exception_info') or {}).get('exception_type'))
+          print(f'Oracle exact passes: {rewards.count(1.0)}/{len(results)}; expected 40')
+          if len(results) != 40 or rewards.count(1.0) != 40:
+              raise SystemExit(1)
+          PY
