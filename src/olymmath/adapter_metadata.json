@@ -19,7 +19,7 @@
     "harbor_adapter": [
       {
         "split": "full",
-        "adapted_benchmark_size": 40,
+        "adapted_benchmark_size": 400,
         "parity_benchmark_size": 0,
         "parity_sampling_rate": 0.0,
         "registry_benchmark_size": 0,
@@ -33,7 +33,7 @@
           "None"
         ],
         "parity_costs": null,
-        "notes": "40-task stratified scope: 10 rows per language-and-difficulty stratum. Oracle 40/40; model parity and registry publication pending."
+        "notes": "400 pinned upstream rows in full. The parity generator selects 40 paired rows (10 problems per difficulty, both languages), excluding two disputed pairs. Model parity and registry publication pending."
       }
     ]
   }
