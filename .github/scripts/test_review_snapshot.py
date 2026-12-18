@@ -37,3 +37,13 @@ class Snapshot(unittest.TestCase):
                         dict(candidate("Complete"),done=True)],[],prs)
         self.assertEqual({r["name"]:r["group"] for r in data},
                          {"IFBench":"In progress","FrontierScience":"Check scope","ZeroBench":"Needs adapter"})
+
+    def test_priority_date_persists(self):
+        from critical import export
+        pool=[dict(name='Example', level='critical', id='test', done=False, adapter_eligible=True, links=[])]
+        with tempfile.TemporaryDirectory() as directory:
+            folder=Path(directory)
+            export(folder,[],pool,[],'2026-12-17')
+            result=export(folder,[],pool,[],'2026-12-18')
+            self.assertEqual(result['critical'][0]['criticalSince'],'2026-12-17')
+            self.assertEqual(len((folder/'critical.csv').read_text().strip().split(',')),7)

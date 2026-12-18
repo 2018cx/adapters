@@ -68,4 +68,13 @@ def export(folder, rows, pool, adapters, asof):
         writer = csv.writer(f)
         for r in entries:
             writer.writerow(["'"+v if v.lstrip().startswith(('=','+','-','@')) else v for v in r.values()])
+    # Keep the seven-column Adapter List feed stable. Dates live in the dashboard JSON.
+    path = folder / 'critical-dates.json'
+    dates = json.loads(path.read_text()) if path.exists() else {}
+    for item in pool:
+        if item['level'] == 'critical':
+            dates.setdefault(item['id'], asof)
+    path.write_text(json.dumps(dates, sort_keys=True))
+    for entry in entries:
+        entry['criticalSince'] = dates[entry['id']]
     return dict(critical=entries,benchDate=asof)
