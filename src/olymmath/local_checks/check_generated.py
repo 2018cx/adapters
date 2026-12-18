@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import stat
 import sys
+from tempfile import TemporaryDirectory
 import tomllib
 
 from olymmath.adapter import OlymMathAdapter
@@ -29,12 +30,36 @@ def score(task_dir: str) -> tuple[int, int, int]:
         sys.modules.pop("upstream_helpers", None)
 
 
+def test_grader_io_and_fallback(task: Path) -> None:
+    tests = task / "tests"
+    sys.path.insert(0, str(tests))
+    spec = importlib.util.spec_from_file_location("grade", tests / "grade.py")
+    grade = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(grade)
+    with TemporaryDirectory() as tmp:
+        source = Path(tmp) / "answer.txt"
+        assert grade.read_response(source) == ""
+        source.write_bytes(b"\xef\xbb\xbfWorking: \xb1\nFinal: \\boxed{948}")
+        assert grade.grade(grade.read_response(source), "948") == 1
+        assert not grade.read_response(source).startswith("\ufeff")
+        def broken_parse(*args):
+            raise ValueError("induced parser error")
+        grade.parse = broken_parse
+        assert grade.grade("", "948") == 0
+        assert grade.grade(r"\boxed{\foo}", "948") == 0
+        assert grade.grade(r"\boxed{948}", "948") == 1
+    sys.path.pop(0)
+    sys.modules.pop("upstream_helpers", None)
+
+
 def main() -> None:
     upstream, full_root, parity_root = map(Path, sys.argv[1:])
     adapter = OlymMathAdapter(full_root, upstream)
     names = set()
-    scoped_rows = [row for row in adapter.rows if (full_root / row.task_id / "task.toml").is_file()]
-    assert len(scoped_rows) == 40
+    scoped_rows = adapter.rows
+    expected_full = {row.task_id for row in scoped_rows}
+    assert len(expected_full) == 400
+    assert {p.name for p in full_root.iterdir()} == expected_full
     for row in scoped_rows:
         p = full_root / row.task_id
         config = tomllib.loads((p / "task.toml").read_text(encoding="utf-8"))
@@ -42,6 +67,8 @@ def main() -> None:
         assert name not in names and name == f"olymmath/{row.task_id}"
         names.add(name)
         assert len(config["task"]["authors"]) == 8
+        assert config["agent"]["network_mode"] == "allowlist"
+        assert config["agent"]["allowed_hosts"] == []
         assert config["verifier"]["environment_mode"] == "separate"
         assert config["verifier"]["environment"]["network_mode"] == "no-network"
         assert sorted(f.name for f in (p / "environment").iterdir()) == ["Dockerfile"]
@@ -51,15 +78,32 @@ def main() -> None:
         for rel in ("tests/test.sh", "solution/solve.sh"):
             assert (p / rel).stat().st_mode & stat.S_IXUSR
     parity = collections.Counter()
-    for p in parity_root.glob("*/task.toml"):
-        assert p.read_bytes() == (full_root / p.parent.name / "task.toml").read_bytes()
-        parity[tomllib.loads(p.read_text(encoding="utf-8"))["metadata"]["split"]] += 1
-    assert parity == dict.fromkeys(("EN-EASY", "EN-HARD", "ZH-EASY", "ZH-HARD"), 10)
+    scope_ids = Path(__file__).resolve().parents[1] / "scope-task-ids.txt"
+    ordered_parity = adapter.parity_rows()
+    expected_parity = [r.task_id for r in ordered_parity]
+    assert scope_ids.read_text(encoding="utf-8").splitlines() == expected_parity
+    assert {p.name for p in parity_root.iterdir()} == set(expected_parity)
+    assert {r.split for r in ordered_parity[:4]} == set(parity_strata := (
+        "EN-EASY", "EN-HARD", "ZH-EASY", "ZH-HARD"))
+    pairs = collections.defaultdict(set)
+    for row in ordered_parity:
+        left, right = parity_root / row.task_id, full_root / row.task_id
+        left_files = {p.relative_to(left) for p in left.rglob("*") if p.is_file()}
+        right_files = {p.relative_to(right) for p in right.rglob("*") if p.is_file()}
+        assert left_files == right_files
+        for relative in left_files:
+            assert (left / relative).read_bytes() == (right / relative).read_bytes()
+        parity[row.split] += 1
+        key, language = row.task_id.rsplit("-", 1)
+        pairs[key].add(language)
+    assert parity == dict.fromkeys(parity_strata, 10)
+    assert len(pairs) == 20 and all(v == {"en", "zh"} for v in pairs.values())
+    test_grader_io_and_fallback(full_root / "olymmath-easy-1-en")
     with ProcessPoolExecutor(max_workers=8) as pool:
         out = list(pool.map(score, [str(full_root / row.task_id) for row in scoped_rows], chunksize=12))
     totals = [sum(group) for group in zip(*out)]
     print(json.dumps({"task_names": len(names), "parity_split_counts": parity, "oracle_accepted": totals[0], "blank_rejected": len(out)-totals[1], "final_box_controls_accepted": totals[2]}))
-    assert totals == [40, 0, 40]
+    assert totals == [400, 0, 400]
 
 
 if __name__ == "__main__":
