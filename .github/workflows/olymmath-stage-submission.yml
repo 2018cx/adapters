@@ -1,0 +1,59 @@
+name: Stage OlymMATH submission branch
+on:
+  push:
+    branches: [olymmath-oracle-ci]
+    paths: [.github/workflows/olymmath-stage-submission.yml]
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.repository == '2018cx/adapters'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify and push only the scoped adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=197a6d264e1a0fa4fd5cb321142d96bd7d0685a2
+          patch="$RUNNER_TEMP/olymmath-adapter.patch"
+          cp olymmath-adapter.patch "$patch"
+          printf '%s  %s\n' 6c07eb4d648736c325901d117cd4481dc38206d6849255d04d08fc1f92f48f59 "$patch" | sha256sum -c -
+          git switch --detach "$base"
+          git apply --index "$patch"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('src/olymmath')
+          code = p / 'src/olymmath/adapter.py'
+          s = code.read_text()
+          assert s.count('if split == "parity":') == 1
+          code.write_text(s.replace('if split == "parity":', 'if split in ("full", "parity"):  # Both tags expose only the reviewed 40-task scope.'))
+          f = p / 'src/olymmath/task-template/tests/Dockerfile'
+          with f.open('a') as stream: stream.write('\nCOPY . /tests\n')
+          f = p / 'adapter_metadata.json'
+          meta = json.loads(f.read_text())
+          h = meta[0]['harbor_adapter'][0]
+          h['adapted_benchmark_size'] = 40
+          h['notes'] = '40-task stratified scope: 10 rows per language-and-difficulty stratum. Oracle 40/40; model parity and registry publication pending.'
+          f.write_text(json.dumps(meta, indent=2) + '\n')
+          f = p / 'local_checks/check_generated.py'
+          s = f.read_text().replace('    names = set()', '    names = set()\n    scoped_rows = [row for row in adapter.rows if (full_root / row.task_id / "task.toml").is_file()]\n    assert len(scoped_rows) == 40').replace('for row in adapter.rows:', 'for row in scoped_rows:').replace('for row in adapter.rows], chunksize', 'for row in scoped_rows], chunksize').replace('[400, 0, 400]', '[40, 0, 40]')
+          f.write_text(s)
+          PY
+          python3 -m venv "$RUNNER_TEMP/uv-venv"
+          source "$RUNNER_TEMP/uv-venv/bin/activate"
+          python -m pip install uv
+          out="$RUNNER_TEMP/olymmath"
+          (cd src/olymmath && uv run --locked olymmath --output-dir "$out/default" && uv run --locked olymmath --split parity --output-dir "$out/parity")
+          diff -qr "$out/default" "$out/parity"
+          find "$out/default" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | LC_ALL=C sort > src/olymmath/scope-task-ids.txt
+          test "$(wc -l < src/olymmath/scope-task-ids.txt)" -eq 40
+          git add -- src/olymmath
+          git diff --cached --check
+          test -z "$(git diff --cached --name-only | grep -v '^src/olymmath/' || true)"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add OlymMATH Harbor adapter for 40 stratified tasks'
+          git push origin HEAD:refs/heads/olymmath-adapter
