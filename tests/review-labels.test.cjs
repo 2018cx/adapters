@@ -75,3 +75,25 @@ test('recruit through three non-core reviewers unless already approved', () => {
   assert.equal(labels(a,b)[2], 'no more reviewers needed');
   assert.equal(labels(a,b,review('c'))[2], 'no more reviewers needed');
 });
+
+test('conversation refresh reads submitted reviews only and ignores issues and closed PRs', async () => {
+  const {sync} = require('../.github/scripts/review-labels.cjs');
+  const writes = [];
+  const github = {
+    rest: {
+      pulls: {get: async ({pull_number}) => ({data: {...pr, number: pull_number,
+        state: pull_number === 9 ? 'closed' : 'open', labels: []}}), listReviews: 'reviews'},
+      issues: {listLabelsForRepo: 'labels', createLabel: async () => {},
+        addLabels: async x => writes.push([x.issue_number, x.labels])},
+    },
+    paginate: async method => {
+      assert.ok(['reviews','labels'].includes(method));
+      return method === 'reviews' ? [a] : [];
+    },
+  };
+  for (const issue of [{number: 7}, {number: 8, pull_request: {}}, {number: 9, pull_request: {}}]) {
+    await sync({github, context: {repo: {}, eventName: 'issue_comment',
+      payload: {issue, comment: {user: {login: 'other'}, body: 'approved'}}}});
+  }
+  assert.deepEqual(writes, [[8, labels(a)]]);
+});

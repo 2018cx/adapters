@@ -94,8 +94,13 @@ async function sync({github, context}) {
   const repo = context.repo;
   const labels = await github.paginate(github.rest.issues.listLabelsForRepo, {...repo, per_page: 100});
   const known = new Set(labels.map(l => l.name));
-  const pulls = await github.paginate(github.rest.pulls.list, {...repo, state: 'open', per_page: 100});
+  const issue = context.payload?.issue;
+  if (context.eventName === 'issue_comment' && !issue?.pull_request) return;
+  const pulls = context.eventName === 'issue_comment'
+    ? [(await github.rest.pulls.get({...repo, pull_number: issue.number})).data]
+    : await github.paginate(github.rest.pulls.list, {...repo, state: 'open', per_page: 100});
   for (const pull of pulls) {
+    if (pull.state === 'closed') continue;
     const reviews = ready(pull) ? await github.paginate(github.rest.pulls.listReviews,
       {...repo, pull_number: pull.number, per_page: 100}) : [];
     // Use the open-PR snapshot to keep ten-minute sweeps within API quotas.
@@ -104,9 +109,7 @@ async function sync({github, context}) {
     for (const name of desired) {
       if (known.has(name)) continue;
       await github.rest.issues.createLabel({...repo, name, color: color(name),
-        description: name === 'more reviewers needed'
-          ? 'Additional reviews welcome. Only the first two non-core reviewers qualify for credit.'
-          : 'Adapter review progress. Approval and reviewer credit are tracked separately.'});
+        description: 'Adapter review progress based on submitted GitHub reviews.'});
       known.add(name);
     }
     const current = pr.labels.map(label => label.name);
