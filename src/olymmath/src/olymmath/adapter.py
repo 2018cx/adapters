@@ -26,6 +26,9 @@ ASSETS = {
     **{f"data/OlymMATH-{k}.jsonl": v for k, v in SPLITS.items()},
 }
 MARK = ".olymmath-generated"
+# Published answer/wording concerns remain visible in the faithful full split,
+# but both translations are withheld from the paired parity sample.
+PARITY_EXCLUDED = {"olymmath-hard-96", "olymmath-easy-29"}
 
 
 @dataclass(frozen=True)
@@ -90,16 +93,30 @@ class OlymMathAdapter:
                 known.add(uid)
                 self.rows.append(Record(uid.lower(), split, row["problem"], row["answer"], row["subject"]))
 
+    def parity_rows(self) -> list[Record]:
+        pairs: dict[str, dict[str, Record]] = {}
+        for row in self.rows:
+            key, language = row.task_id.rsplit("-", 1)
+            pairs.setdefault(key, {})[language] = row
+        for key, pair in pairs.items():
+            if pair.keys() != {"en", "zh"} or pair["en"].answer != pair["zh"].answer:
+                raise ValueError(f"Upstream bilingual pair mismatch: {key}")
+        picked = []
+        for level in ("easy", "hard"):
+            eligible = (key for key in pairs if key.startswith(f"olymmath-{level}-")
+                        and key not in PARITY_EXCLUDED)
+            keys = sorted(eligible, key=lambda k: hashlib.sha256(
+                f"olymmath-parity-v2:{k}".encode()).digest())[:10]
+            # Interleave strata so a small prefix includes both languages and levels.
+            picked.append(keys)
+        return [pairs[key][lang] for easy, hard in zip(*picked, strict=True)
+                for key in (easy, hard) for lang in ("en", "zh")]
+
     def run(self, *, split: str = "full", task_ids: list[str] | None = None,
             limit: int | None = None, overwrite: bool = False) -> tuple[int, int]:
         if split not in ("full", "parity"):
             raise ValueError("Expected full or parity split")
-        rows = self.rows
-        if split in ("full", "parity"):  # Both tags expose only the reviewed 40-task scope.
-            rows = [row for group in SPLITS for row in sorted(
-                (r for r in rows if r.split == group),
-                key=lambda r: hashlib.sha256(f"olymmath-parity-v1:{r.task_id}".encode()).digest(),
-            )[:10]]
+        rows = self.parity_rows() if split == "parity" else self.rows
         if task_ids:
             wanted = {uid.lower().rsplit("/", 1)[-1] for uid in task_ids}
             missing = wanted.difference(r.task_id for r in rows)

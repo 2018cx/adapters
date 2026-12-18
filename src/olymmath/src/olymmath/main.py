@@ -7,7 +7,7 @@ from olymmath.adapter import OlymMathAdapter
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, default=Path("datasets/olymmath"))
     parser.add_argument("--upstream-dir", type=Path, help="Local copy of the pinned OlymMATH upstream")
     parser.add_argument("--split", choices=("full", "parity"), default="full")
     parser.add_argument("--limit", type=int)
