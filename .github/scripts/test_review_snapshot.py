@@ -27,3 +27,13 @@ class Snapshot(unittest.TestCase):
                 s.save(root,[row],dt.datetime(2026,12,day))
             self.assertEqual(len(list((root/"daily").glob("*.json"))),2)
             self.assertEqual(json.loads((root/"daily/2026-12-17.json").read_text())["rows"][0]["reviewers"],1)
+
+    def test_critical_scope_and_duplicates(self):
+        from critical import shortlist
+        def candidate(name):
+            return dict(name=name,level="critical",done=False,adapter_eligible=True,links=[],id=name)
+        prs=[dict(t="[WIP] Adapter: ifbench",repo="harbor-index",n=1,s="OPEN",start="2026-12-18")]
+        data=shortlist([candidate("IFBench"),candidate("FrontierScience"),candidate("ZeroBench"),
+                        dict(candidate("Complete"),done=True)],[],prs)
+        self.assertEqual({r["name"]:r["group"] for r in data},
+                         {"IFBench":"In progress","FrontierScience":"Check scope","ZeroBench":"Needs adapter"})

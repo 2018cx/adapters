@@ -57,3 +57,13 @@ first two samples are from Dec 17 and 18, 2026. Missing dates are unknown.
 Run Review dashboard snapshots manually to retry. An API failure leaves the
 last published snapshot intact. Test with python3 -m unittest discover -s
 .github/scripts -p test_review_snapshot.py from the repository root.
+
+The dashboard flags open WIP or draft PRs as Stale after more than 14 days
+without a commit, author conversation comment, submitted author review or
+stage change. It does not change ownership or send reminders. The dashboard
+compares the latest successful snapshot time with the last observed progress.
+
+The collector publishes critical.csv and the same records in latest.json.
+BenchPool supplies priority and adapter links. Title matches exclude existing
+work from the unassigned list. Related subsets and closed work require
+manual scope checks. Keep CSV columns in order for the Adapter List import.

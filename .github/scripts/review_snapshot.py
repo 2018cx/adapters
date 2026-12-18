@@ -14,8 +14,8 @@ REV = "author{login __typename} submittedAt state body comments{totalCount}"
 EVENT = """__typename ... on RenamedTitleEvent{createdAt previousTitle currentTitle}
  ... on ReadyForReviewEvent{createdAt} ... on ConvertToDraftEvent{createdAt}
  ... on ReopenedEvent{createdAt} ... on ClosedEvent{createdAt}
- ... on MergedEvent{createdAt} ... on PullRequestCommit{commit{committedDate}}"""
-TYPES = "itemTypes:[RENAMED_TITLE_EVENT,READY_FOR_REVIEW_EVENT,CONVERT_TO_DRAFT_EVENT,REOPENED_EVENT,CLOSED_EVENT,MERGED_EVENT,PULL_REQUEST_COMMIT],"
+ ... on IssueComment{author{login} createdAt} ... on MergedEvent{createdAt} ... on PullRequestCommit{commit{committedDate}}"""
+TYPES = "itemTypes:[ISSUE_COMMENT,RENAMED_TITLE_EVENT,READY_FOR_REVIEW_EVENT,CONVERT_TO_DRAFT_EVENT,REOPENED_EVENT,CLOSED_EVENT,MERGED_EVENT,PULL_REQUEST_COMMIT],"
 
 
 def stamp(value):
@@ -58,8 +58,13 @@ def stage(title):
 def record(org, pr):
     owner = (pr["author"] or {}).get("login", "")
     reviews, events, commits = [], [], []
+    activity = [pr["createdAt"]]
     for e in items(org, pr, "timelineItems"):
         kind = e["__typename"]
+        if kind == "IssueComment":
+            if owner and (e["author"] or {}).get("login") == owner:
+                activity.append(e["createdAt"])
+            continue
         if kind == "PullRequestCommit":
             commits.append(e["commit"]["committedDate"])
             continue
@@ -68,6 +73,7 @@ def record(org, pr):
             if before == after:
                 continue
             kind = before + " → " + after
+        activity.append(e["createdAt"])
         events.append([stamp(e["createdAt"]), kind])
     for r in items(org, pr, "reviews"):
         a = r["author"]
@@ -75,6 +81,7 @@ def record(org, pr):
             continue
         user = a["login"]
         if user.lower() == owner.lower():
+            activity.append(r["submittedAt"])
             continue
         text = re.sub(r"[^a-z]", "", (r["body"] or "").lower())
         inline = r["comments"]["totalCount"]
@@ -83,7 +90,7 @@ def record(org, pr):
         reviews.append([user, time[:10], r["state"], time, inline, brief,
                         any(d > r["submittedAt"] for d in commits), user.lower() in CORE])
     reviews.sort(key=lambda x: x[3])
-    return dict(repo=org, n=pr["number"], t=pr["title"], by=owner, s=pr["state"],
+    return dict(last=stamp(max(activity+commits)), repo=org, n=pr["number"], t=pr["title"], by=owner, s=pr["state"],
                 draft=pr["isDraft"], start=stamp(pr["createdAt"])[:10], opened=stamp(pr["createdAt"]),
                 end=(stamp(pr["closedAt"]) or "")[:10], labels=[l["name"] for l in pr["labels"]["nodes"]],
                 rev=[r for r in reviews if not r[7]], core=[r for r in reviews if r[7]], events=events)
@@ -103,12 +110,13 @@ def collect(org):
         cursor = page["pageInfo"]["endCursor"]
 
 
-def save(folder, rows, now):
+def save(folder, rows, now, extra=None):
     folder.mkdir(exist_ok=True, parents=True)
     history = folder / "daily"
     history.mkdir(exist_ok=True)
     day = str(now.date())
-    latest = dict(at=now.strftime("%Y-%m-%d %H:%M"), rows=rows)
+    latest = dict(asOf=now.isoformat(), at=now.strftime("%Y-%m-%d %H:%M"), rows=rows)
+    latest.update(extra or {})
     daily = dict(at=latest["at"], rows=[{k: r[k] for k in ("repo","n","s","draft","labels")} |
                  {"titleStage": stage(r["t"]), "reviewers": len({v[0] for v in r["rev"]})} for r in rows])
     (history / (day + ".json")).write_text(json.dumps(daily, separators=(",", ":")))
@@ -134,4 +142,9 @@ if __name__ == "__main__":
             raise ValueError(org)
         rows.extend(batch)
         print(org, len(batch), flush=True)
-    save(pathlib.Path(sys.argv[1]), rows, dt.datetime.now(PT))
+    from critical import bench, export
+    folder = pathlib.Path(sys.argv[1])
+    folder.mkdir(exist_ok=True, parents=True)
+    source = bench('adapter')
+    extra = export(folder, rows, bench('candidates'), source['rows'], source['as_of'])
+    save(folder, rows, dt.datetime.now(PT), extra)
