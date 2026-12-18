@@ -3,20 +3,21 @@
 Only open, non-draft PRs containing Ready for Review (case-insensitive) without
 a standalone WIP qualify. Other open PRs lose the managed labels.
 
-Show the exact number of distinct non-core reviewers and progress toward two
+Show the exact number of distinct non-core reviewers and progress toward three
 approvals. Exclude the author, bots, pending reviews, conversation comments and
 XiangningLin, audreina17 and crystalxyz. Submitted comments and dismissed
-reviews count for participation only. Any two distinct current ordinary approvals
+reviews count for participation only. Any three distinct current ordinary approvals
 qualify, regardless of submission order. Follow-up comments preserve decisions.
 
 Outstanding change requests override final review. A pending re-request for
 every blocker switches the label to waiting for re-review. Ordinary replies do
-not clear requests. Final sign-off requires a core approval after the second
-qualifying approval. Additional approvals leave the progress at 2/2.
+not clear requests. Final sign-off requires a core approval after the third
+qualifying approval. Additional approvals leave the progress at 3/3.
 
-With zero or one non-core reviewer, show the number still needed for two.
-With two or three and fewer than two approvals, show "more reviewers needed".
-At four or more reviewers or two approvals, show "no more reviewers needed".
+Show the remaining reviewer slots until three distinct non-core reviewers have
+submitted reviews. At three or more, show "no more reviewers needed" even if
+approvals are outstanding. Existing reviewers should follow up.
+
 ## Operation and installation
 
 Merge the script and both workflows into the default branch of each repository.

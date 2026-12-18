@@ -9,17 +9,19 @@ const COLORS = {
   "6 reviewers": "f99faa",
   "2 reviewers needed": "f6c9a8",
   "1 reviewer needed": "e9c7fa",
-  "more reviewers needed": "ffedb8",
+  "3 reviewers needed": "ffedb8",
   "no more reviewers needed": "bce8d6",
-  "0/2 approved": "c5cdfc",
-  "1/2 approved": "b6dbff",
-  "2/2 approved ✅": "cdeb9f",
+  "0/3 approved": "c5cdfc",
+  "1/3 approved": "b6dbff",
+  "2/3 approved": "a8e6cf",
+  "3/3 approved ✅": "cdeb9f",
   "waiting on author": "ffd4ac",
   "waiting for re-review": "f3e2bc",
   "ready for final review": "f4c6f3",
   "final review ✅": "84dbbb"
 };
 const LEGACY = new Set([
+  "more reviewers needed", "0/2 approved", "1/2 approved", "2/2 approved ✅",
   "first reviewer needed",
   "first reviewer commented",
   "first reviewer requested changes",
@@ -71,19 +73,17 @@ function desiredLabels(pr, reviews) {
   const approvals = [...people].map(login => decisions.get(login))
     .filter(d => d.state === 'APPROVED').sort((a, b) => a.index - b.index);
   const result = [count === 1 ? '1 reviewer' : count + ' reviewers',
-    approvals.length >= 2 ? '2/2 approved ✅' : approvals.length + '/2 approved'];
-  if (count < 2) result.push(count ? '1 reviewer needed' : '2 reviewers needed');
-  else result.push(count > 3 || approvals.length >= 2
-    ? 'no more reviewers needed' : 'more reviewers needed');
+    approvals.length >= 3 ? '3/3 approved ✅' : approvals.length + '/3 approved',
+    ['3 reviewers needed', '2 reviewers needed', '1 reviewer needed'][count] ?? 'no more reviewers needed'];
   const blockers = [...decisions].filter(([, d]) => d.state === 'CHANGES_REQUESTED');
   if (blockers.length) {
     const requested = new Set((pr.requested_reviewers || []).map(u => u.login.toLowerCase()));
     result.push(blockers.every(([login]) => requested.has(login))
       ? 'waiting for re-review' : 'waiting on author');
-  } else if (approvals.length >= 2) {
+  } else if (approvals.length >= 3) {
     const signedOff = [...CORE].some(login => {
       const decision = decisions.get(login);
-      return decision?.state === 'APPROVED' && decision.index > approvals[1].index;
+      return decision?.state === 'APPROVED' && decision.index > approvals[2].index;
     });
     result.push(signedOff ? 'final review ✅' : 'ready for final review');
   }

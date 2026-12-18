@@ -7,30 +7,30 @@ const labels = (...reviews) => desiredLabels(pr, reviews);
 const a = review('a', 'APPROVED', 1);
 const b = review('b', 'APPROVED', 2);
 const final = review('XiangningLin', 'APPROVED', 3);
-test('any two distinct approvals qualify, credit order is irrelevant', () => {
-  const five = [review('x'),review('y'),a,review('z'),b];
-  assert.deepEqual(labels(...five), ['5 reviewers','2/2 approved ✅','no more reviewers needed','ready for final review']);
+test('any three distinct approvals qualify, credit order is irrelevant', () => {
+  const five = [review('x'),review('y'),a,review('z','APPROVED',2),b];
+  assert.deepEqual(labels(...five), ['5 reviewers','3/3 approved ✅','no more reviewers needed','ready for final review']);
   assert.equal(labels(...five,final,review('x','APPROVED',4)).at(-1),'final review ✅');
   assert.equal(labels(...five,{...final,id:0}).at(-1),'ready for final review');
 });
 test('deduplicate users, exclude author, core, pending and bots', () => {
   assert.deepEqual(labels(a,review('A','APPROVED',2),final,review('crystalxyz'),
     review('audreina17'),review('author'),review('bot','APPROVED',3,'Bot'),review('x','PENDING')),
-    ['1 reviewer','1/2 approved','1 reviewer needed']);
-  assert.deepEqual(labels(),['0 reviewers','0/2 approved','2 reviewers needed']);
-  assert.deepEqual(labels(...Array.from('abcdefg',x=>review(x))),['7 reviewers','0/2 approved','no more reviewers needed']);
+    ['1 reviewer','1/3 approved','2 reviewers needed']);
+  assert.deepEqual(labels(),['0 reviewers','0/3 approved','3 reviewers needed']);
+  assert.deepEqual(labels(...Array.from('abcdefg',x=>review(x))),['7 reviewers','0/3 approved','no more reviewers needed']);
 });
-test('a change request blocks even with two approvals until resolved', () => {
-  const reviews=[a,b,review('c','CHANGES_REQUESTED',4),review('c','COMMENTED',5)];
+test('a change request blocks even with three approvals until resolved', () => {
+  const reviews=[a,b,review('d','APPROVED',3),review('c','CHANGES_REQUESTED',4),review('c','COMMENTED',5)];
   assert.equal(labels(...reviews).at(-1),'waiting on author');
   assert.equal(desiredLabels({...pr,requested_reviewers:[{login:'C'}]},reviews).at(-1),'waiting for re-review');
   assert.equal(labels(...reviews,review('c','APPROVED',6)).at(-1),'ready for final review');
-  assert.deepEqual(labels(a,b,final,review('a','DISMISSED',5)),['2 reviewers','1/2 approved','more reviewers needed']);
+  assert.deepEqual(labels(a,b,final,review('a','DISMISSED',5)),['2 reviewers','1/3 approved','1 reviewer needed']);
 });
 test('migration preserves unrelated labels', () => {
   const {managed} = require('../.github/scripts/review-labels.cjs');
   for (const name of ['first reviewer ✅','second reviewer commented','reviewers: 3+',
-    'waiting for both reviewers to approve','7 reviewers']) assert.ok(managed(name));
+    'waiting for both reviewers to approve','7 reviewers','0/2 approved','1/2 approved','2/2 approved ✅','more reviewers needed']) assert.ok(managed(name));
   assert.ok(!managed('documentation'));
 });
 test('skip WIP, untagged and draft PRs', () => {
@@ -68,12 +68,16 @@ test('only ready PRs fetch reviews and gain labels, WIP loses stale managed labe
 });
 
 
-test('recruit through three non-core reviewers unless already approved', () => {
-  const three = [a, review('b'), review('c'), final, review('C')];
-  assert.equal(labels(...three)[2], 'more reviewers needed');
-  assert.equal(labels(...three, review('d'))[2], 'no more reviewers needed');
-  assert.equal(labels(a,b)[2], 'no more reviewers needed');
-  assert.equal(labels(a,b,review('c'))[2], 'no more reviewers needed');
+test('three reviewers stop recruitment at every approval level', () => {
+  assert.deepEqual(labels(a,b), ['2 reviewers','2/3 approved','1 reviewer needed']);
+  for (let i = 0; i <= 3; i++) {
+    const reviews = ['a','b','c'].map((name,k) => review(name,k<i?'APPROVED':'COMMENTED',k+1));
+    const result = labels(...reviews, review('C','COMMENTED',5));
+    assert.equal(result[2], 'no more reviewers needed');
+    assert.equal(result.includes('ready for final review'), i === 3);
+  }
+  assert.equal(labels(a,b,final,review('c','APPROVED',4)).at(-1),'ready for final review');
+  assert.equal(labels(a,b,review('c','APPROVED',4),review('c','DISMISSED',5))[1],'2/3 approved');
 });
 
 test('conversation refresh reads submitted reviews only and ignores issues and closed PRs', async () => {
