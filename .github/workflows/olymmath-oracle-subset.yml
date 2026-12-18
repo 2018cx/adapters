@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          fetch-depth: 4
+          fetch-depth: 0
       - name: Smoke test then score the fixed 40-task subset
         shell: bash
         run: |
@@ -22,6 +22,7 @@ jobs:
           git merge-base --is-ancestor 197a6d264e1a0fa4fd5cb321142d96bd7d0685a2 HEAD
           git apply --check olymmath-adapter.patch
           git apply olymmath-adapter.patch
+          printf '\nCOPY . /tests\n' >> src/olymmath/src/olymmath/task-template/tests/Dockerfile
           python3 -m venv "$RUNNER_TEMP/harbor-venv"
           source "$RUNNER_TEMP/harbor-venv/bin/activate"
           python -m pip install 'harbor==0.29.0' uv
@@ -31,6 +32,19 @@ jobs:
           mkdir -p "$out"
           (cd src/olymmath && uv run --locked olymmath --split parity --output-dir "$out/tasks")
           test "$(find "$out/tasks" -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 40
+          smoke=$(find "$out/tasks" -mindepth 1 -maxdepth 1 -type d | sort | sed -n '1p')
+          harbor run -p "$smoke" -a oracle -n 1 --jobs-dir "$out/jobs" --job-name checker-smoke
+          python - "$out/jobs/checker-smoke" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          trials = [json.loads(p.read_text()) for p in root.glob('*/result.json')]
+          rewards = [((t.get('verifier_result') or {}).get('rewards') or {}).get('reward') for t in trials]
+          print('Smoke Oracle rewards:', rewards, flush=True)
+          if rewards != [1.0]:
+              for p in root.glob('*/verifier/test-*.txt'):
+                  print(p.name, p.read_text(errors='replace')[-3000:])
+              raise SystemExit(1)
+          PY
           job="$out/jobs/olymmath-subset"
           harbor run -p "$out/tasks" -a oracle -n 4 --jobs-dir "$out/jobs" --job-name olymmath-subset &
           runner=$!
@@ -48,9 +62,6 @@ jobs:
           root = pathlib.Path(sys.argv[1])
           results = [json.loads(p.read_text()) for p in root.glob('*/result.json')]
           rewards = [((r.get('verifier_result') or {}).get('rewards') or {}).get('reward') for r in results]
-          for r, reward in zip(results, rewards):
-              if reward != 1.0:
-                  print('Non-pass:', r.get('task_name'), reward, (r.get('exception_info') or {}).get('exception_type'))
           print(f'Oracle exact passes: {rewards.count(1.0)}/{len(results)}; expected 40')
           if len(results) != 40 or rewards.count(1.0) != 40:
               raise SystemExit(1)
