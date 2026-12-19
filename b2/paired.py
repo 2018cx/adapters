@@ -1,4 +1,4 @@
-"""Independent upstream prompt + grader path with the same stock Codex sandbox."""
+"""Independent upstream prompt + grader path with the same stock OpenCode sandbox."""
 import ast
 import hashlib
 import json
@@ -13,7 +13,7 @@ from math_verify import parse, verify
 from olymmath.adapter import OlymMathAdapter
 
 MODEL = 'gpt-5.4-mini-2026-03-17'
-VERSION = '0.179.0'
+VERSION = '1.19.6'
 ROOT = Path('src/olymmath')
 UP = Path('upstream')
 IDS = (ROOT / 'scope-task-ids.txt').read_text().splitlines()
@@ -88,11 +88,15 @@ def collect(arm):
         exc = result.get('exception_info')
         if exc:
             print(uid, exc['exception_type'], flush=True)
-            log = f.parent / 'agent/codex.txt'
+            log = f.parent / 'agent/opencode.txt'
             if log.exists():
                 text = log.read_text(errors='replace')
                 tags = re.findall(r'(?i)unauthorized|bad request|unknown model|invalid_request_error|not supported|unexpected status [0-9]+|failed to connect|connection refused|insufficient_quota|network is unreachable|dns error|certificate|timed out|invalid_api_key|rate_limit_exceeded|reconnecting|no such file|model_not_found|error sending request|unsupported_parameter|stream disconnected|invalid model|websocket|permission denied|connection reset|not found|proxy error|invalid value|forbidden|access denied|authentication|retrying|request timeout|turn.failed|quota exceeded|not allowed|not available|connection closed|could not resolve|unsupported country|unsupported_country_region_territory|model is not|server error|name resolution|failed to lookup|error code: [A-Za-z0-9_]+', text)
                 print('diagnostic categories', tags[-24:])
+                for line in text.splitlines():
+                    if line.startswith('{"type":"error"'):
+                        msg=json.loads(line).get('error',{}).get('data',{}).get('message','')
+                        print(re.sub('[A-Za-z0-9_-]{32,}', '[redacted]', msg.replace(os.environ['OPENAI_API_KEY'],'***'))[:380])
             continue
         info = result['agent_info']
         answers = list((f.parent / 'artifacts').rglob('answer.txt'))
@@ -122,8 +126,12 @@ def run(arm):
     # Use Harbor as the common Docker/CLI launcher. Only the converted arm
     # uses the adapter or its Docker verifier. Both get separate fresh jobs.
     args = ['harbor','run','-p','direct' if arm == 'original' else 'converted',
-            '-a','codex','-m','openai/'+MODEL,'--ak','version='+VERSION,
-            '--ak','reasoning_effort=low','--ak','web_search=disabled',
+            '-a','opencode','-m','openai/'+MODEL,'--ak','version='+VERSION,
+            '--ak','reasoning_effort=low',
+            '--ak','opencode_config='+json.dumps({'provider':{'openai':{'models':{
+                MODEL:{'name':MODEL,'reasoning':True,'options':{'reasoningEffort':'low','store':False},
+                       'limit':{'context':400000,'output':128000}}
+            }}}}),
             '--allow-agent-host','api.openai.com','--max-retries','0',
             '--n-concurrent','4','--jobs-dir','jobs/'+arm]
     if arm == 'original':

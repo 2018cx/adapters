@@ -18,7 +18,7 @@ for arm in ('original', 'harbor'):
                 assert row['trial_id'] not in trials and row['trial_id'] != 'None'
                 assert row['response'].strip() and row['score'] in (0, 1)
                 assert row['requested_model']=='gpt-5.4-mini-2026-03-17'
-                assert row['agent']['name']=='codex' and '0.179.0' in row['agent']['version']
+                assert row['agent']['name']=='opencode' and '1.19.6' in row['agent']['version']
                 if arm == 'harbor':
                     assert row['score'] == row['reward'] == row['native_score']
                 trials.add(row['trial_id'])
