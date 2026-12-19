@@ -19,7 +19,7 @@
     "harbor_adapter": [
       {
         "split": "full",
-        "adapted_benchmark_size": 400,
+        "adapted_benchmark_size": 396,
         "parity_benchmark_size": 0,
         "parity_sampling_rate": 0.0,
         "registry_benchmark_size": 0,
@@ -33,7 +33,7 @@
           "None"
         ],
         "parity_costs": null,
-        "notes": "400 pinned upstream rows in full. The parity generator selects 40 paired rows (10 problems per difficulty, both languages), excluding two disputed pairs. Model parity and registry publication pending."
+        "notes": "396 of 400 pinned upstream rows in full. Both languages of EASY-29 (key omits a valid mirrored answer) and HARD-96 (strict index bound conflicts with the key) are excluded from the release and parity. The parity generator still selects the same 40 paired rows (10 problems per difficulty, both languages). Model parity and registry publication pending."
       }
     ]
   }
