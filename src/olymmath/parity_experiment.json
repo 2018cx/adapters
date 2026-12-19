@@ -7,7 +7,7 @@
     "adapted_benchmark_size": 396,
     "parity_benchmark_size": 40,
     "number_of_runs": 3,
-    "notes": "Stock Harbor 0.29.0 CLI, dated model requested at low effort. Same Docker launcher, independent sessions, 40 EN/ZH tasks per arm per round. Native data and upstream grading vs generated tasks and offline verifier. All 120 full prompt hashes and 120 Harbor cross-grades matched. One empty Harbor answer scored zero. Both arms of round 2 shard 3 replaced after an incomplete primary shard. The adapter's HF companion covers Luna and Oracle; CLI receipts, provenance and 240-trial replay audit: https://github.com/2018cx/adapters/tree/010e9b893fb56c4fdf54a8d0c9ee37b06ec8890f/b2/evidence",
+    "notes": "Stock Harbor 0.29.0 CLI, dated model requested at low effort. Same Docker launcher, independent sessions, 40 EN/ZH tasks per arm per round. Native data and upstream grading vs generated tasks and offline verifier. All 120 full prompt hashes and 120 Harbor cross-grades matched. One empty Harbor answer scored zero. Both arms of round 2 shard 3 replaced after an incomplete primary shard. HF archive of all three rounds, paired scores and replay audit: https://huggingface.co/datasets/daodandaodan/olymmath-harbor-parity/tree/cbe3679425831613e0f12cd37612af2b1de69503/adapters/olymmath | GitHub evidence: https://github.com/2018cx/adapters/tree/010e9b893fb56c4fdf54a8d0c9ee37b06ec8890f/b2/evidence",
     "original_parity_repo": "https://github.com/2018cx/adapters/blob/010e9b893fb56c4fdf54a8d0c9ee37b06ec8890f/b2/paired.py",
     "adapter_pr": [
       "https://github.com/harbor-index/adapters/pull/121"
