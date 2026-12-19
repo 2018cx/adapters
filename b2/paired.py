@@ -103,16 +103,14 @@ def collect(arm):
         assert (info.get('model_info') or {}).get('name', '').split('/')[-1] == MODEL, info
         manifest = json.loads((f.parent / 'artifacts/manifest.json').read_text())
         log = f.parent / 'agent/mini-swe-agent.trajectory.json'
-        if log.is_file():
-            tr = json.loads(log.read_text())
-            print(uid, 'steps', len(tr['messages']), 'status', tr['info'].get('exit_status'))
-        assert any(entry['status'] == 'ok' for entry in manifest), (uid, manifest)
-        assert not any(entry['status'] == 'failed' for entry in manifest), uid
-        answers = list((f.parent / 'artifacts').rglob('answer.txt'))
-        if len(answers) != 1 or not answers[0].read_bytes().strip():
+        tr = json.loads(log.read_text())
+        status = tr['info'].get('exit_status')
+        print(uid, 'steps', len(tr['messages']), 'status', status)
+        assert manifest and all(entry['status'] in ('ok', 'empty') for entry in manifest), uid
+        answer = f.parent / 'artifacts/logs/artifacts/answer.txt'
+        response = answer.read_text(encoding='utf-8-sig', errors='replace') if answer.is_file() else ''
+        if not response.strip():
             print(uid, 'missing delivery', flush=True)
-            continue
-        response = answers[0].read_text(encoding='utf-8-sig', errors='replace')
         score = original_grade(uid, response)
         reward = ((result.get('verifier_result') or {}).get('rewards') or {}).get('reward')
         if arm == 'harbor':
@@ -127,7 +125,8 @@ def collect(arm):
                          artifact_status=[entry['status'] for entry in manifest],
                          agent_execution=result.get('agent_execution'),
                          verifier_environment_mode=result.get('verifier_environment_mode'),
-                         answer_path=str(answers[0].relative_to(f.parent)),
+                         answer_path=str(answer.relative_to(f.parent)) if answer.is_file() else None,
+                         delivered=bool(response.strip()), exit_status=status, steps=len(tr['messages']),
                          task_checksum=result['task_checksum'], adapter='d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9',
                          workflow_commit=os.environ['GITHUB_SHA'],
                          trial_id=str(result.get('id')), start=result.get('started_at'), end=result.get('finished_at'),
