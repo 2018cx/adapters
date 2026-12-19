@@ -72,6 +72,8 @@ def prepare():
         # Share the container and resource policy only. No adapter solution, keys or tests.
         template = ROOT / 'src/olymmath/task-template'
         shutil.copytree(template / 'environment', direct / 'environment')
+        for task in (direct, Path('converted') / uid):
+            shutil.copyfile('b2/cli.Dockerfile', task / 'environment/Dockerfile')
         policy = (template / 'task.toml').read_text().split('[verifier]')[0]
         (direct / 'task.toml').write_text(policy.replace('olymmath/template', 'native/' + uid))
 
@@ -86,6 +88,11 @@ def collect(arm):
         exc = result.get('exception_info')
         if exc:
             print(uid, exc['exception_type'], flush=True)
+            log = f.parent / 'agent/codex.txt'
+            if log.exists():
+                text = log.read_text(errors='replace')
+                tags = re.findall(r'(?i)unauthorized|bad request|unknown model|invalid_request_error|not supported|unexpected status [0-9]+|failed to connect|connection refused|insufficient_quota|network is unreachable|dns error|certificate|timed out|invalid_api_key|rate_limit_exceeded|reconnecting|no such file|model_not_found|error sending request|unsupported_parameter|stream disconnected|invalid model|websocket|permission denied|connection reset|not found|proxy error|invalid value|forbidden|access denied|authentication|retrying|request timeout|turn.failed|quota exceeded|not allowed|not available|connection closed|could not resolve|unsupported country|unsupported_country_region_territory|model is not|server error|name resolution|failed to lookup|error code: [A-Za-z0-9_]+', text)
+                print('diagnostic categories', tags[-24:])
             continue
         info = result['agent_info']
         answers = list((f.parent / 'artifacts').rglob('answer.txt'))
