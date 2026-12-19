@@ -1,0 +1,35 @@
+name: B2 stock CLI model compatibility
+on:
+  push:
+    branches: [experiment/olymmath-b2-stock-cli]
+    paths: [.github/workflows/b2-cli-check.yml]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["0.179.0", "0.125.0"]
+    steps:
+      - run: npm install -g @openai/codex@${{ matrix.version }}
+      - name: Plain CLI API compatibility
+        env:
+          CODEX_API_KEY: ${{ secrets.TEST }}
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,re
+          for model in ['gpt-5.4-mini-2026-03-17','gpt-5.4-2026-03-05']:
+              p=subprocess.run(['codex','exec','--skip-git-repo-check','-s','read-only','--model',model,'--json','--enable','unified_exec','-c','model_reasoning_effort=low','-c','web_search=disabled','--','-'],input='Reply with the single word OK. Use no tools.',capture_output=True,text=True,timeout=75)
+              print(model,p.returncode)
+              for line in p.stdout.splitlines():
+                  try: item=json.loads(line)
+                  except ValueError: continue
+                  if item.get('type')=='turn.failed':
+                      msg=str(item['error'].get('message','')).replace(os.environ['CODEX_API_KEY'],'***')
+                      print(re.sub('[A-Za-z0-9_-]{32,}','[redacted]',msg)[:470])
+              if p.returncode==0:break
+          raise SystemExit(p.returncode)
+          PY
