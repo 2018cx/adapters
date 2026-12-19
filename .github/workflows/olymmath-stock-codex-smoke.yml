@@ -8,7 +8,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 24
     env:
       HARBOR_TELEMETRY_ENABLED: 'false'
       PYTHONPATH: adapter/src/olymmath/src
@@ -19,43 +19,58 @@ jobs:
       - name: Generate four unchanged pinned tasks
         run: |
           docker info >/dev/null
-          mkdir adapter upstream
+          mkdir adapter upstream pilot remainder evidence
           curl -fsSL --retry 3 https://codeload.github.com/2018cx/adapters/tar.gz/d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9 | tar -xz --strip-components=1 -C adapter
           curl -fsSL --retry 3 https://codeload.github.com/RUCAIBox/OlymMATH/tar.gz/94e19ffb8b7b7abe0f10f0015620c2e1eb57bf67 | tar -xz --strip-components=1 -C upstream
           python -m pip install 'harbor==0.29.0'
           python -m olymmath.main --upstream-dir upstream --split parity --limit 4 --output-dir tasks
           test "$(find tasks -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 4
-      - name: Run built-in Codex agent with the original isolated verifier
+          mv tasks/olymmath-easy-47-en pilot/
+          mv tasks/* remainder/
+      - name: Run and diagnose one task, then verify the other three if it works
         env:
           OPENAI_API_KEY: ${{ secrets.TEST }}
         run: |
           test -n "$OPENAI_API_KEY"
-          harbor run -p tasks -a codex -m openai/gpt-6-luna --effort low --ak version=0.179.0 --n-concurrent 2 --max-retries 0 --agent-timeout-multiplier 0.2 --artifact /logs/artifacts/answer.txt --jobs-dir jobs
-      - name: Check answer files and independent rewards
-        if: always()
-        run: |
-          mkdir -p evidence
-          python - <<'PY'
-          import hashlib, json
+          cat > check.py <<'PY'
+          import hashlib, json, re, sys
           from pathlib import Path
-          out = []
-          for p in sorted(Path('jobs').glob('*/*/result.json')):
-              d = json.loads(p.read_text())
-              f = [q for q in p.parent.rglob('answer.txt') if q.is_file() and q.stat().st_size]
-              reward = ((d.get('verifier_result') or {}).get('rewards') or {}).get('reward')
-              agent = d.get('agent_info') or {}
-              out.append(dict(task=d.get('task_name'), reward=reward,
-                              codex_version=agent.get('version'),
-                              error=(d.get('exception_info') or {}).get('exception_type'),
-                              answers=[dict(bytes=q.stat().st_size, sha256=hashlib.sha256(q.read_bytes()).hexdigest()) for q in f]))
-          Path('evidence/report.json').write_text(json.dumps(out, indent=2))
-          print(json.dumps(out, indent=2))
-          assert len(out)==4 and len({r['task'] for r in out})==4
-          assert all(r['error'] is None and r['reward'] in (0,1) and r['answers'] for r in out)
+          phase, want = sys.argv[1], int(sys.argv[2])
+          patterns = dict(auth=r'401|unauthorized|invalid.api.key|403|forbidden',
+                          model=r'model_not_found|model.{0,50}(not supported|does not exist)|unsupported.model',
+                          limit=r'429|rate.limit|insufficient_quota',
+                          transport=r'websocket|error sending request|dns|timed out|connection refused|connecterror|network unreachable|certificate',
+                          io=r'permission denied|read.only file system|no such file',
+                          sandbox=r'landlock|seccomp|bwrap|sandbox.*failed')
+          results=[]
+          for p in sorted(Path('jobs-'+phase).glob('*/*/result.json')):
+              d=json.loads(p.read_text())
+              exc=d.get('exception_info') or {}
+              af=[q for q in p.parent.rglob('answer.txt') if q.is_file() and q.stat().st_size]
+              agent=d.get('agent_info') or {}
+              ar=d.get('agent_result') or {}
+              files=[q for q in (p.parent/'agent').rglob('*') if q.is_file() and q.suffix.lower() in {'.txt','.log','.jsonl','.json'} and q.name!='answer.txt' and not any(x in q.name.lower() for x in ('auth','secret','config','token','credential')) and q.stat().st_size<2000000]
+              logs='\n'.join([str(exc.get('exception_message',''))]+[q.read_text(errors='replace') for q in files]).lower()
+              # Export categorical error signals only, never raw traces or credentials.
+              results.append(dict(task=d.get('task_name'), codex_version=agent.get('version'), output_tokens=ar.get('n_output_tokens'),
+                  reward=((d.get('verifier_result') or {}).get('rewards') or {}).get('reward'),
+                  exception=exc.get('exception_type'), diagnostics=[k for k,v in patterns.items() if re.search(v,logs)] if exc else [],
+                  answers=[dict(bytes=q.stat().st_size,sha256=hashlib.sha256(q.read_bytes()).hexdigest()) for q in af]))
+          report=dict(model_requested='gpt-5.4-mini-2026-03-17',phase=phase,results=results)
+          Path('evidence',phase+'.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          assert len(results)==want and len({r['task'] for r in results})==want
+          assert all(r['exception'] is None and r['reward'] in (0,1) and r['answers'] for r in results)
           PY
+          run_phase() {
+            harbor run -p "$1" -a codex -m openai/gpt-5.4-mini-2026-03-17 --effort low --ak version=0.179.0 --n-concurrent 2 --max-retries 0 --agent-timeout-multiplier 0.2 --artifact /logs/artifacts/answer.txt --jobs-dir "jobs-$1" || true
+            python check.py "$1" "$2"
+          }
+          run_phase pilot 1
+          run_phase remainder 3
       - name: Save only the non-secret summary
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: olymmath-stock-codex-smoke
-          path: evidence/report.json
+          name: olymmath-stock-codex-dated-smoke
+          path: evidence/*.json
