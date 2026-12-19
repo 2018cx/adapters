@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "adapter_name": "olymmath",
+    "agent": "olymmath-luna-single-completion@1.0.0",
+    "model": "gpt-6-luna",
+    "date": "2026-12-19",
+    "adapted_benchmark_size": 396,
+    "parity_benchmark_size": 40,
+    "number_of_runs": 2,
+    "notes": "Luna Low. Percent correct (pass@1). Independent completions in both arms; same byte-exact native user prompt, medium excluded from statistics, max_output_tokens=32768, no tools. Harbor 0.29.0 Ubuntu/Docker; host-side wrapper, separate verifier. Model alias is the ID returned by the API; no dated snapshot asserted. 80/80 prompt matches and 80/80 Harbor answers cross-scored identically by the pinned upstream-style scorer, with zero capped responses or Harbor exceptions. Team configuration/registry sign-off pending; no dataset or Hugging Face PR yet. Raw per-task arrays in luna_results.json; run artifact: https://github.com/2018cx/adapters/actions/runs/50438533463/artifacts/17290666217",
+    "original_parity_repo": "https://github.com/2018cx/adapters/blob/3e6c787808ed2abe65ceeb51bf6bb431f9b7aba8/.github/workflows/olymmath-luna-low.yml",
+    "adapter_pr": [
+      "https://github.com/harbor-index/adapters/pull/121"
+    ],
+    "dataset_pr": null,
+    "parity_pr": null,
+    "metrics": [
+      {
+        "benchmark_name": "OlymMATH",
+        "metric": "pass@1",
+        "original": "38.75 ± 1.25",
+        "harbor": "37.50 ± 7.50",
+        "original_runs": [
+          40.0,
+          37.5
+        ],
+        "harbor_runs": [
+          45.0,
+          30.0
+        ]
+      }
+    ]
+  }
+]

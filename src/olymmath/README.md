@@ -1,216 +1,121 @@
-## OlymMATH → Harbor Adapter
-
-**Notice:**
-1. This is the template file for harbor adapter README. Please follow this structure and fill the contents and/or replace parts if necessary. If a prior version of the adapter code and README exists (i.e., under the `terminal-bench` repo), you could reuse some sections, but make sure they align with the new requirements and commands.
-2. Make sure your default task preparation dir is `datasets/olymmath` instead of other default paths like `tasks/olymmath`. If the prior version is using a different path, please update it accordingly.
-3. Read and understand our tutorial before you go — [agent version](https://www.harborframework.com/docs/datasets/adapters) or [human version](https://www.harborframework.com/docs/datasets/adapters-human).
+# OlymMATH → Harbor Adapter
 
 ## Overview
 
-Describe at a high level what OlymMATH evaluates. Include:
-- Task types, domains, languages, dataset size/splits
-- Provenance (paper/repo), licensing notes, known constraints
-- Any differences from similarly named benchmarks
-- Explicitly state how many tasks are in this adapter and how that number is derived from the source benchmark
-- Briefly mention the main modifications for adaptation (e.g., prompt changes for agents vs. LLMs, excluded tasks and reasons)
+This adapter packages 396 of 400 pinned OlymMATH records as Harbor tasks. The benchmark covers olympiad mathematics in English and Chinese, with easy and hard strata. The source and its license are in [RUCAIBox/OlymMATH](https://github.com/RUCAIBox/OlymMATH/tree/94e19ffb8b7b7abe0f10f0015620c2e1eb57bf67). See Notes & Caveats for the four excluded records.
 
 ## What is OlymMATH?
 
-Write a short paragraph explaining the original benchmark, goals, and audience. Link to the paper and/or site. Clarify scoring/metrics used in the original.
+[OlymMATH](https://github.com/RUCAIBox/OlymMATH) is a bilingual, short-answer olympiad benchmark. The model places its final answer in a LaTeX box. The original evaluator extracts the last boxed answer and checks mathematical equivalence; an individual correct completion receives one point.
 
 ## Adapter Features
 
-Bullet the notable features your adapter implements. Examples to tailor/remove:
-- Automatic repo/data management (clone, cache, cleanup)
-- Comprehensive task generation (schema extraction, solution validation, id mapping)
-- Dockerized environments; language/toolchain support
-- Evaluation specifics (pytest, judge, diff checks, speedups, resource limits)
-- Prompt adaptations vs. the original harness (if any)
+- Upstream dataset files, scorer source, and license are checked against pinned SHA-256 digests.
+- Bilingual prompts and answers come from the same upstream release. Task identifiers remain stable across regenerated datasets.
+- The verifier runs in a separate, network-disabled Docker environment and uses pinned symbolic-scoring dependencies.
+- For the paired experiment, a versioned single-completion wrapper sends only the upstream user prompt, with no tools. Harbor's wrapper writes the returned text to the answer artifact and runs its separate verifier. The direct side grades an independent completion using the original scoring rule. This is a host-side single-turn wrapper, not a stock CLI-agent compatibility test.
 
 ## Generated Task Structure
 
-Show the on-disk layout produced by this adapter. Replace or extend as needed:
+```text
+datasets/olymmath/<task-id>/
+├── task.toml
+├── instruction.md
+├── environment/Dockerfile
+├── solution/{solve.sh,oracle.txt}
+└── tests/{Dockerfile,test.sh,grade.py,upstream_helpers.py,answer.json,LICENSE.olymmath}
 ```
-olymmath/
-├── {task_id}/
-│   ├── task.toml                 # Task configuration
-│   ├── instruction.md            # Task instructions for the agent
-│   ├── environment/              # Container definition
-│   │   └── Dockerfile
-│   ├── solution/                 # Oracle/golden solution (optional if original benchmark doesn't have one)
-│   │   └── solve.sh
-│   └── tests/                    # Test assets and scripts
-│       └── test.sh               # Test execution script
-```
-
-And make sure your adapter code has a task-template directory that includes these files, even if they are empty or dummy. The adapter reads from the `task-template/` directory to replace/add contents and generate task directories correspondingly.
-
-The adapter is scaffolded as a Python package via `uv init --package`. A typical adapter code directory looks as follows:
-```
-adapters/olymmath/
-├── README.md
-├── adapter_metadata.json
-├── parity_experiment.json
-├── pyproject.toml
-└── src/olymmath/
-    ├── __init__.py
-    ├── adapter.py
-    ├── main.py
-    └── task-template/
-        ├── task.toml
-        ├── instruction.md
-        ├── environment/
-        │   └── Dockerfile
-        ├── solution/
-        │   └── solve.sh
-        └── tests/
-            └── test.sh
-```
-
-> **Note:** `adapter.py` should define a `<Benchmark>Adapter` class with a `run()` method if possible; `main.py` constructs the adapter and calls `run()` through the standard CLI flags.
-
 
 ## Run Evaluation / Harness
-Harbor Registry & Datasets makes running adapter evaluation easy and flexible.
 
-### Running with Datasets Registry
-
- Simply run
+With Linux/Docker and Harbor 0.29.0, generate the dataset and run the Oracle from the repository root:
 
 ```bash
-# Use oracle agent (reference solution)
-uv run harbor run -d olymmath
-
-# Use your specified agent and model
-uv run harbor run -d olymmath -a <agent_name> -m "<model_name>"
-```
-from the harbor root to evaluate on the entire dataset.
-
-> [For adapter creators]: You will need to (1) upload the prepared task directories to https://github.com/laude-institute/harbor-datasets (2) Add your dataset entries to [registry.json](../../../registry.json) following a similar format as others. Only after all the PRs are merged, can you run the above scripts (otherwise the datasets are not yet registered). At development time, use the scripts below to run experiments.
-
-However, if you choose to prepare the task directories locally and/or with custom versions/subsets for evaluation, you may either use `harbor run` or `harbor trial`. Instructions for using the adapter code to prepare task directories are provided in the [Usage](#usage-create-task-directories) session.
-
-### Using Job Configurations
-The example configuration file(s) for the adapter is provided under `harbor/adapters/olymmath`. You may either use `-c path/to/configuration.yaml` or `-p path/to/dataset` to run evaluation on the entire benchmark after preparing the task directories locally.
-
-> [For adapter creators]: Please specify the file(s), e.g., `run_olymmath.yaml`, `run_olymmath-python.yaml` for subsets/versions. Examples of config yaml can be seen from [harbor/examples/configs](../../../examples/configs/).
-
-```bash
-# From the repository root
-# Run a job with the default adapter configuration
-uv run harbor run -c adapters/olymmath/run_olymmath.yaml -a <agent_name> -m "<model_name>"
-
-# Or run a job without configuration yaml but instead with locally prepared dataset path
-uv run harbor run -p datasets/olymmath -a <agent_name> -m "<model_name>"
-
-# Resume a previously started job
-uv run harbor job resume -p /path/to/jobs/directory
+harbor run -p datasets/olymmath -a oracle --n-concurrent 4
 ```
 
-Results are saved in the `jobs/` directory by default (configurable via `jobs_dir` in the YAML config).
-
-### Running Individual Trial
-
-For quick testing or debugging a single task:
-
-```bash
-# Run a single task with oracle (pre-written solution)
-uv run harbor trial start -p datasets/olymmath/<task_id>
-
-# Run a single task with a specific agent and model
-uv run harbor trial start -p datasets/olymmath/<task_id> -a <agent_name> -m "<model_name>"
-```
-
-Trial outputs are saved in the `trials/` directory by default (configurable via `--trials-dir`).
-
+The [Oracle job](https://github.com/2018cx/adapters/actions/runs/50428305472) obtained reward 1 on all 396 tasks with no exceptions. Registry commands do not apply until the dataset is registered.
 
 ## Usage: Create Task Directories
 
+From the repository root:
+
 ```bash
-cd adapters/olymmath
-uv run olymmath --output-dir ../../datasets/olymmath
+ROOT="$PWD"
+cd src/olymmath
+uv run olymmath --split full --output-dir "$ROOT/datasets/olymmath"
+uv run olymmath --split parity --output-dir "$ROOT/datasets/olymmath-parity"
 ```
 
-Available flags:
-- `--output-dir` — Directory to write generated tasks (defaults to `datasets/olymmath` at the repo root)
-- `--limit` — Generate only the first N tasks
-- `--overwrite` — Overwrite existing tasks
-- `--task-ids` — Only generate specific task IDs
-
-Tasks are written to `datasets/olymmath/` with one directory per task. Each task follows the structure shown in ["Generated Task Structure"](#generated-task-structure) above.
+`--upstream-dir` accepts a local checkout of the pinned source. `--task-ids` selects exact identifiers; `--limit` bounds generation. Use fresh output directories to avoid mixing scopes.
 
 ## Comparison with Original Benchmark (Parity)
 
-Summarize how you validated fidelity to the original benchmark. Include a small table of headline metrics and a pointer to `parity_experiment.json`. Report each score as **mean ± sample SEM**.
-
 | Agent | Model | Metric | Number of Runs | Dataset Size | Original Benchmark Performance | Harbor Adapter Performance |
-|-------|-------|--------|------------------|--------------|------------------------------|----------------------------|
-| \<agent\>@\<agent_version\> | \<model\> | \<metric\> | \<n\> | \<size\> | \<x% ± y%\> | \<x% ± y%\> |
+|---|---|---|---:|---:|---:|---:|
+| olymmath-luna-single-completion@1.0.0 | gpt-6-luna (Low) | pass@1 | 2 | 40 | 38.75% ± 1.25 pp | 37.50% ± 7.50 pp |
 
-If there's a prior version parity experiment done in `terminal-bench`:
-- If your parity for Harbor is a direct comparison to the original benchmark (which we recommend if claude-4.5-haiku is easily supported), then you may only include these scores and do not need to include the `terminal-bench` parity.
-- However, if you are comparing to `terminal-bench` adapters, then please include both parity scores to show that "original <--> terminal bench adapter" and then "terminal bench adapter <--> harbor adapter".
+Original runs: 16/40 and 15/40 (37.5–40.0%). Harbor runs: 18/40 and 12/40 (30.0–45.0%). The ranges overlap. There were no capped responses or Harbor exceptions. Prompt hashes matched on all 80 pairs, and the original-style and Harbor graders agreed on all 80 Harbor responses. The 8-task preflight is excluded from the summary. A supplementary Medium run scored 24/40 (original) and 27/40 (Harbor); it is not included in the Low mean or SEM.
 
-Reproduction requirements and steps (mandatory):
-- Which repo/fork and commit to use for the original benchmark; which scripts/commands to run; any env variables needed
-- Which commands to run in Harbor to reproduce adapter-side results:
-  ```bash
-  uv run harbor run -c adapters/olymmath/run_olymmath.yaml -a <agent> -m "<model>"
-  ```
-- How to interpret the results/scores; if metrics are non-trivial, briefly explain their computation
+The 40 records are the English and Chinese versions of ten hash-selected problems per difficulty, excluding the disputed pairs. See [the parity metadata](parity_experiment.json) and [the per-task records](luna_results.json).
+
+Reproduce both Low arms with the [pinned paired workflow](https://github.com/2018cx/adapters/blob/3e6c787808ed2abe65ceeb51bf6bb431f9b7aba8/.github/workflows/olymmath-luna-low.yml). Its first step fetches the exact adapter and upstream commits; its run step embeds the complete Python runner for both arms. With the documented dependencies installed and `OPENAI_API_KEY` supplied securely, execute that step on Linux/Docker with the same `PYTHONPATH`.
+
+The paired workflow's two shell steps can also be executed locally in a fresh directory; set `OPENAI_API_KEY` through your environment before running this. The only workflow executed is the pinned version linked above.
+
+```bash
+mkdir olymmath-parity-replay
+cd olymmath-parity-replay
+curl -fLsS https://raw.githubusercontent.com/2018cx/adapters/3e6c787808ed2abe65ceeb51bf6bb431f9b7aba8/.github/workflows/olymmath-luna-low.yml -o workflow.yml
+python -m pip install 'PyYAML==6.0.3'
+python - <<'PYTHON'
+import os, subprocess, yaml
+with open("workflow.yml") as f:
+    steps = yaml.safe_load(f)["jobs"]["pilot"]["steps"]
+os.environ["PYTHONPATH"] = os.getcwd() + ":" + os.getcwd() + "/adapter/src/olymmath/src"
+os.environ["HARBOR_TELEMETRY_ENABLED"] = "false"
+for step in steps[:2]:
+    env = dict(os.environ)
+    if step is steps[0]:
+        env.pop("OPENAI_API_KEY", None)
+        env.update(step["env"])
+    subprocess.run(["bash", "-eo", "pipefail", "-c", step["run"]], env=env, check=True)
+PYTHON
+```
+
+The workflow records per-request model IDs, prompt hashes and output token usage. [Low run and artifacts](https://github.com/2018cx/adapters/actions/runs/50438533463) · [Medium run and artifacts](https://github.com/2018cx/adapters/actions/runs/50438789949).
 
 ## Notes & Caveats
 
-Call out known limitations, failing instances, large downloads, platform caveats, time/memory constraints, or evaluation differences vs. the original benchmark.
+- Both languages of EASY-29 and HARD-96 are excluded from the release and parity sets. The EASY-29 key omits a valid mirrored answer; HARD-96's stated strict bound conflicts with the key. Included prompts and keys are unmodified.
+- The generic Harbor instructions append an artifact destination; the single-turn parity wrapper removes only that sentence before calling the model, so the model-facing prompt is byte-identical to the direct side.
+- The API returned the model alias `gpt-6-luna`, not a dated snapshot. The 40-task estimates are subset results. They do not report results for stock CLI agents or represent team approval of the configuration.
+- Registry publication and the parity dataset publication are separate from this adapter PR.
 
 ## Installation / Prerequisites
 
-Adapters are managed as standalone uv Python packages. You can add or remove dependencies using `uv add` / `uv remove` from the adapter directory:
-
-```bash
-cd adapters/olymmath
-uv add datasets  # add a dependency
-uv remove datasets  # remove a dependency
-```
-
-List environment setup specific to this adapter (edit as needed):
-- Docker installed and running
-- Harbor installed and working (see main repository README)
-- Python environment with dependencies:
-  ```bash
-  cd adapters/olymmath
-  uv sync
-  ```
-- Dataset-specific steps (e.g., creds, downloads):
-  - API keys for agents/models (export as environment variables)
-  - Large docker images, toolchains, or dataset downloads
-  - Any benchmark-specific dependencies
+Install Linux/Docker, Python 3.12, uv, and Harbor 0.29.0. Run `uv sync --locked` in `src/olymmath`. Generating tasks requires the pinned upstream files; running the paired model comparison additionally requires a Responses API key.
 
 ## Troubleshooting
 
-List frequent issues and fixes (docker cleanup, timeouts, flaky tests, etc.).
+If an upstream file fails validation, use the documented source commit rather than a moving branch. If generation finds an excluded legacy record, use a fresh output directory. If Docker has insufficient resources, reduce Harbor concurrency and rerun; do not count execution exceptions as wrong predictions.
 
 ## Citation
 
-Provide BibTeX or links to cite the original benchmark (and this adapter if desired):
+Cite [OlymMATH and its upstream paper](https://github.com/RUCAIBox/OlymMATH#citation). The benchmark authors are credited in each generated `task.toml`.
+
 ```bibtex
-@article{<key>,
-  title={<benchmark_name>: <paper title>},
-  author={<authors>},
-  year={<year>},
-  url={<paper_or_repo_url>}
+@misc{sun2025olymmath,
+  title = {Challenging the Boundaries of Reasoning: An Olympiad-Level Math Benchmark for Large Language Models},
+  author = {Sun, Haoxiang and Min, Yingqian and Chen, Zhipeng and Zhao, Wayne Xin and Liu, Zheng and Wang, Zhongyuan and Fang, Lei and Wen, Ji-Rong},
+  year = {2025},
+  eprint = {2503.21380},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2503.21380}
 }
 ```
 
+
 ## Authors & Contributions
-This adapter is developed and maintained by [<your_name>](mailto:<your_email>) from the Harbor team.
 
-**Issues and Contributions:**
-- Submit Issues and Pull Requests to the main repository
-- Follow the project's coding style and commit guidelines
-
-## Acknowledgement
-
-If you used API keys provided via [adapters/parity_api_instructions.md](../parity_api_instructions.md) for running parity experiments, please include the following acknowledgement:
-
-> API inference compute for running parity tests is generously supported by [2077AI](https://www.2077ai.com/) (https://www.2077ai.com/).
+Adapter contributor: [Xiao Cui (@2018cx)](https://github.com/2018cx). Original benchmark and grader: the [OlymMATH authors](https://github.com/RUCAIBox/OlymMATH#citation).

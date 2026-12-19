@@ -20,20 +20,20 @@
       {
         "split": "full",
         "adapted_benchmark_size": 396,
-        "parity_benchmark_size": 0,
-        "parity_sampling_rate": 0.0,
+        "parity_benchmark_size": 40,
+        "parity_sampling_rate": 0.10101010101010101,
         "registry_benchmark_size": 0,
         "added_agents": [
-          "None"
+          "olymmath-luna-single-completion@1.0.0"
         ],
         "parity_matching_agents": [
-          "None"
+          "olymmath-luna-single-completion@1.0.0+gpt-6-luna"
         ],
         "parity_unmatching_agents": [
           "None"
         ],
         "parity_costs": null,
-        "notes": "396 of 400 pinned upstream rows in full. Both languages of EASY-29 (key omits a valid mirrored answer) and HARD-96 (strict index bound conflicts with the key) are excluded from the release and parity. The parity generator still selects the same 40 paired rows (10 problems per difficulty, both languages). Model parity and registry publication pending."
+        "notes": "396 of 400 pinned upstream rows in full. Both languages of EASY-29 (key omits a valid mirrored answer) and HARD-96 (strict index bound conflicts with the key) are excluded from the release and parity. The parity generator still selects the same 40 paired rows (10 problems per difficulty, both languages). Two 40-task GPT-6 Luna Low runs per side have overlapping pass@1 ranges. Medium is a separate single-run diagnostic. Formal team/registry publication pending."
       }
     ]
   }
