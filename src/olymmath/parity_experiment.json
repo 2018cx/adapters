@@ -1,6 +1,44 @@
 [
   {
     "adapter_name": "olymmath",
+    "agent": "mini-swe-agent@2.4.7",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "date": "2026-12-19",
+    "adapted_benchmark_size": 396,
+    "parity_benchmark_size": 40,
+    "number_of_runs": 3,
+    "notes": "Stock Harbor 0.29.0 CLI, dated model requested at low effort. Same Docker launcher, independent sessions, 40 EN/ZH tasks per arm per round. Native data and upstream grading vs generated tasks and offline verifier. All 120 full prompt hashes and 120 Harbor cross-grades matched. One empty Harbor answer scored zero. Both arms of round 2 shard 3 replaced after an incomplete primary shard. The adapter's HF companion covers Luna and Oracle; CLI receipts, provenance and 240-trial replay audit: https://github.com/2018cx/adapters/tree/010e9b893fb56c4fdf54a8d0c9ee37b06ec8890f/b2/evidence",
+    "original_parity_repo": "https://github.com/2018cx/adapters/blob/010e9b893fb56c4fdf54a8d0c9ee37b06ec8890f/b2/paired.py",
+    "adapter_pr": [
+      "https://github.com/harbor-index/adapters/pull/121"
+    ],
+    "dataset_pr": [
+      "https://github.com/harbor-framework/harbor-datasets/pull/384"
+    ],
+    "parity_pr": [
+      "https://huggingface.co/datasets/harborframework/parity-experiments/discussions/382"
+    ],
+    "metrics": [
+      {
+        "benchmark_name": "OlymMATH",
+        "metric": "pass@1",
+        "original": "53.333333 \u00b1 3.004626",
+        "harbor": "53.333333 \u00b1 3.004626",
+        "original_runs": [
+          57.5,
+          47.5,
+          55
+        ],
+        "harbor_runs": [
+          57.5,
+          47.5,
+          55
+        ]
+      }
+    ]
+  },
+  {
+    "adapter_name": "olymmath",
     "agent": "olymmath-luna-single-completion@1.0.0",
     "model": "gpt-6-luna",
     "date": "2026-12-19",
