@@ -42,6 +42,7 @@ jobs:
                           transport=r'websocket|error sending request|dns|timed out|connection refused|connecterror|network unreachable|certificate',
                           io=r'permission denied|read.only file system|no such file',
                           sandbox=r'landlock|seccomp|bwrap|sandbox.*failed')
+          signals='invalid model|unsupported model|model_not_found|invalid_api_key|invalid api key|missing api key|connection reset by peer|connection closed before message completed|stream disconnected before completion|failed to connect|dns error|error trying to connect|unexpected status|connection refused|connection timed out|failed to lookup address|no route to host|network is unreachable|timed out|tunnel unsuccessful|proxy authentication required|error sending request|invalid peer certificate|unknownissuer|invalidcertificate|certificate verify failed|could not resolve host|http proxy|proxy connect|websocket request failed|falling back|wss://api.openai.com|https://api.openai.com|https://chatgpt.com|proxyconnect|permission denied|operation not permitted|configuration error|authentication|requires authentication|missing environment variable|unsupported value|unexpected eof|ssl error|could not connect|rate_limit_exceeded|insufficient_quota|context_length_exceeded|bad gateway|service unavailable|connection closed|transport error|client error|server error|exceeded retry limit|child exited|no output|no such file or directory|failed to parse|failed to initialize|unable to detect|invalid type|http/2|status code|HTTP status|invalid_request_error|model is not supported|stream error|unknown variant|landlock|bwrap|tls handshake|dns lookup|certificate|unauthorized|forbidden|not found|denied|too many requests|not supported|not allowed|model provider|proxy|401|402|403|404|405|407|408|409|422|429|500|502|503|504'
           results=[]
           for p in sorted(Path('jobs-'+phase).glob('*/*/result.json')):
               d=json.loads(p.read_text())
@@ -52,7 +53,14 @@ jobs:
               files=[q for q in (p.parent/'agent').rglob('*') if q.is_file() and q.suffix.lower() in {'.txt','.log','.jsonl','.json'} and q.name!='answer.txt' and not any(x in q.name.lower() for x in ('auth','secret','config','token','credential')) and q.stat().st_size<2000000]
               logs='\n'.join([str(exc.get('exception_message',''))]+[q.read_text(errors='replace') for q in files]).lower()
               # Export categorical error signals only, never raw traces or credentials.
-              results.append(dict(task=d.get('task_name'), codex_version=agent.get('version'), output_tokens=ar.get('n_output_tokens'),
+              tail=[]
+              for q in files:
+                  content=q.read_text(errors='replace').splitlines()
+                  for line in content[-15:]:
+                      if not re.search(r'error|fail|retry|reconnect',line,re.I): continue
+                      matches=list(dict.fromkeys(m.group(0).lower() for m in re.finditer(signals,line,re.I)))
+                      if matches and matches not in tail: tail.append(matches)
+              results.append(dict(error_signatures=tail[-12:] if exc else [], task=d.get('task_name'), codex_version=agent.get('version'), output_tokens=ar.get('n_output_tokens'),
                   reward=((d.get('verifier_result') or {}).get('rewards') or {}).get('reward'),
                   exception=exc.get('exception_type'), diagnostics=[k for k,v in patterns.items() if re.search(v,logs)] if exc else [],
                   answers=[dict(bytes=q.stat().st_size,sha256=hashlib.sha256(q.read_bytes()).hexdigest()) for q in af]))
@@ -63,7 +71,7 @@ jobs:
           assert all(r['exception'] is None and r['reward'] in (0,1) and r['answers'] for r in results)
           PY
           run_phase() {
-            harbor run -p "$1" -a codex -m openai/gpt-5.4-mini-2026-03-17 --effort low --allow-agent-host api.openai.com --ak config='{"model_provider":"openai_http","model_providers":{"openai_http":{"name":"OpenAI Responses HTTPS","base_url":"https://api.openai.com/v1","env_key":"OPENAI_API_KEY","wire_api":"responses","supports_websockets":false}}}' --ak version=0.179.0 --n-concurrent 2 --max-retries 0 --agent-timeout-multiplier 0.2 --artifact /logs/artifacts/answer.txt --jobs-dir "jobs-$1" || true
+            harbor run -p "$1" -a codex -m openai/gpt-5.4-mini-2026-03-17 --effort low --allow-agent-host api.openai.com --ak config='{"model_provider":"openai_http","model_providers":{"openai_http":{"name":"OpenAI Responses HTTPS","base_url":"https://api.openai.com/v1","env_key":"OPENAI_API_KEY","wire_api":"responses","supports_websockets":false}}}' --ak version=0.120.0 --n-concurrent 2 --max-retries 0 --agent-timeout-multiplier 0.2 --artifact /logs/artifacts/answer.txt --jobs-dir "jobs-$1" || true
             python check.py "$1" "$2"
           }
           run_phase pilot 1
