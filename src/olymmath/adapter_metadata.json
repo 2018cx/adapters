@@ -2,7 +2,7 @@
   {
     "adapter_name": "olymmath",
     "adapter_builders": [
-      "Xiao Cui (@2018cx)"
+      "Xiao Cui (cuixiao2001@mail.ustc.edu.cn)"
     ],
     "original_benchmark": [
       {
@@ -33,7 +33,7 @@
           "None"
         ],
         "parity_costs": "$1.47",
-        "notes": "396 of 400 pinned upstream rows are in the release. Both language variants of EASY-29 and HARD-96 are excluded from both scopes. The 396-task full release is the canonical parity scope (two GPT-6 Luna Low runs per side); the 40-task paired EN/ZH subset is supplementary (three runs per side). Run-score ranges overlap separately in both scopes; scores are not pooled. gpt-6-luna was first released 2026-09-22; the API returned that undated ID during these evaluations. Team protocol acceptance and registry publication are pending."
+        "notes": "396 of 400 pinned upstream rows are in the release. Both language variants of EASY-29 and HARD-96 are excluded from both scopes. The 396-task full release is the canonical parity scope (two GPT-6 Luna Low runs per side); the 40-task paired EN/ZH subset is supplementary (three runs per side). Run-score ranges overlap separately in both scopes; scores are not pooled. gpt-6-luna was first released 2026-09-22; the API returned that undated ID during these evaluations."
       }
     ]
   }
