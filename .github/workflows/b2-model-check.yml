@@ -1,0 +1,27 @@
+name: OlymMATH B2 model availability
+on:
+  push:
+    branches: [experiment/olymmath-b2-stock-cli]
+    paths: [.github/workflows/b2-model-check.yml]
+permissions: {}
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Report only available OpenAI GPT model names
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          req=urllib.request.Request('https://api.openai.com/v1/models',headers={'Authorization':'Bearer '+os.environ['OPENAI_API_KEY']})
+          try:
+              with urllib.request.urlopen(req,timeout=25) as f:
+                  print(sorted(r['id'] for r in json.load(f)['data'] if r['id'].startswith(('gpt-5','gpt-6'))))
+          except urllib.error.HTTPError as e:
+              print('model list HTTP',e.code)
+              raise SystemExit(1)
+          PY
+      - name: Check available stock CLI
+        run: npm view @openai/codex version
