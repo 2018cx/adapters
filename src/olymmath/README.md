@@ -53,11 +53,14 @@ uv run olymmath --split parity --output-dir "$ROOT/datasets/olymmath-parity"
 
 | Agent | Model | Metric | Number of Runs | Dataset Size | Original Benchmark Performance | Harbor Adapter Performance |
 |---|---|---|---:|---:|---:|---:|
-| olymmath-luna-single-completion@1.0.0 | gpt-6-luna (Low) | pass@1 | 2 | 40 | 38.75% ± 1.25 pp | 37.50% ± 7.50 pp |
+| olymmath-luna-single-completion@1.0.0 | gpt-6-luna (Low) | pass@1 | 3 | 40 | 41.67% ± 3.00 pp | 40.83% ± 5.46 pp |
+| olymmath-luna-single-completion@1.0.0 | gpt-6-luna (Low) | pass@1 | 2 | 396 | 54.55% ± 2.78 pp | 52.65% ± 1.64 pp |
 
-Original runs: 16/40 and 15/40 (37.5–40.0%). Harbor runs: 18/40 and 12/40 (30.0–45.0%). The ranges overlap. There were no capped responses or Harbor exceptions. Prompt hashes matched on all 80 pairs, and the original-style and Harbor graders agreed on all 80 Harbor responses. The 8-task preflight is excluded from the summary. A supplementary Medium run scored 24/40 (original) and 27/40 (Harbor); it is not included in the Low mean or SEM.
+**40-task subset:** original 16/40, 15/40, 19/40 (37.50–47.50%); Harbor 18/40, 12/40, 19/40 (30.00–47.50%). The observed ranges overlap. All 120 prompt hashes and Harbor-response cross-grades matched; no caps or execution exceptions. The 8-task preflight is excluded. The subset includes both languages of ten hash-selected problems per difficulty. [Rounds 1–2 per-task records](luna_results.json) · [Round 3 artifact](https://github.com/2018cx/adapters/actions/runs/50442251693/artifacts/17290578905).
 
-The 40 records are the English and Chinese versions of ten hash-selected problems per difficulty, excluding the disputed pairs. See [the parity metadata](parity_experiment.json) and [the per-task records](luna_results.json).
+**396-task release:** original 227/396, 205/396 (51.77–57.32%); Harbor 215/396, 202/396 (51.01–54.29%). The observed ranges overlap at 51.77–54.29%. Each round covers the full released set exactly once per arm. Verification checked eight artifact digests, 1,584 distinct completion IDs, 792 matched prompt pairs, and 792 same-response cross-grades. The sole cap (Harbor round 1, `olymmath-hard-94-zh`) was retained and scored. [Paired workflow](https://github.com/2018cx/adapters/blob/c09db6befc9bf29783b8fe212daab7f6af08f6e1/.github/workflows/olymmath-luna-low-full396.yml) · [Actions run and artifacts](https://github.com/2018cx/adapters/actions/runs/50444051926) · [Verified result summary](luna_low_full396_results.json).
+
+The scopes are reported separately in [parity metadata](parity_experiment.json). No results are pooled.
 
 Reproduce both Low arms with the [pinned paired workflow](https://github.com/2018cx/adapters/blob/3e6c787808ed2abe65ceeb51bf6bb431f9b7aba8/.github/workflows/olymmath-luna-low.yml). Its first step fetches the exact adapter and upstream commits; its run step embeds the complete Python runner for both arms. With the documented dependencies installed and `OPENAI_API_KEY` supplied securely, execute that step on Linux/Docker with the same `PYTHONPATH`.
 
@@ -83,7 +86,7 @@ for step in steps[:2]:
 PYTHON
 ```
 
-The workflow records per-request model IDs, prompt hashes and output token usage. [Low run and artifacts](https://github.com/2018cx/adapters/actions/runs/50438533463) · [Medium run and artifacts](https://github.com/2018cx/adapters/actions/runs/50438789949).
+The workflow records per-request model IDs, prompt hashes and output token usage. [Low run and artifacts](https://github.com/2018cx/adapters/actions/runs/50438533463).
 
 ## Notes & Caveats
 
