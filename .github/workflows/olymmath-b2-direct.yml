@@ -1,0 +1,51 @@
+name: OlymMATH B2 direct preflight
+on:
+  push:
+    branches: [experiment/olymmath-b2-stock-cli]
+    paths: [.github/workflows/olymmath-b2-direct.yml]
+permissions:
+  contents: read
+env:
+  PYTHONPATH: ${{ github.workspace }}/src/olymmath/src
+  HARBOR_TELEMETRY_ENABLED: 'false'
+jobs:
+  paired:
+    env:
+      SIZE: 4
+      ROUND: 0
+      SHARD: 0
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare native prompts and independently render Harbor tasks
+        run: |
+          mkdir upstream
+          curl -fsSL --retry 3 https://codeload.github.com/RUCAIBox/OlymMATH/tar.gz/94e19ffb8b7b7abe0f10f0015620c2e1eb57bf67 | tar -xz --strip-components=1 -C upstream
+          python -m pip install -q 'harbor==0.29.0' 'math-verify[antlr4_13_2]==0.8.0' 'latex2sympy2-extended==1.10.2' 'antlr4-python3-runtime==4.13.2' 'sympy==1.14.0' 'mpmath==1.3.0'
+          python b2/paired.py prepare
+      - name: Direct upstream input and original scorer
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: timeout 280 python -u b2/paired.py original
+      - name: Diagnose incomplete trials without exposing raw logs
+        if: failure()
+        run: |
+          python - <<'PY'
+          import re,json
+          from pathlib import Path
+          for f in Path('jobs').glob('*/*/*/result.json'):
+              t=json.loads(f.read_text())
+              e=t.get('exception_info') or {}
+              print(t['task_name'],t.get('agent_info'),e.get('exception_type'),t.get('verifier_result'))
+              print('durations',[(k,t.get(k)) for k in ['agent_setup','agent_execution']])
+              for log in (f.parent/'agent').rglob('*.txt'):
+                  text=log.read_text(errors='replace')
+                  print(log.name, log.stat().st_size, re.findall(r'(?i)error|failed|unsupported|bad request|429|403|502|401|400|timeout|model_not_found|connection refused|network is unreachable|not found|turn.completed|turn.failed|exceeded|unexpected status|reconnecting',text)[-15:])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b2-r${{ env.ROUND }}-s${{ env.SHARD }}
+          path: evidence/
+          if-no-files-found: warn
