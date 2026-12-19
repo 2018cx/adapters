@@ -1,0 +1,52 @@
+name: OlymMATH B2 stock Codex preflight
+on:
+  push:
+    branches: [experiment/olymmath-b2-stock-cli]
+    paths: [.github/workflows/olymmath-b2-smoke.yml]
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src/olymmath/src
+      HARBOR_TELEMETRY_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the four parity strata
+        run: |
+          mkdir upstream
+          curl -fsSL --retry 3 https://codeload.github.com/RUCAIBox/OlymMATH/tar.gz/94e19ffb8b7b7abe0f10f0015620c2e1eb57bf67 | tar -xz --strip-components=1 -C upstream
+          python -m pip install -q harbor==0.29.0
+          python -m olymmath.main --upstream-dir upstream --split parity --limit 4 --output-dir tasks-b2
+      - name: Unmodified Harbor tasks with stock Codex
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          harbor run -p tasks-b2 -a codex -m openai/gpt-5.4-mini-2026-03-17 --ak version=0.179.0 --ak reasoning_effort=low --ak web_search=disabled --allow-agent-host api.openai.com --max-retries 0 --n-concurrent 4 --jobs-dir jobs
+      - name: Check answer artifacts and report outcomes
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          passed=0
+          for f in Path('jobs').glob('*/*/result.json'):
+              t=json.loads(f.read_text())
+              print(t['task_name'],t.get('agent_info'),(t.get('exception_info') or {}).get('exception_type'),t.get('verifier_result'))
+              print([str(x.relative_to(f.parent)) for x in f.parent.rglob('*') if x.is_file()][:35])
+              a=f.parent/'artifacts/answer.txt'
+              if a.exists() and a.read_text().strip() and not t.get('exception_info') and ((t.get('verifier_result') or {}).get('rewards') or {}).get('reward') in (0,1):
+                  passed+=1
+          print('Complete stock Codex trials:',passed)
+          assert passed==4
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b2-smoke
+          path: |
+            jobs/*/*/artifacts/answer.txt
+            jobs/*/*/verifier/reward.txt
+            tasks-b2/*/instruction.md
