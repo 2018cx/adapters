@@ -38,7 +38,7 @@ jobs:
           phase, want = sys.argv[1], int(sys.argv[2])
           patterns = dict(auth=r'401|unauthorized|invalid.api.key|403|forbidden',
                           model=r'model_not_found|model.{0,50}(not supported|does not exist)|unsupported.model',
-                          limit=r'429|rate.limit|insufficient_quota',
+                          limit=r'429|rate.limit|insufficient_quota', dns=r'failed to lookup|name resolution|no address associated', tls=r'invalid peer certificate|unknown issuer|tls handshake', websocket=r'websocket',
                           transport=r'websocket|error sending request|dns|timed out|connection refused|connecterror|network unreachable|certificate',
                           io=r'permission denied|read.only file system|no such file',
                           sandbox=r'landlock|seccomp|bwrap|sandbox.*failed')
@@ -63,7 +63,7 @@ jobs:
           assert all(r['exception'] is None and r['reward'] in (0,1) and r['answers'] for r in results)
           PY
           run_phase() {
-            harbor run -p "$1" -a codex -m openai/gpt-5.4-mini-2026-03-17 --effort low --ak version=0.179.0 --n-concurrent 2 --max-retries 0 --agent-timeout-multiplier 0.2 --artifact /logs/artifacts/answer.txt --jobs-dir "jobs-$1" || true
+            harbor run -p "$1" -a codex -m openai/gpt-5.4-mini-2026-03-17 --effort low --allow-agent-host api.openai.com --ak config='{"model_provider":"openai_http","model_providers":{"openai_http":{"name":"OpenAI Responses HTTPS","base_url":"https://api.openai.com/v1","env_key":"OPENAI_API_KEY","wire_api":"responses","supports_websockets":false}}}' --ak version=0.179.0 --n-concurrent 2 --max-retries 0 --agent-timeout-multiplier 0.2 --artifact /logs/artifacts/answer.txt --jobs-dir "jobs-$1" || true
             python check.py "$1" "$2"
           }
           run_phase pilot 1
