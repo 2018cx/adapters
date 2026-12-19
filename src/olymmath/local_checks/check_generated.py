@@ -56,9 +56,18 @@ def main() -> None:
     upstream, full_root, parity_root = map(Path, sys.argv[1:])
     adapter = OlymMathAdapter(full_root, upstream)
     names = set()
-    scoped_rows = adapter.rows
+    scoped_rows = adapter.full_rows()
+    excluded = {
+        "olymmath-easy-29-en", "olymmath-easy-29-zh",
+        "olymmath-hard-96-en", "olymmath-hard-96-zh",
+    }
+    upstream_ids = {row.task_id for row in adapter.rows}
+    assert len(upstream_ids) == 400
+    assert upstream_ids - {row.task_id for row in scoped_rows} == excluded
+    assert collections.Counter(row.split for row in scoped_rows) == dict.fromkeys(
+        ("EN-EASY", "EN-HARD", "ZH-EASY", "ZH-HARD"), 99)
     expected_full = {row.task_id for row in scoped_rows}
-    assert len(expected_full) == 400
+    assert len(expected_full) == 396
     assert {p.name for p in full_root.iterdir()} == expected_full
     for row in scoped_rows:
         p = full_root / row.task_id
@@ -103,7 +112,7 @@ def main() -> None:
         out = list(pool.map(score, [str(full_root / row.task_id) for row in scoped_rows], chunksize=12))
     totals = [sum(group) for group in zip(*out)]
     print(json.dumps({"task_names": len(names), "parity_split_counts": parity, "oracle_accepted": totals[0], "blank_rejected": len(out)-totals[1], "final_box_controls_accepted": totals[2]}))
-    assert totals == [400, 0, 400]
+    assert totals == [396, 0, 396]
 
 
 if __name__ == "__main__":
