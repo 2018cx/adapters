@@ -1,0 +1,30 @@
+name: OlymMATH Luna API check
+on:
+  push:
+    branches: [olymmath-luna-api-check]
+    paths: ['.github/workflows/olymmath-luna-api-check.yml']
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify the configured key and Luna inference
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.error, urllib.request
+          key = os.environ.get('OPENAI_API_KEY')
+          if not key:
+              raise SystemExit('TEST is not accessible to this run')
+          req = urllib.request.Request('https://api.openai.com/v1/responses', data=json.dumps({'model':'gpt-6-luna','input':'Reply with just OK.','reasoning':{'effort':'none'},'max_output_tokens':64,'store':False}).encode(), headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+          try:
+              with urllib.request.urlopen(req, timeout=60) as f: data=json.load(f)
+          except urllib.error.HTTPError as e:
+              err=json.load(e).get('error',{})
+              raise SystemExit(f'OpenAI HTTP {e.code}: type={err.get("type")}; code={err.get("code")}')
+          if data.get('status')!='completed' or not any(c.get('text','').strip() for i in data.get('output',[]) for c in i.get('content',[]) if c.get('type')=='output_text'):
+              raise SystemExit('Luna did not return a completed text response')
+          print('Luna API text completion verified. Model:',data.get('model'),'usage:',data.get('usage'))
+          PY
