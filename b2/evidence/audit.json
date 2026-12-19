@@ -1,0 +1,39 @@
+{
+  "original": {
+    "runs": [
+      57.5,
+      47.5,
+      55.0
+    ],
+    "mean": 53.333333333333336,
+    "sem": 3.004626062886658
+  },
+  "harbor": {
+    "runs": [
+      57.5,
+      47.5,
+      55.0
+    ],
+    "mean": 53.333333333333336,
+    "sem": 3.004626062886658
+  },
+  "overlap": true,
+  "pairs": {
+    "11": 52,
+    "01": 12,
+    "00": 44,
+    "10": 12
+  },
+  "delivered": 239,
+  "exit_status": {
+    "Submitted": 240
+  },
+  "workflow_commits": [
+    "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "da408e9c8dd2f8825447bf37c09059499762aeaf"
+  ],
+  "scope": "11 primary shards plus the replacement round 2 shard 3 (both arms)",
+  "median_seconds": 38.57,
+  "paired_count": 120,
+  "harbor_crossgrades": 120
+}

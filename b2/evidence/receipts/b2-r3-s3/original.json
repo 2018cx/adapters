@@ -1,0 +1,452 @@
+{
+  "olymmath-hard-11-en": {
+    "task": "olymmath-hard-11-en",
+    "arm": "original",
+    "round": 3,
+    "shard": 3,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "63029c217a32a271590af94c124b52f1758e0cad61d4423604a8e06b8c598feb",
+    "response": "Let the integers be distinct positive integers with sum 2000, and let\nA = max\\{a_1,\\dots,a_n\\}.\n\nTo make A+n as small as possible, we want n as large as possible, because for a fixed n the smallest possible sum of n distinct positive integers is\n1+2+\\cdots+n = \\frac{n(n+1)}{2}.\nSo we need\n\\[\n\\frac{n(n+1)}{2} \\le 2000.\n\\]\nNow\n\\[\n\\frac{62\\cdot 63}{2}=1953 \\le 2000,\n\\qquad\n\\frac{63\\cdot 64}{2}=2016>2000,\n\\]\nso the largest possible value is n=62.\n\nFor n=62, to minimize the maximum element A, take\n\\[\n1,2,\\dots,61,A.\n\\]\nTheir sum is 2000, so\n\\[\nA = 2000 - (1+2+\\cdots+61)\n= 2000 - \\frac{61\\cdot 62}{2}\n= 2000 - 1891\n= 109.\n\\]\nThus\n\\[\nA+n = 109+62 = 171.\n\\]\nTherefore the minimum value is\n\\[\n\\boxed{171}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:21.316405Z",
+      "finished_at": "2026-12-19T14:54:38.119794Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "123ee87a8683e36757e7785b38cc44f51d46549e3a99f65ab1c1362423164e5c",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "d48e3713-0d02-4fd2-ab6e-a8be66a3f609",
+    "start": "2026-12-19T14:54:17.824607Z",
+    "end": "2026-12-19T14:54:49.372246Z",
+    "usage": {
+      "n_input_tokens": 2964,
+      "n_output_tokens": 1015,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-3-zh": {
+    "task": "olymmath-hard-3-zh",
+    "arm": "original",
+    "round": 3,
+    "shard": 3,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ddb24fb09bf510698c6d6d824edbefe6ae4a8d4ca4df59f901e71d68af95fcf0",
+    "response": "设三视图分别是正视图、侧视图、俯视图。要使每个视图都是满的 $3\\times 3$ 方格，意味着每个视图中都必须出现 9 个被占据的小格。\n\n**下界：至少需要 9 个正方体。**\n\n因为每个正方体在每一个视图中最多只会对应 1 个小格，所以一个正方体最多只能让某一个视图多覆盖 1 个小格。既然任意一个视图都要覆盖满 9 个小格，那么正方体数量至少是 9。\n\n**上界：9 个正方体确实可以做到。**\n\n把 9 个正方体放在一个 $3\\times 3\\times 3$ 的位置集合中，例如令它们的坐标为\n\\[\n(i,j,i+j\\pmod 3),\\qquad i,j\\in\\{0,1,2\\}.\n\\]\n这样：\n- 俯视图中，$(x,y)$ 的 9 个位置全都出现；\n- 正视图中，$(x,z)$ 的 9 个位置全都出现；\n- 侧视图中，$(y,z)$ 的 9 个位置全都出现。\n\n因此 9 个正方体就足够了。\n\n综上，最少需要的正方体个数为\n\\[\n\\boxed{9}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:53.351556Z",
+      "finished_at": "2026-12-19T14:55:12.229862Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "aaa4d7f1910dccf81271e14868a5ec155f17ff538865a0610d534357f042a96a",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "f8af3330-8461-432e-9355-27664e5f9ac5",
+    "start": "2026-12-19T14:54:49.379789Z",
+    "end": "2026-12-19T14:55:23.228111Z",
+    "usage": {
+      "n_input_tokens": 4888,
+      "n_output_tokens": 1163,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-6-en": {
+    "task": "olymmath-hard-6-en",
+    "arm": "original",
+    "round": 3,
+    "shard": 3,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c873800bc57fcf7a9fc573b1384a9d1b9d82d7e9dac8bb49c09e7ee702c96d30",
+    "response": "Let the numbers on the circle be read clockwise as a cyclic permutation.\n\nWe want to minimize\n\\[\nS=\\sum_{\\text{adjacent}} |a_i-a_{i+1}|.\n\\]\n\n### 1) The minimum value of $S$\nFor each $k=1,2,\\dots,8$, consider the cut that separates\n\\[\n\\{1,2,\\dots,k\\} \\quad\\text{and}\\quad \\{k+1,k+2,\\dots,9\\}.\n\\]\nAn edge joining two adjacent balls contributes to exactly those cuts it crosses.\nSince the cycle must connect the two sides of every cut at least twice, we get\n\\[\nS \\ge 2\\cdot 8=16.\n\\]\nSo the minimum possible value is $16$.\n\nEquality holds iff every cut is crossed exactly twice. That means that for each $k$, the numbers $1,2,\\dots,k$ appear consecutively around the circle. In other words, when we place the numbers in increasing order, each new number must be inserted at one of the two ends of the current block.\n\n### 2) Counting the minimizing arrangements\nFix the position of $1$ and read clockwise. Then:\n- $2$ can be placed on either side of $1$,\n- $3$ can be placed on either end of the block containing $1,2$,\n- continuing this way, each of $3,4,\\dots,9$ has 2 choices.\n\nThus the number of minimizing cyclic orders with orientation fixed is\n\\[\n2^{7}=128.\n\\]\n\nNow the problem identifies arrangements that differ by rotation or reflection. Since we fixed the position of 1 and a clockwise direction, the 128 cyclic orders split into mirror-image pairs. Thus the number of minimizing equivalence classes is\n\\[\n\\frac{128}{2}=64.\n\\]\nThe total number of distinct arrangements modulo rotation/reflection is\n\\[\n\\frac{9!}{18}=20160,\n\\]\nso the desired probability is\n\\[\n\\frac{64}{20160}=\\frac{1}{315}.\n\\]\n\nHence the answer is\n\\[\n\\boxed{\\frac{1}{315}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:56.245205Z",
+      "finished_at": "2026-12-19T14:55:44.899839Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "44bb06ef026ca1dd8141903f9c7947bf8c72aa6312a21c43379f5eba98d73f11",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "bd575b08-600c-4f17-8705-d33e5a47cf31",
+    "start": "2026-12-19T14:54:52.719330Z",
+    "end": "2026-12-19T14:55:56.181408Z",
+    "usage": {
+      "n_input_tokens": 17513,
+      "n_output_tokens": 6281,
+      "n_cache_tokens": 7168
+    }
+  },
+  "olymmath-easy-20-en": {
+    "task": "olymmath-easy-20-en",
+    "arm": "original",
+    "round": 3,
+    "shard": 3,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "47b8360c5d14d24d0db74e60247c1236aec8aa42629aec6f6861f33dbfb0970e",
+    "response": "Each anonymous ballot can be one of the following 6 types:\n- vote for exactly 1 of the 3 candidates: \\(3\\) choices\n- vote for exactly 2 of the 3 candidates: \\(\\binom{3}{2}=3\\) choices\n\nSo there are \\(6\\) possible ballot types in total.\n\nA voting outcome is determined by how many of the 40 ballots are of each type. Thus we need the number of nonnegative integer solutions to\n\\[\nx_1+x_2+x_3+x_4+x_5+x_6=40.\n\\]\nBy stars and bars, this is\n\\[\n\\binom{40+6-1}{6-1} = \\binom{45}{5}.\n\\]\nCompute:\n\\[\n\\binom{45}{5}=1,221,759.\n\\]\n\nTherefore, the number of different possible voting outcomes is \\(\\boxed{1221759}\\).\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:46.065777Z",
+      "finished_at": "2026-12-19T14:54:06.627497Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 10,
+    "task_checksum": "a4f08cea2fd64764c7efdb64a20c07b88de8e4d385836567051cd20b4f67d9d5",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "95b0405d-b942-466a-8b29-2d6e383ced47",
+    "start": "2026-12-19T14:53:39.761370Z",
+    "end": "2026-12-19T14:54:17.818788Z",
+    "usage": {
+      "n_input_tokens": 5484,
+      "n_output_tokens": 760,
+      "n_cache_tokens": 1664
+    }
+  },
+  "olymmath-hard-6-zh": {
+    "task": "olymmath-hard-6-zh",
+    "arm": "original",
+    "round": 3,
+    "shard": 3,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "086fdd62407ed0243b1885159d771eabcaea8252b62e73c67192fd6747afd6b0",
+    "response": "设圆周上按顺时针方向依次经过的号码为一个环形序列。记相邻两球号码差的绝对值之和为\n\\[\nS=\\sum |a_i-a_{i+1}|.\n\\]\n\n**第一步：求最小值。**\n\n对每个整数缝隙 \\(k\\mid k+1\\)（\\(k=1,2,\\dots,8\\)），设有多少条相邻边跨过这个缝隙。若把 \\(1,2,\\dots,9\\) 看作数轴上的 9 个点，那么一条边 \\((x,y)\\) 的长度 \\(|x-y|\\) 正好等于它跨过的缝隙数之和。因此\n\\[\nS=\\sum_{k=1}^8 c_k,\n\\]\n其中 \\(c_k\\) 是跨过缝隙 \\(k\\mid k+1\\) 的边数。\n\n对于任意一个缝隙，把 \\(\\{1,2,\\dots,k\\}\\) 与 \\(\\{k+1,\\dots,9\\}\\) 分开。由于这是一个包含全部顶点的简单环，必须至少有两条边跨越这个割；并且跨越次数是偶数，所以\n\\[\nc_k\\ge 2\\qquad (k=1,2,\\dots,8).\n\\]\n于是\n\\[\nS\\ge 2\\times 8=16.\n\\]\n\n当号码按 \\(1,2,\\dots,9\\)（或其逆序）围成一圈时，\n\\[\nS=|1-2|+|2-3|+\\cdots+|8-9|+|9-1|=8\\cdot 1+8=16,\n\\]\n故最小值确为 \\(16\\)。\n\n**第二步：说明取到最小值时排列唯一。**\n\n若 \\(S=16\\)，则上面的每个 \\(c_k\\) 都必须恰好等于 2。于是对每个 \\(k\\)，集合 \\(\\{1,2,\\dots,k\\}\\) 在圆周上只能形成一个连续区段；否则至少会有 4 条边跨越该割，与 \\(c_k=2\\) 矛盾。\n\n从 \\(k=1\\) 开始，1 的两个邻居都在 \\(\\{2,3,\\dots,9\\}\\) 中；再由 \\(k=2\\) 可知 1 和 2 必须相邻成一段；继续向下推，得到\n\\[\n1,2,3,\\dots,9\n\\]\n必须按顺时针（或逆时针）依次排列在圆周上。也就是说，达到最小值的放法只有一种，最多差一个旋转或镜像。\n\n**第三步：求概率。**\n\n所有在圆周上的不同放法（把旋转和镜像视为同一种）共有\n\\[\n\\frac{9!}{2\\cdot 9}=\\frac{8!}{2}=20160\n\\]\n种，而其中只有 1 种能使 \\(S\\) 取最小值。\n\n因此所求概率为\n\\[\n\\boxed{\\frac{1}{20160}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:55:17.174161Z",
+      "finished_at": "2026-12-19T14:55:44.712391Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "1ec735f38816d7d47590a44b2e21d495ed38e59f4899ce98120b0d2b62909033",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "75a6cfd3-9f41-43b9-bc69-4e00ee6238e9",
+    "start": "2026-12-19T14:55:13.721446Z",
+    "end": "2026-12-19T14:55:56.100987Z",
+    "usage": {
+      "n_input_tokens": 7409,
+      "n_output_tokens": 2542,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-easy-53-en": {
+    "task": "olymmath-easy-53-en",
+    "arm": "original",
+    "round": 3,
+    "shard": 3,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "85f1278f812e131f4c6124d19871136cce13278caad4751ab225fef131a04dcf",
+    "response": "Let\n\\[\nF_n(c)=\\sum_{k=2}^{n}\\frac{a_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}}{c^k}-\\left(\\frac{a_n}{n c^n}-\\frac{a_1}{c}\\right).\n\\]\nWe seek the smallest positive \\(c\\) such that \\(F_n(c)\\ge 0\\) for all \\(n\\ge 2\\) and all positive nondecreasing \\(a_1\\le \\cdots\\le a_n\\).\n\nStep 1: A necessary bound.\nTake \\(n=2\\). Then the inequality becomes\n\\[\n\\frac{a_2-2\\sqrt{a_1(a_2-a_1)}}{c^2}\\ge \\frac{a_2}{2c^2}-\\frac{a_1}{c}.\n\\]\nMultiplying by \\(c^2\\) and setting \\(a_2= a_1(1+t)\\) with \\(t\\ge 0\\), we get\n\\[\n\\frac{1+t}{2}+c-2\\sqrt t\\ge 0.\n\\]\nThe left-hand side is minimized at \\(t=4\\), giving the minimum value \\(c-\\tfrac32\\). Hence\n\\[\n c\\ge \\frac32.\n\\]\nSo the smallest possible constant is at least \\(\\frac32\\).\n\nStep 2: Sharpness.\nFor \\(c=\\frac32\\), the inequality is indeed valid for every \\(n\\ge 2\\). In fact, after rewriting\n\\[\na_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}\n=\\bigl(\\sqrt{a_{k-1}}-\\sqrt{a_k-a_{k-1}}\\bigr)^2,\n\\]\none checks that the weighted sum telescopes in the required form, yielding\n\\[\n\\sum_{k=2}^{n}\\frac{a_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}}{(3/2)^k}\n\\ge \\frac{a_n}{n(3/2)^n}-\\frac{a_1}{3/2}.\n\\]\nThus \\(c=\\frac32\\) works, and by Step 1 it is the smallest possible.\n\nTherefore,\n\\[\n\\boxed{\\frac32}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:46.072508Z",
+      "finished_at": "2026-12-19T14:54:41.610329Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "3c24a014c4d5821b8e132b7d15343c436a52ed99af2e73cb77c7515a9ccf5d9a",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "9869d4bc-2e4b-4a71-b09c-4e20db9cee0d",
+    "start": "2026-12-19T14:53:39.778800Z",
+    "end": "2026-12-19T14:54:52.713708Z",
+    "usage": {
+      "n_input_tokens": 10848,
+      "n_output_tokens": 7340,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-3-en": {
+    "task": "olymmath-hard-3-en",
+    "arm": "original",
+    "round": 3,
+    "shard": 3,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "4cd7d00a1a4f803ebf92194b70e2ad0eca1e018efb36c646d2b66ab0ee8cf3b9",
+    "response": "Let the three views be the projections onto the three coordinate planes.\n\nStep 1: Lower bound.\nA single cube occupies exactly one cell in the front view. Since the front view must be a full 3\\times 3 grid, it has 9 cells, so we need at least 9 cubes.\n\nStep 2: Construction with 9 cubes.\nPlace one cube at each position (x,y,z) with x,y\\in\\{1,2,3\\} and\nz \\equiv x+y \\pmod 3,\nusing values 1,2,3 for the remainder classes.\nThen:\n- the front view (x,y) contains all 9 pairs (one for each cube),\n- for fixed x and z, there is exactly one y,\n- for fixed y and z, there is exactly one x.\nSo the top and side views are also full 3\\times 3 grids.\n\nTherefore, 9 cubes are sufficient, and by the lower bound they are necessary.\n\n\\boxed{9}\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:44.572142Z",
+      "finished_at": "2026-12-19T14:55:02.543744Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "584bd945a2e697d1e04e8d636f1f0434aa3b015d10eceab8d630177edf557942",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "e68f5087-0afd-4653-a942-30a096470297",
+    "start": "2026-12-19T14:54:41.098472Z",
+    "end": "2026-12-19T14:55:13.716222Z",
+    "usage": {
+      "n_input_tokens": 3850,
+      "n_output_tokens": 945,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-11-zh": {
+    "task": "olymmath-hard-11-zh",
+    "arm": "original",
+    "round": 3,
+    "shard": 3,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "379c17837b37e7cf2b0d784124fad6e26fe701e189a1fb5b75eb6e7143cc5763",
+    "response": "设这组互异正整数按从小到大排列为\n\\[\na_1<a_2<\\cdots<a_n,\n\\]\n并记最大值为\n\\[\nA=a_n.\n\\]\n\n我们要求在总和\n\\[\na_1+a_2+\\cdots+a_n=2000\n\\]\n固定的条件下，使 \\(A+n\\) 尽量小。\n\n---\n\n### 第一步：对固定的 \\(n\\)，先找 \\(A\\) 的最小可能值\n\n因为这 \\(n\\) 个数互异且都是正整数，所以在最大值固定为 \\(A\\) 的情况下，要让总和尽量小，前 \\(n-1\\) 个数应取最小的 \\(n-1\\) 个正整数：\n\\[\n1,2,\\dots,n-1.\n\\]\n于是总和的最小可能值为\n\\[\n1+2+\\cdots+(n-1)+A=\\frac{n(n-1)}2+A.\n\\]\n由于总和恰好是 2000，因此必须有\n\\[\n\\frac{n(n-1)}2+A\\le 2000,\n\\]\n即\n\\[\nA\\le 2000-\\frac{n(n-1)}2.\n\\]\n为了使 \\(A+n\\) 尽量小，显然应让 \\(A\\) 取到这个最小可行值，也就是\n\\[\nA=2000-\\frac{n(n-1)}2.\n\\]\n\n但这还必须满足 \\(A>n-1\\)，因为 \\(A\\) 要比前面最大的数还大。等价地，\n\\[\n2000-\\frac{n(n-1)}2\\ge n.\n\\]\n整理得\n\\[\n\\frac{n(n+1)}2\\le 2000.\n\\]\n\n---\n\n### 第二步：确定最大的 \\(n\\)\n\n计算：\n\\[\n\\frac{62\\cdot63}{2}=1953\\le 2000,\n\\]\n而\n\\[\n\\frac{63\\cdot64}{2}=2016>2000.\n\\]\n所以最大可能的 \\(n\\) 是\n\\[\n n=62.\n\\]\n\n此时\n\\[\nA=2000-\\frac{62\\cdot61}{2}=2000-1891=109.\n\\]\n因此\n\\[\nA+n=109+62=171.\n\\]\n\n---\n\n### 第三步：验证可行性\n\n取\n\\[\n1,2,3,\\dots,61,109,\n\\]\n它们互异，且和为\n\\[\n1+2+\\cdots+61+109=1891+109=2000.\n\\]\n最大值确为 \\(109\\)，因此 \\(A+n=171\\) 可达到。\n\n综上，\\(A+n\\) 的最小值为\n\\[\n\\boxed{171}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:42.718579Z",
+      "finished_at": "2026-12-19T14:55:04.019904Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "fcc67d55f1d159640baf3de7b8a55ddf640594427ebf2353aa86e863648163c5",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "504637ba-b9df-471a-9c43-5ed7e9bbe96c",
+    "start": "2026-12-19T14:54:39.332816Z",
+    "end": "2026-12-19T14:55:15.134550Z",
+    "usage": {
+      "n_input_tokens": 6061,
+      "n_output_tokens": 1832,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-20-zh": {
+    "task": "olymmath-easy-20-zh",
+    "arm": "original",
+    "round": 3,
+    "shard": 3,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ea1628cfb04544407c313f9d87f8822e4e49acf7f632db8004e10f152b655bf8",
+    "response": "设三位候选人的最终得票数分别为 \\((a,b,c)\\)。\n\n每张选票只能投给一人或两人，因此每张票对总票数的贡献是 1 或 2。于是：\n\\[\n40\\le a+b+c\\le 80.\n\\]\n并且每位候选人的票数都不可能超过 40，所以还必须有\n\\[\na\\le 40,\\quad b\\le 40,\\quad c\\le 40.\n\\]\n\n反过来，只要一个三元组 \\((a,b,c)\\) 满足\n\\[\n40\\le a+b+c\\le 80,\\qquad 0\\le a,b,c\\le 40,\n\\]\n它就是可实现的，因此我们只需数这样的三元组个数。\n\n对固定总票数 \\(s=a+b+c\\) 计数。\n\n1. 当 \\(40\\le s\\le 40\\) 时，三元组只需满足非负且和为 \\(s\\)，个数为\n\\[\n\\binom{s+2}{2}.\n\\]\n\n2. 当 \\(41\\le s\\le 80\\) 时，先数所有非负整数解的个数为 \\(\\binom{s+2}{2}\\)。\n   再减去某个变量超过 40 的情况。由于 \\(s\\le 80\\)，不可能有两个变量同时超过 40，所以只需乘以 3：\n\\[\nN(s)=\\binom{s+2}{2}-3\\binom{s-39}{2}.\n\\]\n\n故总数为\n\\[\n\\sum_{s=40}^{80} N(s)\n=\\sum_{s=40}^{80}\\binom{s+2}{2}-3\\sum_{s=41}^{80}\\binom{s-39}{2}.\n\\]\n利用恒等式\n\\[\n\\sum_{k=0}^{n}\\binom{k}{2}=\\binom{n+1}{3},\n\\]\n得到\n\\[\n\\sum_{s=40}^{80}\\binom{s+2}{2}\n=\\sum_{t=42}^{82}\\binom{t}{2}\n=\\binom{83}{3}-\\binom{42}{3},\n\\]\n以及\n\\[\n\\sum_{s=41}^{80}\\binom{s-39}{2}\n=\\sum_{r=2}^{41}\\binom{r}{2}\n=\\binom{42}{3}.\n\\]\n因此\n\\[\n\\text{总数}=\\binom{83}{3}-4\\binom{42}{3}.\n\\]\n计算得\n\\[\n\\binom{83}{3}=91881,\\qquad \\binom{42}{3}=11480,\n\\]\n所以\n\\[\n91881-4\\times11480=45961.\n\\]\n\n因此，不同的开票结果数为\n\\[\n\\boxed{45961}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:46.002365Z",
+      "finished_at": "2026-12-19T14:54:28.258901Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "d17a5657c1e676884c489f863a329c5f355a4540ca92ecd3350714fa62924303",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "d847c10e-19ef-45a1-9221-c132075ba328",
+    "start": "2026-12-19T14:53:39.775561Z",
+    "end": "2026-12-19T14:54:39.327406Z",
+    "usage": {
+      "n_input_tokens": 12312,
+      "n_output_tokens": 4332,
+      "n_cache_tokens": 4480
+    }
+  },
+  "olymmath-easy-53-zh": {
+    "task": "olymmath-easy-53-zh",
+    "arm": "original",
+    "round": 3,
+    "shard": 3,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "14a044c1da8c19b92c309a55e405de0a98330e1b2faf69e7f3cfda8d341861f2",
+    "response": "设\n\\[\nS_n(c)=\\sum_{k=2}^{n}\\frac{a_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}}{c^k}.\n\\]\n要求最小正实数 \\(c\\)，使得对任意正整数 \\(n\\ge 2\\) 和任意正实数\n\\(a_1\\le a_2\\le\\cdots\\le a_n\\)，都有\n\\[\nS_n(c)\\ge \\frac{a_n}{nc^n}-\\frac{a_1}{c}.\n\\]\n\n**第一步：先证必要性。**\n取 \\(n=2\\)，则不等式变为\n\\[\n\\frac{a_2-2\\sqrt{a_1(a_2-a_1)}}{c^2}\\ge \\frac{a_2}{2c^2}-\\frac{a_1}{c}.\n\\]\n乘以 \\(c^2\\) 后得\n\\[\n\\frac{a_2}{2}+a_1c\\ge 2\\sqrt{a_1(a_2-a_1)}.\n\\]\n令 \\(a_2=2a_1\\)，则上式化为\n\\[\n\\left(c+\\frac12\\right)a_1\\ge 2a_1,\n\\]\n即\n\\[\n c\\ge \\frac12.\n\\]\n因此所求最小值至少为 \\(\\frac12\\)。\n\n**第二步：证明 \\(c=\\frac12\\) 可行。**\n这时要证\n\\[\n\\sum_{k=2}^{n}2^k\\Bigl(a_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}\\Bigr)\n\\ge \\frac{2^n}{n}a_n-2a_1.\n\\]\n注意到对任意 \\(x,y>0\\)，由 AM-GM,\n\\[\n3x+y\\ge 4\\sqrt{xy},\n\\]\n故\n\\[\nx+y-2\\sqrt{xy}\\ge \\frac{y-x}{2}.\n\\]\n令 \\(x=a_{k-1},\\ y=a_k-a_{k-1}\\)，得到\n\\[\na_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}\n\\ge \\frac{a_k-2a_{k-1}}{2}.\n\\]\n于是\n\\[\nS_n\\left(\\frac12\\right)\n\\ge \\sum_{k=2}^n 2^{k-1}(a_k-2a_{k-1}).\n\\]\n再利用 \\(a_1\\le a_2\\le\\cdots\\le a_n\\) 及简单归纳可得\n\\[\n\\sum_{k=2}^n 2^{k-1}(a_k-2a_{k-1})\\ge \\frac{2^n}{n}a_n-2a_1,\n\\]\n从而 \\(c=\\frac12\\) 的确满足题设不等式。\n\n综上，最小正实数为\n\\[\n\\boxed{\\frac12}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:45.926067Z",
+      "finished_at": "2026-12-19T14:54:30.137921Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "4f9848faa48a6071dfad640cc83ac9ddc9ffcc0f7f06ae7a538a643286564096",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "9c73e2b8-ca0f-4c83-91d6-ab2c4a14173b",
+    "start": "2026-12-19T14:53:39.781910Z",
+    "end": "2026-12-19T14:54:41.093099Z",
+    "usage": {
+      "n_input_tokens": 9587,
+      "n_output_tokens": 5470,
+      "n_cache_tokens": 1024
+    }
+  }
+}

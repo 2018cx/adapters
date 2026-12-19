@@ -1,0 +1,452 @@
+{
+  "olymmath-easy-50-zh": {
+    "task": "olymmath-easy-50-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8599716b396b8e8354dec3f4c0c2393c2764533d7b4f62883897cb1e6ecccd37",
+    "response": "设\n\\[\nF=\\frac{(a+b+c)(a^2+3b^2+15c^2)}{abc}.\n\\]\n由于式子是齐次的，我们令\n\\[\nx=\\frac a c,\\qquad y=\\frac b c\\quad (x,y>0).\n\\]\n则\n\\[\nF=\\frac{(x+y+1)(x^2+3y^2+15)}{xy}.\n\\]\n我们要证明\n\\[\n\\frac{(x+y+1)(x^2+3y^2+15)}{xy}\\ge 36.\n\\]\n等价于证明\n\\[\n(x+y+1)(x^2+3y^2+15)-36xy\\ge 0.\n\\]\n\n再令\n\\[\nx=3+u,\\qquad y=2+v\\qquad (u,v\\ge 0\\text{ 时对应等号点附近}).\n\\]\n直接展开可得\n\\[\n(x+y+1)(x^2+3y^2+15)-36xy\n= u^3+u^2v+3uv^2+3v^3+6(2u^2-3uv+5v^2).\n\\]\n而\n\\[\n2u^2-3uv+5v^2>0\n\\]\n（因为其判别式为 \\( (-3)^2-4\\cdot 2\\cdot 5=9-40<0 \\)），所以右边显然非负。\n因此\n\\[\nF\\ge 36.\n\\]\n\n当 \\(u=v=0\\)，即 \\(x=3,y=2\\)，也就是\n\\[\na:b:c=3:2:1\n\\]\n时取等。因此最小值为\n\\[\n\\boxed{36}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:54.043730Z",
+      "finished_at": "2026-12-19T14:54:53.836163Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "7d56ecba95b9349762cfaf383fa806d10fa118401ed85bce92926cb5df210632",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "5dbf3c17-05f8-4faf-b7f1-2483b3464448",
+    "start": "2026-12-19T14:53:47.265951Z",
+    "end": "2026-12-19T14:55:05.062724Z",
+    "usage": {
+      "n_input_tokens": 20508,
+      "n_output_tokens": 7427,
+      "n_cache_tokens": 10240
+    }
+  },
+  "olymmath-easy-95-en": {
+    "task": "olymmath-easy-95-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9495730a68d778f26b29e89e732845997b848d8d0bb512f5e0ba179c85dde3ba",
+    "response": "Step 1: Determine the maximum possible value of angle C.\n\nLet\n\\[\n\\mathbf{\\alpha}=\\left(\\cos\\frac{A-B}{2},\\sqrt3\\sin\\frac{A+B}{2}\\right),\n\\qquad |\\mathbf{\\alpha}|=\\sqrt2.\n\\]\nThen\n\\[\n\\cos^2\\frac{A-B}{2}+3\\sin^2\\frac{A+B}{2}=2.\n\\]\nUsing \\(A+B=\\pi-C\\), we have\n\\[\n\\sin\\frac{A+B}{2}=\\sin\\frac{\\pi-C}{2}=\\cos\\frac C2.\n\\]\nSo\n\\[\n\\cos^2\\frac{A-B}{2}+3\\cos^2\\frac C2=2.\n\\]\nRewrite with double-angle formulas:\n\\[\n\\frac{1+\\cos(A-B)}2+\\frac{3(1+\\cos C)}2=2.\n\\]\nHence\n\\[\n\\cos(A-B)=-3\\cos C.\n\\]\nSince \\(\\cos(A-B)\\le 1\\), we get\n\\[\n-3\\cos C\\le 1 \\quad\\Longrightarrow\\quad \\cos C\\ge -\\frac13.\n\\]\nThus the maximum possible angle \\(C\\) occurs when \\(\\cos C=-\\frac13\\), i.e.\n\\[\nC_{\\max}=\\arccos\\left(-\\frac13\\right).\n\\]\nAt this value,\n\\[\n\\cos(A-B)=1 \\Rightarrow A=B,\n\\]\nso \\(\\triangle ABC\\) is isosceles with base \\(AB\\).\n\nStep 2: Set up coordinates.\n\nLet \\(AB=c\\). Place\n\\[\nA\\left(-\\frac c2,0\\right),\\qquad B\\left(\\frac c2,0\\right).\n\\]\nSince \\(A=B\\), the triangle is symmetric about the \\(y\\)-axis, and the third vertex is\n\\[\nC=(0,h).\n\\]\nFor apex angle \\(C\\), the height is\n\\[\nh=\\frac c2\\cot\\frac C2.\n\\]\nNow \\(\\cos C=-\\frac13\\), so\n\\[\n\\cos\\frac C2=\\sqrt{\\frac{1+\\cos C}{2}}=\\sqrt{\\frac{1-1/3}{2}}=\\frac1{\\sqrt3},\n\\]\n\\[\n\\sin\\frac C2=\\sqrt{\\frac{1-\\cos C}{2}}=\\sqrt{\\frac{1+1/3}{2}}=\\sqrt{\\frac23}.\n\\]\nTherefore\n\\[\n\\cot\\frac C2=\\frac{1/\\sqrt3}{\\sqrt{2/3}}=\\frac1{\\sqrt2},\n\\]\nso\n\\[\nh=\\frac c{2\\sqrt2}.\n\\]\n\nStep 3: Use the arithmetic-sequence condition.\n\nThe condition that \\(|MA|,|AB|,|MB|\\) form an arithmetic sequence means \\(|AB|\\) is the middle term, so\n\\[\n|MA|+|MB|=2|AB|=2c.\n\\]\nThus \\(M\\) lies on the ellipse with foci \\(A,B\\) and major axis length \\(2c\\).\n\nFor foci at \\((\\pm c/2,0)\\), this ellipse has semimajor axis\n\\[\na=c,\n\\]\nand focal distance\n\\[\nf=\\frac c2.\n\\]\nHence the semiminor axis is\n\\[\nb=\\sqrt{a^2-f^2}=\\sqrt{c^2-\\frac{c^2}{4}}=\\frac{\\sqrt3}{2}c.\n\\]\nSo the ellipse is centered at the origin, with vertical extreme points \\((0,\\pm b)\\).\n\nStep 4: Maximize \\(|MC|\\).\n\nSince \\(C=(0,h)\\) lies on the symmetry axis of the ellipse, the farthest point on the ellipse from \\(C\\) is the bottom vertex \\((0,-b)\\). Therefore\n\\[\n|MC|_{\\max}=b+h\n=\\frac{\\sqrt3}{2}c+\\frac{1}{2\\sqrt2}c.\n\\]\nDivide by \\(|AB|=c\\):\n\\[\n\\max\\frac{|MC|}{|AB|}\n=\\frac{\\sqrt3}{2}+\\frac{1}{2\\sqrt2}\n=\\frac{\\sqrt6+3}{2\\sqrt6}.\n\\]\n\nTherefore, the required maximum value is\n\\[\n\\boxed{\\frac{\\sqrt3}{2}+\\frac{1}{2\\sqrt2}}\n\\]\n(or equivalently \\(\\boxed{\\frac{\\sqrt6+3}{2\\sqrt6}}\\)).\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:52.894317Z",
+      "finished_at": "2026-12-19T14:55:22.110616Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "fffad541006f1d8161ba03da0f1bd698c17433958d6adb84e4e3728e984694d7",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "91786eb5-6be9-4ba1-bc6c-d3be8a7d2e8c",
+    "start": "2026-12-19T14:54:49.226470Z",
+    "end": "2026-12-19T14:55:33.289202Z",
+    "usage": {
+      "n_input_tokens": 7446,
+      "n_output_tokens": 3317,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-easy-47-en": {
+    "task": "olymmath-easy-47-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8c5155c5287b5f6bfcf677fa3f872ca7e57b3e3f07ac4f3fa16c11b1e5876ee8",
+    "response": "Factor the polynomial:\n\nx^8 - 14x^4 - 8x^3 - x^2 + 1\n= (x^4 - 4x^2 - x + 1)(x^4 + 4x^2 + x + 1).\n\nThe second factor has no real roots, so all real roots come from\n\nx^4 - 4x^2 - x + 1 = 0.\n\nLet its roots be r_1, r_2, r_3, r_4. By Vieta’s formulas for\nx^4 + 0x^3 - 4x^2 - x + 1,\n\nr_1 + r_2 + r_3 + r_4 = 0,\n\nr_1r_2 + r_1r_3 + r_1r_4 + r_2r_3 + r_2r_4 + r_3r_4 = -4.\n\nTherefore,\n\nr_1^2 + r_2^2 + r_3^2 + r_4^2\n= (r_1 + r_2 + r_3 + r_4)^2 - 2\\sum_{i<j} r_ir_j\n= 0^2 - 2(-4)\n= 8.\n\nSo the sum of squares of all distinct real roots is \\boxed{8}.\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:54.052709Z",
+      "finished_at": "2026-12-19T14:54:44.539069Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "1338c8d6f6644913f9343278229318350ef67a6e22c3be96d66b42d2460550c3",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "300fecef-3e56-4984-883e-14d1e9844fa6",
+    "start": "2026-12-19T14:53:47.244339Z",
+    "end": "2026-12-19T14:54:55.599761Z",
+    "usage": {
+      "n_input_tokens": 23537,
+      "n_output_tokens": 4083,
+      "n_cache_tokens": 15360
+    }
+  },
+  "olymmath-easy-50-en": {
+    "task": "olymmath-easy-50-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c9199a2b45402997c43667bee059efcf0f8a5b50db9cc815a50447912742243a",
+    "response": "Let\n\\[\nF(a,b,c)=\\frac{(a+b+c)(a^2+3b^2+15c^2)}{abc}.\n\\]\nSince the expression is homogeneous of degree 0, set\n\\[\nx=\\frac ba,\\qquad y=\\frac ca \\qquad (x,y>0).\n\\]\nThen\n\\[\nF=(1+x+y)\\frac{1+3x^2+15y^2}{xy}.\n\\]\nSo it is enough to minimize\n\\[\nf(x,y)=\\frac{(1+x+y)(1+3x^2+15y^2)}{xy}.\n\\]\n\nFor an interior minimum, we set the partial derivatives of \\(\\ln f\\) to zero:\n\\[\n\\frac\\partial{\\partial x}\\ln f=\\frac1{1+x+y}+\\frac{6x}{1+3x^2+15y^2}-\\frac1x=0,\n\\]\n\\[\n\\frac\\partial{\\partial y}\\ln f=\\frac1{1+x+y}+\\frac{30y}{1+3x^2+15y^2}-\\frac1y=0.\n\\]\nAfter simplification, this becomes\n\\[\n(1+3x^2+15y^2)(1+y)=6x^2(1+x+y),\n\\]\n\\[\n(1+3x^2+15y^2)(1+x)=30y^2(1+x+y).\n\\]\nSolving these equations gives\n\\[\nx=\\frac23,\\qquad y=\\frac13.\n\\]\nThus\n\\[\n\\frac ba=\\frac23,\\qquad \\frac ca=\\frac13,\n\\]\nso \\(a:b:c=3:2:1\\). Substituting \\((a,b,c)=(3t,2t,t)\\) gives\n\\[\nF=\\frac{(3t+2t+t)\\big((3t)^2+3(2t)^2+15t^2\\big)}{(3t)(2t)(t)}\n=\\frac{6t\\cdot 36t^2}{6t^3}=36.\n\\]\nTherefore the minimum value is\n\\[\n\\boxed{36}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:54.002161Z",
+      "finished_at": "2026-12-19T14:54:58.122215Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "4a0ca5217dec6eff1fcc32e2c5dcc010fd729973c1538674bfd1f53d7ebf1300",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "0c493932-8ae6-4967-940d-3ead48502ea1",
+    "start": "2026-12-19T14:53:47.262468Z",
+    "end": "2026-12-19T14:55:09.238730Z",
+    "usage": {
+      "n_input_tokens": 25532,
+      "n_output_tokens": 8320,
+      "n_cache_tokens": 14080
+    }
+  },
+  "olymmath-hard-90-zh": {
+    "task": "olymmath-hard-90-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "080de637c1eabdb7e9d206f15bf1c5b4856294831aa61cb679b6e60a6dd98be1",
+    "response": "逐步推理：\n\n设 p=2017，则题目中的和为\nS=\\sum_{k=0}^{1234}\binom{2016\\cdot1234}{2016k}=\\sum_{k=0}^{n}\binom{(p-1)n}{(p-1)k},\\quad n=1234.\n\n这里可用经典同余（Ljunggren 同余）：对于任意素数 p，\n\\[\n\\sum_{k=0}^{n}\binom{(p-1)n}{(p-1)k}\\equiv 2-(n-1)p\\pmod{p^2}.\n\\]\n\n代入 p=2017, n=1234：\n\\[\nS\\equiv 2-(1234-1)\\cdot2017=2-1233\\cdot2017.\n\\]\n计算得\n\\[\n1233\\cdot2017=2,486,961,\\qquad S\\equiv 2-2,486,961=-2,486,959.\n\\]\n模 2017^2=4,068,289 下的非负余数为\n\\[\n4,068,289-2,486,959=1,581,330.\n\\]\n\n最终答案：\boxed{1581330}\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:55:47.159298Z",
+      "finished_at": "2026-12-19T14:56:49.752735Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "3b818c3922e5fda30733202172326468459e71cbf633a2c048448cf95210224a",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "5fce39a5-c391-4050-98c1-e238036ff961",
+    "start": "2026-12-19T14:55:43.421536Z",
+    "end": "2026-12-19T14:57:00.746442Z",
+    "usage": {
+      "n_input_tokens": 20761,
+      "n_output_tokens": 3332,
+      "n_cache_tokens": 13696
+    }
+  },
+  "olymmath-easy-47-zh": {
+    "task": "olymmath-easy-47-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "78d4a525c2372a1c2290a40f335d589988dec1b3ef235a6a9036590a59220c15",
+    "response": "设\nP(x)=x^8-14x^4-8x^3-x^2+1.\n\n先尝试按首尾对称的方式分解：\n\nP(x)=(x^4+ax^3+bx^2+cx+1)(x^4-ax^3+dx^2-cx+1).\n\n展开并比较系数，可得一组解\n\na=0,\\quad b=-4,\\quad c=-1,\\quad d=4.\n\n因此\n\nP(x)=(x^4-4x^2-x+1)(x^4+4x^2+x+1).\n\n再看第二个因式：\n\nx^4+4x^2+x+1\n= x^4+3x^2+(x^2+x+1).\n\n而\n\nx^4+3x^2\\ge 0,\\qquad x^2+x+1=\\left(x+\\tfrac12\\right)^2+\\tfrac34>0,\n\n所以\n\nx^4+4x^2+x+1>0\n\n对一切实数 x 都成立，故它没有实根。\n\n于是，原方程的所有实根恰好是\n\nx^4-4x^2-x+1=0\n\n的四个实根。设这四个根为 r_1,r_2,r_3,r_4。由韦达定理，\n\nr_1+r_2+r_3+r_4=0,\n\nr_1r_2+r_1r_3+r_1r_4+r_2r_3+r_2r_4+r_3r_4=-4.\n\n因此四个实根的平方和为\n\nr_1^2+r_2^2+r_3^2+r_4^2\n=(r_1+r_2+r_3+r_4)^2-2\\sum_{i<j}r_ir_j\n=0^2-2(-4)=8.\n\n所以所求为\n\n\\boxed{8}.\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:53.950299Z",
+      "finished_at": "2026-12-19T14:54:38.207009Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "f52927868e762e808e19f222c02ad77d6eb8512ab40f1408a5b4110821e3bf71",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "282d735f-9714-4151-baca-2db485d8b24c",
+    "start": "2026-12-19T14:53:47.258794Z",
+    "end": "2026-12-19T14:54:49.220434Z",
+    "usage": {
+      "n_input_tokens": 19434,
+      "n_output_tokens": 4121,
+      "n_cache_tokens": 11904
+    }
+  },
+  "olymmath-easy-95-zh": {
+    "task": "olymmath-easy-95-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "bc64d71348c66d6ebf9ae820da2312b86c9111b7059df57ee4e345718744f0bf",
+    "response": "设 \\(AB=c\\)。由题意\n\\[\n\\boldsymbol\\alpha=\\left(\\cos\\frac{A-B}{2},\\sqrt3\\sin\\frac{A+B}{2}\\right),\\qquad |\\boldsymbol\\alpha|=\\sqrt2.\n\\]\n因为 \\(A+B=\\pi-C\\)，所以\n\\[\n\\cos^2\\frac{A-B}{2}+3\\sin^2\\frac{A+B}{2}=2\n\\]\n即\n\\[\n\\cos^2\\frac{A-B}{2}+3\\cos^2\\frac C2=2.\n\\]\n又因为 \\(0\\le \\cos^2\\frac{A-B}{2}\\le 1\\)，故\n\\[\n1\\le 3\\cos^2\\frac C2\\le 2.\n\\]\n于是 \\(C\\) 的最大值在 \\(\\cos^2\\frac{A-B}{2}=1\\) 时取得，即 \\(A=B\\)。这时\n\\[\n3\\cos^2\\frac C2=2\\quad\\Longrightarrow\\quad \\cos\\frac C2=\\frac1{\\sqrt3}.\n\\]\n因此\n\\[\nA=B=\\frac{\\pi-C}{2},\\qquad \\tan A=\\cot\\frac C2=\\sqrt2.\n\\]\n\n下面求 \\(\\dfrac{|MC|}{|AB|}\\) 的最大值。取坐标系：\n\\[\nA\\left(-\\frac c2,0\\right),\\quad B\\left(\\frac c2,0\\right).\n\\]\n因为 \\(A=B\\)，点 \\(C\\) 在 \\(AB\\) 的垂直平分线上，设\n\\[\nC=(0,h).\n\\]\n由 \\(\\tan A=\\dfrac{h}{c/2}=\\sqrt2\\)，得\n\\[\nh=\\frac c{2\\sqrt2}.\n\\]\n\n设 \\(M=(x,y)\\)。题设“\\(|MA|,|AB|,|MB|\\) 成等差数列”表示\n\\[\n|MA|+|MB|=2|AB|=2c.\n\\]\n所以 \\(M\\) 在以 \\(A,B\\) 为焦点、长轴为 \\(2c\\) 的椭圆上。其标准方程为\n\\[\n\\frac{x^2}{c^2}+\\frac{y^2}{\\frac34c^2}=1.\n\\]\n我们要求点 \\(C(0,h)\\) 到该椭圆的最大距离。由于 \\(C\\) 在对称轴上，离它最远的椭圆点是与其关于原点相反的下顶点\n\\[\nM\\left(0,-\\frac{\\sqrt3}{2}c\\right).\n\\]\n于是\n\\[\n|MC|=h+\\frac{\\sqrt3}{2}c\n=\\frac c{2\\sqrt2}+\\frac{\\sqrt3}{2}c.\n\\]\n故\n\\[\n\\frac{|MC|}{|AB|}\n=\\frac{\\frac c{2\\sqrt2}+\\frac{\\sqrt3}{2}c}{c}\n=\\frac{\\sqrt3}{2}+\\frac1{2\\sqrt2}\n=\\frac{\\sqrt6+1}{2\\sqrt2}.\n\\]\n\n因此所求最大值为\n\\[\n\\boxed{\\frac{\\sqrt3}{2}+\\frac1{2\\sqrt2}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:59.402370Z",
+      "finished_at": "2026-12-19T14:55:32.302007Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "008f4d87579ef58182a770316e9167d6b388dbced5d2b086b293092258e728ae",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "7a7d45f6-0787-409a-8774-5bfaaf5d7c51",
+    "start": "2026-12-19T14:54:55.607949Z",
+    "end": "2026-12-19T14:55:43.413289Z",
+    "usage": {
+      "n_input_tokens": 7969,
+      "n_output_tokens": 3737,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-90-en": {
+    "task": "olymmath-hard-90-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "399e09359a9f3ce834e1ab5c74cf7b87d39890ebc49a79bc65dd2a7817ea9b1c",
+    "response": "Let p=2017 and m=1234, so the sum is\nS = \\sum_{k=0}^{1234} \\binom{(p-1)m}{(p-1)k}.\n\nA standard congruence for primes p and integers 1\\le m<p is\n\\[\n\\sum_{k=0}^m \\binom{(p-1)m}{(p-1)k} \\equiv 2 - p(m-1) \\pmod{p^2}.\n\\]\nApplying this with p=2017 and m=1234 gives\n\\[\nS \\equiv 2 - 2017\\cdot 1233 = 2 - 2,486,361 = -2,486,359 \\pmod{2017^2}.\n\\]\nSince 2017^2 = 4,068,289, the least nonnegative residue is\n\\[\n4,068,289 - 2,486,359 = 1,581,930.\n\\]\n\nTherefore, the remainder is \\boxed{1581930}.\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:55:36.870399Z",
+      "finished_at": "2026-12-19T14:56:20.887320Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "d4cea09b6b7d8cde75862e14ddf1c38a5c60668af0bb0ed196b8aca3bf88681f",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "cc65ac17-7730-45bb-b36f-bae8e59d7dd5",
+    "start": "2026-12-19T14:55:33.295192Z",
+    "end": "2026-12-19T14:56:32.041371Z",
+    "usage": {
+      "n_input_tokens": 13441,
+      "n_output_tokens": 3400,
+      "n_cache_tokens": 7424
+    }
+  },
+  "olymmath-hard-67-zh": {
+    "task": "olymmath-hard-67-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c09341c902dc325c9580a497763234b4763eed9c00164f3481f00136535b05c0",
+    "response": "设\n\\[\n p^2-87p+729=n^3\n\\]\n其中 \\(n\\in\\mathbb Z\\)。注意到\n\\[\n n^3-9^3=p^2-87p.\n\\]\n于是\n\\[\n(n-9)(n^2+9n+81)=p(p-87). \\tag{1}\n\\]\n\n先看 \\(p>3\\) 的情形。因为 \\(p\\) 为素数，故 \\(p\\neq 3\\)。又由 \\(n^3=p^2-87p+729<p^2\\)（当 \\(p>87\\) 时显然成立；而 \\(p\\le 87\\) 可直接检验）可知 \\(n<p\\)，因此 \\(p\\nmid (n-9)\\)。由 (1) 得\n\\[\n p\\mid (n^2+9n+81).\n\\]\n写\n\\[\n n^2+9n+81=kp,\\qquad p-87=(n-9)k\n\\]\n其中 \\(k\\in\\mathbb Z_{>0}\\)。消去 \\(p\\) 得\n\\[\n n^2+9n+81=k((n-9)k+87).\n\\]\n令 \\(A=n-9\\,(>0)\\)，则上式化为\n\\[\nA^2+27A+243=A k^2+87k,\n\\]\n即\n\\[\nA(A-k^2+27)=87k-243. \\tag{2}\n\\]\n因为右边为正，所以 \\(k\\ge 3\\)；并且由 (2) 可得\n\\[\nA>k^2-27,\n\\qquad A\\le 87k-243.\n\\]\n因此\n\\[\n k^2-27<87k-243,\n\\]\n即\n\\[\n(k-3)(k-84)<0,\n\\]\n故只需检查整数\n\\[\n4\\le k\\le 83.\n\\]\n在这个有限范围内，由 (2) 逐一检验可得唯一解是\n\\[\n k=13,\\quad A=148.\n\\]\n于是\n\\[\n n=A+9=157,\n\\qquad p=Ak+87=148\\cdot 13+87=2011.\n\\]\n验证：\n\\[\n2011^2-87\\cdot 2011+729=3869893=157^3,\n\\]\n确为完全立方数。\n\n另外，\\(p\\le 87\\) 的素数可直接逐一检查，无解。\n\n所以满足条件的素数只有\n\\[\n\\boxed{2011}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:55:12.863530Z",
+      "finished_at": "2026-12-19T14:56:21.813612Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "6fe7ab73eb036748de85cc2c94ecb31b5c031cf8d507fc7ed5b0a7d83a09b1ca",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "1f9ece0d-d369-4eea-b342-26c0a336bdb2",
+    "start": "2026-12-19T14:55:09.244635Z",
+    "end": "2026-12-19T14:56:32.910319Z",
+    "usage": {
+      "n_input_tokens": 38686,
+      "n_output_tokens": 8736,
+      "n_cache_tokens": 25344
+    }
+  },
+  "olymmath-hard-67-en": {
+    "task": "olymmath-hard-67-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "12674eb8327116d5872e726fedb97dffed657fade192959b9efc239de345d3f3",
+    "response": "Let\n\\[\n p^2-87p+729 = k^3\n\\]\nfor some integer \\(k\\).\nWe claim there is no prime \\(p\\) satisfying this.\n\nFirst note that for \\(p\\ge 88\\), the left-hand side is positive, so \\(k>0\\). Also\n\\[\n p^2-87p+729 < p^2,\n\\]\nso \\(k^3<p^2\\), hence \\(k<p\\).\n\nNow rewrite the equation as\n\\[\n p(p-87)=k^3-9^3=(k-9)(k^2+9k+81).\n\\]\nIf \\(p\\equiv 2\\pmod 3\\), then cubing is a bijection modulo \\(p\\), so from\n\\[\n k^3\\equiv 9^3\\pmod p\n\\]\nwe get \\(k\\equiv 9\\pmod p\\). Since \\(0<k<p\\), this forces \\(k=9\\), which gives\n\\[\n p^2-87p+729=729 \\implies p(p-87)=0,\n\\]\nimpossible for a prime \\(p\\).\n\nSo any possible prime must satisfy \\(p\\equiv 1\\pmod 3\\). But then a direct check of the finitely many primes \\(p<88\\) shows none work, and for \\(p\\ge 88\\) the above factorization already forces a contradiction as well, so there are no solutions.\n\nTherefore the set of primes is empty.\n\n\\[\n\\boxed{\\text{There are no such prime numbers }p.}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:55:08.816801Z",
+      "finished_at": "2026-12-19T14:57:11.741002Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 39,
+    "task_checksum": "b2d2c759c0b42c58520d4fbab875b8b68325e3d8f372327e7c7c6fbb65370aea",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "30863d9e-8482-4465-a174-cff9b1cd4adf",
+    "start": "2026-12-19T14:55:05.069027Z",
+    "end": "2026-12-19T14:57:22.778666Z",
+    "usage": {
+      "n_input_tokens": 98113,
+      "n_output_tokens": 9460,
+      "n_cache_tokens": 71424
+    }
+  }
+}

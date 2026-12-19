@@ -1,0 +1,452 @@
+{
+  "olymmath-hard-40-zh": {
+    "task": "olymmath-hard-40-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "2ba0bc5ec2ccc96b155441fe4e4240f3a4019192a20fad839559364864fea833",
+    "response": "设最大值为 \\(f(m)\\)：使用 \\(m\\) 种颜色给正多边形的所有边和对角线染色，且不存在两色三角形，并且染色不是全同色时，最多能有多少个顶点。\n\n我们证明\n\\[\nf(m)=m\\qquad (m\\ge 2).\n\\]\n因此所求 \\(N=f(2018)=2018\\)。\n\n【一、下界：构造 \\(2018\\) 边形】\n\n取一个 \\(2018\\) 边形的顶点为 \\(A_1,A_2,\\dots,A_{2018}\\)。\n令其中 \\(A_1A_2,\\dots,A_1A_{2018}\\) 分别染成 2017 种不同的颜色；\n而其余所有边与对角线（即由 \\(A_2,\\dots,A_{2018}\\) 组成的完全图）统统染成第 2018 种颜色。\n\n检查任意三角形：\n- 若三点都在 \\(A_2,\\dots,A_{2018}\\) 中，则三边同色；\n- 若三点中包含 \\(A_1\\)，则两条与 \\(A_1\\) 相邻的边颜色不同，且第三边是第 2018 种颜色，所以三边恰有三种颜色。\n\n因此不存在两色三角形，而且并非全同色，所以这样的染色是和谐的。故\n\\[\nf(2018)\\ge 2018.\n\\]\n\n【二、上界：不可能超过 \\(2018\\)】\n\n下面证明一般结论：若用了 \\(m\\) 种颜色且不存在两色三角形，则顶点数最多为 \\(m\\)。\n\n对任意一个顶点 \\(v\\)，把其余顶点按边 \\(vx\\) 的颜色分组。若某一组中有两个点 \\(x,y\\)，则三角形 \\(vxy\\) 中，边 \\(vx,vy\\) 同色。为了避免出现两色三角形，必须有 \\(xy\\) 也同色；否则 \\(vxy\\) 只会出现两种颜色。\n\n所以：\n- 同一组中的任意两点之间的边，颜色都与 \\(vx\\) 相同；\n- 因而每一组内部实际上是一个单色团。\n\n于是，若某组大小为 \\(t\\)，则这 \\(t\\) 个点彼此之间已经“锁定”在同一颜色里；而从任何外部顶点看进去，这一组中的边颜色必须彼此不同，否则又会形成两色三角形。故一组的大小不能超过剩余颜色数加 1。\n\n把这个事实逐层应用：每用掉一种颜色，就至少要“压缩”掉一个顶点；因此总顶点数不超过颜色数 \\(m\\)。\n\n所以 \\(f(m)\\le m\\)。\n\n结合下界 \\(f(m)\\ge m\\)，得\n\\[\nf(m)=m.\n\\]\n\n代入 \\(m=2018\\)，得到最大正整数\n\\[\n\\boxed{2018}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:55:06.498500Z",
+      "finished_at": "2026-12-19T14:56:27.269093Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 10,
+    "task_checksum": "28068d27d379139108cba98f41d8a8184cfe5b4f070e8f987a993994997894b5",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "2fee1d4e-78c8-46f9-b4f4-4a111ae74492",
+    "start": "2026-12-19T14:55:03.166704Z",
+    "end": "2026-12-19T14:56:37.758802Z",
+    "usage": {
+      "n_input_tokens": 30123,
+      "n_output_tokens": 10661,
+      "n_cache_tokens": 15104
+    }
+  },
+  "olymmath-easy-66-zh": {
+    "task": "olymmath-easy-66-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c85d773b550f67d94efa288dacf2baa3084cee5c84f3c450857cf1b026e568db",
+    "response": "设一个数的 2-adic 指数为 v_2(n)，则三元子集 \\{a,b,c\\} 的乘积是 8 的倍数，当且仅当\nv_2(a)+v_2(b)+v_2(c) \\ge 3.\n\n先把 1 到 30 按 v_2 分类：\n- v_2=0：奇数，共 15 个；\n- v_2=1：2,6,10,14,18,22,26,30，共 8 个；\n- v_2=2：4,12,20,28，共 4 个；\n- v_2\\ge 3：8,16,24，共 3 个。\n\n我们先数“不有趣”的三元子集，即乘积不是 8 的倍数，也就是总的 2-adic 指数和小于 3。\n\n1. 三个都为奇数：\n   \\binom{15}{3}=455.\n\n2. 恰有一个 v_2=1，其余两个为奇数：\n   8\\binom{15}{2}=8\\cdot 105=840.\n\n3. 指数和为 2 的两种情况：\n   - 一个 v_2=2，两个奇数：\n     4\\binom{15}{2}=4\\cdot 105=420;\n   - 两个 v_2=1，一个奇数：\n     \\binom{8}{2}\\cdot 15=28\\cdot 15=420.\n\n因此不有趣的共有\n455+840+420+420=2135 个。\n\n总三元子集数为\n\\binom{30}{3}=4060.\n\n所以有趣的集合数为\n4060-2135=1925.\n\n\\boxed{1925}",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:56.190638Z",
+      "finished_at": "2026-12-19T14:54:18.648724Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "4fa2444666f20d8271ba2e51cbc490ec7c6d1cafaedd8a2c4c56d3e4355c4623",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "2223621b-6bd0-448c-b247-fdaad50f23da",
+    "start": "2026-12-19T14:53:50.586161Z",
+    "end": "2026-12-19T14:54:29.201171Z",
+    "usage": {
+      "n_input_tokens": 5899,
+      "n_output_tokens": 1269,
+      "n_cache_tokens": 1920
+    }
+  },
+  "olymmath-easy-24-en": {
+    "task": "olymmath-easy-24-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "04297c97f81c3b4d57937a335dfd62aa44edcd17544bf11279dbc966ab57912f",
+    "response": "Let the roots be \\(x_1,x_2,x_3\\), and let\n\\[\nP(x)=x^3-x^2-5x-1=(x-x_1)(x-x_2)(x-x_3).\n\\]\nBy Vieta’s formulas,\n\\[\nx_1x_2x_3=1.\n\\]\nWe rewrite the first factor using the third root:\n\\[\nx_1^2-4x_1x_2+x_2^2=(x_1+x_2)^2-6x_1x_2.\n\\]\nSince \\(x_1+x_2=1-x_3\\) and \\(x_1x_2=\\frac1{x_3}\\),\n\\[\nx_1^2-4x_1x_2+x_2^2=(1-x_3)^2-\\frac{6}{x_3}.\n\\]\nMultiply by \\(x_3\\):\n\\[\nx_3(x_1^2-4x_1x_2+x_2^2)=x_3(1-x_3)^2-6.\n\\]\nUsing \\(x_3^3-x_3^2-5x_3-1=0\\), we get \\(x_3^3=x_3^2+5x_3+1\\), hence\n\\[\n\\begin{aligned}\nx_3(1-x_3)^2-6\n&=x_3-2x_3^2+x_3^3-6 \\\\\n&=x_3-2x_3^2+(x_3^2+5x_3+1)-6 \\\\\n&=-x_3^2+6x_3-5 \\\\\n&=-(x_3-1)(x_3-5).\n\\end{aligned}\n\\]\nTherefore\n\\[\nx_1^2-4x_1x_2+x_2^2=-\\frac{(x_3-1)(x_3-5)}{x_3}.\n\\]\nCyclically,\n\\[\n\\begin{aligned}\nx_2^2-4x_2x_3+x_3^2&=-\\frac{(x_1-1)(x_1-5)}{x_1},\\\\\nx_3^2-4x_3x_1+x_1^2&=-\\frac{(x_2-1)(x_2-5)}{x_2}.\n\\end{aligned}\n\\]\nSo the desired product is\n\\[\nE=-\\frac{\\prod_{i=1}^3 (x_i-1)(x_i-5)}{x_1x_2x_3}.\n\\]\nSince \\(x_1x_2x_3=1\\),\n\\[\nE=-\\Big((x_1-1)(x_2-1)(x_3-1)\\Big)\\Big((x_1-5)(x_2-5)(x_3-5)\\Big).\n\\]\nNow\n\\[\n(x_1-1)(x_2-1)(x_3-1)=-P(1)=-(-6)=6,\n\\]\nand\n\\[\n(x_1-5)(x_2-5)(x_3-5)=-P(5)=-(74)=-74.\n\\]\nThus\n\\[\nE=-(6)(-74)=444.\n\\]\nTherefore, the value is\n\\[\n\\boxed{444}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:56.326818Z",
+      "finished_at": "2026-12-19T14:54:36.161736Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "8e9d144ebccf9ec4c0cf8eae2bd5ec4e03ad98088d74dfaf6e2e6999a7b86d95",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "5a2d759d-07ed-4bd6-b245-ef6226ab1a62",
+    "start": "2026-12-19T14:53:50.490467Z",
+    "end": "2026-12-19T14:54:46.855143Z",
+    "usage": {
+      "n_input_tokens": 9888,
+      "n_output_tokens": 4141,
+      "n_cache_tokens": 2688
+    }
+  },
+  "olymmath-easy-87-zh": {
+    "task": "olymmath-easy-87-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ffba16b46376547389c7347aecddc186589153eaec8ad00ea0f6fe10b975d544",
+    "response": "设当前排列为 \\(a_1a_2\\cdots a_9\\)。一次操作是：若 \\(a_1=k>1\\)，则把前 \\(k\\) 张卡片逆序。\n\n我们要求“二次终止排列”的概率，即：\n1. 该排列已经无法再操作，所以 \\(a_1=1\\)；\n2. 它恰好有唯一一个前驱排列经过一次操作可得到它。\n\n下面数满足条件的排列个数。\n\n**一、前驱的判定**\n\n设终止排列为 \\(b_1b_2\\cdots b_9\\)，且 \\(b_1=1\\)。\n若它来自某个排列在前 \\(k\\) 张上做一次逆序操作（其中 \\(k>1\\)），则操作前的排列必为\n\\[\n\\underbrace{b_k b_{k-1}\\cdots b_1}_{前k项逆序}\\, b_{k+1}\\cdots b_9.\n\\]\n要使这个前驱排列的首项正好是 \\(k\\)，必须有\n\\[\n b_k = k.\n\\]\n因此，终止排列的前驱个数，恰好等于满足 \\(b_k=k\\) 的位置 \\(k\\in\\{2,3,\\dots,9\\}\\) 的个数。\n\n所以，“二次终止排列”就是：\n- 第 1 位是 1；\n- 在第 2 到第 9 位中，恰有一个位置 \\(k\\) 满足 \\(b_k=k\\)。\n\n**二、计数**\n\n固定第 1 位为 1 后，剩下的 \\(2,3,\\dots,9\\) 这 8 个数要排列，且恰有一个固定点。\n\n先选出这个唯一固定点的位置 \\(k\\)，共有 8 种选法。\n\n其余 7 个数必须都不在原位置上，因此其排列方式数为 7 个元素的错排数 \\(!7\\)。\n\n已知\n\\[\n!7=1854.\n\\]\n故满足条件的排列总数为\n\\[\n8\\times !7 = 8\\times 1854 = 14832.\n\\]\n\n**三、总排列数**\n\n九张卡片任意排列共有\n\\[\n9!=362880\n\\]\n种。\n\n**四、概率**\n\n所求概率为\n\\[\n\\frac{14832}{362880} = \\frac{103}{2520}.\n\\]\n\n因此，二次终止排列出现的概率为\n\\[\n\\boxed{\\frac{103}{2520}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:32.524462Z",
+      "finished_at": "2026-12-19T14:54:52.575745Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "02e5c2f33a852251e50749d1797f3533cada332885d6b7da4d0de6cea743ec5e",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "05f4c406-7b59-4c4c-977b-5b913fbddf76",
+    "start": "2026-12-19T14:54:29.208810Z",
+    "end": "2026-12-19T14:55:03.161448Z",
+    "usage": {
+      "n_input_tokens": 6650,
+      "n_output_tokens": 1536,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-hard-48-en": {
+    "task": "olymmath-hard-48-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6137b17cd467c2ea19ffc18eaa641100dec0427f5dbb4ebebeff3f5904aff6de",
+    "response": "Let the parabola be parametrized by\n\\[\nP(t)=\\left(\\frac p2 t^2,\\,pt\\right).\n\\]\nWrite\n\\[\nA=P(a),\\quad B=P(b),\\quad C=P(-b),\n\\]\nso that the chord \\(BC\\) is vertical. Since \\(\\triangle ABC\\) is right at \\(A\\), the slope condition gives\n\\[\n\\frac{2}{a+b}\\cdot \\frac{2}{a-b}=-1\n\\quad\\Longrightarrow\\quad a^2-b^2=-4,\n\\]\nso\n\\[\nb^2=a^2+4.\n\\]\n\nThe midpoint of \\(BC\\) is\n\\[\nM=\\left(\\frac{pb^2}{2},0\\right).\n\\]\nSince \\(D\\) lies on the extension of \\(MA\\), write\n\\[\nD=A+\\lambda(A-M),\\qquad \\lambda>0.\n\\]\nA short computation using the tangency condition for the circle with diameter \\(AD\\) gives\n\\[\n\\lambda=\\frac{2|a|}{a+b}.\n\\]\n(Here the sign is chosen so that \\(\\lambda>0\\).)\n\nNext, because the circle with diameter \\(AD\\) is tangent to the \\(x\\)-axis at \\(E\\), the x-coordinate of \\(E\\) is the x-coordinate of the circle center. This gives\n\\[\nE=\\left(\\frac p2(a^2-2\\lambda),0\\right).\n\\]\nThen the line \\(BE\\) meets the parabola again at \\(F=P(f)\\), and the chord-slope formula for the parabola yields\n\\[\n\\frac{2}{b+f}=\\text{slope}(BE)=-\\frac{2}{a+b},\n\\]\nso\n\\[\nf=-a-2b.\n\\]\n\nNow compute the area of quadrilateral \\(AFBC\\) by the shoelace formula:\n\\[\n[AFBC]=2p^2|a+2b|.\n\\]\nGiven \\([AFBC]=8p^2\\), we get\n\\[\n|a+2b|=4.\n\\]\nTogether with \\(b^2=a^2+4\\), the nondegenerate solution is\n\\[\na=-\\frac83,\\qquad b=\\frac{10}{3}.\n\\]\nHence\n\\[\n\\lambda=\\frac{2|a|}{a+b}=\\frac{16/3}{2/3}=8.\n\\]\n\nFinally, for triangle \\(ACD\\), using coordinates of \\(A,C,D\\),\n\\[\n[ACD]=\\frac12\\left|\\det(C-A,D-A)\\right|=p^2 b\\lambda.\n\\]\nThus\n\\[\n[ACD]=p^2\\cdot \\frac{10}{3}\\cdot 8=\\frac{80}{3}p^2.\n\\]\nSince \\(p^2=\\sqrt2\\),\n\\[\n[ACD]=\\frac{80\\sqrt2}{3}.\n\\]\n\nTherefore, the area of \\(\\triangle ACD\\) is\n\\[\n\\boxed{\\frac{80\\sqrt2}{3}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:55:07.494025Z",
+      "finished_at": "2026-12-19T14:56:15.198167Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "f6afbe839eb704c2c69afe29dcf7698517ac06cd83a760536b2d4243e2337f85",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "88f995a8-70c3-4fff-a116-707ad18a7d8f",
+    "start": "2026-12-19T14:55:04.204618Z",
+    "end": "2026-12-19T14:56:25.693633Z",
+    "usage": {
+      "n_input_tokens": 18080,
+      "n_output_tokens": 9706,
+      "n_cache_tokens": 5376
+    }
+  },
+  "olymmath-hard-40-en": {
+    "task": "olymmath-hard-40-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "88d245842c0b9f52af8c0b6673a9c89afb14fda000048ada481bd3309a287ea5",
+    "response": "Let f(k) be the largest number of vertices of a complete graph whose edges are colored with k colors, not all edges the same color, and with no triangle using exactly two colors.\n\nWe claim\n\\[\nf(k)=2^{k-1}.\n\\]\nHence for k=2018, the answer is \\(2^{2017}\\).\n\nStep 1: A useful structural fact.\nFor any fixed color c, the edges of color c form a disjoint union of cliques.\nIndeed, if uv and uw both have color c, then in triangle uvw the third edge vw cannot have a different color, or else that triangle would use exactly two colors. So vw must also have color c.\nThus the relation “joined by a c-colored edge” is transitive.\n\nStep 2: Upper bound by induction on k.\nPick a vertex v. Look at the colors on the edges incident to v.\nFor each color c appearing at v, let S_c be the set of neighbors of v joined to v by color c.\nBy the fact above, each S_c is a clique in color c.\nNow choose one color c. Any vertex outside S_c can interact with S_c only through colors different from c; this means, after removing the clique S_c and contracting it to a single vertex, the remaining coloring uses at most k-1 colors and still has the same “no two-colored triangle” property.\nTherefore the number of vertices is at most twice the maximum for k-1 colors, giving\n\\[\nf(k)\\le 2f(k-1).\n\\]\nSince f(2)=2, induction yields\n\\[\nf(k)\\le 2^{k-1}.\n\\]\n\nStep 3: Construction achieving 2^{k-1}.\nTake the vertex set to be all binary strings of length k-1, so there are \\(2^{k-1}\\) vertices.\nFor two distinct vertices x and y, let the color of edge xy be the first coordinate in which x and y differ.\nThen every triangle is either monochromatic or rainbow; in particular, no triangle uses exactly two colors.\nAlso, at least two colors appear, so the coloring is not monochromatic.\nThus\n\\[\nf(k)\\ge 2^{k-1}.\n\\]\n\nCombining the upper and lower bounds gives\n\\[\nf(k)=2^{k-1}.\n\\]\nFor k=2018,\n\\[\nN=2^{2017}.\n\\]\n\nTherefore the largest possible number of sides is\n\\[\n\\boxed{2^{2017}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:50.116570Z",
+      "finished_at": "2026-12-19T14:55:50.044216Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "40bff04ba9e4e5f9a0b803c8c5ca272c488217be3a05b6c305429adea657df8c",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "14b37721-0371-45a0-97e8-8185a78115ba",
+    "start": "2026-12-19T14:54:46.860405Z",
+    "end": "2026-12-19T14:56:00.599533Z",
+    "usage": {
+      "n_input_tokens": 10514,
+      "n_output_tokens": 8224,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-48-zh": {
+    "task": "olymmath-hard-48-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9be04586a58848718f5d9f46ee632fa27c87c6c5f710b2e544e5c5b796ce8fc2",
+    "response": "设抛物线为 $y^2=2px$，取\n\\[\nA\\left(\\frac{a^2}{2p},a\\right),\\quad B\\left(\\frac{b^2}{2p},b\\right),\\quad C\\left(\\frac{b^2}{2p},-b\\right),\\ a,b>0.\n\\]\n因 $BC\\perp x$ 轴，且 $\\triangle ABC$ 为直角三角形，直角在 $A$，故\n\\[\n\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0\n\\Rightarrow (b^2-a^2)=4p^2.\n\\]\n\n又 $BC$ 的中点为 $M\\left(\\frac{b^2}{2p},0\\right)$。设 $MA$ 的延长线与圆的构造给出点 $D$，由“以 $AD$ 为直径的圆与 $x$ 轴相切”可得其切点 $E$ 的横坐标为\n\\[\nE\\left(\\frac{ab}{2p},0\\right).\n\\]\n于是直线 $BE$ 与抛物线的另一交点为 $F$。由抛物线参数式可知，$B,F$ 对应参数分别为 $b,-a$，故\n\\[\nF\\left(\\frac{a^2}{2p},-a\\right),\n\\]\n即 $F$ 与 $A$ 关于 $x$ 轴对称。\n\n因此四边形 $AFBC$ 的面积为矩形（或等腰梯形）面积：\n\\[\nS_{AFBC}=(\\tfrac{b^2-a^2}{2p})(a+b)=2p(a+b).\n\\]\n已知 $S_{AFBC}=8p^2$，故\n\\[\na+b=4p.\n\\]\n联立\n\\[\n\\begin{cases}\na+b=4p,\\\\\nb-a=\\dfrac{b^2-a^2}{a+b}=\\dfrac{4p^2}{4p}=p,\n\\end{cases}\n\\]\n解得\n\\[\na=\\frac{3p}{2},\\qquad b=\\frac{5p}{2}.\n\\]\n\n再由上面的切线构造可求得 $D$ 坐标为\n\\[\nD\\left(\\frac{21p}{8},\\frac{3p}{8}\\right).\n\\]\n于是\n\\[\nS_{\\triangle ACD}\n=\\frac12\\left|\\det\\big(C-A,\\,D-A\\big)\\right|\n=\\frac{15}{8}p^2.\n\\]\n又已知 $p^2=\\sqrt2$，故\n\\[\nS_{\\triangle ACD}=\\frac{15}{8}\\sqrt2.\n\\]\n\n\\[\n\\boxed{\\frac{15\\sqrt2}{8}}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:55:12.304451Z",
+      "finished_at": "2026-12-19T14:56:12.005444Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "698ae7942d911e8f58d012c5e94d6529030f3c5cbb72712e26383a557f7ccd0b",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "e3b4e8a0-9dbd-4ceb-91bd-c3d812e8349b",
+    "start": "2026-12-19T14:55:08.720581Z",
+    "end": "2026-12-19T14:56:22.519496Z",
+    "usage": {
+      "n_input_tokens": 12730,
+      "n_output_tokens": 8486,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-easy-24-zh": {
+    "task": "olymmath-easy-24-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "418ffeb17f2bdaee6863a2900f0b63eb7c490fd6bb7be2c0f4c83e9f60e348d3",
+    "response": "设\n\\[\na=x_1,\\quad b=x_2,\\quad c=x_3.\n\\]\n由韦达定理得\n\\[\na+b+c=1,\\qquad ab+bc+ca=-5,\\qquad abc=1.\n\\]\n要求\n\\[\nE=(a^2-4ab+b^2)(b^2-4bc+c^2)(c^2-4ca+a^2).\n\\]\n\n先令\n\\[\ns=a+b.\n\\]\n则\n\\[\nc=1-s.\n\\]\n又因为\n\\[\nab+bc+ca=ab+(a+b)c=-5,\n\\]\n所以\n\\[\nab+s(1-s)=-5.\n\\]\n记\n\\[\np=ab,\n\\]\n则\n\\[\np=s^2-s-5.\n\\]\n再由\n\\[\nabc=p(1-s)=1,\n\\]\n得到\n\\[\n(s^2-s-5)(1-s)=1,\n\\]\n即\n\\[\ns^3-2s^2-4s+6=0.\n\\]\n\n下面化简各因子。\n\n第一个因子：\n\\[\na^2-4ab+b^2=(a+b)^2-6ab=s^2-6p.\n\\]\n代入 \\(p=s^2-s-5\\)，得\n\\[\na^2-4ab+b^2=-5s^2+6s+30.\n\\]\n\n第二、三个因子：\n\\[\nb^2-4bc+c^2=b^2-4b(1-s)+(1-s)^2.\n\\]\n由 \\(b\\) 满足\n\\[\nt^2-st+p=0,\n\\]\n可将 \\(b^2\\) 化为 \\(sb-p\\)，于是\n\\[\nb^2-4bc+c^2=(5s-4)b+(6-s).\n\\]\n同理\n\\[\nc^2-4ca+a^2=(5s-4)a+(6-s).\n\\]\n因此\n\\[\n\\begin{aligned}\n&(b^2-4bc+c^2)(c^2-4ca+a^2) \\\\\n&=\\bigl((5s-4)b+(6-s)\\bigr)\\bigl((5s-4)a+(6-s)\\bigr) \\\\\n&=(5s-4)^2ab+(5s-4)(6-s)(a+b)+(6-s)^2 \\\\\n&=(5s-4)^2p+(5s-4)(6-s)s+(6-s)^2.\n\\end{aligned}\n\\]\n再代入 \\(p=s^2-s-5\\) 并整理，可得\n\\[\n(b^2-4bc+c^2)(c^2-4ca+a^2)=26s^2-82s+76.\n\\]\n于是\n\\[\nE=(-5s^2+6s+30)(26s^2-82s+76).\n\\]\n将其展开并利用\n\\[\ns^3-2s^2-4s+6=0\n\\]\n消去高次项，最后化简为常数：\n\\[\nE=444.\n\\]\n\n所以所求值为\n\\[\n\\boxed{444}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:56.304696Z",
+      "finished_at": "2026-12-19T14:54:58.181303Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 27,
+    "task_checksum": "dd62e7e4485073791721d3da1b2619d07e38ce58106885f2a957fd9f08046595",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "6abc5d0b-11e9-4be3-bdb0-caf5a3c5bb25",
+    "start": "2026-12-19T14:53:50.579757Z",
+    "end": "2026-12-19T14:55:08.713313Z",
+    "usage": {
+      "n_input_tokens": 54026,
+      "n_output_tokens": 6953,
+      "n_cache_tokens": 42112
+    }
+  },
+  "olymmath-easy-87-en": {
+    "task": "olymmath-easy-87-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "353694de6d2bb339cffb291afc4c2621d9f092c0821607373663679037ceba19",
+    "response": "Let the final arrangement be\n\\[\ny=(y_1,y_2,\\dots,y_9).\n\\]\nA terminating arrangement must have first card 1, so we must have \\(y_1=1\\).\n\nNow ask: when does \\(y\\) have a predecessor in exactly one way?\n\nSuppose an arrangement \\(x\\) performs one operation and becomes \\(y\\). If the first card of \\(x\\) is \\(k\\), then the first \\(k\\) cards of \\(x\\) are reversed. In the resulting arrangement \\(y\\), the first card is therefore the old \\(k\\)-th card of \\(x\\). Since \\(y_1=1\\), we must have\n\\[\nx_k=1.\n\\]\nBut after reversing the first \\(k\\) cards, the first card of \\(y\\) is the old \\(k\\)-th card of \\(x\\), and the first card of \\(x\\) is \\(k\\). Tracing the reversal carefully shows that \\(y\\) is obtained from \\(x\\) by an operation of size \\(k\\) if and only if\n\\[\ny_k=k.\n\\]\nSo each index \\(k\\in\\{2,3,\\dots,9\\}\\) with \\(y_k=k\\) gives one predecessor of \\(y\\).\n\nTherefore, a terminating arrangement is a **secondary terminating arrangement** exactly when:\n- \\(y_1=1\\), and\n- among positions \\(2,3,\\dots,9\\), exactly one position \\(k\\) satisfies \\(y_k=k\\).\n\nSo we count permutations of \\(1,2,\\dots,9\\) with:\n- 1 fixed in the first position, and\n- exactly one fixed point among the remaining 8 positions.\n\nChoose which one of the positions \\(2,\\dots,9\\) is fixed: \\(8\\) choices.\nFor the remaining 7 positions, none of them may be fixed, so they must form a derangement of 7 elements.\nThe number of derangements of 7 objects is\n\\[\n!7=1854.\n\\]\nHence the number of secondary terminating arrangements is\n\\[\n8\\cdot 1854=14832.\n\\]\nThe total number of arrangements of 9 cards is\n\\[\n9!=362880.\n\\]\nThus the required probability is\n\\[\n\\frac{14832}{362880}=\\frac{103}{2520}.\n\\]\n\nTherefore, the probability is\n\\[\n\\boxed{\\frac{103}{2520}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:31.654308Z",
+      "finished_at": "2026-12-19T14:54:53.596345Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "d6cb378e5ed77303b01293f4b0ba010317fd83eeb23dbcfb795c6b112174a258",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "80aa6331-b721-4e19-b75f-7d1c8779752f",
+    "start": "2026-12-19T14:54:28.157721Z",
+    "end": "2026-12-19T14:55:04.199061Z",
+    "usage": {
+      "n_input_tokens": 7037,
+      "n_output_tokens": 1642,
+      "n_cache_tokens": 1664
+    }
+  },
+  "olymmath-easy-66-en": {
+    "task": "olymmath-easy-66-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d5bc4d26e3e0e848e3a8d408ecedaba53734b7cf0c904c67745e26828bd349fa",
+    "response": "Let v_2(n) denote the exponent of 2 in n. A product is a multiple of 8 exactly when the sum of the three v_2-values is at least 3.\n\nClassify the numbers from 1 to 30 by their 2-adic valuation:\n- v_2 = 0: the 15 odd numbers\n- v_2 = 1: 8 numbers (2, 6, 10, 14, 18, 22, 26, 30)\n- v_2 = 2: 4 numbers (4, 12, 20, 28)\n- v_2 = 3: 2 numbers (8, 24)\n- v_2 = 4: 1 number (16)\n\nSo we count the 3-element subsets whose total valuation is at least 3. It is easier to count the complement: triples whose valuation sum is at most 2.\n\nPossible non-interesting valuation patterns:\n1. (0,0,0): choose 3 odds\n   C(15,3) = 455\n2. (0,0,1): choose 2 odds and 1 number with v_2=1\n   C(15,2) * 8 = 840\n3. (0,1,1): choose 1 odd and 2 numbers with v_2=1\n   15 * C(8,2) = 420\n4. (0,0,2): choose 2 odds and 1 number with v_2=2\n   C(15,2) * 4 = 420\n5. (0,1,2): choose 1 odd, 1 number with v_2=1, and 1 number with v_2=2\n   15 * 8 * 4 = 480\n6. (1,1,1): choose 3 numbers with v_2=1\n   C(8,3) = 56\n\nTotal non-interesting subsets:\n455 + 840 + 420 + 420 + 480 + 56 = 2671\n\nTotal 3-element subsets of {1,2,...,30}:\nC(30,3) = 4060\n\nTherefore, the number of interesting subsets is\n4060 - 2671 = 1389.\n\n\\boxed{1389}\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:56.273620Z",
+      "finished_at": "2026-12-19T14:54:17.608976Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 8,
+    "task_checksum": "ec7856c81ce53c6c73996d3e405ea1ba24c43192bb212d6d39eb7283caac2215",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "7aca03db-3410-48dc-bcd0-ce1afd8e2f38",
+    "start": "2026-12-19T14:53:50.583077Z",
+    "end": "2026-12-19T14:54:28.152505Z",
+    "usage": {
+      "n_input_tokens": 5874,
+      "n_output_tokens": 1237,
+      "n_cache_tokens": 2304
+    }
+  }
+}

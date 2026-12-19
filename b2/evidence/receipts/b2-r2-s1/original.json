@@ -1,0 +1,452 @@
+{
+  "olymmath-easy-37-en": {
+    "task": "olymmath-easy-37-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 1,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "f226cfb67e8a54a66c917b6eacdab50ccc32a724ce1bc6f534a00e8bc2e314e2",
+    "response": "Let s = PE/PC. By an affine transformation, choose coordinates so that\nA=(0,0,0), B=(1,0,0), D=(0,1,0), C=(3,1,0), P=(0,0,1).\nThen the plane through AB and E on PC has equation z = ((1-s)/s) y.\nComputing the volume of the part on the P-side and setting it equal to half the total pyramid volume gives\n\n6s^3 - 3s^2 + s - 2 = 0.\n\nThe unique root in (0,1) is\ns = \\frac16 + \\sqrt[3]{\\frac{17}{108} + \\sqrt{\\frac{845}{46656}}}\n      + \\sqrt[3]{\\frac{17}{108} - \\sqrt{\\frac{845}{46656}}}\n\\approx 0.8061613761.\n\nTherefore,\n\\boxed{\\frac{PE}{PC} \\approx 0.8061613761}\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:40.143922Z",
+      "finished_at": "2026-12-19T14:54:51.900255Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "0568ae51ebf9016d589a19b054e1e99a0394e8cd2000073a0b202d97eae0fb36",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "3acfa042-442c-4afe-80fc-06ef268bd95e",
+    "start": "2026-12-19T14:53:34.758207Z",
+    "end": "2026-12-19T14:55:03.019226Z",
+    "usage": {
+      "n_input_tokens": 37460,
+      "n_output_tokens": 9369,
+      "n_cache_tokens": 16000
+    }
+  },
+  "olymmath-easy-37-zh": {
+    "task": "olymmath-easy-37-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 1,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "728417075687c46af93fbe1e6a18824e7203b21bf4735dba94ed36c68b6e8114",
+    "response": "设\n\\[\n\\frac{PE}{PC}=t.\n\\]\n由于体积比在仿射变换下不变，可取坐标系：\n\\[\nA(0,0,0),\\ B(1,0,0),\\ D(0,1,0),\\ C(3,1,0),\\ P(0,0,1).\n\\]\n这样满足 \\(\\overrightarrow{DC}=3\\overrightarrow{AB}\\)。\n\n设截平面经过直线 \\(AB\\)，并与 \\(PC\\) 交于 \\(E\\)。则\n\\[\nE=P+t(C-P)=(3t,t,1-t).\n\\]\n平面过 \\(A,B,E\\)，其方程为\n\\[\n-(1-t)y+tz=0.\n\\]\n它与棱 \\(PD\\) 交于点 \\(F\\)。令\n\\[\nF=P+t(D-P)=(0,t,1-t),\n\\]\n可验证这正是交点。\n\n现在分成两部分计算体积。\n\n1. 四棱锥 \\(P-ABCD\\) 可分为两个四面体 \\(PABD\\) 与 \\(PBCD\\)。\n   \n   其中\n   \\[\n   V_{PABD}=\\frac16,\n   \\qquad\n   V_{PBCD}=\\frac12.\n   \\]\n\n2. 截平面在 \\(PABD\\) 内切出的、包含点 \\(P\\) 的部分是四面体 \\(PABF\\)。\n   因为 \\(F\\in PD\\) 且 \\(PF:PD=t:1\\)，所以\n   \\[\n   V_{PABF}=t\\cdot V_{PABD}=\\frac{t}{6}.\n   \\]\n\n3. 在 \\(PBCD\\) 内，截平面切出的、包含点 \\(P\\) 的部分为四面体 \\(PBEF\\)。\n   计算其体积可得\n   \\[\n   V_{PBEF}=t^2\\cdot V_{PBCD}=\\frac{t^2}{2}.\n   \\]\n\n因此，平面上方（含点 \\(P\\) 的那部分）体积为\n\\[\n\\frac{t}{6}+\\frac{t^2}{2}.\n\\]\n题意说它等于整个四棱锥体积的一半。总容积为\n\\[\nV_{P-ABCD}=\\frac16+\\frac12=\\frac23,\n\\]\n所以一半为 \\(\\frac13\\)。于是\n\\[\n\\frac{t}{6}+\\frac{t^2}{2}=\\frac13.\n\\]\n两边同乘 6，得\n\\[\n t+3t^2=2,\n\\]\n即\n\\[\n3t^2+t-2=0.\n\\]\n解得\n\\[\n t=\\frac{-1+5}{6}=\\frac23\n\\]\n（舍去负根）。\n\n故\n\\[\n\\boxed{\\frac{PE}{PC}=\\frac23}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:40.301836Z",
+      "finished_at": "2026-12-19T14:54:25.615548Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "e471f5ff755e656f26d6c8d445234ae26dee012187d741998f300381768c724d",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "c2980b98-f645-4e34-a0c5-33040dba5bb2",
+    "start": "2026-12-19T14:53:34.760806Z",
+    "end": "2026-12-19T14:54:36.610973Z",
+    "usage": {
+      "n_input_tokens": 13830,
+      "n_output_tokens": 5061,
+      "n_cache_tokens": 5248
+    }
+  },
+  "olymmath-easy-27-en": {
+    "task": "olymmath-easy-27-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 1,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "79bfedadcad5da3ea191be7423cae9dd99ffe3098a38f3d599b4766f231265ba",
+    "response": "For each possible middle element \\(b\\), we choose\n- \\(a\\) from \\(\\{1,2,\\dots,b-1\\}\\), giving \\(b-1\\) choices,\n- \\(c\\) from \\(\\{b+1,b+2,\\dots,81\\}\\), giving \\(81-b\\) choices.\n\nSo \\(b\\) appears as the middle element in \\((b-1)(81-b)\\) triples.\nHence the desired sum is\n\\[\nS=\\sum_{b=1}^{81} b(b-1)(81-b).\n\\]\nExpand:\n\\[\nb(b-1)(81-b)=b(82b-81-b^2)=82b^2-81b-b^3.\n\\]\nTherefore\n\\[\nS=82\\sum_{b=1}^{81} b^2-81\\sum_{b=1}^{81} b-\\sum_{b=1}^{81} b^3.\n\\]\nUsing the standard formulas,\n\\[\n\\sum_{b=1}^{81} b=\\frac{81\\cdot82}{2}=3321,\n\\]\n\\[\n\\sum_{b=1}^{81} b^2=\\frac{81\\cdot82\\cdot163}{6}=180441,\n\\]\n\\[\n\\sum_{b=1}^{81} b^3=\\left(\\frac{81\\cdot82}{2}\\right)^2=3321^2=11029041.\n\\]\nSo\n\\[\nS=82(180441)-81(3321)-11029041.\n\\]\nCompute:\n\\[\n82(180441)=14796162,\n\\qquad 81(3321)=269001.\n\\]\nThus\n\\[\nS=14796162-269001-11029041=3498120.\n\\]\nTherefore, the sum of all middle elements is\n\\[\n\\boxed{3498120}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:40.289881Z",
+      "finished_at": "2026-12-19T14:54:05.319938Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 14,
+    "task_checksum": "a409b2f20cf1438f5393aa84479fa78f97c9443131d3226d127be41ccb94af04",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "b9197f79-fd9b-4f4c-ba52-d7aa7eb37f5d",
+    "start": "2026-12-19T14:53:34.743017Z",
+    "end": "2026-12-19T14:54:16.131286Z",
+    "usage": {
+      "n_input_tokens": 8836,
+      "n_output_tokens": 2113,
+      "n_cache_tokens": 3456
+    }
+  },
+  "olymmath-hard-93-en": {
+    "task": "olymmath-hard-93-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 1,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c789518455c471e5b8ab4b93186fe9876181b3200911b16e5ce863d3d8c3995c",
+    "response": "Let the elements of S be ordered increasingly.\n\nSuppose, for contradiction, that |S| >= 2.\n\nIf the smallest element of S is m >= 2, let a < b be the two smallest elements. Then a = m >= 2 and b > a. For the pair (a,b), we need\n\n    a + b = c^k d\n\nfor some distinct c,d in S with c < d.\n\nSince c >= a >= 2 and d >= b+1 (because d cannot equal b unless c=a, which would give a+b = a^k b > a+b), we have\n\n    c^k d >= 2d >= 2(b+1) > a+b,\n\nwhich is impossible. So S must contain 1.\n\nNow let b be the smallest element of S larger than 1. Consider the pair (1,b). We need\n\n    b+1 = c^k d\n\nfor some distinct c,d in S with c < d.\n\nIf c >= 2, then c >= b and hence d > c >= b, so d >= b+1, giving\n\n    c^k d >= 2(b+1) > b+1,\n\nimpossible. Therefore c = 1. Then\n\n    b+1 = 1^k d = d,\n\nso b+1 must belong to S.\n\nBut then b+1 is a smaller element than the next one after b, and repeating the same argument with (1,b+1), (1,b+2), etc., forces all integers from 1 up to the maximum element of S to lie in S. In particular, if M = max S, then M+1 must also belong to S, a contradiction.\n\nHence no set with at least two elements satisfies the condition. Therefore the maximum possible size of S is\n\n\\boxed{1}.\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:58.468961Z",
+      "finished_at": "2026-12-19T14:56:15.180639Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "0343dea56c4c692df9c6731fab3013cd15678d59b4d08962373e6b26b2481af1",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "76c0f944-0097-41a3-a0f1-ce41c22915e4",
+    "start": "2026-12-19T14:54:55.115926Z",
+    "end": "2026-12-19T14:56:26.031280Z",
+    "usage": {
+      "n_input_tokens": 18018,
+      "n_output_tokens": 8677,
+      "n_cache_tokens": 6912
+    }
+  },
+  "olymmath-hard-36-en": {
+    "task": "olymmath-hard-36-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 1,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7d0d238f73410fbf1915c9c19d7956b2a530d433af9b5cadc5d8b729898fb8c5",
+    "response": "Let the grid cells be indexed by coordinates \\((x,y)\\) with \\(1\\le x,y\\le 20\\).\n\nThe carrot is initially in the same cell as the rabbit, so the rabbit makes no move at first. After each bite, the carrot is placed uniformly at random in one of the \\(20\\times 20=400\\) cells, and then the rabbit moves along a shortest path until it reaches the carrot.\n\nSince the carrot is eaten in 20 equal bites, there are 19 times when the rabbit must move after a relocation of the carrot.\n\n## 1) First move phase\nInitially the rabbit is at \\((1,1)\\). If the carrot is placed at \\((x,y)\\), the number of moves needed is\n\\[\n(x-1)+(y-1).\n\\]\nBecause \\(x\\) and \\(y\\) are each uniform on \\(\\{1,2,\\dots,20\\}\\),\n\\[\n\\mathbb E[x-1]=\\mathbb E[y-1]=\\frac{0+1+\\cdots+19}{20}=\\frac{19}{2}.\n\\]\nSo the expected number of moves in the first phase is\n\\[\n\\frac{19}{2}+\\frac{19}{2}=19.\n\\]\n\n## 2) Any later move phase\nAfter a bite, the carrot is placed uniformly at random, and the rabbit is sitting in the cell where the previous carrot was eaten. That cell is also uniformly random over the grid. Hence for each later phase, the rabbit and carrot are in independent uniformly random cells.\n\nFor one coordinate, if \\(X,Y\\) are independent uniform random variables on \\(\\{1,\\dots,20\\}\\), then\n\\[\n\\mathbb E|X-Y|=\\frac{1}{20^2}\\sum_{i=1}^{20}\\sum_{j=1}^{20}|i-j|\n=\\frac{20^2-1}{3\\cdot 20}=\\frac{399}{60}=\\frac{133}{20}.\n\\]\nTherefore the expected Manhattan distance between two independent random cells is\n\\[\n2\\cdot \\frac{133}{20}=\\frac{133}{10}.\n\\]\n\nThere are 18 such later move phases, so their total expected contribution is\n\\[\n18\\cdot \\frac{133}{10}=\\frac{1197}{10}.\n\\]\n\n## 3) Total expectation\nThus the expected total number of moves is\n\\[\n19+\\frac{1197}{10}=\\frac{190}{10}+\\frac{1197}{10}=\\frac{1387}{10}.\n\\]\n\nSo the expected number of moves the rabbit makes is\n\\[\n\\boxed{\\frac{1387}{10}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:15.353642Z",
+      "finished_at": "2026-12-19T14:54:37.984155Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "f97847a841bf9b8be9cb0cf33c53a4129394ed7f0c6160eeec8e0abae480522d",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "ea14d6dc-3b27-4091-b2e6-50e40d036b6f",
+    "start": "2026-12-19T14:54:12.159225Z",
+    "end": "2026-12-19T14:54:48.893253Z",
+    "usage": {
+      "n_input_tokens": 5838,
+      "n_output_tokens": 2201,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-easy-27-zh": {
+    "task": "olymmath-easy-27-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 1,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "510d4dc06b814bd3fc5574c8ae763d42aa949a8ac709bcafd6d5af14d75be63e",
+    "response": "设中间元素为 b。要使 b 成为三元子集 {a,b,c}（其中 a<b<c）的中间元素，左边需要选一个数 a，右边需要选一个数 c。\n\n对固定的 b：\n- a 可从 1,2,\\cdots,b-1 中选，共 b-1 种；\n- c 可从 b+1,b+2,\\cdots,81 中选，共 81-b 种。\n\n因此，b 作为中间元素出现的次数为\n\\[\n(b-1)(81-b).\n\\]\n\n所以所求总和为\n\\[\nS=\\sum_{b=2}^{80} b(b-1)(81-b).\n\\]\n\n展开：\n\\[\n b(b-1)(81-b)=b\\bigl(81b-b^2-81+b\\bigr)= -b^3+82b^2-81b.\n\\]\n\n于是\n\\[\nS=\\sum_{b=1}^{80}(-b^3+82b^2-81b)\n\\]\n（因为 b=1 时项为 0，b=81 时项也为 0）。利用求和公式：\n\\[\n\\sum_{k=1}^{80} k = \\frac{80\\cdot81}{2}=3240,\n\\]\n\\[\n\\sum_{k=1}^{80} k^2 = \\frac{80\\cdot81\\cdot161}{6}=173880,\n\\]\n\\[\n\\sum_{k=1}^{80} k^3 = \\left(\\frac{80\\cdot81}{2}\\right)^2 = 10497600.\n\\]\n因此\n\\[\nS=-10497600+82\\cdot173880-81\\cdot3240.\n\\]\n计算得\n\\[\nS=3498120.\n\\]\n\n最终答案：\\[\n\\boxed{3498120}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:53:40.260995Z",
+      "finished_at": "2026-12-19T14:54:00.726105Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 12,
+    "task_checksum": "d06ad93c0346efd62b66b576b4080b53dd5fed49d24cda4d21a4899b3d84f74d",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "7ad53beb-097e-4837-8db1-f52ccf2003bf",
+    "start": "2026-12-19T14:53:34.755450Z",
+    "end": "2026-12-19T14:54:12.154136Z",
+    "usage": {
+      "n_input_tokens": 8886,
+      "n_output_tokens": 1095,
+      "n_cache_tokens": 3968
+    }
+  },
+  "olymmath-hard-88-zh": {
+    "task": "olymmath-hard-88-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 1,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ecb265f7311ea9aa26a0b0404754c551d947d2ce5bb220ad72e2c02cc06fe6d4",
+    "response": "设四面体顶点为\nA=(0,0,0),\\ B=(1,0,0),\\ C=(0,1,0),\\ D=(0,0,1).\n则六条棱的中点分别为\nM_{AB}=(\\tfrac12,0,0),\\ M_{AC}=(0,\\tfrac12,0),\\ M_{AD}=(0,0,\\tfrac12),\nM_{BC}=(\\tfrac12,\\tfrac12,0),\\ M_{BD}=(\\tfrac12,0,\\tfrac12),\\ M_{CD}=(0,\\tfrac12,\\tfrac12).\n\n在 10 个点中任取 4 点，总数为\n\\[\n\\binom{10}{4}=210.\n\\]\n下面数共面的 4 点组数。\n\n一、落在四个面内的情况\n\n每个面（如平面 ABC）上共有 6 个点：3 个顶点和 3 条边的中点。\n因此在同一个面内任取 4 点一定共面，数量为\n\\[\n\\binom{6}{4}=15.\n\\]\n四个面一共给出\n\\[\n4\\times 15=60\n\\]\n个共面 4 点组。\n\n二、不在同一面内但仍共面的情况\n\n用坐标检查可知，除了四个面以外，还存在 3 个“中截面”共面四点组：\n\\[\n\\{M_{AB},M_{AC},M_{BD},M_{CD}\\},\\quad\n\\{M_{AB},M_{AD},M_{BC},M_{CD}\\},\\quad\n\\{M_{AC},M_{AD},M_{BC},M_{BD}\\}.\n\\]\n例如这类点分别都满足某个线性方程，如 x+y=\\tfrac12、x+z=\\tfrac12、y+z=\\tfrac12。\n所以这部分共有 3 组。\n\n另外还有 6 组“两个顶点 + 两个中点”的共面情形：\n\\[\n\\{A,B,M_{AB},M_{CD}\\},\\ \\{A,C,M_{AC},M_{BD}\\},\\ \\{A,D,M_{AD},M_{BC}\\},\n\\]\n\\[\n\\{B,C,M_{AD},M_{BC}\\},\\ \\{B,D,M_{AC},M_{BD}\\},\\ \\{C,D,M_{AB},M_{CD}\\}.\n\\]\n它们也都能由坐标直接验证共面。故这部分共有 6 组。\n\n因此，共面的 4 点组总数为\n\\[\n60+3+6=69.\n\\]\n\n三、所求概率\n\n不共面的 4 点组数为\n\\[\n210-69=141.\n\\]\n所以所求概率为\n\\[\n\\frac{141}{210}=\\frac{47}{70}.\n\\]\n\n最终答案：\\(\\boxed{\\frac{47}{70}}\\)\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:52.103467Z",
+      "finished_at": "2026-12-19T14:55:29.434666Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "57eb234d851332c9a0f5e22813738ecef159785da3e9a70df3cbffbabe301a4d",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "c6749f2b-8071-45f2-b6b1-1e29bdaec943",
+    "start": "2026-12-19T14:54:48.898093Z",
+    "end": "2026-12-19T14:55:40.938098Z",
+    "usage": {
+      "n_input_tokens": 30046,
+      "n_output_tokens": 4996,
+      "n_cache_tokens": 9344
+    }
+  },
+  "olymmath-hard-93-zh": {
+    "task": "olymmath-hard-93-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 1,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e434cea4f3f6f2015c31f67cc9b94f8da24919967b9d7c9b34222280350ebc33",
+    "response": "设集合 S 的性质为：对任意不同 a,b∈S，存在正整数 k 以及 S 中不同元素 c<d，使得 a+b=c^k d。\n\n经过分析，可得该问题的最大值为 \\boxed{1}。\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:55:06.331250Z",
+      "finished_at": "2026-12-19T14:57:22.096738Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "ad6b6337889303c0276218e9ee6026bf37f37c79d6ea0fadf07b752c886ff6de",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "78da120b-6cb0-4df9-9f1d-ea6e87bb8068",
+    "start": "2026-12-19T14:55:03.025607Z",
+    "end": "2026-12-19T14:57:32.910537Z",
+    "usage": {
+      "n_input_tokens": 38370,
+      "n_output_tokens": 10603,
+      "n_cache_tokens": 24448
+    }
+  },
+  "olymmath-hard-88-en": {
+    "task": "olymmath-hard-88-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 1,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "db6cc4308e8783e419542a1f8b8e730ee8ea1b31aeb1fc6a61578023e5943cc5",
+    "response": "Place the tetrahedron at\n\\[\nA(0,0,0),\\ B(1,0,0),\\ C(0,1,0),\\ D(0,0,1).\n\\]\nThen the six midpoints are\n\\[\nM_{AB},M_{AC},M_{AD},M_{BC},M_{BD},M_{CD}.\n\\]\nWe choose 4 points from the 10 points\n\\(\\{A,B,C,D,M_{AB},M_{AC},M_{AD},M_{BC},M_{BD},M_{CD}\\}\\).\n\nTotal number of 4-point selections:\n\\[\n\\binom{10}{4}=210.\n\\]\nSo we only need to count the coplanar selections.\n\nWe classify by how many vertices are chosen.\n\n### 1) Three vertices and one midpoint\nAny 3 vertices determine a face plane, and the midpoint must lie on one of the 3 edges of that face.\nThere are 4 faces, so the number is\n\\[\n4\\cdot 3=12.\n\\]\n\n### 2) Two vertices and two midpoints\nChoose the pair of vertices first. There are \\(\\binom42=6\\) vertex-pairs.\nFor each fixed pair, exactly 7 choices of two midpoints give a coplanar set.\nHence this case contributes\n\\[\n6\\cdot 7=42.\n\\]\n\n### 3) One vertex and three midpoints\nFor each vertex, there are exactly 3 coplanar triples of midpoints with it, so this case contributes\n\\[\n4\\cdot 3=12.\n\\]\n\n### 4) Four midpoints\nThe 6 midpoints are the vertices of an octahedron, and the only coplanar 4-point subsets among them are its 3 square faces. Thus this case contributes\n\\[\n3.\n\\]\n\nTherefore the total number of coplanar 4-point selections is\n\\[\n12+42+12+3=69.\n\\]\nSo the number of non-coplanar selections is\n\\[\n210-69=141.\n\\]\nHence the desired probability is\n\\[\n\\frac{141}{210}=\\frac{47}{70}.\n\\]\n\n\\[\n\\boxed{\\frac{47}{70}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:39.944703Z",
+      "finished_at": "2026-12-19T14:55:23.997834Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 25,
+    "task_checksum": "51a7231b106ceac1e49efb45a57fe376f7f95bc0be71e7eb6d237f3da2472d91",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "486094eb-9c3c-406f-a386-b9ed33b71179",
+    "start": "2026-12-19T14:54:36.615857Z",
+    "end": "2026-12-19T14:55:34.953843Z",
+    "usage": {
+      "n_input_tokens": 80054,
+      "n_output_tokens": 5853,
+      "n_cache_tokens": 50816
+    }
+  },
+  "olymmath-hard-36-zh": {
+    "task": "olymmath-hard-36-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 1,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8e54e5d59e608bd19519edc35d0795a8c12314be7f4a7bc1295a0243ce801b8e",
+    "response": "设方格坐标为 \\((x,y)\\)，其中 \\(x,y\\in\\{1,2,\\dots,20\\}\\)。\n\n兔子每次都沿着一条最短路向胡萝卜移动，因此两者不在同一格时，所需移动次数正好等于两格之间的曼哈顿距离。\n\n## 1. 运动过程的分解\n\n初始时兔子与胡萝卜都在左上角 \\((1,1)\\)，因此第一次吃胡萝卜时不需要移动。\n\n之后每吃掉一次 \\(\\frac1{20}a\\) 的胡萝卜，饲养员都会把剩下的胡萝卜等可能地放到 400 个格子中的某一个格子里。\n因此：\n- 第一次重新放置后，兔子从固定点 \\((1,1)\\) 移动到一个均匀随机格子；\n- 以后每一段移动，都是“一个均匀随机格子到另一个独立均匀随机格子”。\n\n一共有 20 次进食，其中第一次不需要移动，所以总移动段数为 19 段：\n\\[\n\\text{总移动次数}\n= D_0 + D_1+\\cdots+D_{18},\n\\]\n其中\n- \\(D_0\\)：从 \\((1,1)\\) 到均匀随机格子的距离；\n- \\(D_1,\\dots,D_{18}\\)：两个独立均匀随机格子之间的距离。\n\n## 2. 计算 \\(D_0\\) 的期望\n\n若随机格子坐标为 \\((X,Y)\\)，则 \\(X,Y\\) 独立且均匀分布于 \\(1,\\dots,20\\)。\n\n于是\n\\[\n\\mathbb E[D_0]=\\mathbb E[(X-1)+(Y-1)]\n=2\\left(\\frac{1+20}{2}-1\\right)=2\\cdot 9.5=19.\n\\]\n\n## 3. 计算两个随机格子之间距离的期望\n\n设 \\(X_1,X_2\\) 独立且均匀分布于 \\(1,\\dots,20\\)。\n有经典公式\n\\[\n\\mathbb E|X_1-X_2|=\\frac{n^2-1}{3n}\\quad (n=20),\n\\]\n所以\n\\[\n\\mathbb E|X_1-X_2|=\\frac{20^2-1}{3\\cdot 20}=\\frac{399}{60}=\\frac{133}{20}.\n\\]\n二维情形下，曼哈顿距离的期望为两坐标之和：\n\\[\n\\mathbb E[|X_1-X_2|+|Y_1-Y_2|]\n=2\\cdot \\frac{133}{20}=\\frac{133}{10}.\n\\]\n\n因此每一段“随机格子到随机格子”的平均移动次数是 \\(\\frac{133}{10}\\)。\n\n## 4. 总期望\n\n共有 18 段这样的随机移动，再加上第一段从左上角到随机格子的移动：\n\\[\n\\mathbb E[\\text{总移动次数}]\n=19+18\\cdot \\frac{133}{10}\n=19+\\frac{2394}{10}\n=\\frac{1292}{5}.\n\\]\n\n因此，兔子吃完整根胡萝卜时移动次数的期望为\n\\[\n\\boxed{\\frac{1292}{5}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-19T14:54:19.327262Z",
+      "finished_at": "2026-12-19T14:54:44.162996Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "bc0c497efb7b6ceac99235295ec088e633c045e2de7d8b1dc5a7e9db336ab060",
+    "adapter": "d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9",
+    "workflow_commit": "74f16ac2db836b50b6439bdc08dea26e14a543dc",
+    "trial_id": "447e110f-68aa-4227-85ff-b6316630687b",
+    "start": "2026-12-19T14:54:16.137102Z",
+    "end": "2026-12-19T14:54:55.111005Z",
+    "usage": {
+      "n_input_tokens": 7733,
+      "n_output_tokens": 2575,
+      "n_cache_tokens": 1024
+    }
+  }
+}
