@@ -1,0 +1,95 @@
+name: OlymMATH dated 40-task parity
+on:
+  push:
+    branches: [olymmath-luna-api-check]
+    paths: ['.github/workflows/olymmath-dated-parity40.yml']
+permissions:
+  contents: read
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    env:
+      HARBOR_TELEMETRY_ENABLED: 'false'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned adapter and paired runner
+        run: &prepare |
+          docker info >/dev/null
+          mkdir adapter upstream
+          curl -fsSL --retry 3 https://codeload.github.com/2018cx/adapters/tar.gz/d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9 | tar -xz --strip-components=1 -C adapter
+          curl -fsSL --retry 3 https://codeload.github.com/RUCAIBox/OlymMATH/tar.gz/94e19ffb8b7b7abe0f10f0015620c2e1eb57bf67 | tar -xz --strip-components=1 -C upstream
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/2018cx/adapters/3e6c787808ed2abe65ceeb51bf6bb431f9b7aba8/.github/workflows/olymmath-luna-low.yml -o pinned.yml
+          python -m pip install 'harbor==0.29.0' 'math-verify[antlr4_13_2]==0.8.0' 'latex2sympy2-extended==1.10.2' 'antlr4-python3-runtime==4.13.2' 'sympy==1.14.0' 'mpmath==1.3.0' 'PyYAML==6.0.3'
+          python - <<'PY'
+          import ast,re,yaml
+          from pathlib import Path
+          steps=yaml.safe_load(Path('pinned.yml').read_text())['jobs']['pilot']['steps']
+          script=next(s['run'] for s in steps if 'from harbor.agents.base import BaseAgent' in s.get('run',''))
+          pt=re.search(r"<<[- ]*['\"]?PY['\"]?[^\n]*\n(.*?)\nPY(?:\n|$)",script,re.S)
+          assert pt, 'Cannot identify pinned runner heredoc'
+          code=pt[1]
+          parsed=ast.parse(code)
+          assert any(isinstance(n,ast.FunctionDef) and n.name=='run_stage' for n in parsed.body)
+          code=re.split(r'(?m)^if __name__[ ]*==',code,maxsplit=1)[0]
+          code,n=re.subn(r'(?m)^MODEL[ ]*=.*$', "MODEL = 'gpt-5.4-mini-2026-03-17'", code)
+          assert n==1
+          code += '''
+          if __name__ == '__main__':
+              import sys
+              label, n=sys.argv[1],int(sys.argv[2])
+              run_stage(label,n)
+              p=Path('report')/label/'summary.json'
+              s=json.loads(p.read_text())
+              assert s['n']==n and s['returned_model']==MODEL and s['reasoning_effort']=='low', s
+              assert s['prompt_hash_matches']==n and s['same_response_scorer_matches']==n
+          '''
+          compile(code,'luna_paired.py','exec')
+          Path('luna_paired.py').write_text(code)
+          PY
+      - name: Matched 8-task preflight, then paired round 1
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          export PYTHONPATH="$PWD:$PWD/adapter/src/olymmath/src"
+          python luna_paired.py preflight 8
+          python luna_paired.py round-1 40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dated-round-1
+          path: |
+            report/
+            luna_paired.py
+  repeats:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        round: [2, 3]
+    env:
+      HARBOR_TELEMETRY_ENABLED: 'false'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned adapter and paired runner
+        run: *prepare
+      - name: Run remaining matched 40-task pair
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+          ROUND: ${{ matrix.round }}
+        run: |
+          export PYTHONPATH="$PWD:$PWD/adapter/src/olymmath/src"
+          python luna_paired.py "round-$ROUND" 40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dated-round-${{ matrix.round }}
+          path: |
+            report/
+            luna_paired.py
