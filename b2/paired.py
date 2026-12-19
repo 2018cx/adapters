@@ -99,6 +99,11 @@ def collect(arm):
                         print(re.sub('[A-Za-z0-9_-]{32,}', '[redacted]', msg.replace(os.environ['OPENAI_API_KEY'],'***'))[:380])
             continue
         info = result['agent_info']
+        assert info['name'] == 'opencode' and VERSION in info['version'], info
+        assert (info.get('model_info') or {}).get('name', '').split('/')[-1] == MODEL, info
+        manifest = json.loads((f.parent / 'artifacts/manifest.json').read_text())
+        assert any(entry['status'] == 'ok' for entry in manifest), (uid, manifest)
+        assert not any(entry['status'] == 'failed' for entry in manifest), uid
         answers = list((f.parent / 'artifacts').rglob('answer.txt'))
         if len(answers) != 1 or not answers[0].read_bytes().strip():
             print(uid, 'missing delivery', flush=True)
@@ -115,6 +120,12 @@ def collect(arm):
                          requested_model=MODEL, version=VERSION, effort='low',
                          prompt_sha256=hashlib.sha256((base / uid / 'instruction.md').read_bytes()).hexdigest(),
                          response=response, native_score=score, reward=reward, score=score,
+                         artifact_status=[entry['status'] for entry in manifest],
+                         agent_execution=result.get('agent_execution'),
+                         verifier_environment_mode=result.get('verifier_environment_mode'),
+                         answer_path=str(answers[0].relative_to(f.parent)),
+                         task_checksum=result['task_checksum'], adapter='d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9',
+                         workflow_commit=os.environ['GITHUB_SHA'],
                          trial_id=str(result.get('id')), start=result.get('started_at'), end=result.get('finished_at'),
                          usage={k:usage.get(k) for k in ('n_input_tokens','n_output_tokens','n_cache_tokens')})
     (OUT / (arm+'.json')).write_text(json.dumps(rows, ensure_ascii=False, indent=2))
@@ -127,7 +138,7 @@ def run(arm):
     # uses the adapter or its Docker verifier. Both get separate fresh jobs.
     args = ['harbor','run','-p','direct' if arm == 'original' else 'converted',
             '-a','opencode','-m','openai/'+MODEL,'--ak','version='+VERSION,
-            '--ak','reasoning_effort=low',
+            '--ak','reasoning_effort=low','--ak','skip_install=true',
             '--ak','opencode_config='+json.dumps({'provider':{'openai':{'models':{
                 MODEL:{'name':MODEL,'reasoning':True,'options':{'reasoningEffort':'low','store':False},
                        'limit':{'context':400000,'output':128000}}
