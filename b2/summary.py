@@ -18,7 +18,7 @@ for arm in ('original', 'harbor'):
                 assert row['trial_id'] not in trials and row['trial_id'] != 'None'
                 assert row['response'].strip() and row['score'] in (0, 1)
                 assert row['requested_model']=='gpt-5.4-mini-2026-03-17'
-                assert row['agent']['name']=='opencode' and '1.19.6' in row['agent']['version']
+                assert row['agent']['name']=='mini-swe-agent' and '2.4.7' in row['agent']['version']
                 assert 'ok' in row['artifact_status'] and 'failed' not in row['artifact_status']
                 if arm == 'harbor':
                     assert row['score'] == row['reward'] == row['native_score']

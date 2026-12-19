@@ -1,4 +1,4 @@
-"""Independent upstream prompt + grader path with the same stock OpenCode sandbox."""
+"""Independent upstream prompt and grader using the stock mini-swe-agent CLI."""
 import ast
 import hashlib
 import json
@@ -13,7 +13,7 @@ from math_verify import parse, verify
 from olymmath.adapter import OlymMathAdapter
 
 MODEL = 'gpt-5.4-mini-2026-03-17'
-VERSION = '1.19.6'
+VERSION = '2.4.7'
 ROOT = Path('src/olymmath')
 UP = Path('upstream')
 IDS = (ROOT / 'scope-task-ids.txt').read_text().splitlines()
@@ -73,7 +73,7 @@ def prepare():
         template = ROOT / 'src/olymmath/task-template'
         shutil.copytree(template / 'environment', direct / 'environment')
         for task in (direct, Path('converted') / uid):
-            shutil.copyfile('b2/cli.Dockerfile', task / 'environment/Dockerfile')
+            shutil.copyfile('b2/mini.Dockerfile', task / 'environment/Dockerfile')
         policy = (template / 'task.toml').read_text().split('[verifier]')[0]
         (direct / 'task.toml').write_text(policy.replace('olymmath/template', 'native/' + uid))
 
@@ -88,7 +88,7 @@ def collect(arm):
         exc = result.get('exception_info')
         if exc:
             print(uid, exc['exception_type'], flush=True)
-            log = f.parent / 'agent/opencode.txt'
+            log = f.parent / 'agent/mini-swe-agent.txt'
             if log.exists():
                 text = log.read_text(errors='replace')
                 tags = re.findall(r'(?i)unauthorized|bad request|unknown model|invalid_request_error|not supported|unexpected status [0-9]+|failed to connect|connection refused|insufficient_quota|network is unreachable|dns error|certificate|timed out|invalid_api_key|rate_limit_exceeded|reconnecting|no such file|model_not_found|error sending request|unsupported_parameter|stream disconnected|invalid model|websocket|permission denied|connection reset|not found|proxy error|invalid value|forbidden|access denied|authentication|retrying|request timeout|turn.failed|quota exceeded|not allowed|not available|connection closed|could not resolve|unsupported country|unsupported_country_region_territory|model is not|server error|name resolution|failed to lookup|error code: [A-Za-z0-9_]+', text)
@@ -99,9 +99,13 @@ def collect(arm):
                         print(re.sub('[A-Za-z0-9_-]{32,}', '[redacted]', msg.replace(os.environ['OPENAI_API_KEY'],'***'))[:380])
             continue
         info = result['agent_info']
-        assert info['name'] == 'opencode' and VERSION in info['version'], info
+        assert info['name'] == 'mini-swe-agent' and VERSION in info['version'], info
         assert (info.get('model_info') or {}).get('name', '').split('/')[-1] == MODEL, info
         manifest = json.loads((f.parent / 'artifacts/manifest.json').read_text())
+        log = f.parent / 'agent/mini-swe-agent.trajectory.json'
+        if log.is_file():
+            tr = json.loads(log.read_text())
+            print(uid, 'steps', len(tr['messages']), 'status', tr['info'].get('exit_status'))
         assert any(entry['status'] == 'ok' for entry in manifest), (uid, manifest)
         assert not any(entry['status'] == 'failed' for entry in manifest), uid
         answers = list((f.parent / 'artifacts').rglob('answer.txt'))
@@ -137,12 +141,10 @@ def run(arm):
     # Use Harbor as the common Docker/CLI launcher. Only the converted arm
     # uses the adapter or its Docker verifier. Both get separate fresh jobs.
     args = ['harbor','run','-p','direct' if arm == 'original' else 'converted',
-            '-a','opencode','-m','openai/'+MODEL,'--ak','version='+VERSION,
+            '-a','mini-swe-agent','-m','openai/'+MODEL,'--ak','version='+VERSION,
             '--ak','reasoning_effort=low','--ak','skip_install=true',
-            '--ak','opencode_config='+json.dumps({'provider':{'openai':{'models':{
-                MODEL:{'name':MODEL,'reasoning':True,'options':{'reasoningEffort':'low','store':False},
-                       'limit':{'context':400000,'output':128000}}
-            }}}}),
+            '--ak','config='+json.dumps({'model':{'model_kwargs':{'drop_params':True}},
+                                        'agent':{'step_limit':30}}),
             '--allow-agent-host','api.openai.com','--max-retries','0',
             '--n-concurrent','4','--jobs-dir','jobs/'+arm]
     if arm == 'original':
