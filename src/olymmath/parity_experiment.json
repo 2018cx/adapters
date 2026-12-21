@@ -3,6 +3,42 @@
     "adapter_name": "olymmath",
     "agent": "mini-swe-agent@2.4.7",
     "model": "gpt-5.4-mini-2026-03-17",
+    "date": "2026-12-21",
+    "adapted_benchmark_size": 396,
+    "parity_benchmark_size": 396,
+    "number_of_runs": 2,
+    "notes": "Harbor 0.29.0 stock CLI, low effort, independent sessions. All 792 prompt pairs and Harbor cross-grades matched. DNS failures yielded zero records on both sides of r1-s23 and r2-s19; only those shards were rerun. Two empty Harbor submissions counted as zero. Adapter f3026c9; replay at 6580985 matched all 1,584 scores including the empty-normalization safeguard. Run: https://github.com/2018cx/adapters/actions/runs/50771720435 | Receipts and runner: https://github.com/2018cx/adapters/tree/7a83010a855403625424b2aab9822ad10145a0d2/b2/full396-evidence",
+    "original_parity_repo": "https://github.com/2018cx/adapters",
+    "adapter_pr": [
+      "https://github.com/harbor-index/adapters/pull/121"
+    ],
+    "dataset_pr": [
+      "https://github.com/harbor-framework/harbor-datasets/pull/384"
+    ],
+    "parity_pr": [
+      "https://huggingface.co/datasets/harborframework/parity-experiments/discussions/382"
+    ],
+    "metrics": [
+      {
+        "benchmark_name": "OlymMATH",
+        "metric": "pass@1",
+        "original": "63.383838 \u00b1 0.252525",
+        "harbor": "61.868687 \u00b1 1.262626",
+        "original_runs": [
+          63.13131313131313,
+          63.63636363636363
+        ],
+        "harbor_runs": [
+          63.13131313131313,
+          60.60606060606061
+        ]
+      }
+    ]
+  },
+  {
+    "adapter_name": "olymmath",
+    "agent": "mini-swe-agent@2.4.7",
+    "model": "gpt-5.4-mini-2026-03-17",
     "date": "2026-12-19",
     "adapted_benchmark_size": 396,
     "parity_benchmark_size": 40,
