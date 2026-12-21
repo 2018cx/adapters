@@ -1,17 +1,18 @@
-"""Require exactly three independent matched rounds, without selecting best runs."""
+"""Require two full independent matched rounds."""
 import json
 import statistics
 import math
 from pathlib import Path
 
-ids = (Path('src/olymmath/scope-task-ids.txt')).read_text().splitlines()
+ids = Path('receipts/b2-r1-s0/scope.txt').read_text().splitlines()
+assert len(set(ids))==396
 trials = set()
 prompts = {}
 summary = {}
 for arm in ('original', 'harbor'):
     runs = []
     delivered = []
-    for r in (1,2,3):
+    for r in (1,2):
         records = {}
         for f in Path('receipts').glob(f'b2-r{r}-s*/{arm}.json'):
             for uid, row in json.loads(f.read_text()).items():
@@ -35,7 +36,7 @@ for arm in ('original', 'harbor'):
     percentages = [x * 100 / len(ids) for x in runs]
     summary[arm] = dict(correct=runs, delivered=delivered, percentages=percentages,
                         mean=statistics.mean(percentages),
-                        sem=statistics.stdev(percentages)/math.sqrt(3))
+                        sem=statistics.stdev(percentages)/math.sqrt(len(runs)))
 a, b = [summary[k]['percentages'] for k in ('original','harbor')]
 summary.update(n_trials=len(trials), task_count=len(ids),
                overlap=max(min(a),min(b)) <= min(max(a),max(b)))

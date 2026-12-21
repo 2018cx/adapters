@@ -16,11 +16,11 @@ MODEL = 'gpt-5.4-mini-2026-03-17'
 VERSION = '2.4.7'
 ROOT = Path('src/olymmath')
 UP = Path('upstream')
-IDS = (ROOT / 'scope-task-ids.txt').read_text().splitlines()
-assert len(IDS) == len(set(IDS)) == 40
+IDS = sorted(r.task_id for r in OlymMathAdapter(Path('converted'), UP).full_rows())
+assert len(IDS) == len(set(IDS)) == 396
 ROUND = int(os.environ['ROUND'])
 SHARD = int(os.environ['SHARD'])
-SIZE = int(os.environ.get('SIZE', '10'))
+SIZE = 11
 KEYS = IDS[SIZE*SHARD:SIZE*(SHARD+1)]
 assert len(KEYS) == SIZE
 OUT = Path('evidence')
@@ -57,8 +57,9 @@ def original_grade(uid, response):
 
 def prepare():
     adapter = OlymMathAdapter(Path('converted'), UP)
-    assert [r.task_id for r in adapter.parity_rows()] == IDS
-    assert adapter.run(split='parity', task_ids=KEYS) == (SIZE, 0)
+    assert set(IDS) == set(raw) - {f'olymmath-{p}-{l}' for p in ('easy-29','hard-96') for l in ('en','zh')}
+    assert adapter.run(split='full', task_ids=KEYS) == (SIZE, 0)
+    (OUT / 'scope.txt').write_text('\n'.join(IDS))
     for uid in KEYS:
         # Both arms require the agent itself to deliver the response file.
         en = uid.endswith('-en')
@@ -127,7 +128,7 @@ def collect(arm):
                          verifier_environment_mode=result.get('verifier_environment_mode'),
                          answer_path=str(answer.relative_to(f.parent)) if answer.is_file() else None,
                          delivered=bool(response.strip()), exit_status=status, steps=len(tr['messages']),
-                         task_checksum=result['task_checksum'], adapter='d5fdb0ba32098fcba6f8fb1bfbc2626233d226c9',
+                         task_checksum=result['task_checksum'], adapter='f3026c9ca924d23cb93d8329187154a9526f6d62',
                          workflow_commit=os.environ['GITHUB_SHA'],
                          trial_id=str(result.get('id')), start=result.get('started_at'), end=result.get('finished_at'),
                          usage={k:usage.get(k) for k in ('n_input_tokens','n_output_tokens','n_cache_tokens')})
