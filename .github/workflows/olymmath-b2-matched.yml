@@ -1,7 +1,6 @@
 name: OlymMATH B2 dated CLI, two rounds on all 396 tasks
 on:
-  push:
-    branches: [experiment/olymmath-full396-dated]
+  workflow_dispatch:
 permissions:
   contents: read
 env:
