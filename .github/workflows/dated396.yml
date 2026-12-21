@@ -2,7 +2,6 @@ name: OlymMATH full396 dated CLI two rounds
 on:
   push:
     branches: [experiment/olymmath-full396-dated]
-    paths: [.github/workflows/dated396.yml]
 permissions:
   contents: read
 env:
