@@ -51,7 +51,9 @@ uv run olymmath --split parity --output-dir "$ROOT/datasets/olymmath-parity"
 
 ## Comparison with Original Benchmark (Parity)
 
-| Agent | Model | Metric | Number of Runs | Dataset Size | Original Benchmark Performance | Harbor Adapter Performance |
+[Adapter PR #121](https://github.com/harbor-index/adapters/pull/121)
+
+| Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 |---|---|---|---:|---:|---:|---:|
 | mini-swe-agent@2.4.7 | gpt-5.4-mini-2026-03-17 (Low) | pass@1 | 3 | 40 | 53.33% ± 3.00 pp | 53.33% ± 3.00 pp |
 | olymmath-luna-single-completion@1.0.0 | gpt-6-luna (Low) | pass@1 | 3 | 40 | 41.67% ± 3.00 pp | 40.83% ± 5.46 pp |
@@ -68,6 +70,24 @@ The primary run produced 11 complete paired shards. We used both arms of a repla
 **Luna, 396-task release:** original 227/396, 205/396 (51.77–57.32%); Harbor 215/396, 202/396 (51.01–54.29%). The observed ranges overlap at 51.77–54.29%. Each round covers the full released set exactly once per arm. Verification checked eight artifact digests, 1,584 distinct completion IDs, 792 matched prompt pairs, and 792 same-response cross-grades. The sole cap (Harbor round 1, `olymmath-hard-94-zh`) was retained and scored. [Paired workflow](https://github.com/2018cx/adapters/blob/c09db6befc9bf29783b8fe212daab7f6af08f6e1/.github/workflows/olymmath-luna-low-full396.yml) · [Actions run and artifacts](https://github.com/2018cx/adapters/actions/runs/50444051926) · [Verified result summary](luna_low_full396_results.json).
 
 The scopes are reported separately in [parity metadata](parity_experiment.json). No results are pooled. Estimated inference cost for the two Luna Low comparisons was $1.47 (205,634 input and 2,906,655 output tokens, zero cached input, using [OpenAI public standard pricing](https://developers.openai.com/api/docs/models/gpt-6-luna#pricing); excludes the preflight and other diagnostics). The [CLI model estimate](https://developers.openai.com/api/docs/models/gpt-5.4-mini#pricing) adds $7.05 for the 240 included trials (4,761,058 input tokens including 2,500,096 cached, and 1,147,131 output). The combined estimate is $8.52, excluding preflights and the discarded shard.
+
+The [local paired runner](luna_paired.py) includes the exact Luna agent protocol and both scoring arms. On Linux with Docker, from the repository root, set `OPENAI_API_KEY` securely and use a fresh working directory. These commands make billable requests; omit the full-release loop for a subset-only run.
+
+```bash
+adapter="$PWD/src/olymmath"
+export PYTHONPATH="$adapter:$adapter/src"
+export HARBOR_TELEMETRY_ENABLED=false
+python -m pip install harbor==0.29.0 'math-verify[antlr4_13_2]==0.8.0' latex2sympy2-extended==1.10.2 antlr4-python3-runtime==4.13.2 sympy==1.14.0 mpmath==1.3.0
+mkdir olymmath-replay && cd olymmath-replay
+git clone https://github.com/RUCAIBox/OlymMATH.git upstream
+git -C upstream checkout 94e19ffb8b7b7abe0f10f0015620c2e1eb57bf67
+for r in 1 2 3; do python "$adapter/luna_paired.py" --round "$r"; done
+for r in 1 2; do
+  for s in 0 1 2 3; do python "$adapter/luna_paired.py" --round "$r" --shard "$s"; done
+done
+```
+
+Each directory under `report/` contains both arms and a summary. For each full round, sum the four correct counts per arm and divide by 396. The pinned workflows below document the original execution.
 
 Reproduce both arms of the 40-task Luna Low comparison with the [pinned paired workflow](https://github.com/2018cx/adapters/blob/3e6c787808ed2abe65ceeb51bf6bb431f9b7aba8/.github/workflows/olymmath-luna-low.yml). Its first step fetches the exact adapter and upstream commits; its run step embeds the complete Python runner for both arms. With the documented dependencies installed and `OPENAI_API_KEY` supplied securely, execute that step on Linux/Docker with the same `PYTHONPATH`.
 
@@ -96,6 +116,10 @@ PYTHON
 The workflow records per-request model IDs, prompt hashes and output token usage. [Low run and artifacts](https://github.com/2018cx/adapters/actions/runs/50438533463).
 
 ## Notes & Caveats
+
+- To replay the archived CLI scores offline, run `python local_checks/replay_cli.py UPSTREAM GENERATED_FULL RECEIPTS parity 3` from this adapter directory with its package and the verifier dependencies installed. Use the pinned upstream checkout, freshly generated tasks and the CLI archive's `b2/evidence/receipts` directory, including the replacement shard. This checks all 240 prompt hashes and recomputes each score.
+
+- If Math-Verify raises, upstream's substring fallback can accept an empty normalized answer (including a bare LaTeX command) because every string contains the empty string. Harbor rejects those answers and returns zero if the comparison itself fails. The recorded Harbor verdicts agreed with upstream on the same responses: 120 CLI, 120 Luna subset and 792 Luna full-release trials.
 
 - Both languages of EASY-29 and HARD-96 are excluded from the release and parity sets. The EASY-29 key omits a valid mirrored answer; HARD-96's stated strict bound conflicts with the key. Included prompts and keys are unmodified.
 - The generic Harbor instructions append an artifact destination; only the Luna single-turn parity wrapper removes only that sentence before calling the model, so the model-facing prompt is byte-identical to the direct side.

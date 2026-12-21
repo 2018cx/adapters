@@ -16,7 +16,12 @@ def upstream_correct(gold: str, answer: str) -> bool:
         normalized = re.sub(r"\s+", "", answer)
         normalized = normalized.replace(r"\frac", "").replace(r"\cdot", "*").replace(r"\times", "*")
         normalized = re.sub(r"\\[a-zA-Z]+", "", normalized)
-        return bool(normalized) and string_compare_answers(answer, gold)
+        if not normalized:
+            return False
+        try:
+            return bool(string_compare_answers(answer, gold))
+        except Exception:
+            return False
 
 
 def grade(response: str, gold: str) -> int:

@@ -11,6 +11,14 @@ import tomllib
 
 from olymmath.adapter import OlymMathAdapter
 
+if sys.platform == "win32":
+    # Only for trusted local fixtures: avoid spawning a process per parse on Windows.
+    from functools import partial
+    import math_verify
+
+    math_verify.parse = partial(math_verify.parse, parsing_timeout=None)
+    math_verify.verify = partial(math_verify.verify, timeout_seconds=None)
+
 
 def score(task_dir: str) -> tuple[int, int, int]:
     task = Path(task_dir)
@@ -48,6 +56,9 @@ def test_grader_io_and_fallback(task: Path) -> None:
         assert grade.grade("", "948") == 0
         assert grade.grade(r"\boxed{\foo}", "948") == 0
         assert grade.grade(r"\boxed{948}", "948") == 1
+        assert grade.grade(r"\boxed{949}", "948") == 0
+        grade.string_compare_answers = broken_parse
+        assert grade.grade(r"\boxed{948}", "948") == 0
     sys.path.pop(0)
     sys.modules.pop("upstream_helpers", None)
 
@@ -85,7 +96,8 @@ def main() -> None:
         bundled_gold = json.loads((p / "tests/answer.json").read_text(encoding="utf-8"))
         assert bundled_gold == {"answer": row.answer}
         for rel in ("tests/test.sh", "solution/solve.sh"):
-            assert (p / rel).stat().st_mode & stat.S_IXUSR
+            if sys.platform != "win32":  # NTFS does not expose POSIX execute bits.
+                assert (p / rel).stat().st_mode & stat.S_IXUSR
     parity = collections.Counter()
     scope_ids = Path(__file__).resolve().parents[1] / "scope-task-ids.txt"
     ordered_parity = adapter.parity_rows()
