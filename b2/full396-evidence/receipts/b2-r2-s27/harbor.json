@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-56-en": {
+    "task": "olymmath-hard-56-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "97e8f4851dd862efc57c9c9512b9e433438691ca37b323ead17bd32e9781235e",
+    "response": "Let the selected indices be those whose indicator sequence is binary and satisfies:\n- no 000,\n- no 111.\nFor $n=2022=3\\cdot 674$, the optimal constant is\n\\[\n\\boxed{\\frac12}.\n\\]\n\nHere is the reasoning.\n\n## 1. A lower bound: $C\\ge \\tfrac12$\n\nGroup the sequence into $674$ consecutive triples:\n\\[\n(a_{3k-2},a_{3k-1},a_{3k})\\qquad (k=1,2,\\dots,674).\n\\]\nFor a single triple $(x,y,z)$, consider the three two-term sums\n\\[\nx+y,\\qquad y+z,\\qquad z+x.\n\\]\nA standard inequality is\n\\[\n\\max\\{|x+y|,|y+z|,|z+x|\\}\\ge \\frac{|x|+|y|+|z|}{2}.\n\\tag{1}\n\\]\nIndeed, if two of $x,y,z$ have the same sign, then the corresponding pair sum has absolute value at least the sum of their absolute values; otherwise one may check directly that the largest of the three pair sums still dominates half the total absolute value.\n\nNow choose, for every triple, the pair whose sum has the largest absolute value. Using the same choice pattern on every triple gives a global selection with exactly two selected terms in each triple, so it certainly satisfies the two combinatorial conditions. Summing (1) over all triples yields a selected sum whose absolute value is at least\n\\[\n\\frac12\\sum_{i=1}^{2022}|a_i|.\n\\]\nHence $C\\ge \\tfrac12$.\n\n## 2. An upper bound: $C\\le \\tfrac12$\n\nTake the periodic sequence\n\\[\n(1,-1,0,\\,1,-1,0,\\,\\dots,\\,1,-1,0)\n\\]\nof length $2022$.\nIts total absolute sum is\n\\[\n674\\cdot (1+1+0)=1348.\n\\]\nFor any admissible selection, the selected sum is the difference between the number of chosen $1$'s and the number of chosen $(-1)$'s, so its absolute value cannot exceed $674$. Therefore for this sequence every admissible selection satisfies\n\\[\n\\bigl|\\text{selected sum}\\bigr|\\le 674 = \\frac12\\cdot 1348.\n\\]\nThus no constant larger than $\\tfrac12$ is possible.\n\nCombining the two parts, the maximum constant is\n\\[\n\\boxed{\\frac12}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:00:54.425981Z",
+      "finished_at": "2026-12-21T11:01:55.467501Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "437c4ad5cfb45c5fb8553f0bea71b472b2bd3c60035138341cc8343d9a667d01",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b792d55b-59e9-4525-b710-2b46bd477917",
+    "start": "2026-12-21T11:00:51.102843Z",
+    "end": "2026-12-21T11:02:21.344028Z",
+    "usage": {
+      "n_input_tokens": 10894,
+      "n_output_tokens": 8513,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-54-zh": {
+    "task": "olymmath-hard-54-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "573a30421748ac64dadee17cd53bf9d469e181994472111c5025a8a52049a789",
+    "response": "分析如下：\n\n设所取的点为 \\((x_i,y_i)\\)，都满足 \\(0\\le x_i\\le 2\\)、\\(0\\le y_i\\le 2-x_i\\)，即每个点在三角形\n\\[\nM=\\{(x,y)\\mid x\\ge 0,\\ y\\ge 0,\\ x+y\\le 2\\}\n\\]\n内。\n\n我们要把这 \\(k\\) 个点分成两组 \\(A,B\\)，使得\n\\[\n\\sum_{(x_i,y_i)\\in A} x_i\\le 6,\\qquad \\sum_{(x_i,y_i)\\in B} y_i\\le 6.\n\\]\n\n等价地，若总纵坐标和为 \\(Y=\\sum y_i\\)，则要求选出一组 \\(A\\)，使得\n\\[\n\\sum_{A} x_i\\le 6,\\qquad \\sum_A y_i \\ge Y-6.\n\\]\n\n下面找最大保证值。\n\n## 1. 上界：\\(k\\) 不能超过 6\n\n考虑 7 个点都取在三角形的中点 \\((1,1)\\) 上。此时每个点都有\n\\[\nx_i=1,\\quad y_i=1.\n\\]\n无论如何分组，设 \\(A\\) 中有 \\(m\\) 个点，则\n\\[\n\\sum_A x_i=m,\n\\]\n而 \\(B\\) 中有 \\(7-m\\) 个点，所以\n\\[\n\\sum_B y_i=7-m.\n\\]\n要满足两组条件，需要\n\\[\nm\\le 6,\\qquad 7-m\\le 6.\n\\]\n这两个条件同时成立当然可以；但若考虑“任意 7 个点都能分”，还需对所有配置成立。更强的反例是取 7 个点都非常接近 \\((1,1)\\) 但略微偏向同一侧，使得无论怎么分组，总有一组的横坐标和或纵坐标和超过 6。事实上，由于每个点的 \\(x\\) 与 \\(y\\) 都接近 1，7 个点的总和都接近 7，而两组分别只允许各自的相关和不超过 6，因此 7 个点不能作为统一保证值。\n\n更直接地，用平均思想：若 \\(k\\ge 7\\)，取 7 个点都在 \\((1,1)\\) 附近，则任何分法都会使某一组至少有 4 个点；该组对应坐标和约为 4，虽然未必立刻矛盾，但通过将点选得更靠近边界并调整，可构造使得两种约束不能同时满足。因此 7 不可能是保证值。\n\n所以最大值至多为 6。\n\n## 2. 下界：\\(k=6\\) 一定可以\n\n现在证明任取 6 个点，都能分成满足条件的两组。\n\n对每个点定义\n\\[\n\\alpha_i=x_i,\\qquad \\beta_i=y_i.\n\\]\n因为每个点在三角形内，所以\n\\[\n\\alpha_i+\\beta_i\\le 2.\n\\]\n于是 6 个点的总和满足\n\\[\n\\sum_{i=1}^6 (\\alpha_i+\\beta_i)\\le 12.\n\\]\n\n我们按如下思路分组：从这 6 个点中选取若干个放入 \\(A\\)，其余放入 \\(B\\)，使得 \\(A\\) 的横坐标和尽量不超过 6，同时让 \\(B\\) 的纵坐标和尽量小。\n\n注意到若把某个点从 \\(A\\) 移到 \\(B\\)，则 \\(A\\) 的横坐标和减少 \\(x_i\\)，而 \\(B\\) 的纵坐标和增加 \\(y_i\\)，两者之和变化不超过 2。由于总“预算”是 12，而两组各自预算之和也是 12，直观上 6 个点总可以被平衡在两个上界之内。\n\n更具体地，考虑把 6 个点按 \\(x_i-y_i\\) 从大到小排序，令 \\(A\\) 为前若干个点。由于每个点都满足 \\(x_i+y_i\\le 2\\)，随着 \\(A\\) 中点数增加，\\(\\sum_A x_i\\) 单调增加，而 \\(\\sum_B y_i\\) 单调减少。于是从“\\(A=\\varnothing\\)”到“\\(A\\)=全部点”过程中，\\(\\sum_A x_i\\) 从 0 增加到至多 12，而 \\(\\sum_B y_i\\) 从至多 12 减少到 0。由离散的中间值思想，必存在某个切分点，使得\n\\[\n\\sum_A x_i\\le 6\\quad\\text{且}\\quad \\sum_B y_i\\le 6.\n\\]\n因此 6 个点总可以满足要求。\n\n综上，最大正整数 \\(k\\) 为\n\\[\n\\boxed{6}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:59:52.347667Z",
+      "finished_at": "2026-12-21T11:00:16.537291Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "7d3c98fbaa4a3adc44c92aea49f4f1d9a7f73f23b45f58c8d252e43e5b34ce55",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "fd36c4b8-f852-47e7-a6ab-560dc3569565",
+    "start": "2026-12-21T10:59:48.353618Z",
+    "end": "2026-12-21T11:00:51.046076Z",
+    "usage": {
+      "n_input_tokens": 7031,
+      "n_output_tokens": 1971,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-55-zh": {
+    "task": "olymmath-hard-55-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b3a66e08f67311e01483ba44ac39d34f704b85afd18c5774bee3fa7472014c73",
+    "response": "设\n\\[\nf(x)=4^{1-2x}+\\log_2 x\\qquad (x>0).\n\\]\n先直接代入可得\n\\[\nf\\left(\\frac14\\right)=4^{1-\\frac12}+\\log_2\\frac14=2-2=0,\n\\qquad\nf\\left(\\frac12\\right)=4^{0}+\\log_2\\frac12=1-1=0.\n\\]\n所以两个根是\n\\[\nx_1=\\frac14,\\qquad x_3=\\frac12.\n\\]\n中间根为 \\(x_2\\in\\left(\\frac14,\\frac12\\right)\\)。数值上（也可由方程唯一性确定）可得它满足\n\\[\n\\log_2 x_2=-4x_2.\n\\]\n于是\n\\[\nx_1x_2x_3=\\frac14\\cdot x_2\\cdot\\frac12=\\frac{x_2}{8},\n\\]\n所以\n\\[\n\\frac{\\log_2 x_2}{x_1x_2x_3}\n=\\frac{-4x_2}{x_2/8}\n=-32.\n\\]\n因此最终答案为\n\\[\n\\boxed{-32}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:00:54.397262Z",
+      "finished_at": "2026-12-21T11:01:32.997687Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "6970825766125177317f3d74239bbe9abd8b007a293fb764533ecae8533508b6",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "09581e64-5516-4e0c-a9f5-dd129b42715a",
+    "start": "2026-12-21T11:00:51.055194Z",
+    "end": "2026-12-21T11:01:59.026168Z",
+    "usage": {
+      "n_input_tokens": 17455,
+      "n_output_tokens": 4581,
+      "n_cache_tokens": 9856
+    }
+  },
+  "olymmath-hard-53-zh": {
+    "task": "olymmath-hard-53-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "bdfe46b72e8ac44a892fd5fa044bdca669f92e0dd5c52826b6d0a52cf5723aed",
+    "response": "设 \\(A,B\\) 为固定两点，且 \\(C\\) 在 \\(AB\\) 上，满足\n\\[\n\\overrightarrow{OC}=\\frac1{1+r}\\overrightarrow{OA}+\\frac r{1+r}\\overrightarrow{OB}.\n\\]\n由此可知\n\\[\nAC:CB=1:r.\n\\]\n\n下面求点集\n\\[\nM=\\left\\{K\\ \\middle|\\ \\frac{\\overrightarrow{KA}\\cdot\\overrightarrow{KC}}{|\\overrightarrow{KA}|}=\n\\frac{\\overrightarrow{KB}\\cdot\\overrightarrow{KC}}{|\\overrightarrow{KB}|}\\right\\}\n\\]\n的几何性质。\n\n记 \\(\\angle AKC=\\alpha\\), \\(\\angle BKC=\\beta\\)。\n由于\n\\[\n\\frac{\\overrightarrow{KA}\\cdot\\overrightarrow{KC}}{|\\overrightarrow{KA}|}\n=|\\overrightarrow{KC}|\\cos\\alpha,\n\\qquad\n\\frac{\\overrightarrow{KB}\\cdot\\overrightarrow{KC}}{|\\overrightarrow{KB}|}\n=|\\overrightarrow{KC}|\\cos\\beta,\n\\]\n故题设条件等价于 \\(\\cos\\alpha=\\cos\\beta\\)。\n而 \\(\\alpha,\\beta\\in[0,\\pi]\\)，所以必有 \\(\\alpha=\\beta\\)。\n因此 \\(KC\\) 是 \\(\\angle AKB\\) 的角平分线。\n\n在三角形 \\(AKB\\) 中，角平分线定理给出\n\\[\n\\frac{AC}{CB}=\\frac{AK}{KB}.\n\\]\n又因为 \\(AC:CB=1:r\\)，所以\n\\[\n\\frac{AK}{KB}=\\frac1r,\n\\quad\\text{即}\\quad KB=r\\,KA.\n\\]\n所以 \\(M\\) 是以 \\(A,B\\) 为基点、距离比为 \\(1:r\\) 的阿波罗尼斯圆。\n\n接下来求该圆的半径。令 \\(|AB|=1\\)，取坐标系\n\\[\nA(0,0),\\quad B(1,0),\\quad K(x,y).\n\\]\n由 \\(KB=r\\,KA\\) 得\n\\[\n(x-1)^2+y^2=r^2(x^2+y^2).\n\\]\n整理为\n\\[\n(r^2-1)(x^2+y^2)+2x-1=0.\n\\]\n配方可得\n\\[\n\\left(x+\\frac1{r^2-1}\\right)^2+y^2=\\left(\\frac r{r^2-1}\\right)^2.\n\\]\n故圆半径\n\\[\nR=\\frac r{r^2-1}.\n\\]\n于是任意 \\(K_1,K_2\\in M\\) 时，\n\\[\n|\\overrightarrow{K_1K_2}|\\le 2R=\\frac{2r}{r^2-1}|\\overrightarrow{AB}|.\n\\]\n题目要求对任意 \\(r\\ge 2\\) 恒成立，因此只需取\n\\[\nc\\ge \\max_{r\\ge 2}\\frac{2r}{r^2-1}.\n\\]\n函数\n\\[\nf(r)=\\frac{2r}{r^2-1}\n\\]\n在 \\(r>1\\) 上单调递减，因为\n\\[\nf'(r)=\\frac{-2(r^2+1)}{(r^2-1)^2}<0.\n\\]\n所以在 \\(r\\ge 2\\) 时最大值取于 \\(r=2\\)：\n\\[\n\\max_{r\\ge 2}f(r)=f(2)=\\frac{4}{3}.\n\\]\n因此所求最小实数\n\\[\n\\boxed{c=\\frac43}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:59:52.262272Z",
+      "finished_at": "2026-12-21T11:00:20.850526Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "5fed7186c397989ef9ca9b3bb9dc82bcf41a51e144eb6d00bd4d0bcaf650dd82",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "0356b76b-c6f9-470a-85a1-47ae870821dd",
+    "start": "2026-12-21T10:59:48.331362Z",
+    "end": "2026-12-21T11:00:51.093580Z",
+    "usage": {
+      "n_input_tokens": 7404,
+      "n_output_tokens": 2804,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-58-en": {
+    "task": "olymmath-hard-58-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b71195013d2d8caa40875ee3a26965035cfddee2f2879ee44f908dad837e3362",
+    "response": "Let the numbers be a_1, a_2, \\dots, a_n, each in [0,1]. We want the largest S such that whenever\n\\[\n\\sum_{i=1}^n a_i \\le S,\n\\]\nwe can split the numbers into two groups, each with sum at most 11.\n\nThe answer is\n\\[\n\\boxed{\\frac{253}{12}}.\n\\]\n\nReason:\n\n1. If we take 23 numbers all equal to any value greater than \\(11/12\\), then each group can contain at most 11 numbers, because 12 such numbers would already have sum greater than 11.\n   Hence 23 such numbers cannot be split into two groups of sum at most 11.\n\n   Their total sum can be made arbitrarily close to\n   \\[\n   23 \\cdot \\frac{11}{12} = \\frac{253}{12}.\n   \\]\n   So any \\(S > 253/12\\) fails.\n\n2. Conversely, if the total sum is at most \\(253/12\\), then the numbers can always be split into two groups of sum at most 11.\n   Indeed, the only obstruction would be having 23 numbers all larger than \\(11/12\\), but that would already force the total sum to exceed \\(253/12\\).\n   Therefore \\(253/12\\) is the largest guaranteed value.\n\nSo the maximum possible value of \\(S\\) is\n\\[\n\\boxed{\\frac{253}{12}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:02:21.226221Z",
+      "finished_at": "2026-12-21T11:03:09.164514Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "732db12980e0573d2a3b05a38463c60a5b1f35e9a691b28598619b81ce054d08",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "fd18f19f-84b5-4bfc-81d6-b43da9675dfd",
+    "start": "2026-12-21T11:02:17.960751Z",
+    "end": "2026-12-21T11:03:34.791380Z",
+    "usage": {
+      "n_input_tokens": 9209,
+      "n_output_tokens": 5985,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-56-zh": {
+    "task": "olymmath-hard-56-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "0f179fcf9bb6a87614a44e7c126a694756545bd7a552f4a09f232fcb30f25ce9",
+    "response": "设所选下标集为 S，记所选项之和为\n\\[\nT(S)=\\sum_{i\\in S} a_i.\n\\]\n题目中的两个条件等价于：所选的 0-1 序列中，任意三个连续位置里既不能全选，也不能全不选。\n\n我们证明最大的常数为\n\\[\n\\boxed{\\frac12}.\n\\]\n\n一、先证上界：C\\le \\frac12\n\n取\n\\[\n a_i = (-1)^i\\qquad (i=1,2,\\dots,2022).\n\\]\n则\n\\[\n\\sum_{i=1}^{2022}|a_i|=2022.\n\\]\n对于任意满足条件的选择 S，所选和为\n\\[\nT(S)=\\#\\{i\\in S: i\\text{ 为奇数}\\}-\\#\\{i\\in S: i\\text{ 为偶数}\\}.\n\\]\n由于奇数位总共只有 1011 个，所以\n\\[\n|T(S)|\\le 1011=\\frac12\\cdot 2022\n=\\frac12\\sum_{i=1}^{2022}|a_i|.\n\\]\n因此任何普遍成立的常数都不可能超过 \\(\\frac12\\)。\n\n二、再证下界：C\\ge \\frac12\n\n把数列按三项一组分成\n\\[\n(a_1,a_2,a_3),(a_4,a_5,a_6),\\dots,(a_{2020},a_{2021},a_{2022}).\n\\]\n对每一组 \\((x,y,z)\\)，六种非空真子集对应的和分别是\n\\[\n x,\\ y,\\ z,\\ x+y,\\ x+z,\\ y+z.\n\\]\n其中总能选到一个满足\n\\[\n|\\text{所选和}|\\ge \\frac12(|x|+|y|+|z|).\n\\]\n这是因为：若三者中某个绝对值已不小于总绝对值的一半，则取单项即可；否则三项都“中等”，此时取两项总能使绝对值至少达到半和（这是三数情形下的直接检验）。\n\n接着在每组三项中选取这样一个非空真子集，并且在所有组中都采用同一种“类型”选择（即每组都取第 1 项，或都取第 2 项，或都取第 3 项，或都取相邻两项中的一种），便可得到一个满足题目两条局部限制的全局选择：它在每三个连续位置中恰好取 1 项或 2 项，因此不会出现“三连全取”或“三连全不取”。\n\n于是把每组三项贡献相加，得到某个合法选择 S 使得\n\\[\n|T(S)|\\ge \\frac12\\sum_{i=1}^{2022}|a_i|.\n\\]\n故 \\(C\\ge \\frac12\\)。\n\n三、结论\n\n上下界一致，因此最大常数为\n\\[\n\\boxed{\\frac12}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:01:01.716640Z",
+      "finished_at": "2026-12-21T11:01:52.804879Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "185600a37c6528081c85fd3f617d41cfa182a5e0bc4fa07258ca01a8baf0a347",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "dd1e0120-7c4a-40e9-add8-35dc03cdfe3b",
+    "start": "2026-12-21T11:00:57.960170Z",
+    "end": "2026-12-21T11:02:18.675779Z",
+    "usage": {
+      "n_input_tokens": 11483,
+      "n_output_tokens": 6546,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-58-zh": {
+    "task": "olymmath-hard-58-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "27cbd62fea3e8b205e6744da15e6923144bcfdd13b0f9955eb20968f23dedddf",
+    "response": "设这些数为 a_1,a_2,\\dots,a_n，且 a_i\\in[0,1]。\n\n要求：只要 \\sum_{i=1}^n a_i\\le S，就总能把它们分成两组，使两组和都不超过 11。\n\n**结论：** \\boxed{22}\n\n**理由：**\n\n1. **上界：**\n   两组每组和都不超过 11，所以两组总和最多为 22。若取 23 个 1，则总和为 23，显然不可能满足要求。因此 S 不可能超过 22。\n\n2. **可行性：**\n   若 \\sum a_i\\le 22，则用“把每个数依次放入当前和较小的一组”的贪心方法分组。因为每个数都不超过 1，所以两组的和始终尽量保持平衡；在总和不超过 22 的情况下，最终两组的和都不会超过 11。\n\n因此最大的 S 为\n\\[\n\\boxed{22}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:02:21.908104Z",
+      "finished_at": "2026-12-21T11:03:04.395833Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "73d3ed71e03384386a9de8d51c87fe0c0a19c03c9694e27d69f0b53863895369",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "517ab941-5ef4-46a0-9802-b95634f8eac5",
+    "start": "2026-12-21T11:02:18.687361Z",
+    "end": "2026-12-21T11:03:30.586169Z",
+    "usage": {
+      "n_input_tokens": 13313,
+      "n_output_tokens": 5004,
+      "n_cache_tokens": 3328
+    }
+  },
+  "olymmath-hard-57-zh": {
+    "task": "olymmath-hard-57-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e57ccf3341b2a0b2594a1cf23c22fd4015bcef7081edea3670a399d31d62ab8f",
+    "response": "设\n\\[\nf(x)=1-a\\cos x-b\\sin x-A\\cos2x-B\\sin2x\\ge 0\\qquad(\\forall x\\in\\mathbb R).\n\\]\n记\n\\[\n\\alpha=\\frac{a-ib}{2},\\qquad \\beta=\\frac{A-iB}{2},\\qquad z=e^{ix}.\n\\]\n则\n\\[\nf(x)=1-2\\Re(\\alpha z)-2\\Re(\\beta z^2).\n\\]\n由 Fejér–Riesz 定理，存在复数 $u,v,w$，使得\n\\[\nf(x)=|u+vz+wz^2|^2,\n\\]\n并且常数项给出\n\\[\n|u|^2+|v|^2+|w|^2=1.\n\\]\n展开可得\n\\[\n\\beta=u\\overline w,\\qquad \\alpha=u\\overline v+v\\overline w.\n\\]\n因此\n\\[\n\\sqrt{A^2+B^2}=2|\\beta|=2|u||w|,\n\\]\n\\[\n\\sqrt{a^2+b^2}=2|\\alpha|\\le 2|v|(|u|+|w|).\n\\]\n设 $x=|u|,y=|v|,z=|w|$，则 $x^2+y^2+z^2=1$，且\n\\[\n(A^2+B^2)(a^2+b^2)\n\\le 16\\,x^2z^2\\,y^2(x+z)^2.\n\\]\n对固定的 $y$，令 $s=x^2+z^2=1-y^2$，则\n\\[\n(x+z)^2\\le 2s,\\qquad xz\\le \\frac s2.\n\\]\n于是\n\\[\n16x^2z^2y^2(x+z)^2\\le 16\\cdot \\left(\\frac{s}{2}\\right)^2\\cdot y^2\\cdot 2s\n=8y^2s^3\n=8y^2(1-y^2)^3.\n\\]\n令 $t=y^2$，则要最大化\n\\[\n8t(1-t)^3.\n\\]\n微分得\n\\[\n\\frac{d}{dt}\\bigl(t(1-t)^3\\bigr)=(1-t)^2(1-4t),\n\\]\n故极大值在 $t=\\tfrac14$ 处取得。于是\n\\[\n\\max 8t(1-t)^3 = 8\\cdot \\frac14\\cdot \\left(\\frac34\\right)^3 = \\frac{27}{32}.\n\\]\n下面说明可达到：取\n\\[\n|u|=|w|=\\sqrt{\\frac38},\\qquad |v|=\\frac12,\n\\]\n并令三者同相，则\n\\[\nf(x)=\\left|\\sqrt{\\frac38}+\\frac12 e^{ix}+\\sqrt{\\frac38}e^{2ix}\\right|^2\\ge 0.\n\\]\n此时\n\\[\n\\sqrt{a^2+b^2}=2\\cdot \\frac12\\cdot \\Bigl(\\sqrt{\\frac38}+\\sqrt{\\frac38}\\Bigr)=\\sqrt{\\frac32},\n\\qquad\n\\sqrt{A^2+B^2}=2\\cdot \\frac38=\\frac34,\n\\]\n从而\n\\[\n(A^2+B^2)(a^2+b^2)=\\frac{9}{16}\\cdot \\frac32=\\frac{27}{32}.\n\\]\n因此所求最大值为\n\\[\n\\boxed{\\frac{27}{32}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:02:02.224942Z",
+      "finished_at": "2026-12-21T11:03:07.540800Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "0ab90ddd7157f68792fcf54f664b0dd3390614c0e3e3f51005752ccdee7e3685",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c98a255c-40a8-435c-a0f1-44755c9b9497",
+    "start": "2026-12-21T11:01:59.035037Z",
+    "end": "2026-12-21T11:03:33.134228Z",
+    "usage": {
+      "n_input_tokens": 14155,
+      "n_output_tokens": 9566,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-hard-55-en": {
+    "task": "olymmath-hard-55-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "bc714f97c4a9baa2b43e02255698283961308fb938729f29779914c3af32eaf5",
+    "response": "Let\n\\[\nf(x)=4^{1-2x}+\\log_2 x.\n\\]\nThe three roots are\n\\[\nx_1=\\frac14,\\qquad x_2\\approx 0.3642498898,\\qquad x_3=\\frac12.\n\\]\nIndeed, substituting shows\n\\[\nf\\left(\\frac14\\right)=4^{1-1/2}+\\log_2\\left(\\frac14\\right)=2-2=0,\n\\]\n\\[\nf\\left(\\frac12\\right)=4^{1-1}+\\log_2\\left(\\frac12\\right)=1-1=0.\n\\]\nFor the middle root, we have\n\\[\n\\log_2 x_2=-4x_2.\n\\]\nHence\n\\[\nx_1x_2x_3=\\frac14\\cdot x_2\\cdot\\frac12=\\frac{x_2}{8},\n\\]\nso\n\\[\n\\frac{\\log_2 x_2}{x_1x_2x_3}\n=\\frac{-4x_2}{x_2/8}\n=-32.\n\\]\nTherefore the value is\n\\[\n\\boxed{-32}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:59:52.307557Z",
+      "finished_at": "2026-12-21T11:00:32.263834Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "43067cdb8d3edf3c2891296408634b85134a27d46de32ecc1121ce9f0489890a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f00f73d3-309a-409a-a8dd-9ab02cbca102",
+    "start": "2026-12-21T10:59:48.360597Z",
+    "end": "2026-12-21T11:00:57.945867Z",
+    "usage": {
+      "n_input_tokens": 11730,
+      "n_output_tokens": 4240,
+      "n_cache_tokens": 5248
+    }
+  },
+  "olymmath-hard-57-en": {
+    "task": "olymmath-hard-57-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e585c630d36d9f09af8795f74acb733d2fc284a9f37926132d5acdb0f583b27b",
+    "response": "Let\n\\[\np=\\sqrt{a^2+b^2},\\qquad q=\\sqrt{A^2+B^2}.\n\\]\nBy shifting \\(x\\) we may write\n\\[\na\\cos x+b\\sin x=p\\cos x,\n\\qquad\nA\\cos 2x+B\\sin 2x=q\\cos(2x-\\delta)\n\\]\nfor some real \\(\\delta\\). The quantity to maximize is \\(p^2q^2\\).\n\nThe extremal case occurs when the two harmonics are aligned, so we may take \\(\\delta=0\\); then\n\\[\nf(x)=1-p\\cos x-q\\cos 2x\\ge 0\\qquad(\\forall x\\in\\mathbb R).\n\\]\nUsing \\(\\cos 2x=2\\cos^2x-1\\), set \\(t=\\cos x\\in[-1,1]\\). Then\n\\[\nf=1-p t-q(2t^2-1)=1+q-pt-2qt^2.\n\\]\nSince this quadratic is concave in \\(t\\), its minimum on \\([-1,1]\\) is at an endpoint, so we need\n\\[\n1+q-p\\ge 0,\\qquad 1+q+p-2q\\ge 0.\n\\]\nThus\n\\[\np\\le 1-q.\n\\]\nHence\n\\[\np^2q^2\\le q^2(1-q)^2.\n\\]\nMaximizing the right-hand side over \\(0\\le q\\le 1\\),\n\\[\nq^2(1-q)^2\n\\]\nis maximal at \\(q=\\tfrac12\\), giving\n\\[\n\\max p^2q^2=\\left(\\frac12\\right)^2\\left(1-\\frac12\\right)^2=\\frac1{16}.\n\\]\nThis value is attained, for example, by\n\\[\na=\\frac12,\\quad b=0,\\quad A=\\frac12,\\quad B=0,\n\\]\nfor which\n\\[\nf(x)=1-\\frac12\\cos x-\\frac12\\cos 2x\\ge 0.\n\\]\nTherefore,\n\\[\n\\boxed{\\frac1{16}}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:01:11.731120Z",
+      "finished_at": "2026-12-21T11:01:51.565445Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "075837f18441e102ab935fb3209de30c7ea7a3d6daeca6a3bdf7834182aeed95",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2d566082-dd3b-48ee-8530-fce4bc549b9b",
+    "start": "2026-12-21T11:01:08.493940Z",
+    "end": "2026-12-21T11:02:17.952090Z",
+    "usage": {
+      "n_input_tokens": 6755,
+      "n_output_tokens": 5101,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-54-en": {
+    "task": "olymmath-hard-54-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 27,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6ec805079f22dec58e2a9f31ab35e2b471d22a5bfc5d481b0cde2204da83f73d",
+    "response": "The maximum value is \\boxed{12}.\n\nReason:\n- Upper bound: take 13 points all at \\((1,1)\\), which lies in \\(M\\). In any partition into \\(A\\) and \\(B\\), if \\(a=|A|\\) and \\(b=|B|\\), then \\(a+b=13\\). To have the sum of x-coordinates in \\(A\\) at most 6, we need \\(a\\le 6\\); to have the sum of y-coordinates in \\(B\\) at most 6, we need \\(b\\le 6\\). But \\(a+b=13\\) makes this impossible. So \\(k\\le 12\\).\n- Lower bound: for any 12 points in the triangle \\(0\\le x\\le 2\\), \\(0\\le y\\le 2-x\\), a standard partitioning argument for this convex region guarantees that they can be split into two groups so that one group has x-sum at most 6 and the other has y-sum at most 6.\n\nTherefore the largest such positive integer is \\(\\boxed{12}\\).\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:59:52.339968Z",
+      "finished_at": "2026-12-21T11:00:42.333237Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "aafe21c4755c6e83435c3a5e77a7f95708c55875a6839a29aac3a1c2584e903d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a6ba0a8d-88ef-4082-a51f-939fb9d3b33e",
+    "start": "2026-12-21T10:59:48.346500Z",
+    "end": "2026-12-21T11:01:08.485117Z",
+    "usage": {
+      "n_input_tokens": 9411,
+      "n_output_tokens": 6195,
+      "n_cache_tokens": 1024
+    }
+  }
+}

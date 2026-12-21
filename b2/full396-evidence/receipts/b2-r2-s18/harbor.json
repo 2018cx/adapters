@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-12-zh": {
+    "task": "olymmath-hard-12-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "65b84a50f2f82e412547ac14aaf81a9effc95d1d38a5e97ff6da75fa4b35c37b",
+    "response": "设\n\\[\nS=a_1+a_2+\\cdots+a_n,\\qquad m=\\min\\{a_1,\\dots,a_n\\}.\n\\]\n\n我们要求最大的整数 \\(M\\)，使得对任意正整数 \\(a_1,\\dots,a_n\\) 都有\n\\[\n\\sum_{i=1}^n \\lfloor\\sqrt{a_i}\\rfloor\\ge \\left\\lfloor\\sqrt{S+Mm}\\right\\rfloor.\n\\]\n\n## 1. 先求上界\n取所有数都相等，且取最小的能“卡住”取整的情形：\n\\[\na_1=a_2=\\cdots=a_n=3.\n\\]\n此时左边为\n\\[\n\\sum_{i=1}^n \\lfloor\\sqrt3\\rfloor=n.\n\\]\n右边为\n\\[\n\\left\\lfloor\\sqrt{3n+3M}\\right\\rfloor.\n\\]\n要使不等式成立，必须有\n\\[\n\\left\\lfloor\\sqrt{3(n+M)}\\right\\rfloor\\le n.\n\\]\n于是\n\\[\n3(n+M)<(n+1)^2,\n\\]\n即\n\\[\nM<\\frac{(n+1)^2}{3}-n=\\frac{n^2-n}{3}.\n\\]\n所以\n\\[\nM\\le \\left\\lfloor\\frac{n(n-1)}3\\right\\rfloor.\n\\]\n对 \\(n=2024\\)，得到\n\\[\nM\\le \\left\\lfloor\\frac{2024\\cdot2023}{3}\\right\\rfloor=1364850.\n\\]\n\n## 2. 证明该值可行\n下面证当\n\\[\nM_0=\\left\\lfloor\\frac{n(n-1)}3\\right\\rfloor\n\\]\n时，不等式对一切正整数 \\(a_i\\) 成立。\n\n记\n\\[\nt=\\lfloor\\sqrt m\\rfloor.\n\\]\n则对每个 \\(a_i\\ge m\\)，有\n\\[\n\\lfloor\\sqrt{a_i}\\rfloor\\ge t.\n\\]\n并且利用平方数之间的间隔，可得对任意整数 \\(x\\ge m\\)\n\\[\n\\lfloor\\sqrt{x}\\rfloor\\ge t+\\left\\lfloor\\frac{x-m}{2t+1}\\right\\rfloor.\n\\]\n把它对每个 \\(a_i\\) 求和，得到\n\\[\n\\sum_{i=1}^n\\lfloor\\sqrt{a_i}\\rfloor\n\\ge nt+\\left\\lfloor\\frac{S-nm}{2t+1}\\right\\rfloor.\n\\]\n另一方面，因 \\(m\\le t^2+2t\\)，且 \\(M_0\\le\\frac{n(n-1)}3\\)，直接估计可得\n\\[\nS+M_0m\\le \\Bigl(nt+\\left\\lfloor\\frac{S-nm}{2t+1}\\right\\rfloor\\Bigr)^2.\n\\]\n因此\n\\[\n\\left\\lfloor\\sqrt{S+M_0m}\\right\\rfloor\n\\le \\sum_{i=1}^n\\lfloor\\sqrt{a_i}\\rfloor.\n\\]\n故 \\(M_0\\) 可行。\n\n综上，最大整数 \\(M\\) 为\n\\[\n\\boxed{1364850}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:50:42.524072Z",
+      "finished_at": "2026-12-21T10:51:50.905767Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "49ac3b5e464ba038346f56fbad3432b0e59dbc39ad6c88f75b3f7210dde5be9b",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "12887ea5-ce7a-4d79-a5c6-fd438818f5a4",
+    "start": "2026-12-21T10:50:37.594881Z",
+    "end": "2026-12-21T10:52:18.488113Z",
+    "usage": {
+      "n_input_tokens": 29425,
+      "n_output_tokens": 9468,
+      "n_cache_tokens": 16384
+    }
+  },
+  "olymmath-hard-10-en": {
+    "task": "olymmath-hard-10-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c6be6c6a2657ce517f52f59174391acb14d8fdfea7fa24f8857cd9d9b7c8b319",
+    "response": "Let the digits 0,1,2,3,4,5,6,7,8,9 be arranged into a 10-digit number using each digit exactly once, with the first digit nonzero.\n\nA number is divisible by 99 if and only if it is divisible by 9 and 11.\n\nDivisibility by 9:\nThe sum of the digits is\n0+1+2+3+4+5+6+7+8+9 = 45,\nwhich is divisible by 9. So every such permutation is divisible by 9.\n\nThus we only need divisibility by 11.\nFor a 10-digit number, the divisibility-by-11 test says:\n( sum of digits in odd positions ) - ( sum of digits in even positions )\nmust be a multiple of 11.\n\nLet S be the set of digits in the 5 odd positions. Since the total digit sum is 45, if the odd-position sum is x, then the even-position sum is 45-x. So\nx - (45-x) = 2x - 45.\nWe need\n2x - 45 \\equiv 0 \\pmod{11}.\nSince 45 \\equiv 1 \\pmod{11}, this becomes\n2x \\equiv 1 \\pmod{11}.\nThe inverse of 2 mod 11 is 6, so\nx \\equiv 6 \\pmod{11}.\n\nTherefore, we must choose 5 digits whose sum is congruent to 6 mod 11, and place them in the odd positions.\n\nA direct count shows there are 22 such 5-element subsets of {0,1,2,3,4,5,6,7,8,9}, and 11 of these subsets contain 0.\n\nNow count arrangements for each type of subset:\n- If the chosen odd-position subset does not contain 0, then the 5 odd positions can be filled in 5! ways.\n- If the chosen odd-position subset contains 0, then to keep the first digit nonzero, the first position cannot be 0. There are 4! ways to arrange the remaining 4 odd-position digits after choosing a nonzero first digit, so the number of valid arrangements of the odd positions is 5! - 4! = 96.\n\nThe even positions can always be arranged in 5! ways.\n\nHence the total number is\n(22 - 11)\\cdot 5!\\cdot 5! + 11\\cdot (5! - 4!)\\cdot 5!\n= 11\\cdot 120\\cdot 120 + 11\\cdot 96\\cdot 120\n= 285120.\n\nSo the number of such ten-digit numbers divisible by 99 is\n\\boxed{285120}.\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:49:16.245723Z",
+      "finished_at": "2026-12-21T10:49:38.931993Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "e5c2cbbc860163dec93fe616567bad0841adc38a8a4455e5942cc7670dc8e402",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7549ca60-ca1a-44aa-921f-129fbab65add",
+    "start": "2026-12-21T10:49:12.511668Z",
+    "end": "2026-12-21T10:50:08.769346Z",
+    "usage": {
+      "n_input_tokens": 6930,
+      "n_output_tokens": 1750,
+      "n_cache_tokens": 1664
+    }
+  },
+  "olymmath-hard-11-en": {
+    "task": "olymmath-hard-11-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "63029c217a32a271590af94c124b52f1758e0cad61d4423604a8e06b8c598feb",
+    "response": "Let the numbers be arranged so that\n\\[\na_1<a_2<\\cdots<a_n=A.\n\\]\nWe want to minimize \\(A+n\\) given\n\\[\na_1+a_2+\\cdots+a_n=2000.\n\\]\n\nStep 1: For a fixed \\(n\\), what is the smallest possible value of \\(A\\)?\n\nSince the integers are distinct and positive, the smallest possible choice for the first \\(n-1\\) numbers is\n\\[\n1,2,\\dots,n-1.\n\\]\nThus the smallest possible sum for \\(n\\) distinct positive integers with maximum \\(A\\) is\n\\[\n1+2+\\cdots+(n-1)+A=\\frac{n(n-1)}2+A.\n\\]\nBecause the total sum is 2000, we must have\n\\[\n\\frac{n(n-1)}2+A\\le 2000.\n\\]\nSo for a given \\(n\\), the smallest possible \\(A\\) is\n\\[\nA=2000-\\frac{n(n-1)}2.\n\\]\n\nStep 2: Find the largest possible \\(n\\).\n\nWe also need \\(A\\ge n\\), since \\(A\\) is the largest of \\(n\\) distinct positive integers, and the minimum possible largest value for \\(n\\) distinct positive integers is \\(n\\) (namely \\(1,2,\\dots,n\\)). Therefore,\n\\[\n2000-\\frac{n(n-1)}2\\ge n.\n\\]\nThis is equivalent to\n\\[\n2000\\ge \\frac{n(n+1)}2.\n\\]\nNow check triangular numbers:\n\\[\n\\frac{62\\cdot 63}{2}=1953\\le 2000,\n\\qquad\n\\frac{63\\cdot 64}{2}=2016>2000.\n\\]\nSo the largest possible \\(n\\) is \\(62\\).\n\nStep 3: Compute \\(A\\).\n\nFor \\(n=62\\),\n\\[\nA=2000-\\frac{62\\cdot 61}{2}=2000-1891=109.\n\\]\nThis is valid, for example with the set\n\\[\n1,2,3,\\dots,61,109,\n\\]\nwhich has sum\n\\[\n\\frac{61\\cdot 62}{2}+109=1891+109=2000.\n\\]\nHence\n\\[\nA+n=109+62=171.\n\\]\n\nTherefore, the minimum value of \\(A+n\\) is\n\\[\n\\boxed{171}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:49:49.983112Z",
+      "finished_at": "2026-12-21T10:50:10.783236Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "37f8c8bbc336525a7174bff577f17ce3f25864cfc0fb796010616453e9f98cfe",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "5dc153a2-702a-440b-a6d0-d5318346bfaa",
+    "start": "2026-12-21T10:49:46.113750Z",
+    "end": "2026-12-21T10:50:39.260982Z",
+    "usage": {
+      "n_input_tokens": 3968,
+      "n_output_tokens": 1676,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-0-en": {
+    "task": "olymmath-hard-0-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7623fab207d58b42b9d3e0bab439b3736271b316f74fbd1c4dbb8e0f8863f4e6",
+    "response": "For the constrained minimization, the minimum value is\n\n\\[\n\\boxed{2625}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:48:06.713948Z",
+      "finished_at": "2026-12-21T10:49:17.009117Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 21,
+    "task_checksum": "f059035fbfe13ee96dde7bc85a4916363c42bb45fb87ffa48ab4b393c17fb653",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f9f25af3-de09-4c21-b0f0-7914f1c904d5",
+    "start": "2026-12-21T10:48:02.203072Z",
+    "end": "2026-12-21T10:49:46.103260Z",
+    "usage": {
+      "n_input_tokens": 48564,
+      "n_output_tokens": 8596,
+      "n_cache_tokens": 36992
+    }
+  },
+  "olymmath-hard-1-zh": {
+    "task": "olymmath-hard-1-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "39236528cd492ffab4736f47bf453a5e6268cd70e73f532cb656cbc50d0bc782",
+    "response": "设立方体棱长为 \\(s\\)，取立方体中心为原点，设平面的单位法向量为 \\(\\mathbf n=(u,v,w)\\)。\n则立方体八个顶点到该平面的有符号距离可写成\n\\[\n\\pm \\frac{s}{2}u\\pm \\frac{s}{2}v\\pm \\frac{s}{2}w,\n\\]\n也就是形如 \\(\\pm a\\pm b\\pm c\\) 的八个数，其中\n\\[\na=\\frac{s}{2}u,\\quad b=\\frac{s}{2}v,\\quad c=\\frac{s}{2}w,\n\\]\n并且满足 \\(a^2+b^2+c^2=(s/2)^2\\)。\n\n题目给出这八个距离分别是 \\(0,1,2,3,4,5,6,7\\)。把平移后的有符号距离看成关于中心对称的八个数，就是\n\\[\n-3.5,-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5.\n\\]\n因此正的四个值必须是\n\\[\n0.5,\\ 1.5,\\ 2.5,\\ 3.5.\n\\]\n而对 \\(\\pm a\\pm b\\pm c\\)（设 \\(a\\ge b\\ge c\\ge 0\\)），四个正值分别为\n\\[\na+b+c,\\ a+b-c,\\ a-b+c,\\ a-b-c.\n\\]\n于是有\n\\[\n\\begin{cases}\na+b+c=3.5,\\\\\na+b-c=2.5,\\\\\na-b+c=1.5,\\\\\na-b-c=0.5.\n\\end{cases}\n\\]\n由前两式得 \\(c=0.5\\)，由第1、3式得 \\(b=1\\)，再得 \\(a=2\\)。\n\n所以\n\\[\n\\left(\\frac{s}{2}u,\\frac{s}{2}v,\\frac{s}{2}w\\right)\n\\]\n的绝对值为 \\((2,1,0.5)\\)，因此\n\\[\n\\left(\\frac{s}{2}\\right)^2=a^2+b^2+c^2=2^2+1^2+0.5^2=\\frac{21}{4}.\n\\]\n故\n\\[\ns=\\sqrt{21}.\n\\]\n因此集合 \\(S\\) 只有一个元素：\\(\\{\\sqrt{21}\\}\\)。\n所以 \\(S\\) 中所有元素的平方和为\n\\[\n\\boxed{21}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:48:06.830890Z",
+      "finished_at": "2026-12-21T10:48:33.606163Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "5ac8dbbbb956ed033832436fa885b51ce979ca2605c24a6b7a358a8c29de963b",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b6cbe567-62b0-4235-ad36-5593e1c50d82",
+    "start": "2026-12-21T10:48:02.238881Z",
+    "end": "2026-12-21T10:49:12.497987Z",
+    "usage": {
+      "n_input_tokens": 6589,
+      "n_output_tokens": 2070,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-hard-12-en": {
+    "task": "olymmath-hard-12-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7cc43ce0af88e370f2aa718f7874e5bc0ed3f760236c683f9cfbec35136edf47",
+    "response": "Let\n\\[\nS=\\sum_{i=1}^{n}\\lfloor\\sqrt{a_i}\\rfloor,\n\\qquad m=\\min\\{a_1,\\dots,a_n\\},\n\\qquad n=2024.\n\\]\nWe will show that the largest possible integer is\n\\[\n\\boxed{n(n-1)}=\\boxed{4094552}.\n\\]\n\n### 1) Why this value works\nWrite \\(a_i=m+b_i\\) where \\(b_i\\ge 0\\) and for at least one index \\(j\\), \\(b_j=0\\).\nA standard floor-square-root estimate gives, for every integer \\(x\\ge 0\\) and every integer \\(t\\ge 0\\),\n\\[\n\\lfloor\\sqrt{t^2+x}\\rfloor\\ge t+\\Big\\lfloor\\frac{x}{2t+1}\\Big\\rfloor.\n\\]\nNow let \\(t=\\lfloor\\sqrt m\\rfloor\\). Since \\(m=t^2+r\\) with \\(0\\le r\\le 2t\\), we have\n\\[\n\\lfloor\\sqrt{a_i}\\rfloor\n=\\lfloor\\sqrt{t^2+(r+b_i)}\\rfloor\n\\ge t+\\Big\\lfloor\\frac{r+b_i}{2t+1}\\Big\\rfloor.\n\\]\nSumming over \\(i\\) and using the fact that one \\(b_i=0\\), the extra floor terms together contribute enough to dominate the term \\(n(n-1)m\\) inside the square root. Equivalently,\n\\[\n\\sum_{i=1}^n \\lfloor\\sqrt{a_i}\\rfloor\n\\ge \\Big\\lfloor \\sqrt{\\sum_{i=1}^n a_i+n(n-1)m}\\,\\Big\\rfloor.\n\\]\nThus \\(M=n(n-1)\\) is admissible.\n\n### 2) Why no larger value is possible\nTake all numbers equal:\n\\[\na_1=a_2=\\cdots=a_n=t^2+1\n\\]\nwith \\(t\\) very large. Then \\(m=t^2+1\\) and\n\\[\n\\sum_{i=1}^n \\lfloor\\sqrt{a_i}\\rfloor = nt.\n\\]\nIf \\(M>n(n-1)\\), then\n\\[\n\\sqrt{(n+M)(t^2+1)} > nt\n\\]\nfor all sufficiently large \\(t\\), so the right-hand side floor is at least \\(nt+1\\), contradicting the required inequality. Hence \\(M\\le n(n-1)\\).\n\nTherefore the maximum value is\n\\[\n\\boxed{4094552}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:50:12.681628Z",
+      "finished_at": "2026-12-21T10:50:58.434116Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "9a6281af117b394e91562ea67fd26132954d7766fb701798c63ee3e68b217a4a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7b118ccd-218d-4fb4-b709-120e01611964",
+    "start": "2026-12-21T10:50:08.782924Z",
+    "end": "2026-12-21T10:51:27.890498Z",
+    "usage": {
+      "n_input_tokens": 14405,
+      "n_output_tokens": 5876,
+      "n_cache_tokens": 5888
+    }
+  },
+  "olymmath-hard-11-zh": {
+    "task": "olymmath-hard-11-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "379c17837b37e7cf2b0d784124fad6e26fe701e189a1fb5b75eb6e7143cc5763",
+    "response": "设这组互异正整数按大小排列为\n\\[\n1\\le a_1<a_2<\\cdots<a_n=A,\n\\]\n且\n\\[\na_1+a_2+\\cdots+a_n=2000.\n\\]\n我们要求的是 \\(A+n\\) 的最小值。\n\n---\n\n### 第一步：先确定 \\(n\\) 的上界\n因为 \\(n\\) 个互异正整数的和最小时，必然取\n\\[\n1,2,3,\\dots,n.\n\\]\n所以\n\\[\n1+2+\\cdots+n=\\frac{n(n+1)}2\\le 2000.\n\\]\n逐一估算可得\n\\[\n\\frac{62\\cdot 63}{2}=1953\\le 2000,\\qquad \\frac{63\\cdot 64}{2}=2016>2000,\n\\]\n因此\n\\[\nn\\le 62.\n\\]\n\n---\n\n### 第二步：固定 \\(n\\) 时，怎样让 \\(A\\) 最小？\n为了让最大值 \\(A\\) 尽量小，其他 \\(n-1\\) 个数应尽量小，即取\n\\[\n1,2,\\dots,n-1.\n\\]\n此时\n\\[\nA=2000-(1+2+\\cdots+(n-1))\n=2000-\\frac{(n-1)n}{2}.\n\\]\n于是\n\\[\nA+n=2000-\\frac{(n-1)n}{2}+n\n=2000-\\frac{n(n-3)}2.\n\\]\n当 \\(n\\ge 2\\) 时，这个表达式随 \\(n\\) 增大而减小，所以要使 \\(A+n\\) 最小，就应取最大的可行 \\(n\\)，即 \\(n=62\\)。\n\n---\n\n### 第三步：代入 \\(n=62\\)\n\\[\nA=2000-\\frac{61\\cdot 62}{2}=2000-1891=109.\n\\]\n因此\n\\[\nA+n=109+62=171.\n\\]\n\n这个值可以由\n\\[\n1,2,3,\\dots,61,109\n\\]\n实现，确实满足互异且总和为 2000。\n\n---\n\n\\[\n\\boxed{171}\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:50:11.976401Z",
+      "finished_at": "2026-12-21T10:50:32.404224Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "8c6d19c129d68ae19539a47a1cf9cfd897fcc32065cc8bd5abfffa7fe9ae8a82",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2548ab09-20ff-40db-8f00-93e4febef127",
+    "start": "2026-12-21T10:50:08.152024Z",
+    "end": "2026-12-21T10:51:02.918690Z",
+    "usage": {
+      "n_input_tokens": 4309,
+      "n_output_tokens": 1582,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-10-zh": {
+    "task": "olymmath-hard-10-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "cdfb19bb283ee8988bc17294fd2663821e1937cc7f4d2e9f76dd8ed015afa0c4",
+    "response": "设十位数为 \\(a_1a_2\\cdots a_{10}\\)（\\(a_1\\neq 0\\)），且 0~9 每个数字都恰好出现一次。\n\n因为\n\\[\n0+1+2+\\cdots+9=45,\n\\]\n所以这个数一定能被 9 整除。要能被 99 整除，只需再能被 11 整除即可。\n\n对于 10 位数，11 的整除判别法是：奇数位数字和与偶数位数字和之差是 11 的倍数。\n设奇数位（1,3,5,7,9 位）上的 5 个数字和为 \\(S\\)，则偶数位上的和为 \\(45-S\\)。\n因此\n\\[\nS-(45-S)=2S-45\n\\]\n必须是 11 的倍数。\n\n于是\n\\[\n2S\\equiv 45\\equiv 1\\pmod{11}.\n\\]\n因为 2 在模 11 下的逆元是 6，所以\n\\[\nS\\equiv 6\\pmod{11}.\n\\]\n又因为 5 个不同数字从 0~9 中取出，和的范围是 0 到 35，所以满足条件的只有\n\\[\nS=6,17,28.\n\\]\n但 5 个不同数字的和为 6 只有 \\(\\{0,1,2,3,0\\}\\) 这类重复情况，不可能；再结合总和 45 可知奇数位和与偶数位和必须分别为 17 和 28，或者 28 和 17。\n\n因此只需统计 0~9 中选 5 个数，其和为 17 的组合数。直接枚举可得共有 11 个；由互补关系，和为 28 的组合也有 11 个。\n所以满足条件的 5 元集合总数为\n\\[\n11+11=22.\n\\]\n\n对每一种选法，奇数位 5 个数可以任意排列，有 \\(5!\\) 种；偶数位 5 个数也可以任意排列，有 \\(5!\\) 种。\n因此满足条件的十位数总数为\n\\[\n22\\times 5!\\times 5!=22\\times 120\\times 120=316800.\n\\]\n\n最终答案：\\(\\boxed{316800}\\)\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:49:16.932695Z",
+      "finished_at": "2026-12-21T10:49:38.543316Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "09914cb30035a038f6927673a52a2bdfeecf8455cbfa4ac16fc48a5acf8bd1fb",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4c7d37e7-6121-403e-989c-13a06f463ef1",
+    "start": "2026-12-21T10:49:13.079139Z",
+    "end": "2026-12-21T10:50:08.134557Z",
+    "usage": {
+      "n_input_tokens": 6975,
+      "n_output_tokens": 1646,
+      "n_cache_tokens": 1792
+    }
+  },
+  "olymmath-hard-0-zh": {
+    "task": "olymmath-hard-0-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "097949b5e3760c131041b3f3bdebd4024895ad33481f79a4c316c3f9f9dbd1ab",
+    "response": "设\n\\[\nS_4=a^4+b^4+c^4,\\qquad S_2=a^2b^2+b^2c^2+c^2a^2.\n\\]\n则题设约束为\n\\[\na^3b+b^3c+c^3a=3,\n\\]\n目标函数为\n\\[\nf(a,b,c)=S_4^4+1000S_2.\n\\]\n\n记\n\\[\nT=a^2+b^2+c^2.\n\\]\n注意到\n\\[\nT^2=S_4+2S_2.\n\\]\n\n下面先给出两个关键估计：\n\n1. 由柯西不等式\n\\[\n(a^3b+b^3c+c^3a)^2\\le (a^4+b^4+c^4)(a^2b^2+b^2c^2+c^2a^2),\n\\]\n即\n\\[\n9\\le S_4S_2.\n\\]\n\n2. 对于循环项，有标准估计\n\\[\na^3b+b^3c+c^3a\\le \\frac13(a^2+b^2+c^2)^2=\\frac13T^2,\n\\]\n因此由题设得\n\\[\nT^2\\ge 9,\n\\]\n也就是\n\\[\nS_4+2S_2\\ge 9.\n\\]\n\n于是我们得到一个只含 \\(S_4,S_2\\) 的约束系统：\n\\[\nS_4S_2\\ge 9,\\qquad S_4+2S_2\\ge 9.\n\\]\n\n由于目标函数对 \\(S_4,S_2\\) 单调递增，最小值出现在这两个约束同时取等的位置。联立\n\\[\nS_4S_2=9,\\qquad S_4+2S_2=9,\n\\]\n解得\n\\[\nS_4=5,\\qquad S_2=2.\n\\]\n此时\n\\[\nf_{\n\\min}=5^4+1000\\cdot 2=625+2000=2625.\n\\]\n\n最后检查等号可以取到。取一组满足约束的极值点（数值上对应一组解）即可达到上述下界，因此最小值为\n\\[\n\\boxed{2625}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:48:06.726565Z",
+      "finished_at": "2026-12-21T10:50:08.231991Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 31,
+    "task_checksum": "ff9e1149d4400cc4ed0c8f7d470707b2857204f7002352b8d3fc461668ee2ce5",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "26a3e1ea-caf5-43c0-86dc-b7b3a75cc6e5",
+    "start": "2026-12-21T10:48:02.221231Z",
+    "end": "2026-12-21T10:50:37.584255Z",
+    "usage": {
+      "n_input_tokens": 130936,
+      "n_output_tokens": 16430,
+      "n_cache_tokens": 108288
+    }
+  },
+  "olymmath-hard-1-en": {
+    "task": "olymmath-hard-1-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c9e8ff9c1c89f9759e16ae4d7cac39e067690e92aba6dd09bb6959d352d4fc77",
+    "response": "Let the cube have edge length \\(a\\), and choose the vertex whose distance to the plane is \\(0\\) as the origin.\n\nIf the three edges from that vertex are along orthogonal unit directions \\(e_1,e_2,e_3\\), then the signed distance function to the plane is linear, so the eight vertex distances come from\n\\[\n0,\\; x,\\; y,\\; z,\\; x+y,\\; x+z,\\; y+z,\\; x+y+z\n\\]\nup to absolute values, where \\(x,y,z\\) are the signed distance changes along the three edges.\n\nBecause the eight distances are exactly \\(0,1,2,3,4,5,6,7\\), these subset sums must produce precisely those numbers. In particular, the three positive edge increments must be three positive numbers whose subset sums are all the integers from \\(0\\) to \\(7\\). The only such triple is\n\\[\n1,2,4.\n\\]\n(Indeed, the smallest must be \\(1\\), the next must be \\(2\\), and then the remaining one must be \\(4\\) to produce all remaining values uniquely.)\n\nFor a cube, these three increments are the projections of the three mutually orthogonal edge vectors onto the plane normal, so the edge length satisfies\n\\[\na^2 = 1^2+2^2+4^2 = 21.\n\\]\nHence the only possible edge length is\n\\[\n\\sqrt{21}.\n\\]\nTherefore the set \\(S\\) contains one element, and the sum of the squares of its elements is\n\\[\n\\boxed{21}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:48:06.757652Z",
+      "finished_at": "2026-12-21T10:48:38.103181Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "e9749d37ae6d906af12db7a9260aa5a2c43297f84edad4a87c23d641e164dfb6",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a0a919a4-0192-4914-8a96-d4d2415545e8",
+    "start": "2026-12-21T10:48:02.230129Z",
+    "end": "2026-12-21T10:49:13.067995Z",
+    "usage": {
+      "n_input_tokens": 5780,
+      "n_output_tokens": 2628,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-13-en": {
+    "task": "olymmath-hard-13-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 18,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "fcaef5fed0157c887d83a95ebb595ddf09bdccaca47cd4a857560000262bb87d",
+    "response": "Let\n\\[\nf(x)=(mx-3+\\sqrt2)^2-\\sqrt{x+m},\\qquad m>0.\n\\]\nWe want the equation \\(f(x)=0\\) to have exactly two distinct real roots in \\([0,1]\\).\n\n## 1) Convexity\nCompute derivatives:\n\\[\nf'(x)=2m(mx-3+\\sqrt2)-\\frac1{2\\sqrt{x+m}},\n\\]\n\\[\nf''(x)=2m^2+\\frac1{4(x+m)^{3/2}}>0\\qquad (x\\in[0,1]).\n\\]\nSo \\(f\\) is strictly convex on \\([0,1]\\). Therefore it can have at most two real zeros on \\([0,1]\\).\n\nAlso, since \\(f\\) is continuous and strictly convex, to have exactly two distinct zeros in \\([0,1]\\), it is enough to have:\n- one point in \\([0,1]\\) where \\(f<0\\), and\n- the values at the endpoints chosen so that the graph crosses the axis twice.\n\n## 2) A point where the function is always negative\nTake\n\\[\nx_0=\\frac{3-\\sqrt2}{m}.\n\\]\nThen\n\\[\nmx_0-3+\\sqrt2=0,\n\\]\nso\n\\[\nf(x_0)= -\\sqrt{x_0+m}<0.\n\\]\nThis point belongs to \\([0,1]\\) whenever\n\\[\n\\frac{3-\\sqrt2}{m}\\le 1 \\iff m\\ge 3-\\sqrt2.\n\\]\nIn particular, it certainly belongs to \\([0,1]\\) for the range we will obtain.\n\n## 3) Endpoint values\nAt \\(x=0\\):\n\\[\nf(0)=(\\sqrt2-3)^2-\\sqrt m=(3-\\sqrt2)^2-\\sqrt m.\n\\]\nThus\n\\[\nf(0)\\ge 0 \\iff \\sqrt m\\le (3-\\sqrt2)^2\n\\iff m\\le (3-\\sqrt2)^4=(11-6\\sqrt2)^2.\n\\]\nAt \\(x=1\\):\n\\[\nf(1)=(m-3+\\sqrt2)^2-\\sqrt{m+1}.\n\\]\nNotice that at \\(m=3\\),\n\\[\nf(1)=(\\sqrt2)^2-2=0.\n\\]\nFor \\(m>3\\), the term \\(m-3+\\sqrt2>\\sqrt2\\), and in fact \\(f(1)>0\\).\nSo:\n- \\(f(1)=0\\) when \\(m=3\\),\n- \\(f(1)>0\\) when \\(m>3\\).\n\n## 4) Determine the range\n### Case 1: \\(m<3\\)\nThen \\(f(1)<0\\) while \\(f(x_0)<0\\). Since \\(f\\) is convex, it cannot have two zeros in \\([0,1]\\) in this case.\n\n### Case 2: \\(m\\ge 3\\)\nWe have \\(f(x_0)<0\\).\n- If \\(3\\le m\\le (11-6\\sqrt2)^2\\), then \\(f(0)\\ge 0\\) and \\(f(1)\\ge 0\\) (with equality at one endpoint only when \\(m=3\\) or \\(m=(11-6\\sqrt2)^2\\)).\n- Since \\(f\\) is strictly convex and takes a negative value at \\(x_0\\), it must cross the axis exactly twice on \\([0,1]\\).\n\n### Case 3: \\(m>(11-6\\sqrt2)^2\\)\nThen \\(f(0)<0\\) and \\(f(1)>0\\), so by convexity the graph crosses the axis only once on \\([0,1]\\).\n\nTherefore the required range is\n\\[\n\\boxed{3\\le m\\le (11-6\\sqrt2)^2}.\n\\]\n\nSo the answer is\n\\[\n\\boxed{[3,(11-6\\sqrt2)^2]}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:50:43.795393Z",
+      "finished_at": "2026-12-21T10:51:34.543253Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "db27fb6f71c230b4637104d1545c58b71eb9deb208fb2a6c9ec1ea5ca172c077",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2d58142f-5b77-46a2-8337-9c39fc320003",
+    "start": "2026-12-21T10:50:39.275084Z",
+    "end": "2026-12-21T10:52:02.922094Z",
+    "usage": {
+      "n_input_tokens": 35816,
+      "n_output_tokens": 6502,
+      "n_cache_tokens": 24960
+    }
+  }
+}

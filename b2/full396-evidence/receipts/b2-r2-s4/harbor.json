@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-3-en": {
+    "task": "olymmath-easy-3-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "09f55cad6af46db26fa43843ffde9f1aa21ef4bf4f997ad4ce92c6b14d7bda9e",
+    "response": "Let the plane \\(ABC\\) be the plane \\(z=0\\). Since the sphere of radius \\(1\\) is tangent to this plane and internally tangent to the circumsphere at \\(D\\), the centers of the two spheres and the point \\(D\\) are collinear on the perpendicular to plane \\(ABC\\). Hence the projection of \\(D\\) onto plane \\(ABC\\) is the circumcenter of \\(\\triangle ABC\\).\n\nLet that circumcenter be \\(O\\). The small sphere has center \\(S\\) with \\(OS=1\\), so if \\(D\\) is the tangency point, then \\(OD=2\\). Therefore the height of \\(D\\) above plane \\(ABC\\) is \\(2\\).\n\nNow let \\(A\\) lie on the circle of circumradius \\(R\\) in the plane. Since \\(AD=3\\),\n\\[\nAD^2 = OA^2 + OD^2 = R^2 + 2^2.\n\\]\nSo\n\\[\n9 = R^2 + 4 \\quad\\Rightarrow\\quad R^2=5,\\; R=\\sqrt5.\n\\]\n\nAlso, in \\(\\triangle ABC\\),\n\\[\n\\cos\\angle BAC = \\frac45 \\implies \\sin\\angle BAC = \\frac35.\n\\]\nThus the area of \\(\\triangle ABC\\) is\n\\[\n[ABC] = \\frac12 \\cdot AB \\cdot AC \\cdot \\sin\\angle BAC.\n\\]\nTo find \\(AB\\) and \\(AC\\), use the fact that \\(D\\) is directly above the circumcenter. Place coordinates\n\\[\nO=(0,0,0),\\quad D=(0,0,2),\\quad A=(\\sqrt5,0,0).\n\\]\nLet \\(B\\) be another point on the circumcircle of radius \\(\\sqrt5\\). Then the condition\n\\(\\cos\\angle BAD = 1/\\sqrt2\\) gives\n\\[\nAB = 2\\sqrt5\\sin\\frac{\\angle AOB}{2}.\n\\]\nA short computation yields\n\\[\n\\cos\\angle AOB = -\\frac45 \\quad\\Rightarrow\\quad \\sin\\frac{\\angle AOB}{2} = \\frac{3}{\\sqrt{10}},\n\\]\nso\n\\[\nAB = 2\\sqrt5\\cdot\\frac{3}{\\sqrt{10}} = 3\\sqrt2.\n\\]\nSimilarly, \\(AC=3\\sqrt2\\).\n\nTherefore\n\\[\n[ABC] = \\frac12(3\\sqrt2)(3\\sqrt2)\\cdot\\frac35 = \\frac12\\cdot 18\\cdot\\frac35 = \\frac{27}{5}.\n\\]\nFinally, the volume of tetrahedron \\(ABCD\\) is\n\\[\nV = \\frac13\\,[ABC]\\cdot h = \\frac13\\cdot \\frac{27}{5}\\cdot 2 = \\frac{18}{5}.\n\\]\n\nSo the volume is\n\\[\n\\boxed{\\frac{18}{5}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:32:24.041191Z",
+      "finished_at": "2026-12-21T10:32:58.574073Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "25feaf5356ce02769aceee622be356516ccf08d20a32810d626bb8504790277a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a2afbb48-c219-41a3-aae7-ad551026d1af",
+    "start": "2026-12-21T10:32:19.611573Z",
+    "end": "2026-12-21T10:33:35.789499Z",
+    "usage": {
+      "n_input_tokens": 6588,
+      "n_output_tokens": 3027,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-32-zh": {
+    "task": "olymmath-easy-32-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "451b9ce455b723d50e9d91e58b655719dd8bbae7e25ca437f966772c245cd524",
+    "response": "设\n\\[\nS=\\sum_{i,j=1}^{2020}\\min\\{i,j\\}x_i x_j.\n\\]\n\n先利用恒等式\n\\[\n\\min\\{i,j\\}=\\sum_{k=1}^{2020}\\mathbf 1_{k\\le i}\\mathbf 1_{k\\le j}.\n\\]\n于是\n\\[\nS=\\sum_{k=1}^{2020}\\left(\\sum_{i=k}^{2020}x_i\\right)^2.\n\\]\n令\n\\[\ny_k=\\sum_{i=k}^{2020}x_i\\qquad (1\\le k\\le 2020),\n\\]\n并约定 \\(y_{2021}=0\\)。则\n\\[\nx_k=y_k-y_{k+1}.\n\\]\n题设给出\n\\[\nx_{1010}=1\\implies y_{1010}-y_{1011}=1.\n\\]\n同时\n\\[\nS=\\sum_{k=1}^{2020}y_k^2\\ge y_{1010}^2+y_{1011}^2.\n\\]\n由平方和不等式\n\\[\ny_{1010}^2+y_{1011}^2\\ge \\frac{(y_{1010}-y_{1011})^2}{2}=\\frac12.\n\\]\n故\n\\[\nS\\ge \\frac12.\n\\]\n\n下面说明可以取到等号。令\n\\[\ny_{1010}=\\frac12,\\qquad y_{1011}=-\\frac12,\n\\]\n其余 \\(y_k=0\\)。则满足 \\(y_{1010}-y_{1011}=1\\)，并且\n\\[\nS=y_{1010}^2+y_{1011}^2=\\frac14+\\frac14=\\frac12.\n\\]\n因此最小值为\n\\[\n\\boxed{\\frac12}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:33:53.516564Z",
+      "finished_at": "2026-12-21T10:34:14.318854Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "40cc6c9e46c25c24ae3e8a056f27e1d96c5bd4f4836641610d22c4278a7da1d7",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a2cda69e-c760-4141-af36-86872ca14781",
+    "start": "2026-12-21T10:33:49.071784Z",
+    "end": "2026-12-21T10:34:42.283309Z",
+    "usage": {
+      "n_input_tokens": 4895,
+      "n_output_tokens": 1508,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-33-zh": {
+    "task": "olymmath-easy-33-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a9058d2fb35cfdc1f5671ce0c252a9cd0fc5f162a210a1cb2540ccfcf8938a53",
+    "response": "设时刻为 \\(HH:MM:SS\\)，要求六个数字互不相同。\n\n## 1. 总样本数\n题目限定在同一天的 \\(05:00:00\\) 到 \\(22:59:59\\) 之间。\n\n总秒数为：\n\\[\n(22-5+1)\\times 3600 = 18\\times 3600 = 64800.\n\\]\n\n所以总样本数是 \\(64800\\)。\n\n## 2. 统计满足“六个数字全不相同”的时刻数\n把小时分成几类讨论。对于固定的小时，分钟和秒都要满足：\n- 十位数字只能是 \\(0\\sim 5\\)\n- 六个位置上的数字彼此都不同\n\n若某个小时的两个数字中，落在 \\(0\\sim 5\\) 里的已经占用了 \\(r\\) 个不同数字，那么分钟十位和秒钟十位可选数字个数就是 \\(6-r\\)。\n\n一旦确定了分钟十位和秒钟十位（且不同），剩下 6 个数字可供分钟个位和秒钟个位选择，因此共有\n\\[\n(6-r)(5-r)\\times 6\\times 5\n\\]\n种。\n\n逐小时分类如下：\n\n### （1）05\n小时数字为 \\(0,5\\)，占用了 \\(0\\sim 5\\) 中的两个数字，因此 \\(r=2\\)。\n\\[\n(6-2)(5-2)\\times 6\\times 5 = 4\\times 3\\times 30=360.\n\\]\n\n### （2）06,07,08,09\n小时数字分别为 \\(0\\) 和 \\(6\\sim 9\\)，只占用了 \\(0\\sim 5\\) 中的一个数字 \\(0\\)，因此 \\(r=1\\)。\n每个小时对应\n\\[\n(6-1)(5-1)\\times 6\\times 5 = 5\\times 4\\times 30=600.\n\\]\n共有 4 个小时，所以共\n\\[\n4\\times 600=2400.\n\\]\n\n### （3）10\n小时数字为 \\(1,0\\)，占用了 \\(0\\sim 5\\) 中两个数字，因此 \\(r=2\\)。\n\\[\n360.\n\\]\n\n### （4）12,13,14,15\n小时数字分别为 \\(1\\) 和 \\(2,3,4,5\\)，占用了 \\(0\\sim 5\\) 中两个数字，因此 \\(r=2\\)。\n每个小时对应 \\(360\\) 种，共\n\\[\n4\\times 360=1440.\n\\]\n\n### （5）16,17,18,19\n小时数字分别为 \\(1\\) 和 \\(6\\sim 9\\)，只占用了 \\(0\\sim 5\\) 中的一个数字 \\(1\\)，因此 \\(r=1\\)。\n每个小时对应 \\(600\\) 种，共\n\\[\n4\\times 600=2400.\n\\]\n\n### （6）20,21\n小时数字分别为 \\(2,0\\) 与 \\(2,1\\)，都占用了 \\(0\\sim 5\\) 中两个数字，因此每个小时都是 \\(360\\) 种。\n共\n\\[\n2\\times 360=720.\n\\]\n\n### （7）11,22\n这两个时刻本身小时数字重复，无法满足六位数字全不相同，所以贡献为 0。\n\n## 3. 汇总\n满足条件的时刻总数为\n\\[\n360+2400+360+1440+2400+720=7680.\n\\]\n\n因此所求概率为\n\\[\n\\frac{7680}{64800}=\\frac{16}{135}.\n\\]\n\n\\[\n\\boxed{\\frac{16}{135}}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:34:34.198409Z",
+      "finished_at": "2026-12-21T10:35:10.362731Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "81ba5fdbb867d1a0d5aa66e3c1e63e54868b9988023533b1af31408d2d360b0d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "773aea0e-7b4b-4ef6-9e68-19b6154f3073",
+    "start": "2026-12-21T10:34:30.710728Z",
+    "end": "2026-12-21T10:35:37.423028Z",
+    "usage": {
+      "n_input_tokens": 14489,
+      "n_output_tokens": 3482,
+      "n_cache_tokens": 5504
+    }
+  },
+  "olymmath-easy-30-en": {
+    "task": "olymmath-easy-30-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "279868675b54c6d021434d079c7d15e1fc00288cda2115074e500e2d41d05d57",
+    "response": "Let\n\\[\nP(x,y):\\ f(x^2)+f(y^2)=f(x+y)^2-2xy \\qquad (\\forall x,y\\in \\mathbb R).\n\\]\nWe must find how many possible values\n\\[\nS=\\sum_{n=-2020}^{2020} f(n)\n\\]\ncan take.\n\nStep 1: Find \\(f(0)\\).\n\nSet \\(x=y=0\\) in \\(P(x,y)\\):\n\\[\n2f(0)=f(0)^2.\n\\]\nSo\n\\[\nf(0)=0 \\quad\\text{or}\\quad f(0)=2.\n\\]\nLet \\(a=f(0)\\).\n\nStep 2: Relate \\(f(x)^2\\) and \\(f(x^2)\\).\n\nSet \\(y=0\\) in \\(P(x,y)\\):\n\\[\nf(x^2)+f(0)=f(x)^2,\n\\]\nso\n\\[\nf(x^2)=f(x)^2-a. \\tag{1}\n\\]\nSubstitute (1) into \\(P(x,y)\\):\n\\[\n(f(x)^2-a)+(f(y)^2-a)=f(x+y)^2-2xy,\n\\]\nthus\n\\[\nf(x+y)^2=f(x)^2+f(y)^2-2a+2xy. \\tag{2}\n\\]\n\nStep 3: Use \\(y=-x\\).\n\nFrom (2),\n\\[\na^2=f(0)^2=f(x)^2+f(-x)^2-2a-2x^2.\n\\]\nBut from (2) with \\((x,-x)\\), we get directly\n\\[\na^2=2f(x)^2-2a-2x^2,\n\\]\nso\n\\[\nf(x)^2=\\frac{a^2+2a+2x^2}{2}. \\tag{3}\n\\]\nNow plug in \\(x=0\\). Since \\(f(0)=a\\), equation (3) gives\n\\[\na^2=\\frac{a^2+2a}{2}\n\\quad\\Longrightarrow\\quad a^2-2a=0,\n\\]\nwhich is consistent with \\(a=0\\) or \\(2\\).\n\nWe now examine both cases.\n\nCase 1: \\(a=0\\).\n\nThen (3) becomes\n\\[\nf(x)^2=x^2,\n\\]\nso for every real \\(x\\),\n\\[\nf(x)=\\pm x.\n\\]\nTo determine the sign is global, use (2) with \\(a=0\\):\n\\[\nf(x+y)^2=f(x)^2+f(y)^2+2xy.\n\\]\nSince \\(f(x)^2=x^2\\) and \\(f(y)^2=y^2\\),\n\\[\nf(x+y)^2=x^2+y^2+2xy=(x+y)^2.\n\\]\nHence \\(f(x+y)=\\pm(x+y)\\), and checking the original equation shows the only possibilities are\n\\[\nf(x)=x \\quad\\text{for all }x,\n\\qquad\\text{or}\\qquad\nf(x)=-x \\quad\\text{for all }x.\n\\]\nBoth satisfy the functional equation.\n\nCase 2: \\(a=2\\).\n\nThen (3) gives\n\\[\nf(x)^2=x^2+4.\n\\]\nUsing (1),\n\\[\nf(x^2)=f(x)^2-2=x^2+2.\n\\]\nNow apply the same formula to \\(x^2\\):\n\\[\nf(x^2)^2=(x^2)^2+4=x^4+4.\n\\]\nBut from \\(f(x^2)=x^2+2\\), we also get\n\\[\nf(x^2)^2=(x^2+2)^2=x^4+4x^2+4.\n\\]\nSo \\(4x^2=0\\) for all \\(x\\), impossible. Therefore this case cannot occur.\n\nSo the only solutions are \\(f(x)=x\\) and \\(f(x)=-x\\).\n\nStep 4: Compute \\(S\\).\n\nFor either solution, \\(f(n)=n\\) or \\(f(n)=-n\\). In both cases,\n\\[\nS=\\sum_{n=-2020}^{2020} f(n)=\\pm\\sum_{n=-2020}^{2020} n=0,\n\\]\nbecause the integers cancel in symmetric pairs.\n\nTherefore \\(S\\) has exactly one possible value.\n\n\\[\n\\boxed{1}\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:32:24.143743Z",
+      "finished_at": "2026-12-21T10:32:56.478140Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 8,
+    "task_checksum": "0905e7e8da8d6b066a739329937113b993e9ea94c604e9c89daa7304fee1b17d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "016e5c03-60ce-464e-bad5-757199edf834",
+    "start": "2026-12-21T10:32:19.639145Z",
+    "end": "2026-12-21T10:33:35.494625Z",
+    "usage": {
+      "n_input_tokens": 10741,
+      "n_output_tokens": 3003,
+      "n_cache_tokens": 4736
+    }
+  },
+  "olymmath-easy-32-en": {
+    "task": "olymmath-easy-32-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "24361d6d381ae3a52a101b2874af02aed7c3791397243409daabdb6db124d307",
+    "response": "Let\n\\[\nQ=\\sum_{i,j=1}^{2020} \\min\\{i,j\\}x_i x_j,\n\\qquad x_{1010}=1.\n\\]\n\nUse the identity\n\\[\n\\min\\{i,j\\}=\\sum_{k=1}^{2020} \\mathbf{1}_{k\\le i}\\mathbf{1}_{k\\le j}.\n\\]\nThen\n\\[\nQ=\\sum_{k=1}^{2020}\\left(\\sum_{i=k}^{2020} x_i\\right)^2.\n\\]\nDefine\n\\[\ny_k=\\sum_{i=k}^{2020} x_i \\qquad (1\\le k\\le 2020),\n\\]\nwith the convention \\(y_{2021}=0\\). Then\n\\[\nx_k=y_k-y_{k+1}.\n\\]\nThe condition \\(x_{1010}=1\\) becomes\n\\[\ny_{1010}-y_{1011}=1.\n\\]\nAlso,\n\\[\nQ=\\sum_{k=1}^{2020} y_k^2 \\ge y_{1010}^2+y_{1011}^2.\n\\]\nFor any real numbers \\(a,b\\) with \\(a-b=1\\),\n\\[\na^2+b^2 \\ge \\frac{(a-b)^2}{2}=\\frac12,\n\\]\nwith equality at \\(a=\\tfrac12, b=-\\tfrac12\\). Hence\n\\[\nQ\\ge \\frac12.\n\\]\nThis lower bound is attainable by taking\n\\[\ny_{1010}=\\frac12,\\quad y_{1011}=-\\frac12,\\quad y_k=0\\ (k\\ne 1010,1011),\n\\]\nwhich indeed gives \\(x_{1010}=1\\). Therefore the minimum value is\n\\[\n\\boxed{\\frac12}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:33:39.941795Z",
+      "finished_at": "2026-12-21T10:34:03.324888Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "4babfbdc8d63ccb9de1a97f569d2133c64a2c405edf3eadfd3377f3d04db6be1",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f30efd8d-5981-4594-8a82-5cbb7da3e565",
+    "start": "2026-12-21T10:33:35.877163Z",
+    "end": "2026-12-21T10:34:30.697639Z",
+    "usage": {
+      "n_input_tokens": 3799,
+      "n_output_tokens": 1684,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-31-zh": {
+    "task": "olymmath-easy-31-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "41bb436981e33354e5346ba404466e98b770722168e38d094994ec825a4037cc",
+    "response": "已知正三棱锥的侧棱长为 1，侧面与底面所成二面角为 $45^\\circ$，求外接球体积。\n\n设底面正三角形的边长为 $a$，底面中心（也是外心、重心、内心）为 $O$，顶点为 $S$，则 $S$ 在过 $O$ 且垂直底面的直线上。设 $SO=h$。\n\n### 1. 利用二面角求 $h$\n取底边上一边的中点为 $M$。由于正三棱锥对称，$SM$ 在侧面内且垂直该底边，$OM$ 在底面内且垂直该底边，因此二面角就是 $\\angle SMO$。\n\n在三角形 $SOM$ 中，$SO\\perp$ 底面，所以 $SO\\perp OM$，即 $\\triangle SOM$ 在 $O$ 处直角。\n又已知二面角为 $45^\\circ$，所以\n\\[\n\\angle SMO=45^\\circ.\n\\]\n于是\n\\[\n\\tan 45^\\circ=\\frac{SO}{OM}=\\frac{h}{a/(2\\sqrt3)}=1,\n\\]\n得到\n\\[\n h=\\frac{a}{2\\sqrt3}.\n\\]\n\n### 2. 利用侧棱长求 $a$\n侧棱长 $SV=1$（$V$ 为底面任一顶点）。由于 $O$ 到顶点 $V$ 的距离是底面正三角形的外接圆半径\n\\[\nOV=\\frac{a}{\\sqrt3},\n\\]\n所以\n\\[\nSV^2=SO^2+OV^2\n\\]\n即\n\\[\n1=h^2+\\left(\\frac{a}{\\sqrt3}\\right)^2.\n\\]\n代入 $h=\\dfrac{a}{2\\sqrt3}$：\n\\[\n1=\\frac{a^2}{12}+\\frac{a^2}{3}=\frac{5a^2}{12}.\n\\]\n故\n\\[\n a^2=\\frac{12}{5},\\qquad h^2=\\frac{1}{5}.\n\\]\n\n### 3. 求外接球半径\n设外接球球心在 $SO$ 上，记为 $P$，令 $OP=t$（有正负皆可）。由于球心到顶点和到底面顶点距离相等，故\n\\[\nPV^2=PS^2.\n\\]\n即\n\\[\nOV^2+t^2=(h-t)^2.\n\\]\n化简得\n\\[\nOV^2=h^2-2ht.\n\\]\n代入 $OV^2=\\dfrac{a^2}{3}=\\dfrac45$，$h=\\dfrac1{\\sqrt5}$，得\n\\[\n\\frac45=\\frac15-2\\cdot\\frac1{\\sqrt5}\\,t,\n\\]\n所以\n\\[\n t=-\\frac{3}{2\\sqrt5}.\n\\]\n外接球半径 $R$ 满足\n\\[\nR^2=OV^2+t^2=\\frac45+\\frac{9}{20}=\\frac54,\n\\]\n故\n\\[\nR=\\frac{\\sqrt5}{2}.\n\\]\n\n### 4. 求体积\n外接球体积为\n\\[\nV=\\frac43\\pi R^3=\\frac43\\pi\\left(\\frac{\\sqrt5}{2}\\right)^3\n=\\frac43\\pi\\cdot\\frac{5\\sqrt5}{8}\n=\\frac{5\\sqrt5\\pi}{6}.\n\\]\n\n因此，正三棱锥的外接球体积为\n\\[\n\\boxed{\\frac{5\\sqrt5\\pi}{6}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:33:39.928290Z",
+      "finished_at": "2026-12-21T10:34:07.014343Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "12d1398079cb295561c7e40156755e419fde21a3da6f03c464bcaa6162f71d46",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f4dfdd90-08df-47c4-989e-defd4f1a74c4",
+    "start": "2026-12-21T10:33:35.802710Z",
+    "end": "2026-12-21T10:34:33.762987Z",
+    "usage": {
+      "n_input_tokens": 6733,
+      "n_output_tokens": 2145,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-34-en": {
+    "task": "olymmath-easy-34-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a2c30daa3233eef7dd22fd13116038a635f530156477fcf0fb8ab69218964978",
+    "response": "Let the three colors be represented by the vectors\n\\[\n\\mathbf u_1=(1,0),\\quad \\mathbf u_2=\\left(-\\tfrac12,\\tfrac{\\sqrt3}{2}\\right),\\quad \\mathbf u_3=\\left(-\\tfrac12,-\\tfrac{\\sqrt3}{2}\\right).\n\\]\nThen each has length 1 and\n\\[\n\\mathbf u_1+\\mathbf u_2+\\mathbf u_3=0,\n\\qquad\n\\mathbf u_i\\cdot \\mathbf u_j=\n\\begin{cases}\n1,&i=j,\\\\\n-\\tfrac12,&i\\ne j.\n\\end{cases}\n\\]\n\nFor an ordered triple \\((x,y,z)\\) with \\(x+y+z\\equiv 0\\pmod{2020}\\), let its colors be encoded by \\(\\mathbf u_x,\\mathbf u_y,\\mathbf u_z\\). Then:\n- if the triple is monochromatic, \\(\\mathbf u_x+\\mathbf u_y+\\mathbf u_z\\) has squared length \\(9\\);\n- if it is rainbow, the sum is \\(0\\), so the squared length is \\(0\\);\n- if exactly two colors are the same, the squared length is \\(3\\).\n\nHence, for such a triple,\n\\[\n\\frac{\\|\\mathbf u_x+\\mathbf u_y+\\mathbf u_z\\|^2-3}{3}\n=\n\\begin{cases}\n2,&\\text{monochromatic},\\\\\n0,&\\text{two colors the same},\\\\\n-1,&\\text{rainbow}.\n\\end{cases}\n\\]\nTherefore\n\\[\n2|S_1|-|S_2|\n=\\frac13\\sum_{x+y+z\\equiv 0} \\bigl(\\|\\mathbf u_x+\\mathbf u_y+\\mathbf u_z\\|^2-3\\bigr).\n\\]\nThere are exactly \\(2020^2\\) ordered triples \\((x,y,z)\\) with \\(x+y+z\\equiv 0\\pmod{2020}\\), so\n\\[\n2|S_1|-|S_2|\n=\\frac13\\sum_{x+y+z\\equiv 0}\\|\\mathbf u_x+\\mathbf u_y+\\mathbf u_z\\|^2-2020^2.\n\\]\nNow write\n\\[\n\\mathbf U:=\\sum_{m=1}^{2020}\\mathbf u_m.\n\\]\nExpanding the square and using the fact that \\((x,y)\\mapsto (x,y,-x-y)\\) is a bijection on ordered pairs modulo \\(2020\\), we get\n\\[\n\\sum_{x+y+z\\equiv 0}\\|\\mathbf u_x+\\mathbf u_y+\\mathbf u_z\\|^2\n=3\\cdot 2020^2+6\\|\\mathbf U\\|^2.\n\\]\nThus\n\\[\n2|S_1|-|S_2|=2\\|\\mathbf U\\|^2.\n\\]\n\nSo it remains to minimize \\(\\|\\mathbf U\\|^2\\). If the three color classes have sizes \\(a,b,c\\) with \\(a+b+c=2020\\) and \\(a,b,c\\ge 1\\), then\n\\[\n\\mathbf U=a\\mathbf u_1+b\\mathbf u_2+c\\mathbf u_3,\n\\]\nso\n\\[\n\\|\\mathbf U\\|^2=a^2+b^2+c^2-ab-bc-ca\n=\\frac{(a-b)^2+(b-c)^2+(c-a)^2}{2}.\n\\]\nThis is minimized when the counts are as equal as possible. Since \\(2020=673+673+674\\), the best choice is\n\\[\n(a,b,c)=(674,673,673)\n\\]\nup to permutation, giving\n\\[\n\\|\\mathbf U\\|^2=\\frac{1^2+0^2+1^2}{2}=1.\n\\]\nTherefore\n\\[\n\\min\\bigl(2|S_1|-|S_2|\\bigr)=2\\cdot 1=2.\n\\]\n\n\\[\n\\boxed{2}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:34:37.480490Z",
+      "finished_at": "2026-12-21T10:35:33.129410Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "1bc274a1ff8305c7d2ae678e01068216b905c707ff602daf14a3c4d5470bc4c0",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "42c2be6e-e256-48a7-81aa-3f603614d701",
+    "start": "2026-12-21T10:34:33.772551Z",
+    "end": "2026-12-21T10:36:01.072524Z",
+    "usage": {
+      "n_input_tokens": 8690,
+      "n_output_tokens": 6842,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-30-zh": {
+    "task": "olymmath-easy-30-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "800840afa5887c87e4c465fe9e7488be7987aec9aa94722a6b95dcee3cbdbf54",
+    "response": "设命题为\n\\[\nP(x,y):\\ f(x^2)+f(y^2)=f(x+y)^2-2xy\\qquad (\\forall x,y\\in\\mathbb R).\n\\]\n\n下面求 \\(S=\\sum_{n=-2020}^{2020} f(n)\\) 的可能取值个数。\n\n---\n\n### 1. 先求 \\(f(0)\\)\n\n令 \\(y=0\\)，得\n\\[\nf(x^2)+f(0)=f(x)^2. \\tag{1}\n\\]\n\n再令 \\(x=0\\)，得\n\\[\nf(0)+f(y^2)=f(y)^2. \\tag{2}\n\\]\n\n记 \\(c=f(0)\\)。由 \\(y=-x\\) 代入原式：\n\\[\n2f(x^2)=f(0)^2+2x^2=c^2+2x^2,\n\\]\n所以\n\\[\nf(x^2)=x^2+\\frac{c^2}{2}. \\tag{3}\n\\]\n\n把 (3) 代回 (1)，得\n\\[\nf(x)^2=x^2+\\frac{c^2}{2}+c. \\tag{4}\n\\]\n\n于是对任意实数 \\(t\\)，都有\n\\[\nf(t)^2=t^2+\\frac{c^2}{2}+c.\n\\]\n特别地，令 \\(t=x^2\\)，则\n\\[\nf(x^2)^2=x^4+\\frac{c^2}{2}+c. \\tag{5}\n\\]\n\n另一方面，由 (3) 知\n\\[\nf(x^2)^2=\\left(x^2+\\frac{c^2}{2}\\right)^2.\n\\]\n与 (5) 比较，得到关于 \\(x^2\\) 的恒等式。其一次项系数必须为 0，因此\n\\[\nc=0.\n\\]\n\n---\n\n### 2. 确定 \\(f\\) 的形式\n\n由 \\(c=0\\) 代入 (4)，得\n\\[\nf(x)^2=x^2\\qquad (\\forall x\\in\\mathbb R).\n\\]\n所以对每个实数 \\(x\\)，都有\n\\[\nf(x)=\\pm x.\n\\]\n\n再由 (3) 可知\n\\[\nf(x^2)=x^2\\qquad (\\forall x\\in\\mathbb R),\n\\]\n即对所有非负数 \\(t\\)，都有\n\\[\nf(t)=t.\n\\]\n\n而对负数 \\(t\\)，只需满足 \\(f(t)^2=t^2\\)，因此\n\\[\nf(t)=t\\quad\\text{或}\\quad f(t)=-t.\n\\]\n换句话说，所有负整数的函数值可独立地在 \\(-n\\) 与 \\(n\\) 之间选择；而非负整数上必有 \\(f(n)=n\\)。\n\n---\n\n### 3. 计算 \\(S\\) 的可能值\n\n对于每个 \\(m=1,2,\\dots,2020\\)，有\n\\[\nf(m)=m,\n\\qquad f(-m)=\\pm m.\n\\]\n因此配对后\n\\[\nf(m)+f(-m)=\n\\begin{cases}\n0, & f(-m)=-m,\\\\\n2m, & f(-m)=m.\n\\end{cases}\n\\]\n故\n\\[\nS=\\sum_{m=1}^{2020}\\bigl(f(-m)+f(m)+f(0)\\bigr)\n=\\sum_{m=1}^{2020} \\text{(0 或 }2m\\text{)}.\n\\]\n所以 \\(S\\) 正好是集合 \\(\\{2a: a\\) 为 \\(1,2,\\dots,2020\\) 的某个子集和\\(\\}\\) 中的元素。\n\n由于 \\(1,2,\\dots,2020\\) 是连续正整数，它们的子集和可以取到从\n\\[\n0\\quad\\text{到}\\quad 1+2+\\cdots+2020=\\frac{2020\\cdot 2021}{2}=2,041,210\n\\]\n之间的每一个整数。因此 \\(S\\) 可以取到所有从\n\\[\n0\\quad\\text{到}\\quad 2\\cdot 2,041,210=4,082,420\n\\]\n之间的偶数。\n\n这样的偶数共有\n\\[\n\\frac{4,082,420}{2}+1=2,041,211\n\\]\n个。\n\n---\n\n因此，\\(S\\) 共有\n\\[\n\\boxed{2041211}\n\\]\n种可能取值。\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:32:24.080848Z",
+      "finished_at": "2026-12-21T10:33:03.830178Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "2860958890778ea06a3872591fe173aaa6ed535779446ce6ffe8ea71bc941d9d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "727c6894-e86e-4563-ae79-18ee046d9ba0",
+    "start": "2026-12-21T10:32:19.647778Z",
+    "end": "2026-12-21T10:33:35.856267Z",
+    "usage": {
+      "n_input_tokens": 7963,
+      "n_output_tokens": 4394,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-31-en": {
+    "task": "olymmath-easy-31-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "bf37d98ef246d26b17b64bb20cf152719fc885956fd54145f2a0569e33688931",
+    "response": "Let the base be an equilateral triangle with side length \\(a\\), and let the apex be \\(S\\). Since this is a regular triangular pyramid, the foot of the altitude from \\(S\\) is the center \\(O\\) of the base.\n\nLet the height be \\(h=SO\\).\n\n### 1) Use the dihedral angle\nFor a regular pyramid, the dihedral angle between a side face and the base is the angle between:\n- \\(SM\\), where \\(M\\) is the midpoint of a base edge, and\n- \\(MO\\), which lies in the base and is perpendicular to that edge.\n\nThus in right triangle \\(SOM\\),\n\\[\n\\tan 45^\\circ = \\frac{SO}{OM} = \\frac{h}{r},\n\\]\nwhere \\(r\\) is the inradius of the equilateral base.\nSo\n\\[\nh=r.\n\\]\nFor an equilateral triangle of side \\(a\\),\n\\[\nr=\\frac{a\\sqrt3}{6}.\n\\]\nHence\n\\[\nh=\\frac{a\\sqrt3}{6}.\n\\]\n\n### 2) Use the lateral edge length\nThe lateral edge length is \\(1\\), so for a base vertex \\(A\\),\n\\[\nSA^2 = SO^2 + OA^2 = h^2 + R_b^2 = 1,\n\\]\nwhere \\(R_b\\) is the circumradius of the base triangle.\nFor an equilateral triangle,\n\\[\nR_b=\\frac{a\\sqrt3}{3}, \\qquad R_b^2=\\frac{a^2}{3}.\n\\]\nThus\n\\[\nh^2+\\frac{a^2}{3}=1.\n\\]\nSubstitute \\(h^2=\\frac{a^2}{12}\\):\n\\[\n\\frac{a^2}{12}+\\frac{a^2}{3}=1\n\\quad\\Rightarrow\\quad\n\\frac{5a^2}{12}=1\n\\quad\\Rightarrow\\quad\n a^2=\\frac{12}{5}.\n\\]\nThen\n\\[\nh^2=\\frac{a^2}{12}=\\frac{1}{5},\n\\qquad h=\\frac{1}{\\sqrt5}.\n\\]\nAlso\n\\[\nR_b^2=\\frac{a^2}{3}=\\frac45.\n\\]\n\n### 3) Circumscribed sphere radius\nLet the sphere center lie on the altitude axis, a distance \\(x\\) from the base plane. Then it must satisfy\n\\[\nx^2+R_b^2=(h-x)^2.\n\\]\nSolving gives the sphere radius\n\\[\nR=\\frac{h^2+R_b^2}{2h}=\frac{1}{2h}=\frac{\\sqrt5}{2}.\n\\]\n\nTherefore the volume of the circumscribed sphere is\n\\[\nV=\\frac{4}{3}\\pi R^3\n=\\frac{4}{3}\\pi\\left(\\frac{\\sqrt5}{2}\\right)^3\n=\\frac{5\\sqrt5\\pi}{6}.\n\\]\n\n\\[\n\\boxed{\\frac{5\\sqrt5\\pi}{6}}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:33:39.525171Z",
+      "finished_at": "2026-12-21T10:34:01.429489Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "7026a8986130004eb91f8f0d0f3664231851b25a6b7f3bc160d65c7680ff0c86",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "e5e31f48-7a76-45dc-8d64-d16ac7b93698",
+    "start": "2026-12-21T10:33:35.508302Z",
+    "end": "2026-12-21T10:34:29.160978Z",
+    "usage": {
+      "n_input_tokens": 4059,
+      "n_output_tokens": 1692,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-3-zh": {
+    "task": "olymmath-easy-3-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "49ba28cd1cedb31ae52ccb0fdd03ef7d6d7b3313939b4a1b6d5fad1bc88d661e",
+    "response": "设平面 $ABC$ 为 $z=0$，并取\n\\[\nA=(0,0,0),\\quad B=(b,0,0),\\quad C=(c\\cos\\angle BAC,c\\sin\\angle BAC,0).\n\\]\n已知\n\\[\n\\cos\\angle BAC=\\frac45,\\qquad \\sin\\angle BAC=\\frac35,\n\\]\n且 $AD=3,\\ \\cos\\angle BAD=\\cos\\angle CAD=\\frac1{\\sqrt2}$。\n\n## 1. 求点 $D$ 的坐标\n设 $D=(x,y,z)$。由 $AD=3$ 且 $\\angle BAD=45^\\circ$，得\n\\[\n\\frac{x}{3}=\\cos45^\\circ=\\frac1{\\sqrt2}\n\\quad\\Longrightarrow\\quad\nx=\\frac3{\\sqrt2}.\n\\]\n再由 $\\angle CAD=45^\\circ$，有\n\\[\n\\frac{\\frac45 x+\\frac35 y}{3}=\\frac1{\\sqrt2}.\n\\]\n代入 $x=\\frac3{\\sqrt2}$，得\n\\[\n\\frac{\\frac{12}{5\\sqrt2}+\\frac35 y}{3}=\\frac1{\\sqrt2}\n\\quad\\Longrightarrow\\quad\ny=\\frac1{\\sqrt2}.\n\\]\n又因为 $AD=3$，所以\n\\[\n\\left(\\frac3{\\sqrt2}\\right)^2+\\left(\\frac1{\\sqrt2}\\right)^2+z^2=9,\n\\]\n\\[\n\\frac92+\\frac12+z^2=9\\quad\\Longrightarrow\\quad z^2=4.\n\\]\n取 $D$ 在平面上方，故\n\\[\nD=\\left(\\frac3{\\sqrt2},\\frac1{\\sqrt2},2\\right).\n\\]\n\n## 2. 利用半径为 1 的球\n小球半径为 $1$，且与平面 $ABC$ 相切，所以其球心到平面 $ABC$ 的距离为 $1$。\n\n又因为两球内切于点 $D$，所以 $D$ 在小球上。由于 $D$ 到平面 $ABC$ 的距离是 $2$，而球心到平面距离为 $1$，且球半径为 $1$，可知小球球心必在 $D$ 的正下方，故小球球心为\n\\[\nS=\\left(\\frac3{\\sqrt2},\\frac1{\\sqrt2},1\\right).\n\\]\n\n大球与小球在 $D$ 处内切，因此大球球心 $O$、$S$、$D$ 三点共线。于是大球球心也在竖直直线上：\n\\[\nO=\\left(\\frac3{\\sqrt2},\\frac1{\\sqrt2},h\\right).\n\\]\n\n## 3. 求三角形 $ABC$ 的边长\n因为 $O$ 是四面体 $ABCD$ 的外接球球心，所以它在底面 $ABC$ 上的投影是三角形 $ABC$ 的外心。设该外心为\n\\[\nP=\\left(\\frac3{\\sqrt2},\\frac1{\\sqrt2},0\\right).\n\\]\n\n由 $PA=PB$，且 $A=(0,0,0),\\ B=(b,0,0)$，得\n\\[\n\\left(\\frac3{\\sqrt2}\\right)^2+\\left(\\frac1{\\sqrt2}\\right)^2\n=\\left(\\frac3{\\sqrt2}-b\\right)^2+\\left(\\frac1{\\sqrt2}\\right)^2,\n\\]\n故\n\\[\nb=2\\cdot \\frac3{\\sqrt2}=3\\sqrt2.\n\\]\n即\n\\[\nAB=3\\sqrt2.\n\\]\n\n同理，由 $PA=PC$，设 $AC=c$，则\n\\[\n\\left(\\frac3{\\sqrt2}-\\frac45 c\\right)^2+\n\\left(\\frac1{\\sqrt2}-\\frac35 c\\right)^2\n=\n\\left(\\frac3{\\sqrt2}\\right)^2+\\left(\\frac1{\\sqrt2}\\right)^2.\n\\]\n化简得\n\\[\n\\frac{c^2}{1}-\\frac{8}{5}\\cdot\\frac3{\\sqrt2}c-\\frac{6}{5}\\cdot\\frac1{\\sqrt2}c=0,\n\\]\n从而\n\\[\nc=\\frac{8\\cdot \\frac3{\\sqrt2}+6\\cdot \\frac1{\\sqrt2}}{5}=3\\sqrt2.\n\\]\n即\n\\[\nAC=3\\sqrt2.\n\\]\n\n## 4. 求底面积与体积\n于是\n\\[\n[ABC]=\\frac12\\,AB\\cdot AC\\cdot \\sin\\angle BAC\n=\\frac12\\cdot 3\\sqrt2\\cdot 3\\sqrt2\\cdot \\frac35\n=\\frac{27}{5}.\n\\]\n点 $D$ 到平面 $ABC$ 的距离为 $2$，故四面体体积\n\\[\nV=\\frac13\\,[ABC]\\cdot 2\n=\\frac13\\cdot \\frac{27}{5}\\cdot 2\n=\\frac{18}{5}.\n\\]\n\n因此四面体 $ABCD$ 的体积为\n\\[\n\\boxed{\\frac{18}{5}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:32:24.110719Z",
+      "finished_at": "2026-12-21T10:33:20.420459Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "cb3599cfe392fd984484b0d38a0782defd0e540439db8768e5deb34e581b3043",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c12f1231-1aaa-4652-8a4e-b09ad87daab2",
+    "start": "2026-12-21T10:32:19.630198Z",
+    "end": "2026-12-21T10:33:49.044387Z",
+    "usage": {
+      "n_input_tokens": 6861,
+      "n_output_tokens": 4921,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-33-en": {
+    "task": "olymmath-easy-33-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 4,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "95d20ad4337a00be2578c78d1521be89ebe82e75ab04b527beee56d0b7d45d1f",
+    "response": "Let the clock display be HH:MM:SS, and count times from 05:00:00 through 22:59:59.\n\nThere are\n18 \\times 3600 = 64800\npossible times in this interval.\n\nWe want all six digits to be different.\nFor a fixed hour, let the hour digits be a and b.\nThen:\n- the tens digit of the minute must be one of 0,1,2,3,4,5 and different from a and b;\n- the tens digit of the second must also be one of 0,1,2,3,4,5 and different from all previous digits;\n- the units digits of minute and second can be any remaining digits, as long as all six digits are distinct.\n\nFor a given hour, if m digits are available for the two tens positions (minute tens and second tens), then:\n- choose the minute tens and second tens in P(m,2)=m(m-1) ways,\n- then choose the minute units and second units in P(6,2)=6\\cdot 5=30 ways,\nsince after fixing the four digits already used, 6 digits remain out of 0–9.\n\nSo the number of valid times for a given hour is 30\\,P(m,2).\n\nNow count by hour:\n\n- 05: m=4, so 30\\cdot 4\\cdot 3=360\n- 06,07,08,09: each has m=5, so each contributes 30\\cdot 5\\cdot 4=600\n  Total: 4\\cdot 600=2400\n- 10,12,13,14,15: each has m=4, so each contributes 360\n  Total: 5\\cdot 360=1800\n- 16,17,18,19: each has m=5, so each contributes 600\n  Total: 4\\cdot 600=2400\n- 20,21: each has m=4, so each contributes 360\n  Total: 2\\cdot 360=720\n- 11 and 22 are impossible because the hour itself repeats a digit, so they contribute 0.\n\nHence the total number of favorable times is\n360+2400+1800+2400+720=7680.\n\nTherefore the probability is\n7680/64800 = 16/135.\n\n\\boxed{\\frac{16}{135}}\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:34:32.706477Z",
+      "finished_at": "2026-12-21T10:34:57.902673Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "d605deec38c8d4026856007fc0cbba8b4132e76c513e8dac4dfde1872f484521",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "138f6b20-86ff-464b-bc42-8d6a6b255a6d",
+    "start": "2026-12-21T10:34:29.170338Z",
+    "end": "2026-12-21T10:35:25.639645Z",
+    "usage": {
+      "n_input_tokens": 4859,
+      "n_output_tokens": 2116,
+      "n_cache_tokens": 0
+    }
+  }
+}

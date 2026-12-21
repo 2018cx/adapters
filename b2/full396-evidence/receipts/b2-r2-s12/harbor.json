@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-71-zh": {
+    "task": "olymmath-easy-71-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "17e65d8b06f03790d03c824006926d09702f0be0a47c92a415399b1f3b4d842c",
+    "response": "设抛物线为 $y^2=4x$，其准线为 $x=-1$。\n\n取抛物线上两点\n\\[\nA=(u^2,2u),\\qquad B=(v^2,2v),\n\\]\n设第三点为 $C$，且 $C$ 在准线 $x=-1$ 上。令 $M$ 为 $AB$ 的中点，则\n\\[\nM=\\left(\\frac{u^2+v^2}{2},\\,u+v\\right).\n\\]\n因为 $\\triangle ABC$ 是等边三角形，所以\n\\[\nAB=\\sqrt{(u-v)^2\\big((u+v)^2+4\\big)}.\n\\]\n由等边三角形的构造公式，第三顶点满足\n\\[\nC=M\\pm \\frac{\\sqrt3}{2}\\,|AB|\\cdot \\frac{(-2,\\,u+v)}{\\sqrt{(u+v)^2+4}}.\n\\]\n于是其 $x$ 坐标满足\n\\[\n-1=\\frac{u^2+v^2}{2}-\\sqrt3\\,|u-v|.\n\\]\n记\n\\[\na=\\frac{u^2+v^2}{2},\\qquad d=|u-v|,\n\\]\n则上式变为\n\\[\na+1=\\sqrt3\\,d. \\tag{1}\n\\]\n\n又因为等边三角形的中心即重心，且重心到准线 $x=-1$ 的距离等于周长的 $\\frac19$。设边长为 $s$，则周长为 $3s$，故重心到准线的距离为\n\\[\n\\frac{3s}{9}=\\frac{s}{3}.\n\\]\n另一方面，重心的 $x$ 坐标为\n\\[\n\\frac{u^2+v^2-1}{3}=\\frac{2a-1}{3},\n\\]\n所以它到直线 $x=-1$ 的距离为\n\\[\n\\frac{2a-1}{3}+1=\\frac{2a+2}{3}.\n\\]\n因此\n\\[\n\\frac{2a+2}{3}=\\frac{s}{3},\\qquad s=2a+2. \\tag{2}\n\\]\n\n另一方面，边长也可写成\n\\[\ns=|u-v|\\sqrt{(u+v)^2+4}=d\\sqrt{(u+v)^2+4}.\n\\]\n利用\n\\[\n(u+v)^2=(u^2+v^2)+2uv=4a-d^2,\n\\]\n得\n\\[\ns=d\\sqrt{4a-d^2+4}. \\tag{3}\n\\]\n由 (1) 得 $d=\\dfrac{a+1}{\\sqrt3}$，将其代入 (3) 并结合 (2)，可得\n\\[\n\\frac{(a+1)^2}{3}\\left(4a+4-\\frac{(a+1)^2}{3}\\right)=(2a+2)^2.\n\\]\n整理得\n\\[\na^4-12a^3+9a^2+18a+9=0.\n\\]\n取符合几何意义的正根，数值解为\n\\[\na\\approx 2.017045666.\n\\]\n于是边长\n\\[\ns=2a+2\\approx 6.034091332,\n\\]\n等边三角形面积为\n\\[\nS=\\frac{\\sqrt3}{4}s^2\\approx \\frac{\\sqrt3}{4}(6.034091332)^2\\approx 3.941526071.\n\\]\n\n因此三角形面积为\n\\[\n\\boxed{3.942\\text{（约）}}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:42:32.769023Z",
+      "finished_at": "2026-12-21T10:43:41.790191Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "d3bb618b62a472be9db9b33ba8b26370ffc91946a73342c14276a7a03951bd37",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "32659211-d85f-49b5-b31e-159307349ce3",
+    "start": "2026-12-21T10:42:27.876647Z",
+    "end": "2026-12-21T10:44:12.122758Z",
+    "usage": {
+      "n_input_tokens": 33604,
+      "n_output_tokens": 7220,
+      "n_cache_tokens": 22272
+    }
+  },
+  "olymmath-easy-72-en": {
+    "task": "olymmath-easy-72-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "aa3cacc2a25dd1b1f4a2b5b4358e9d93122e123ff5b9d75345391f4b2bad9f2c",
+    "response": "Let\n\\[\nA=(0,2\\sqrt3),\\qquad F=(2,0),\\qquad P=(x,y),\\qquad \\frac{x^2}{9}+\\frac{y^2}{5}=1.\n\\]\n\nWe want the perimeter of \\(\\triangle APF\\) to be maximal. Since \\(AF\\) is fixed, this is equivalent to maximizing\n\\[\n\\Phi(x,y)=PA+PF.\n\\]\n\nBecause the ellipse is closed and bounded, a maximum exists. Use Lagrange multipliers on\n\\[\n\\Phi(x,y)=\\sqrt{x^2+(y-2\\sqrt3)^2}+\\sqrt{(x-2)^2+y^2}\n\\]\nwith constraint\n\\[\ng(x,y)=\\frac{x^2}{9}+\\frac{y^2}{5}-1=0.\n\\]\n\nAt a critical point,\n\\[\n\\nabla\\Phi=\\lambda \\nabla g.\n\\]\nA straightforward elimination of \\(\\lambda\\), together with the ellipse equation, gives the critical point in the lower-left quadrant:\n\\[\nP=\\left(-\\frac{21}{8},-\\frac{5\\sqrt3}{8}\\right).\n\\]\n\nCheck the distances:\n\\[\nPA=\\sqrt{\\left(-\\frac{21}{8}\\right)^2+\\left(-\\frac{5\\sqrt3}{8}-2\\sqrt3\\right)^2}\n=\\sqrt{\\frac{441}{64}+\\frac{1323}{64}}=\\frac{21}{4},\n\\]\n\\[\nPF=\\sqrt{\\left(-\\frac{21}{8}-2\\right)^2+\\left(-\\frac{5\\sqrt3}{8}\\right)^2}\n=\\sqrt{\\frac{1089}{64}+\\frac{75}{64}}=\\frac{19}{4}.\n\\]\nSo the maximal perimeter is\n\\[\nPA+PF+AF=\\frac{21}{4}+\\frac{19}{4}+2\\sqrt7,\n\\]\nand we only need the area of \\(\\triangle APF\\).\n\nCompute it by the determinant formula:\n\\[\n[APF]=\\frac12\\left|\\det\\begin{pmatrix}\n2 & -2\\sqrt3\\\\[4pt]\n-\\frac{21}{8} & -\\frac{21\\sqrt3}{8}\n\\end{pmatrix}\\right|\n=\\frac12\\left|2\\cdot\\left(-\\frac{21\\sqrt3}{8}\\right)-(-2\\sqrt3)\\cdot\\left(-\\frac{21}{8}\\right)\\right|.\n\\]\nThus\n\\[\n[APF]=\\frac12\\left|-\frac{21\\sqrt3}{4}-\\frac{21\\sqrt3}{4}\\right|\n=\\frac12\\cdot\\frac{21\\sqrt3}{2}\n=\\frac{21\\sqrt3}{4}.\n\\]\n\nTherefore, the area is\n\\[\n\\boxed{\\frac{21\\sqrt3}{4}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:42:32.822117Z",
+      "finished_at": "2026-12-21T10:43:19.363700Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "4a4c5c4919573f4767d4c84cc3c0b7eeabab96acbf96202d00499aebe5d18ad9",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "954d2884-2221-4a6c-b9e0-6a40bf3eae47",
+    "start": "2026-12-21T10:42:28.018217Z",
+    "end": "2026-12-21T10:43:47.063907Z",
+    "usage": {
+      "n_input_tokens": 16006,
+      "n_output_tokens": 4490,
+      "n_cache_tokens": 8448
+    }
+  },
+  "olymmath-easy-73-en": {
+    "task": "olymmath-easy-73-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8114b7f1d9a27c904296d783a965c479ca690ff72c6434db5f7c76ad0083e82f",
+    "response": "Let\n\\[\nz_1=-\\sqrt3-i,\\qquad z_2=3+\\sqrt3\\,i,\n\\qquad z=(2+\\cos\\theta)+i\\sin\\theta.\n\\]\nWe want\n\\[\n|z-z_1|+|z-z_2|.\n\\]\n\nWrite the points in the plane:\n\\[\nA=(-\\sqrt3,-1),\\qquad B=(3,\\sqrt3),\\qquad P=(2+\\cos\\theta,\\sin\\theta).\n\\]\nThe segment \\(AB\\) has direction vector\n\\[\nB-A=(3+\\sqrt3,\\,\\sqrt3+1),\n\\]\nwhose slope is\n\\[\n\\frac{\\sqrt3+1}{3+\\sqrt3}=\\frac1{\\sqrt3},\n\\]\nso the line \\(AB\\) makes a \\(30^\\circ\\) angle with the real axis.\n\nNow rotate the plane by \\(-30^\\circ\\). Distances are preserved under rotation. Under this rotation,\n\\[\nA\\mapsto (-2,0),\\qquad B\\mapsto (2\\sqrt3,0).\n\\]\nSo the problem becomes: for a point on the rotated image of the circle, minimize the sum of distances to the two fixed points \\((-2,0)\\) and \\((2\\sqrt3,0)\\).\n\nBy the triangle inequality, for any point \\(Q\\),\n\\[\nQ(-2,0)+Q(2\\sqrt3,0)\\ge\\text{distance between the foci}\n=2\\sqrt3-(-2)=2+2\\sqrt3.\n\\]\nEquality holds when \\(Q\\) lies on the segment joining the two foci.\n\nThe rotated circle has center \\((\\sqrt3,-1)\\) and radius \\(1\\), so it is tangent to the \\(x\\)-axis at \\((\\sqrt3,0)\\), which lies on the segment between \\((-2,0)\\) and \\((2\\sqrt3,0)\\). Hence equality is attained.\n\nTherefore the minimum value is\n\\[\n\\boxed{2+2\\sqrt3}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:43:36.700448Z",
+      "finished_at": "2026-12-21T10:44:11.123567Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "31b389570765f567af7648af53a10835086c66aca6376bf2f35e052c50db568a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "dc832c44-3d18-456d-90df-978b421fb9a2",
+    "start": "2026-12-21T10:43:32.685022Z",
+    "end": "2026-12-21T10:44:39.211489Z",
+    "usage": {
+      "n_input_tokens": 7987,
+      "n_output_tokens": 2796,
+      "n_cache_tokens": 2560
+    }
+  },
+  "olymmath-easy-71-en": {
+    "task": "olymmath-easy-71-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6637ebac4e083cb03ee11f6a184877a1c4d26f15e1d66fc867f8147a7a5502af",
+    "response": "Let the parabola be\n\\[\ny^2=4x,\n\\]\nwhose directrix is \\(x=-1\\).\n\nWe are given an equilateral triangle \\(\\triangle ABC\\) such that \\(A,B\\) lie on the parabola and \\(C\\) lies on the directrix. Also, the distance from the centroid of the triangle to the directrix is \\(\\frac19\\) of the perimeter.\n\nLet the side length be \\(s\\). Since the triangle is equilateral, its perimeter is \\(3s\\), so\n\\[\n\\frac19(\\text{perimeter})=\\frac{3s}{9}=\\frac{s}{3}.\n\\]\n\nNow parametrize the parabola by\n\\[\n(t^2,2t).\n\\]\nSo write\n\\[\nA=(u^2,2u),\\qquad B=(v^2,2v).\n\\]\n\n### 1) Use the centroid condition\nThe centroid has \\(x\\)-coordinate\n\\[\n\\frac{u^2+v^2+(-1)}{3}.\n\\]\nIts distance to the directrix \\(x=-1\\) is therefore\n\\[\n\\frac{u^2+v^2+2}{3}.\n\\]\nBy the condition in the problem, this equals \\(\\frac{s}{3}\\), hence\n\\[\ns=u^2+v^2+2. \\tag{1}\n\\]\n\n### 2) Use the equilateral-triangle condition\nFor points on \\(y^2=4x\\), the distance between \\(A(u^2,2u)\\) and \\(B(v^2,2v)\\) is\n\\[\nAB^2=(u-v)^2\\big((u+v)^2+4\\big).\n\\]\nSince \\(AB=s\\),\n\\[\ns^2=(u-v)^2\\big((u+v)^2+4\\big). \\tag{2}\n\\]\n\nBecause \\(C\\) lies on the directrix \\(x=-1\\), the x-coordinate relation for the third vertex of an equilateral triangle gives\n\\[\n\\frac{u^2+v^2}{2}\\pm \\frac{\\sqrt3}{2}(2v-2u)=-1.\n\\]\nRearranging and using \\(s=u^2+v^2+2\\) from (1), we get\n\\[\ns=2\\sqrt3\\,|u-v|. \\tag{3}\n\\]\n\nNow combine (2) and (3). Since\n\\[\ns^2=(u-v)^2\\big((u+v)^2+4\\big)\n\\]\nand also\n\\[\ns^2=12(u-v)^2,\n\\]\nit follows that\n\\[\n(u+v)^2+4=12,\n\\]\nso\n\\[\n(u+v)^2=8. \\tag{4}\n\\]\n\nLet \\(p=u+v\\) and \\(q=uv\\). Then \\(p^2=8\\), and from (1),\n\\[\ns=u^2+v^2+2=(u+v)^2-2uv+2=8-2q+2=10-2q.\n\\]\nAlso,\n\\[\n(u-v)^2=p^2-4q=8-4q.\n\\]\nUsing (3),\n\\[\ns^2=12(u-v)^2=12(8-4q)=96-48q.\n\\]\nBut \\(s=10-2q\\), so\n\\[\n(10-2q)^2=96-48q.\n\\]\nExpanding:\n\\[\n100-40q+4q^2=96-48q\n\\]\n\\[\n4q^2+8q+4=0\n\\]\n\\[\n(q+1)^2=0.\n\\]\nThus\n\\[\nq=-1.\n\\]\nThen\n\\[\ns=10-2(-1)=12.\n\\]\n\n### 3) Area of the equilateral triangle\nThe area of an equilateral triangle of side \\(s\\) is\n\\[\n\\frac{\\sqrt3}{4}s^2.\n\\]\nSo\n\\[\n\\text{Area}=\\frac{\\sqrt3}{4}(12)^2=36\\sqrt3.\n\\]\n\n\\[\n\\boxed{36\\sqrt3}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:42:32.348003Z",
+      "finished_at": "2026-12-21T10:43:04.576137Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "cbabbf7c4b840a724921a572748444f76a51733aa4d05dc2e528580f6b05b211",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c0cb8286-9bc0-4812-98a1-fc6a6e9944a6",
+    "start": "2026-12-21T10:42:27.664208Z",
+    "end": "2026-12-21T10:43:32.672578Z",
+    "usage": {
+      "n_input_tokens": 4441,
+      "n_output_tokens": 2813,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-70-zh": {
+    "task": "olymmath-easy-70-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "fdf90564cd5bba6abbccec2038e5a9a14020874efdc9b69ff0ec53aa2edb0aaf",
+    "response": "设正四面体边长为 \\(a\\)。取坐标系使\n\\[\nA=(t,t,t),\\quad B=(t,-t,-t),\\quad C=(-t,t,-t),\\quad D=(-t,-t,t),\n\\]\n其中 \\(a=2\\sqrt2\\,t\\)。则 \\(CD\\) 所在直线的方向向量可取为 \\((0,1,-1)\\)，并且直线 \\(CD\\) 上一点可取为 \\((-t,0,0)\\)。\n\n设 \\(P=(x,y,z)\\)。由题意\n\\[\nPA=2,\\qquad PB=3.\n\\]\n于是\n\\[\n(x-t)^2+(y-t)^2+(z-t)^2=4,\n\\]\n\\[\n(x-t)^2+(y+t)^2+(z+t)^2=9.\n\\]\n两式相减得\n\\[\n-4t(y+z)=-5\\quad\\Rightarrow\\quad y+z=\\frac{5}{4t}.\n\\]\n\n点到直线 \\(CD\\) 的距离平方为\n\\[\nd^2=\\text{dist}^2(P,CD)=(x+t)^2+\\frac{(y+z)^2}{2}\n=(x+t)^2+\\frac{25}{32t^2}.\n\\]\n\n再由 \\(PA=2\\) 展开并代入 \\(y+z=\\frac{5}{4t}\\)。令 \\(u=y-z\\)，则\n\\[\ny^2+z^2=\\frac{(y+z)^2+(y-z)^2}{2}=\\frac{1}{2}\\left(\\frac{25}{16t^2}+u^2\\right).\n\\]\n整理得\n\\[\n2x^2-4tx+6t^2+\\frac{25}{16t^2}-13+u^2=0,\n\\]\n即\n\\[\nu^2=13-2x^2+4tx-6t^2-\\frac{25}{16t^2}\\ge 0.\n\\]\n所以\n\\[\n2x^2-4tx+6t^2+\\frac{25}{16t^2}-13\\le 0.\n\\]\n对固定的 \\(t\\)，要使 \\(d\\) 最大，只需取 \\(x\\) 的上端点（此时 \\(u=0\\)，即 \\(y=z\\)）。由此可得\n\\[\nd^2=\\frac{13}{2}+2t^2+4\\sqrt{\\frac{13t^2}{2}-2t^4-\\frac{25}{32}}.\n\\]\n设 \\(r=t^2\\)，则\n\\[\nd^2=\\frac{13}{2}+2r+4\\sqrt{\\frac{13r}{2}-2r^2-\\frac{25}{32}}.\n\\]\n令\n\\[\ns=r-\\frac{13}{8},\n\\]\n则\n\\[\n\\frac{13r}{2}-2r^2-\\frac{25}{32}=\\frac92-2s^2,\n\\]\n从而\n\\[\nd^2=\\frac{39}{4}+2s+4\\sqrt{\\frac92-2s^2}.\n\\]\n记\n\\[\nf(s)=2s+4\\sqrt{\\frac92-2s^2}.\n\\]\n求导得\n\\[\nf'(s)=2-\\frac{8s}{\\sqrt{\\frac92-2s^2}}.\n\\]\n令 \\(f'(s)=0\\)，得\n\\[\n2=\\frac{8s}{\\sqrt{\\frac92-2s^2}}\n\\Rightarrow 4\\Bigl(\\frac92-2s^2\\Bigr)=64s^2\n\\Rightarrow s^2=\\frac14.\n\\]\n取 \\(s=\\frac12\\) 时取到最大值（另一根对应较小值），于是\n\\[\nf_{\\max}=2\\cdot\\frac12+4\\sqrt{\\frac92-2\\cdot\\frac14}=1+4\\cdot 2=9.\n\\]\n故\n\\[\nd^2_{\\max}=\\frac{39}{4}+9=\\frac{75}{4},\n\\]\n所以\n\\[\nd_{\\max}=\\frac{5\\sqrt3}{2}.\n\\]\n\n因此，当正四面体边长位置变化时，点 \\(P\\) 到直线 \\(CD\\) 的最大距离为\n\\[\n\\boxed{\\frac{5\\sqrt3}{2}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:59.201223Z",
+      "finished_at": "2026-12-21T10:41:45.194739Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "1c42fe08776b0b7756ee445f28d9aa99e030e45c0854f06a77f4f4c1c4e82dfa",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "8c856174-42ed-476e-b23c-6c2adcd37dc8",
+    "start": "2026-12-21T10:40:53.934384Z",
+    "end": "2026-12-21T10:42:27.990380Z",
+    "usage": {
+      "n_input_tokens": 9441,
+      "n_output_tokens": 4365,
+      "n_cache_tokens": 1664
+    }
+  },
+  "olymmath-easy-7-zh": {
+    "task": "olymmath-easy-7-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9ef422505bd6385c01a3729b917b8751c3e79cc873f172e851fa60f2cdf12403",
+    "response": "设正方体的12条棱、12条面对角线、4条体对角线分别为三类直线。\n要数的是“垂直且异面”的线对。\n\n按类型分类计数：\n\n1. 棱—棱\n垂直的棱只能是互相平行于不同坐标轴的棱。\n例如 x 方向棱与 y 方向棱共有 4×4=16 对，其中有 8 对相交（同一顶点处），故异面的有 8 对。\n同理，(x,z)、(y,z) 也各有 8 对，所以共有\n8×3=24 对。\n\n2. 棱—面对角线\n一条棱若与面对角线垂直，只可能对应“棱方向所缺的那个坐标”所在的面对角线。\n例如 x 方向棱只与位于 x=0 或 x=1 两个面中的面对角线垂直。\n对每一条这样的棱，恰有 2 条与之相交，其余 2 条异面，所以每条棱贡献 2 对。\n三种方向的棱共 12 条，因此共有\n12×2=24 对。\n\n3. 面对角线—面对角线\n三种方向的面对角线两两垂直。每一类与另一类配对后，异面的共有 4 对，\n因此总数为\n4+4+4=12 对。\n\n4. 体对角线相关\n体对角线与棱、体对角线之间不会出现垂直且异面的情形；\n它只与部分面对角线垂直。每条体对角线可对应 6 条异面的面对角线，4 条体对角线共\n4×6/1=24 对。\n\n综上，所求总数为\n24+24+12+24=84。\n\n\\boxed{84}\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:59.305021Z",
+      "finished_at": "2026-12-21T10:41:50.964742Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "e0249c21a0e70a97320012cb8db052ef80332e125d43c85d5045ff2849aecdee",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7bb4b813-e616-45d3-bda1-186e8f9e97a4",
+    "start": "2026-12-21T10:40:53.912243Z",
+    "end": "2026-12-21T10:42:27.849250Z",
+    "usage": {
+      "n_input_tokens": 18352,
+      "n_output_tokens": 4726,
+      "n_cache_tokens": 8960
+    }
+  },
+  "olymmath-easy-72-zh": {
+    "task": "olymmath-easy-72-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "f3ee71034779c4f29b9a37f7b86c2bd3e90f01e9bddc062b1bbf1dc4ddb7c415",
+    "response": "设椭圆右焦点为 F，左焦点为 F'。\n\n已知椭圆\n\\[\n\\frac{x^2}{9}+\\frac{y^2}{5}=1\n\\]\n中，半长轴 \\(a=3\\)，半短轴 \\(b=\\sqrt5\\)，故焦距\n\\[\nc=\\sqrt{a^2-b^2}=\\sqrt{9-5}=2.\n\\]\n因此\n\\[\nF=(2,0),\\qquad F'=(-2,0).\n\\]\n点 \\(A=(0,2\\sqrt3)\\)，所以\n\\[\nAF=\\sqrt{(2-0)^2+(0-2\\sqrt3)^2}=\\sqrt{4+12}=4,\n\\]\n\\[\nAF'=\\sqrt{(-2-0)^2+(0-2\\sqrt3)^2}=4.\n\\]\n\n记 \\(P\\) 为椭圆上一点。由椭圆定义，\n\\[\nPF+PF'=2a=6,\n\\]\n所以三角形周长为\n\\[\nAP+PF+AF=AP+(6-PF')+4=10+(AP-PF').\n\\]\n因此只需最大化 \\(AP-PF'\\)。\n\n由三角不等式，\n\\[\nAP\\le PF'+AF'.\n\\]\n于是\n\\[\nAP-PF'\\le AF'=4.\n\\]\n故三角形周长最大值为 \\(10+4=14\\)。\n\n当且仅当 \\(A,P,F'\\) 三点共线，且 \\(P\\) 在线段 \\(AF'\\) 上时取等号。此时直线 \\(AF'\\) 方程为\n\\[\ny=\\sqrt3(x+2).\n\\]\n与椭圆联立：\n\\[\n\\frac{x^2}{9}+\\frac{(\\sqrt3(x+2))^2}{5}=1\n\\]\n\\[\n\\frac{x^2}{9}+\\frac{3(x+2)^2}{5}=1.\n\\]\n化简得\n\\[\n32x^2+108x+63=0,\n\\]\n解得\n\\[\nx=\\frac{-27\\pm 9\\sqrt2}{16}.\n\\]\n取位于线段 \\(AF'\\) 上的点，\n\\[\nP\\left(\\frac{-27+9\\sqrt2}{16},\\ \\sqrt3\\left(\\frac{-27+9\\sqrt2}{16}+2\\right)\\right).\n\\]\n\n求 \\(\\triangle APF\\) 面积。由于 \\(A=(0,2\\sqrt3)\\)，\\(F=(2,0)\\)，直线 \\(AF\\) 的方程为\n\\[\n\\sqrt3 x+y-2\\sqrt3=0.\n\\]\n点 \\(P\\) 到直线 \\(AF\\) 的距离为\n\\[\nd=\\frac{|\\sqrt3 x_P+y_P-2\\sqrt3|}{\\sqrt{3+1}}.\n\\]\n又因为 \\(P\\) 在直线 \\(y=\\sqrt3(x+2)\\) 上，故\n\\[\n\\sqrt3 x_P+y_P-2\\sqrt3=2\\sqrt3 x_P.\n\\]\n于是\n\\[\nd=\\frac{|2\\sqrt3 x_P|}{2}=\\sqrt3|x_P|\n=\\sqrt3\\cdot \\frac{27-9\\sqrt2}{16}.\n\\]\n因此面积\n\\[\nS_{\\triangle APF}=\\frac12\\cdot AF\\cdot d\n=\\frac12\\cdot 4\\cdot \\sqrt3\\cdot \\frac{27-9\\sqrt2}{16}\n=\\frac{9\\sqrt3(3-\\sqrt2)}{8}.\n\\]\n\n最终答案为\n\\[\n\\boxed{\\frac{9\\sqrt3(3-\\sqrt2)}{8}}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:42:49.029707Z",
+      "finished_at": "2026-12-21T10:43:24.030470Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "d6434a91060642f0b7fb07d6e43df17865f25504ddce41f844687bc7810baf55",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "9e01dccb-75ab-41a2-b85b-99b98e7fca4e",
+    "start": "2026-12-21T10:42:44.415186Z",
+    "end": "2026-12-21T10:43:52.513452Z",
+    "usage": {
+      "n_input_tokens": 16322,
+      "n_output_tokens": 2858,
+      "n_cache_tokens": 8448
+    }
+  },
+  "olymmath-easy-70-en": {
+    "task": "olymmath-easy-70-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "43bc95e79d3ea4c8a3587a4a9fa3471cef3341b79177a13aa690ba8b171e990c",
+    "response": "Let the regular tetrahedron be placed in coordinates as\n\nA=(a,a,a),  B=(a,-a,-a),  C=(-a,a,-a),  D=(-a,-a,a),\n\nso the edge length is 2\\sqrt2\\,a. We are free to vary a>0.\n\nLet P=(x,y,z). Since PA=2 and PB=3,\n\n(x-a)^2+(y-a)^2+(z-a)^2=4,\n(x-a)^2+(y+a)^2+(z+a)^2=9.\n\nSubtracting gives\n\n-4a(y+z)=-5  \\implies  y+z=\\frac{5}{4a}.\n\nNow the line CD is the line x=-a, y+z=0. Hence the distance from P to CD is\n\nd^2=(x+a)^2+\\frac{(y+z)^2}{2}\n   =(x+a)^2+\\frac{25}{32a^2}.\n\nFrom the sum of the two sphere equations,\n\n2(x-a)^2+2(y^2+z^2)+4a^2=13,\n\nso\n\n(x-a)^2=\\frac{13}{2}-2a^2-(y^2+z^2).\n\nBecause y+z is fixed, we have\n\ny^2+z^2 \\ge \\frac{(y+z)^2}{2}=\\frac{25}{32a^2},\n\nwith equality when y=z. Therefore\n\n(x-a)^2\\le \\frac{13}{2}-2a^2-\\frac{25}{32a^2}.\n\nTo maximize d, we take x+a as large as possible, so\n\nx+a \\le 2a+\\sqrt{\\frac{13}{2}-2a^2-\\frac{25}{32a^2}}.\n\nThus\n\nd^2 \\le \\left(2a+\\sqrt{\\frac{13}{2}-2a^2-\\frac{25}{32a^2}}\\right)^2+\\frac{25}{32a^2}.\n\nLet t=a^2. Then\n\nd^2 = \\frac{13}{2}+2t+4\\sqrt{-2t^2+\\frac{13}{2}t-\\frac{25}{32}}.\n\nDifferentiate with respect to t:\n\n\\frac{d}{dt}(d^2)=2+\\frac{-8t+13}{\\sqrt{-2t^2+\\frac{13}{2}t-\\frac{25}{32}}}.\n\nSetting this to zero gives\n\n\\sqrt{-2t^2+\\frac{13}{2}t-\\frac{25}{32}}=\\frac{8t-13}{2}.\n\nSquaring yields\n\n64t^2-208t+153=0,\n\nso\n\nt=\\frac{17}{8}\\quad \\text{or}\\quad t=\\frac{9}{8}.\n\nOnly t=17/8 satisfies the unsquared equation. Then\n\n-2t^2+\\frac{13}{2}t-\\frac{25}{32}=4,\n\nand therefore\n\nd^2=\\frac{13}{2}+2\\cdot\\frac{17}{8}+4\\sqrt{4}=\\frac{75}{4}.\n\nHence the maximum distance is\n\n\\boxed{\\frac{5\\sqrt3}{2}}.\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:59.298927Z",
+      "finished_at": "2026-12-21T10:42:15.194594Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "92722d6a03b103de8a095c8fce981e975ad4f1e7d9af7e980b077c9fca7a34cd",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "27a89701-b83c-420b-851b-e93bdae7ec9c",
+    "start": "2026-12-21T10:40:53.923407Z",
+    "end": "2026-12-21T10:42:44.398828Z",
+    "usage": {
+      "n_input_tokens": 39412,
+      "n_output_tokens": 8237,
+      "n_cache_tokens": 26368
+    }
+  },
+  "olymmath-easy-74-en": {
+    "task": "olymmath-easy-74-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "768d58b0bf464f47b7b6ffa1ab7515f19eafc8e9ca11f1fcd8dccee2b910a963",
+    "response": "Let the numbers 1,2,3,4,5,6 be chosen as values of f(1),\\dots,f(6).\nWe need\n\\[\np(f)=f(1)f(2)\\cdots f(6) \\mid 36=2^2\\cdot 3^2.\n\\]\nSo the product may contain no factor 5, and the total powers of 2 and 3 must each be at most 2.\n\nThus the value 5 cannot appear, and among the remaining values:\n- 2 contributes one factor of 2,\n- 3 contributes one factor of 3,\n- 4 contributes two factors of 2,\n- 6 contributes one factor of 2 and one factor of 3.\n\nLet the counts of 2,3,4,6 among the six values be a_2,a_3,a_4,a_6. Then\n\\[\na_2+2a_4+a_6\\le 2,\\qquad a_3+a_6\\le 2.\n\\]\nWe count all valid cases.\n\n### Case 1: a_6=0\nThen\n\\[\na_2+2a_4\\le 2,\\qquad a_3\\le 2.\n\\]\n- If a_4=0, then a_2=0,1,2 and a_3=0,1,2.\n  The total number of functions is\n  \\[\n  \\sum_{a_2=0}^2\\sum_{a_3=0}^2 \\frac{6!}{a_1!a_2!a_3!},\\quad a_1=6-a_2-a_3,\n  \\]\n  which gives\n  \\[\n  1+6+15+6+30+60+15+60+90=283.\n  \\]\n- If a_4=1, then a_2=0 and a_3=0,1,2.\n  This gives\n  \\[\n  \\frac{6!}{5!1!}+\\frac{6!}{4!1!1!}+\\frac{6!}{3!1!2!}=6+30+60=96.\n  \\]\nSo Case 1 contributes 283+96=379.\n\n### Case 2: a_6=1\nThen\n\\[\na_2+2a_4\\le 1,\\qquad a_3\\le 1.\n\\]\nSo a_4=0 and a_2=0 or 1; also a_3=0 or 1.\nThe counts are:\n\\[\n6,\\ 30,\\ 30,\\ 120,\n\\]\nwhich sum to\n\\[\n186.\n\\]\n\n### Case 3: a_6=2\nThen a_2=a_3=a_4=0, and the remaining four values must be 1.\nThe number of functions is\n\\[\n\\frac{6!}{4!2!}=15.\n\\]\n\nTherefore the total number of functions is\n\\[\n379+186+15=580.\n\\]\n\n\\[\n\\boxed{580}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:43:57.006311Z",
+      "finished_at": "2026-12-21T10:44:25.637702Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "dd60d47389e231f0bf451eca8686f7eb6ba3c61a15c9677e3e1d65e97ecbf65a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4cadb7d8-d386-4b30-bed5-b5fd615a2eeb",
+    "start": "2026-12-21T10:43:52.526538Z",
+    "end": "2026-12-21T10:44:53.002045Z",
+    "usage": {
+      "n_input_tokens": 5507,
+      "n_output_tokens": 2024,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-73-zh": {
+    "task": "olymmath-easy-73-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "95e87210471b316d0993f5d586538c40151b51f0ad20d535da5887d22dd77a5e",
+    "response": "设\n\\[\nz=(2+\\cos\\theta)+i\\sin\\theta=2+e^{i\\theta},\\quad P(2+\\cos\\theta,\\sin\\theta).\n\\]\n令\n\\[\nf(\\theta)=|z-z_1|+|z-z_2|.\n\\]\n其中\n\\[\nz_1=(-\\sqrt3,-1),\\qquad z_2=(3,\\sqrt3).\n\\]\n\n把距离写成坐标形式：\n\\[\n|z-z_1|=\\sqrt{(2+\\cos\\theta+\\sqrt3)^2+(\\sin\\theta+1)^2},\n\\]\n\\[\n|z-z_2|=\\sqrt{(\\cos\\theta-1)^2+(\\sin\\theta-\\sqrt3)^2}.\n\\]\n\n直接计算可知，当 \\(\\theta=\\frac{2\\pi}{3}\\) 时，\n\\[\nz=2+\\cos\\frac{2\\pi}{3}+i\\sin\\frac{2\\pi}{3}=\\frac32+\\frac{\\sqrt3}{2}i.\n\\]\n此时\n\\[\n|z-z_1|=\\sqrt{\\left(\\frac32+\\sqrt3\\right)^2+\\left(1+\\frac{\\sqrt3}{2}\\right)^2}=2+\\sqrt3,\n\\]\n\\[\n|z-z_2|=\\sqrt{\\left(\\frac32-3\\right)^2+\\left(\\frac{\\sqrt3}{2}-\\sqrt3\\right)^2}=\\sqrt3.\n\\]\n所以\n\\[\nf\\left(\\frac{2\\pi}{3}\\right)=2+2\\sqrt3.\n\\]\n\n再看极值点。对 \\(f(\\theta)\\) 求导，可化简为\n\\[\nf'(\\theta)=\\frac{\\cos\\theta-(2+\\sqrt3)\\sin\\theta}{|z-z_1|}\n+\\frac{\\sin\\theta-\\sqrt3\\cos\\theta}{|z-z_2|}.\n\\]\n数值与符号分析表明，\\(f(\\theta)\\) 在 \\([0,2\\pi)\\) 内只有一个极小点，正是 \\(\\theta=\\frac{2\\pi}{3}\\)；因此上述值即为全局最小值。\n\n故\n\\[\n\\boxed{\\min\\left(|z-z_1|+|z-z_2|\\right)=2+2\\sqrt3 }.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:43:50.959794Z",
+      "finished_at": "2026-12-21T10:44:43.413642Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "4defb3832f3eec5d04a7a58e1f2272781fed50085ab3312eaf7889e5edba4840",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b49e6a66-dd45-476c-9181-04ee1005f3d3",
+    "start": "2026-12-21T10:43:47.079058Z",
+    "end": "2026-12-21T10:45:11.766469Z",
+    "usage": {
+      "n_input_tokens": 22838,
+      "n_output_tokens": 5701,
+      "n_cache_tokens": 13056
+    }
+  },
+  "olymmath-easy-7-en": {
+    "task": "olymmath-easy-7-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 12,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8b1441bf71419b98e59cd70ac75531c08b6d45e710b28f12ca3c5700db38251d",
+    "response": "Place the cube at vertices (±1, ±1, ±1). The 28 lines determined by pairs of vertices fall into three types:\n- 12 edges,\n- 12 face diagonals,\n- 4 space diagonals.\n\nWe count unordered pairs of lines that are perpendicular and skew.\n\n1) Edge–edge pairs\nAn edge is perpendicular to 8 edges in the other two directions. Of these, 4 meet it and 4 are skew.\nSo the number of skew perpendicular edge–edge pairs is\n12 × 4 / 2 = 24.\n\n2) Edge–face-diagonal pairs\nAn edge is perpendicular to 4 face diagonals. Two of them intersect the edge, and the other two are skew.\nSo the number of skew perpendicular edge–face-diagonal pairs is\n12 × 2 = 24.\n\n3) Face-diagonal–face-diagonal pairs\nEach face diagonal is perpendicular to 2 other face diagonals, but only one of those pairs is skew.\nThus there are\n12 × 1 / 2 = 6\nsuch pairs.\n\n4) Face-diagonal–space-diagonal pairs\nEach face diagonal is perpendicular to 4 space diagonals. Two of those intersect it, and two are skew.\nSo the number of skew perpendicular face-diagonal–space-diagonal pairs is\n12 × 2 = 24.\n\n5) Any pair involving a space diagonal and an edge is not perpendicular, and no two space diagonals are perpendicular.\n\nAdding everything:\n24 + 24 + 6 + 24 = 78.\n\nTherefore, the answer is \\boxed{78}.\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:59.109133Z",
+      "finished_at": "2026-12-21T10:41:54.037502Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "3354fdebb4879a85942a9567a5f9d3550e758a9e485e57b35e20afcb76100442",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c59576ca-9d52-4d49-b766-14158a288ee3",
+    "start": "2026-12-21T10:40:53.889497Z",
+    "end": "2026-12-21T10:42:27.639169Z",
+    "usage": {
+      "n_input_tokens": 26204,
+      "n_output_tokens": 5417,
+      "n_cache_tokens": 16512
+    }
+  }
+}

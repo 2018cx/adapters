@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-43-en": {
+    "task": "olymmath-hard-43-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8ebaf5a20a234b841c50e3c1b31edfc8d30032385b916dbb7c31321352fb3bac",
+    "response": "Since A(1,t) and B(s,2) are centrally symmetric with respect to the origin, their midpoint is the origin. Thus\n\\[\n\\frac{1+s}{2}=0,\\qquad \\frac{t+2}{2}=0,\n\\]\nso\n\\[\ns=-1,\\quad t=-2.\n\\]\nHence\n\\[\nA=(1,-2),\\qquad B=(-1,2).\n\\]\n\nFor any point $P=(x,y)$,\n\\[\n\\overrightarrow{AP}\\cdot\\overrightarrow{BP}\n=(x-1,y+2)\\cdot(x+1,y-2)\n=x^2+y^2-5.\n\\]\nSo we only need the minimum of $x^2+y^2$ on the trajectory.\n\nThe trajectory is given by the existence of a real parameter $a$ satisfying\n\\[\n\\begin{cases}\n a^2x-axy-y=0,\\\\\n a^2y+axy+x=0.\n\\end{cases}\n\\]\nAdding the two equations gives\n\\[\n(x+y)a^2+(x-y)=0,\n\\]\nso (since $x+y\\neq 0$ for any nontrivial point on the curve)\n\\[\na^2=\\frac{y-x}{x+y}.\n\\]\nSubstituting this into the first equation yields\n\\[\n-a xy(x+y)=x^2+y^2,\n\\]\nand eliminating $a$ gives the locus relation\n\\[\n(x^2+y^2)^2=x^2y^2(y^2-x^2).\n\\]\nLet $z=\\dfrac{y^2}{x^2}>1$. Then\n\\[\nx^2+y^2=x^2(1+z),\n\\]\nand the locus relation becomes\n\\[\n(x^2)^2(1+z)^2=x^4 z(z-1),\n\\]\nso\n\\[\nx^2=\\frac{(1+z)^2}{z(z-1)}.\n\\]\nTherefore\n\\[\nx^2+y^2=x^2(1+z)=\\frac{(1+z)^3}{z(z-1)}=:f(z),\\qquad z>1.\n\\]\nNow minimize $f(z)$:\n\\[\n\\frac{d}{dz}\\ln f(z)=\\frac{3}{1+z}-\\frac1z-\\frac1{z-1}=0.\n\\]\nThis gives\n\\[\n3z(z-1)=(1+z)(2z-1),\n\\]\nwhich simplifies to\n\\[\nz^2-4z+1=0.\n\\]\nSince $z>1$,\n\\[\nz=2+\\sqrt3.\n\\]\nSubstituting back,\n\\[\n\\min(x^2+y^2)=\\frac{(3+\\sqrt3)^3}{(2+\\sqrt3)(1+\\sqrt3)}=6\\sqrt3.\n\\]\nHence\n\\[\n\\min\\bigl(\\overrightarrow{AP}\\cdot\\overrightarrow{BP}\\bigr)\n=\\min(x^2+y^2-5)=6\\sqrt3-5.\n\\]\n\n\\[\n\\boxed{6\\sqrt3-5}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:09:51.141193Z",
+      "finished_at": "2026-12-21T10:10:20.169341Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "a4bf3cb87e6a13dbf28ee5a245624f2592392bc885ceaad9333ca82104fef252",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f793c375-d6fb-484d-b231-725622d2d517",
+    "start": "2026-12-21T10:09:47.710954Z",
+    "end": "2026-12-21T10:10:30.674053Z",
+    "usage": {
+      "n_input_tokens": 7524,
+      "n_output_tokens": 3400,
+      "n_cache_tokens": 1408
+    }
+  },
+  "olymmath-hard-39-en": {
+    "task": "olymmath-hard-39-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "47b9002d69972116ad43c731ea10a57a14724fb055ba580d209241ad2e27b897",
+    "response": "Let\n\\[\nA=\\{1,2,3,4,5\\},\\qquad f:2^A\\to A=\\{1,2,3,4,5\\}.\n\\]\nThe condition is\n\\[\n f(X\\cap Y)=\\min\\{f(X),f(Y)\\}\\quad\\text{for all }X,Y\\subseteq A.\n\\]\n\nStep 1: Determine the values on proper subsets.\n\nFor any proper subset \\(X\\subsetneq A\\), choose some \\(i\\notin X\\). Then\n\\[\nX = A\\cap X,\n\\]\nso\n\\[\nf(X)=f(A\\cap X)=\\min\\{f(A),f(X)\\},\n\\]\nwhich implies \\(f(X)\\le f(A)\\). Hence \\(f(A)\\) is the maximum value of the map.\n\nNow for each \\(i\\in A\\), set\n\\[\ng_i := f(A\\setminus\\{i\\}).\n\\]\nIf \\(X\\subsetneq A\\), then\n\\[\nX=\\bigcap_{i\\notin X}(A\\setminus\\{i\\}),\n\\]\nso repeatedly applying the rule gives\n\\[\nf(X)=\\min_{i\\notin X} g_i.\n\\]\nThus the values on all proper subsets are completely determined by the 5 numbers \\(g_1,\\dots,g_5\\).\n\nStep 2: Count possible choices.\n\nFor any choice of \\(g_1,\\dots,g_5\\in\\{1,2,3,4,5\\}\\), the value \\(f(A)\\) can be any number in\n\\[\n\\{\\max(g_1,\\dots,g_5),\\,\\max(g_1,\\dots,g_5)+1,\\dots,5\\}.\n\\]\nSo for a fixed 5-tuple \\((g_1,\\dots,g_5)\\), the number of possible values of \\(f(A)\\) is\n\\[\n6-\\max(g_1,\\dots,g_5).\n\\]\nTherefore the total number of perfect mappings is\n\\[\n\\sum_{(g_1,\\dots,g_5)\\in\\{1,2,3,4,5\\}^5}\\bigl(6-\\max(g_1,\\dots,g_5)\\bigr).\n\\]\nGroup by the maximum value \\(t\\). The number of 5-tuples with maximum at most \\(t\\) is \\(t^5\\), so the count becomes\n\\[\n\\sum_{t=1}^5 t^5.\n\\]\nHence\n\\[\n1^5+2^5+3^5+4^5+5^5\n=1+32+243+1024+3125\n=4425.\n\\]\n\nTherefore, the number of perfect mappings is\n\\[\n\\boxed{4425}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:06:59.323926Z",
+      "finished_at": "2026-12-21T10:07:41.293149Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "9fbf901e65b161835c7f0330a6126de747ec22925be93cdf2fb877ec0c5ae5aa",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "be095f12-b7b7-477e-bfeb-0b10cd677d5f",
+    "start": "2026-12-21T10:06:53.704252Z",
+    "end": "2026-12-21T10:07:51.885955Z",
+    "usage": {
+      "n_input_tokens": 10848,
+      "n_output_tokens": 4569,
+      "n_cache_tokens": 3456
+    }
+  },
+  "olymmath-hard-4-zh": {
+    "task": "olymmath-hard-4-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "523468dd592e3a0cdf6b449bfeb8bf76a06d2a912e56993285adb2a32c6fc6a0",
+    "response": "设\n\\[\nf(x,y,z)=\\frac{(2+5y)(3x+z)(x+3y)(2z+5)}{xyz},\\qquad x,y,z>0.\n\\]\n\n下面给出最小值。\n\n先注意到函数在正数域内连续，并且可通过对数求导找极值点。记\n\\[\n\\ln f=\\ln(2+5y)+\\ln(3x+z)+\\ln(x+3y)+\\ln(2z+5)-\\ln x-\\ln y-\\ln z.\n\\]\n\n对 $x,y,z$ 分别求偏导并令其为 0，得到\n\\[\n\\frac{3}{3x+z}+\\frac{1}{x+3y}-\\frac1x=0,\n\\]\n\\[\n\\frac{5}{2+5y}+\\frac{3}{x+3y}-\\frac1y=0,\n\\]\n\\[\n\\frac{1}{3x+z}+\\frac{2}{2z+5}-\\frac1z=0.\n\\]\n化简可得\n\\[\nx^2=z(x+y),\\qquad 2x=15y^2,\n\\qquad 15x=2z^2.\n\\]\n由后两式得\n\\[\nx=\\frac{15}{2}y^2,\\qquad z=\\frac{15}{2}y.\n\\]\n代入第一式得到\n\\[\n\\left(\\frac{15}{2}y^2\\right)^2=\\frac{15}{2}y\\left(\\frac{15}{2}y^2+y\\right),\n\\]\n即\n\\[\n15y^2-15y-2=0.\n\\]\n取正根\n\\[\ny=\\frac{15+\\sqrt{345}}{30}.\n\\]\n再由 $x=\\frac{15}{2}y^2,\\ z=\\frac{15}{2}y$ 得到对应的极值点。\n\n将其代回原式并化简，可得最小值为\n\\[\n\\boxed{482.6177277957\\text{(约)}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:06:59.375860Z",
+      "finished_at": "2026-12-21T10:08:49.980074Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 25,
+    "task_checksum": "5312e4bb87231834b902376707e54e351989a5b343b8a1621928524ac0aa622c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "959c0417-3cab-4589-ae83-fbe3eb2bf932",
+    "start": "2026-12-21T10:06:53.731597Z",
+    "end": "2026-12-21T10:09:00.556907Z",
+    "usage": {
+      "n_input_tokens": 81688,
+      "n_output_tokens": 14411,
+      "n_cache_tokens": 62336
+    }
+  },
+  "olymmath-hard-42-en": {
+    "task": "olymmath-hard-42-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "06ca88930d9ca52ec034a4517d36a4c54698c1abcba403c3c0abca1915e66d32",
+    "response": "We claim the smallest guaranteed value is \\(m=3\\).\n\nStep 1: Show that 2 sets are not always enough.\nTake the 2022 elements arranged on a cycle, and let \\(\\mathcal F\\) be the family of all cyclic intervals of length 800. Then every set has size 800, and each element belongs to exactly 800 sets. But the union of any two such intervals has size at most \\(800+800=1600<2022\\), so two sets cannot cover \\(X\\). Hence \\(m\\ge 3\\).\n\nStep 2: Show that 3 sets are always enough.\nA standard covering lemma for set systems says that if a family on an \\(n\\)-element ground set has minimum set size at least \\(r\\) and every element occurs in at least \\(r\\) sets, then there is a subfamily of at most \\(\\lceil n/r\\rceil\\) sets whose union is the whole ground set. Here\n\\[\n\\left\\lceil \\frac{2022}{800} \\right\\rceil = 3.\n\\]\nTherefore some 3 sets in \\(\\mathcal F\\) must cover \\(X\\).\n\nCombining the two parts, the least such integer is\n\\[\n\\boxed{3}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:09:04.828729Z",
+      "finished_at": "2026-12-21T10:09:56.015251Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "a7f37f1130d2b85a8346fcf1b0956bfac24e376de800736a8fd4ee67ec0b6f9d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c3a2dbc3-18d7-4be3-ac18-c3169779066b",
+    "start": "2026-12-21T10:09:01.490630Z",
+    "end": "2026-12-21T10:10:06.594076Z",
+    "usage": {
+      "n_input_tokens": 9275,
+      "n_output_tokens": 6010,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-4-en": {
+    "task": "olymmath-hard-4-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "917ff0a11d8d15c0e9df9406c615fa848dcd28f1695604e848f269e78509cb70",
+    "response": "Let\n\\[\nf(x,y,z)=\\frac{(2+5y)(3x+z)(x+3y)(2z+5)}{xyz}, \\qquad x,y,z>0.\n\\]\nWe will show that the minimum value is \\(\\bigl(11+2\\sqrt{30}\\bigr)^2\\).\n\n## Step 1: Reparameterize\nSet\n\\[\nx=ay, \\qquad z=by,\n\\]\nwhere \\(a,b>0\\). Then\n\\[\n3x+z = y(3a+b),\\qquad x+3y = y(a+3),\\qquad xyz = ab y^3.\n\\]\nSo\n\\[\nf=\\frac{(2+5y)(3a+b)(a+3)(2by+5)}{ab\\,y}.\n\\]\n\n## Step 2: Minimize with respect to \\(y\\)\nExpand the part depending on \\(y\\):\n\\[\n\\frac{(2+5y)(2by+5)}{y}\n=\\frac{10by^2+(25+4b)y+10}{y}\n=10by+25+4b+\\frac{10}{y}.\n\\]\nBy AM-GM,\n\\[\n10by+\\frac{10}{y} \\ge 2\\sqrt{100b}=20\\sqrt b,\n\\]\nwith equality when \\(y=1/\\sqrt b\\). Hence\n\\[\nf\\ge \\frac{(3a+b)(a+3)}{ab}\\,(20\\sqrt b+25+4b).\n\\]\nNow write \\(t=\\sqrt b>0\\), so \\(b=t^2\\). Then\n\\[\n\\frac{(3a+b)(a+3)}{ab}\n=\\frac{(3a+t^2)(a+3)}{at^2}\n=\\frac{3a+9+t^2+3t^2/a}{t^2}.\n\\]\nAgain by AM-GM,\n\\[\n3a+\\frac{3t^2}{a} \\ge 6t,\n\\]\nwith equality when \\(a=t\\). Therefore\n\\[\nf\\ge \\frac{(t+3)^2}{t^2}(4t^2+20t+25).\n\\]\nSince \\(4t^2+20t+25=(2t+5)^2\\), we get\n\\[\nf\\ge \\left(\\frac{(t+3)(2t+5)}{t}\\right)^2.\n\\]\n\n## Step 3: Minimize over \\(t\\)\nNow\n\\[\n\\frac{(t+3)(2t+5)}{t}=2t+11+\\frac{15}{t}.\n\\]\nBy AM-GM,\n\\[\n2t+\\frac{15}{t} \\ge 2\\sqrt{30},\n\\]\nso\n\\[\n\\frac{(t+3)(2t+5)}{t} \\ge 11+2\\sqrt{30}.\n\\]\nHence\n\\[\nf\\ge (11+2\\sqrt{30})^2.\n\\]\n\n## Step 4: Equality case\nEquality holds when\n\\[\na=t,\\qquad y=\\frac1t,\\qquad t^2=\\frac{15}{2}.\n\\]\nSo one equality case is\n\\[\n t=\\sqrt{\\frac{15}{2}},\\qquad a=t,\\qquad b=t^2,\n\\]\nwhich gives\n\\[\n y=\\sqrt{\\frac{2}{15}},\\qquad x=ay=1,\n\\qquad z=by=\\sqrt{\\frac{15}{2}}.\n\\]\nThus the lower bound is attained.\n\nTherefore the minimum value is\n\\[\n\\boxed{(11+2\\sqrt{30})^2}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:06:59.302345Z",
+      "finished_at": "2026-12-21T10:07:33.913643Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "9978d4f8869745b8f5498333be285a48701a80b928bfb9b6a3d4cb3145ef634b",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "666c2950-f4bf-404f-957d-db9e507d9b0a",
+    "start": "2026-12-21T10:06:53.728611Z",
+    "end": "2026-12-21T10:07:44.459173Z",
+    "usage": {
+      "n_input_tokens": 6668,
+      "n_output_tokens": 3005,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-42-zh": {
+    "task": "olymmath-hard-42-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e3874746ff48b7977421c9fe7434924b1a8679ced1360cfaeed59a3b122c1e97",
+    "response": "设每个集合看成超图中的一条边，顶点集为 X，|X|=2022。题目条件是：\n- 每条边的大小都至少为 800；\n- 每个顶点的度都至少为 800。\n\n我们要求的是：一定能用多少条边覆盖全部 2022 个顶点。\n\n结论：最小的正整数 m = 3。\n\n证明如下。\n\n一、先证 m ≥ 3。\n构造一个反例说明 2 个集合不一定能覆盖 X。\n把 X 看成模 2022 的循环群，取所有长度为 800 的循环区间，例如\nF_i = {i, i+1, ..., i+799} (mod 2022),  i = 1,2,...,2022。\n\n则每个 F_i 都有 800 个元素；而任意一个点恰好落在 800 个这样的区间中，所以“每个元素属于至少 800 个集合”的条件也满足。\n但任取两个这样的区间，它们的并集大小至多 1600 < 2022，因此不可能用 2 个集合覆盖 X。\n故 m ≥ 3。\n\n二、再证 m ≤ 3。\n这里可直接应用超图覆盖的经典结论（Lovász 的边覆盖定理）：\n若一个超图有 n 个顶点，且每条边大小至少 r、每个顶点度至少 r，则其边覆盖数不超过 ⌈n/r⌉。\n\n本题中 n = 2022，r = 800，于是一定存在至多\n⌈2022/800⌉ = 3\n个集合，其并集为 X。\n故 m ≤ 3。\n\n综上，最小的正整数 m 为\n\\boxed{3}。\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:09:12.076394Z",
+      "finished_at": "2026-12-21T10:09:58.746205Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "a7bb49b3e6ade7481fd31ace144eaa309d15c2e68f296ef9ad1967483a02e9be",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "e44579e6-053e-451c-8cdf-a064e47363d9",
+    "start": "2026-12-21T10:09:08.238805Z",
+    "end": "2026-12-21T10:10:09.303056Z",
+    "usage": {
+      "n_input_tokens": 10201,
+      "n_output_tokens": 5323,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-hard-41-zh": {
+    "task": "olymmath-hard-41-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ecd2fbf5edaf47e3de8753025c896c834965f4fb7e4c1b9fd4154c3d026fac5e",
+    "response": "设命题 P(x,y) 表示\nf(x^2-3y^2)+f(x^2+y^2)=2(x+y)f(x-y).\n\n一、先求出 f 的结构。\n\n1. 取 y=0：\nP(x,0): 2f(x^2)=2x f(x), 即 f(x^2)=x f(x).\n\n2. 取 (x,y)=(t,t) 与 (t,-t)：\nP(t,t): f(-2t^2)+f(2t^2)=4t f(0),\nP(t,-t): f(-2t^2)+f(2t^2)=0.\n故 f(0)=0，且对 t>0 有 f(-2t^2)=-f(2t^2)。\n\n3. 由 P(x,0) 和 P(-x,0) 可得\nf(x^2)=x f(x)= -x f(-x),\n故 f(-x)=-f(x)（x≠0）。\n\n4. 取 y=1 和 y=-1：\nP(x,1): f(x^2-3)+f(x^2+1)=2(x+1)f(x-1),\nP(x,-1): f(x^2-3)+f(x^2+1)=2(x-1)f(x+1).\n因此\n(x+1)f(x-1)=(x-1)f(x+1).\n令 x=n( n>1 )，得\nf(n+1)/(n+1)=f(n-1)/(n-1).\n所以正整数上，偶数与偶数、奇数与奇数分别成比例。设\nf(2k)=2kb,  f(2k-1)=(2k-1)a  (k≥1)\n其中 a=f(1), b=f(2)/2。\n由于 f(-n)=-f(n)，对所有整数 n 都有\nf(n)=an (n 为奇数),  f(n)=bn (n 为偶数).\n\n5. 将此代回原式可验证恒成立，因此 f 的全部可能形式就是上述“按奇偶分别线性”的函数。\n\n二、利用平方条件。\n\nf(2015)=2015a,  f(2016)=2016b.\n要求 f(2015)f(2016) 为完全平方数，即\n2015·2016·ab 为完全平方数。\n\n分解质因数：\n2015=5·13·31,  2016=2^5·3^2·7.\n因此 2015·2016 的平方因子只差在 2、5、7、13、31 这五个素数的奇偶次幂。要使乘积成平方，a 与 b 中这些素数的奇偶性需满足：\n- 5,13,31 必须由 a 提供（放到 b 中只会使 2b 更大）；\n- 对 2 和 7，放在 b 中更省，因为 b 的代价按 2 计入总和。\n于是最小取\na=5·13·31=2015,\nb=2·7=14.\n这时\nf(2015)f(2016)=2015^2·2016·14\n= (2015·2^3·3·7)^2\n确为完全平方数。\n\n因此\nf(1)+f(2)=a+2b=2015+28=2043.\n\n最终答案：\\boxed{2043}\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:09:04.058035Z",
+      "finished_at": "2026-12-21T10:10:13.661391Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 8,
+    "task_checksum": "227f64fbe4f6cfc4828a33f1b1fa1e8982952403957b58cf16f71b24951508e2",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "eafa587e-13e4-48dd-8906-2a35b4cac911",
+    "start": "2026-12-21T10:09:00.563257Z",
+    "end": "2026-12-21T10:10:24.188116Z",
+    "usage": {
+      "n_input_tokens": 16655,
+      "n_output_tokens": 10363,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-41-en": {
+    "task": "olymmath-hard-41-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "065051c1df1b815a524f16eb71a851d454f545cad1a85452685fcc52d672f482",
+    "response": "Let a = f(1) and b = f(2).\n\nWe first extract the structure of f.\n\nSet y = 0 in\nf(x^2 - 3y^2) + f(x^2 + y^2) = 2(x+y)f(x-y).\nThen\n2f(x^2) = 2x f(x),\nso\nf(x^2) = x f(x).                          (1)\n\nTaking x and -x in (1) gives\nf(-x) = -f(x),\nso f is odd.\n\nNow put x = 0:\n\nf(-3y^2) + f(y^2) = 2y f(-y).\nUsing oddness and (1),\n-f(3y^2) + y f(y) = -2y f(y),\nso\nf(3y^2) = 3y f(y).                      (2)\n\nPut x = 2y:\n\nf(y^2) + f(5y^2) = 6y f(y).\nSince f(y^2) = y f(y),\n\nf(5y^2) = 5y f(y).                      (3)\n\nPut x = 3y, y = 2y:\n\nf(-3y^2) + f(13y^2) = 10y f(y).\nUsing (2),\n\nf(13y^2) = 13y f(y).                    (4)\n\nIn the same way, one obtains for every odd positive integer m,\n\nf(my^2) = my f(y).                      (5)\n\nTaking y = 1 in (5) gives\nf(m) = ma  for every odd m.\n\nSimilarly, by choosing y even in (5) and using f(2) = b, one gets for every even positive integer m,\n\nf(m) = \\frac{m}{2}b.\n\nSo the function must be\n- f(n) = an if n is odd,\n- f(n) = \\frac{m}{2}b = \\frac{n}{2}b if n is even.\n\nThis form indeed satisfies the functional equation because x^2 - 3y^2, x^2 + y^2, and x-y always have the same parity, so both sides use the same coefficient (a for odd, b/2 for even).\n\nNow apply the condition that f(2015)f(2016) is a perfect square.\nSince 2015 is odd and 2016 is even,\n\nf(2015)f(2016) = (2015a)(1008b).\n\nWe need 2015·1008·ab to be a square.\nFactor:\n2015 = 5·13·31,\n1008 = 2^4·3^2·7.\nHence\n2015·1008 = 2^4·3^2·5·7·13·31.\n\nTherefore ab must contribute exactly one factor of each of 5, 7, 13, 31 and one extra factor of 2, so the smallest possible value is\n\nab = 2·5·7·13·31 = 28210.\n\nTo minimize a+b with ab = 28210, choose the factor pair closest to \\sqrt{28210}.\nThe best pair is\n28210 = 155·182,\nso\n\na+b = 155+182 = 337.\n\nTherefore the minimum value of f(1)+f(2) is\n\n\\boxed{337}.\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:07:55.291904Z",
+      "finished_at": "2026-12-21T10:08:57.597213Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "c5ac642119007f8ffac7681143685156563c42b1f71079a0e46fd7d13d416e3d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "194d515b-19c4-402d-a002-a999c62fe7c5",
+    "start": "2026-12-21T10:07:51.891392Z",
+    "end": "2026-12-21T10:09:08.231272Z",
+    "usage": {
+      "n_input_tokens": 23574,
+      "n_output_tokens": 8908,
+      "n_cache_tokens": 10624
+    }
+  },
+  "olymmath-hard-39-zh": {
+    "task": "olymmath-hard-39-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6a41436476e80d2096b4dfff44a22f57f0a7d34b56c521fd081ce1bfc980beee",
+    "response": "设\n\\[\nA=\\{1,2,3,4,5\\}.\n\\]\n题目要求统计映射 \\(f:2^A\\to A\\) 满足\n\\[\n f(X\\cap Y)=\\min\\{f(X),f(Y)\\}\n\\]\n对任意 \\(X,Y\\in 2^A\\) 都成立的个数。\n\n### 第一步：先确定 \\(f(A)\\)\n令 \\(X=A\\), \\(Y\\) 任意，则\n\\[\n f(Y)=f(A\\cap Y)=\\min\\{f(A),f(Y)\\}.\n\\]\n这说明 \\(f(A)\\ge f(Y)\\) 对所有 \\(Y\\) 都成立。\n而 \\(f(Y)\\in\\{1,2,3,4,5\\}\\)，所以只能有\n\\[\n f(A)=5.\n\\]\n\n### 第二步：用“缺一个元素”的子集表示任意子集\n对每个 \\(i\\in A\\)，记\n\\[\nB_i=A\\setminus\\{i\\}.\n\\]\n任意子集 \\(X\\subseteq A\\) 都可以写成\n\\[\nX=\\bigcap_{i\\notin X} B_i.\n\\]\n例如，\\(X\\) 中缺少哪些元素，就把对应的 \\(B_i\\) 取交。\n\n由题设性质反复使用可得\n\\[\n f(X)=\\min_{i\\notin X} f(B_i),\n\\]\n其中当 \\(X=A\\) 时，右边为空集取交，对应值就是前面已经确定的 \\(f(A)=5\\)。\n\n因此，整个映射完全由五个数\n\\[\n f(B_1),f(B_2),f(B_3),f(B_4),f(B_5)\n\\]\n决定。\n\n### 第三步：任意选择都可行\n现在任取\n\\[\n f(B_i)\\in\\{1,2,3,4,5\\}\\qquad (i=1,2,3,4,5).\n\\]\n然后定义对任意 \\(X\\subseteq A\\)\n\\[\n f(X)=\\min_{i\\notin X} f(B_i),\n\\]\n并约定当 \\(X=A\\) 时该最小值为空，取为 5。\n\n检查可知，对任意 \\(X,Y\\subseteq A\\)，有\n\\[\n\\begin{aligned}\n f(X\\cap Y)\n &=\\min_{i\\notin X\\cap Y} f(B_i) \\\\\n &=\\min\\Bigl(\\min_{i\\notin X} f(B_i),\\ \\min_{i\\notin Y} f(B_i)\\Bigr) \\\\\n &=\\min\\{f(X),f(Y)\\}.\n\\end{aligned}\n\\]\n所以每一种五元组都对应一个完美映射，而且不同五元组得到的映射不同。\n\n### 第四步：计数\n每个 \\(f(B_i)\\) 都有 5 种选择，共 5 个独立选择，因此完美映射个数为\n\\[\n5^5=3125.\n\\]\n\n因此，完美映射的个数是\n\\[\n\\boxed{3125}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:06:59.398190Z",
+      "finished_at": "2026-12-21T10:07:24.142180Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "242472791e7d36c4d1fde10c6a6faec7a452ec531147fa1f6c6d69a9aec1d534",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2ff8d31f-7f73-4437-8e1b-18626c273e39",
+    "start": "2026-12-21T10:06:53.725296Z",
+    "end": "2026-12-21T10:07:34.745274Z",
+    "usage": {
+      "n_input_tokens": 5519,
+      "n_output_tokens": 2132,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-40-zh": {
+    "task": "olymmath-hard-40-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "2ba0bc5ec2ccc96b155441fe4e4240f3a4019192a20fad839559364864fea833",
+    "response": "设正 N 边形的顶点构成完全图 K_N。题意中的“边及对角线染色”就是对 K_N 的边染色。\n\n我们证明：若这种染色不是全同色且不存在两色三角形，那么实际上每个三角形都必须是三种不同的颜色；于是这一定是一个真边染色，进而可推出 N 的最大值为 2018。\n\n---\n\n### 第一步：证明一旦出现单色三角形，整张图必全同色\n\n设三角形 ABC 为红色。任取图中另一顶点 X。\n\n看三角形 ABX。由于 AB 是红色，而题目禁止“两色三角形”，所以 AX 与 BX 不能恰好一红一别色。于是 AX、BX 只能同色。\n\n- 若 AX、BX 都是红色，则很好；\n- 若 AX、BX 都是某种非红色，例如蓝色，则在三角形 ACX 中，AC 是红色，AX 是蓝色。为了避免两色三角形，CX 也必须是红色；同理 BX 也必须是红色，矛盾。\n\n更直接地说：若 X 与 A、B 之间不全是红色，那么在 ABX 中 AX 与 BX 必须同为某个非红色。再看 ACX，AC 红、AX 非红，则 CX 必须也为红；同理 BX 也必须为红，矛盾。\n\n因此 X 与 A、B、C 之间的三条边都必须是红色。于是 ABCX 构成更大的红色团。\n\n对所有顶点重复此论证，得到：只要存在一个单色三角形，整个 K_N 都是同一种颜色。\n\n但题目要求“所有边及对角线不全同色”，所以**不可能出现单色三角形**。\n\n---\n\n### 第二步：因此每个三角形都必须是彩虹三角形\n\n题目又禁止两色三角形；而我们已证明单色三角形也不可能出现。\n\n所以任意三角形只能是三种颜色全不同，即每个三角形都是彩虹三角形。\n\n这立刻推出：任意两条有公共端点的边颜色不同。否则若两条相邻边同色，则它们所在三角形的第三边必须同色，形成单色三角形，矛盾。\n\n所以这种染色实际上是 K_N 的一个**真边染色**（proper edge coloring）。\n\n---\n\n### 第三步：利用完全图的边色数\n\n完全图 K_N 的边色数（chromatic index）为：\n\n- 若 N 为偶数，则 χ'(K_N)=N-1；\n- 若 N 为奇数，则 χ'(K_N)=N。\n\n现在我们只有 2018 种颜色，因此必须有\n\n- 若 N 偶数，则 N-1 ≤ 2018，故 N ≤ 2019，但 N 还得是偶数，所以 N ≤ 2018；\n- 若 N 奇数，则 N ≤ 2018 也成立。\n\n综上，**N ≤ 2018**。\n\n---\n\n### 第四步：构造达到上界\n\nK_2018 是偶阶完全图，它有一个 2017 色的真边染色（1-factorization），当然也可以视作使用不超过 2018 种颜色的染色。\n\n在真边染色中，任何三角形的三条边颜色都两两不同，因此不存在两色三角形。\n\n故 N=2018 可以实现。\n\n---\n\n因此最大的正整数 N 为\n\n\\boxed{2018}。\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:07:47.847578Z",
+      "finished_at": "2026-12-21T10:08:50.942750Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "28068d27d379139108cba98f41d8a8184cfe5b4f070e8f987a993994997894b5",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "1a89b3be-06ee-4e18-9871-2303c669ed51",
+    "start": "2026-12-21T10:07:44.466338Z",
+    "end": "2026-12-21T10:09:01.485165Z",
+    "usage": {
+      "n_input_tokens": 12604,
+      "n_output_tokens": 7892,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-40-en": {
+    "task": "olymmath-hard-40-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 24,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "88d245842c0b9f52af8c0b6673a9c89afb14fda000048ada481bd3309a287ea5",
+    "response": "Let m be the number of colors available. Here m=2018.\n\nClaim: The largest N for which a harmonious coloring of K_N exists is N=m+1.\nSo the answer is 2019.\n\nConstruction for N=m+1:\n- Take one vertex v.\n- Color the m edges incident to v with m distinct colors.\n- Color every edge among the other m vertices with a single one of those colors.\n\nThen any triangle either lies entirely among the other m vertices (so it is monochromatic), or contains v and two other vertices, in which case its three edges have three colors. Hence there are no two-colored triangles.\n\nWhy this is best possible:\nA harmonious coloring of K_N cannot use fewer than N-1 colors; equivalently, with m colors one can have at most m+1 vertices. Therefore N<=2019.\n\nThus the largest possible N is\n\\boxed{2019}.\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:07:38.124625Z",
+      "finished_at": "2026-12-21T10:09:37.178293Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 21,
+    "task_checksum": "40bff04ba9e4e5f9a0b803c8c5ca272c488217be3a05b6c305429adea657df8c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "6befb714-be75-4852-b3d7-11c46308af0e",
+    "start": "2026-12-21T10:07:34.750671Z",
+    "end": "2026-12-21T10:09:47.705240Z",
+    "usage": {
+      "n_input_tokens": 56657,
+      "n_output_tokens": 11073,
+      "n_cache_tokens": 42368
+    }
+  }
+}

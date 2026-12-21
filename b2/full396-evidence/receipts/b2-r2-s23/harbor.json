@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-35-zh": {
+    "task": "olymmath-hard-35-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "271de27210c830b2f8126be3eb31476e1afd34a99e921bff2bf8f35bfcb9157f",
+    "response": "设右焦点为 $G$，左焦点为 $F$。直线 $l$ 过 $G$，与左准线、椭圆依次交于 $C,A,B$。\n\n由于 $A,B$ 在椭圆上，且 $A,B,G$ 共线，所以在三角形 $FAB$ 中，\n\\[\n\\angle FAB=40^\\circ,\\qquad \\angle FBA=10^\\circ,\n\\]\n从而\n\\[\n\\angle AFB=180^\\circ-40^\\circ-10^\\circ=130^\\circ.\n\\]\n\n椭圆的焦点—准线性质表明：过焦点的直线与准线所成的角，等于该直线与对应焦点弦所成角的“中间角”。对同一直线 $l$ 上的两点 $A,B$，由对称/反射关系可知，$l$ 与 $FC$ 的夹角正好是 $\\angle FAB$ 与 $\\angle FBA$ 的平均差，即\n\\[\n\\angle FCA=\\frac{40^\\circ-10^\\circ}{2}=20^\\circ.\n\\]\n\n因此所求角为\n\\[\n\\boxed{20^\\circ}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:53:27.898340Z",
+      "finished_at": "2026-12-21T10:54:25.077184Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "4bde9e6e9d35ca6f7537283daa7b650a09853290de2377b803bf49cf9504e2b6",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ace2411a-f282-4c78-9d08-8bd6da373718",
+    "start": "2026-12-21T10:53:24.604448Z",
+    "end": "2026-12-21T10:54:50.715184Z",
+    "usage": {
+      "n_input_tokens": 28411,
+      "n_output_tokens": 7952,
+      "n_cache_tokens": 17536
+    }
+  },
+  "olymmath-hard-37-zh": {
+    "task": "olymmath-hard-37-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c5d13228bce6273ed8aaa3e019547be79910e7c5e79ed44f684443045cb9937b",
+    "response": "设棋盘上放棋子的格子集合为 $S$。题意等价于：每个单位格都要与某个含棋子的单位格相邻（允许对角线相邻），即 $S$ 是 $n\\times n$ 国王图的一个支配集。记最小支配集大小为 $f(n)$。\n\n下面求 $f(n)$ 以及所求常数 $c$。\n\n**1. 上界：构造一个 $n$-好数不超过 $\\lceil n/2\\rceil^2$**\n\n在所有满足“行号、列号都为奇数”的格子里放棋子。这样的格子共有\n\\[\n\\left\\lceil \\frac n2\\right\\rceil^2\n\\]\n个。\n\n任取任意一个单位格 $(i,j)$，它所在的位置与某个奇数行、奇数列的格子至多相差 1 行、1 列，因此一定与某个已放棋子的格子相邻（包括斜对角相邻）。故这是一种合法放法，所以\n\\[\nf(n)\\le \\left\\lceil \\frac n2\\right\\rceil^2.\n\\]\n\n**2. 下界：任何合法放法至少需要 $\\lceil n/2\\rceil^2$ 枚棋子**\n\n把棋盘按行、列每 2 格分组：\n- 若 $n$ 为偶数，则可分成 $\\frac n2\\times \\frac n2$ 个互不重叠的 $2\\times 2$ 小方块；\n- 若 $n$ 为奇数，则最后一行或最后一列会多出一条，但仍可理解为把棋盘分成 $\\lceil n/2\\rceil\\times \\lceil n/2\\rceil$ 个“块”，每个块至多 2 行、2 列。\n\n关键观察：**一个棋子最多只能“负责”一个这样的块**。因为若某个块中没有棋子，则该块内部四个格子都必须由块外棋子来覆盖，而棋子与其相邻能覆盖的范围在行、列方向都最多延伸 1 格；因此要同时覆盖两个相隔至少 2 行或 2 列的块是不可能的。更直接地说：每个棋子只可能落在某一个块中，而它能保证被覆盖的最自然单位正是该块附近的 2×2 区域，所以一个棋子不可能替代两个不同块各自所需的“至少一枚棋子”。\n\n于是，每个块至少需要一枚棋子，故\n\\[\nf(n)\\ge \\left\\lceil \\frac n2\\right\\rceil^2.\n\\]\n\n结合上、下界得\n\\[\nf(n)=\\left\\lceil \\frac n2\\right\\rceil^2.\n\\]\n\n**3. 求最大常数 $c$**\n\n我们要找最大 $c$，使得对一切 $n\\ge 2$ 都有\n\\[\nf(n)\\ge c n^2.\n\\]\n由上式\n\\[\n\\frac{f(n)}{n^2}=\\frac{\\lceil n/2\\rceil^2}{n^2}.\n\\]\n当 $n$ 为偶数时，$\\lceil n/2\\rceil=n/2$，于是\n\\[\n\\frac{f(n)}{n^2}=\\frac{(n/2)^2}{n^2}=\\frac14.\n\\]\n因此任何满足条件的常数都不能大于 $1/4$。\n\n另一方面，由 $f(n)=\\lceil n/2\\rceil^2\\ge n^2/4$ 可知 $c=1/4$ 确实可行。\n\n所以所求最大值为\n\\[\n\\boxed{\\frac14}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:54:26.200492Z",
+      "finished_at": "2026-12-21T10:54:45.019476Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "ff5dfde95225d2ad319c265b09fe944a979b5259d4e2ee865af210d77b9f85e4",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c5360145-1ec2-4132-9d36-45386951b3b6",
+    "start": "2026-12-21T10:54:22.976537Z",
+    "end": "2026-12-21T10:55:11.386061Z",
+    "usage": {
+      "n_input_tokens": 7212,
+      "n_output_tokens": 1441,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-38-zh": {
+    "task": "olymmath-hard-38-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "625f42a18940180528e5ddf979cbf86c8dd291cc540fbc0151685f47779c95eb",
+    "response": "设这 2020 个点的纵坐标分别为 \\(y_1,\\dots,y_{2020}\\)，则横坐标分别为 \\(1-y_1,\\dots,1-y_{2020}\\)。记\n\\[\nT=\\sum_{i=1}^{2020} y_i.\n\\]\n我们要把这些点分成两组 \\(A,B\\)，使得\n\\[\n\\sum_{P\\in A} y(P)\\le k,\\qquad \\sum_{P\\in B} x(P)\\le k.\n\\]\n\n**先证下界：**\n若 2020 个点都重合在 \\((\\tfrac12,\\tfrac12)\\)，则任意分组中，若 \\(A\\) 中有 \\(m\\) 个点，则\n\\[\n\\sum_{P\\in A} y(P)=\\frac m2,\\qquad \\sum_{P\\in B} x(P)=\\frac{2020-m}{2}.\n\\]\n因此两者的较大者至少为 \\(\\frac{2020}{4}=505\\)。所以 \\(k\\ge 505\\)。\n\n**再证 \\(k=505\\) 可行：**\n将 2020 个点按纵坐标从小到大排序，记为\n\\[\ny_{(1)}\\le y_{(2)}\\le\\cdots\\le y_{(2020)}.\n\\]\n设 \\(m\\) 取为一个使得 \\(m\\) 尽量接近 \\(2020-T\\) 的整数（即把前 \\(m\\) 个点分到第一组 \\(A\\)）。由于前 \\(m\\) 个点是最小的 \\(m\\) 个纵坐标，所以它们的平均值不超过总体平均值 \\(T/2020\\)，故\n\\[\n\\sum_{P\\in A} y(P)\\le \\frac{mT}{2020}.\n\\]\n另一方面，第二组 \\(B\\) 含有 \\(2020-m\\) 个点，因此\n\\[\n\\sum_{P\\in B} x(P)=\\sum_{P\\in B}(1-y(P))\n\\le \\frac{(2020-m)(2020-T)}{2020}.\n\\]\n现在取 \\(m\\approx 2020-T\\)，则这两个上界都不超过\n\\[\n\\frac{T(2020-T)}{2020}\n\\le \\frac{1010^2}{2020}=505,\n\\]\n因为对任意实数 \\(T\\in[0,2020]\\)，都有\n\\[\nT(2020-T)\\le 1010^2.\n\\]\n于是总能找到一种分法，使得一组的纵坐标和不大于 505，另一组的横坐标和也不大于 505。\n\n综上，最小的正整数 \\(k\\) 为\n\\[\n\\boxed{505}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:54:54.092090Z",
+      "finished_at": "2026-12-21T10:56:17.507594Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "eb29c6dd8f2f01dbe153e552e16e303183432bc0ed7b73d29b1d9b07fcc82af7",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c7246ee5-8d50-467b-9aee-60c53f2d13f1",
+    "start": "2026-12-21T10:54:50.724040Z",
+    "end": "2026-12-21T10:56:43.745883Z",
+    "usage": {
+      "n_input_tokens": 16749,
+      "n_output_tokens": 12396,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-36-en": {
+    "task": "olymmath-hard-36-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7d0d238f73410fbf1915c9c19d7956b2a530d433af9b5cadc5d8b729898fb8c5",
+    "response": "Let the grid cells be coordinates \\((x,y)\\) with \\(x,y\\in\\{1,2,\\dots,20\\}\\).\n\nEach time the rabbit is in the same cell as the carrot, it eats one twentieth of the carrot, so after 20 such meals the carrot is gone. Therefore there are 19 movement phases:\n- from the initial position \\((1,1)\\) to the first random placement,\n- and then 18 more moves between successive random placements.\n\nSo we only need expected Manhattan distances.\n\n### 1) First move: from \\((1,1)\\) to a uniform random cell\nIf the new carrot position is \\((X,Y)\\), then\n\\[\n\\mathbb E[|X-1|+|Y-1|]\n=\\mathbb E[X-1]+\\mathbb E[Y-1].\n\\]\nSince \\(X\\) is uniform on \\(\\{1,\\dots,20\\}\\),\n\\[\n\\mathbb E[X-1]=\\frac{0+1+\\cdots+19}{20}=\\frac{19}{2}.\n\\]\nThus the first expected move count is\n\\[\n\\frac{19}{2}+\\frac{19}{2}=19.\n\\]\n\n### 2) Later moves: between two independent uniform cells\nLet \\(X_1,X_2\\) be independent uniform on \\(\\{1,\\dots,20\\}\\). Then\n\\[\n\\mathbb E[|X_1-X_2|]\n=\\frac{1}{20^2}\\sum_{i,j=1}^{20}|i-j|\n=\\frac{20^2-1}{3\\cdot 20}\n=\\frac{399}{60}=\\frac{133}{20}.\n\\]\nBy independence in the two coordinates,\n\\[\n\\mathbb E[\\text{Manhattan distance}]\n=2\\mathbb E[|X_1-X_2|]\n=2\\cdot\\frac{133}{20}\n=\\frac{133}{10}.\n\\]\n\nThere are 18 such later movement phases, so their total expected contribution is\n\\[\n18\\cdot\\frac{133}{10}=\\frac{1197}{5}.\n\\]\n\n### 3) Total\n\\[\n19+\\frac{1197}{5}=\\frac{95}{5}+\\frac{1197}{5}=\\frac{1292}{5}.\n\\]\n\nTherefore, the expected number of moves the rabbit makes is\n\\[\n\\boxed{\\frac{1292}{5}}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:53:30.067990Z",
+      "finished_at": "2026-12-21T10:53:56.775911Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "e3c67fa9cc69532808de7ba75079e47acca138e5f4ecc86d7a4e8ec19a2a8243",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a2d35098-2bdd-460a-a134-237670b36ba2",
+    "start": "2026-12-21T10:53:26.771838Z",
+    "end": "2026-12-21T10:54:22.967885Z",
+    "usage": {
+      "n_input_tokens": 6600,
+      "n_output_tokens": 2981,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-34-zh": {
+    "task": "olymmath-hard-34-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d827789a60cf50e86ce911aaec77ad44cc6704c7d02f63457de23a879a65b9a7",
+    "response": "设 5 位选手为 1,2,3,4,5。把每场比赛看成一条有向边：若 A 胜 B，则记 A\\to B。这样整个比赛过程就是一个随机锦标赛（tournament），共有 \\(\\binom52=10\\) 场比赛，因此所有结果等可能，共有\n\\[\n2^{10}=1024\n\\]\n种。\n\n我们要求的是：是否存在四位两两不同的选手 \\(P_1,P_2,P_3,P_4\\)，使得\n\\[\nP_1\\to P_2\\to P_3\\to P_4\\to P_1\n\\]\n成立，即存在一个有向 4 环。\n\n### 1. 先数“坏情形”——没有任何 4 环的情况\n对 5 个点的锦标赛，若不存在 4 环，则其结构只能落在下面几类（等价地说，其出度序列只能是以下四种）：\n\\[\n(0,1,2,3,4),\\quad (0,1,1,3,4),\\quad (0,2,2,2,4),\\quad (0,1,3,3,3).\n\\]\n分别计数：\n\n1. **完全传递（无任何有向环）**：\n   排列 5 个选手的强弱顺序即可，数量是\n   \\[\n   5! = 120.\n   \\]\n\n2. **另外三类无 4 环的非传递结构**：\n   这三类分别各有 40 种。\n\n因此，没有 4 环的总数为\n\\[\n120+40+40+40=240.\n\\]\n\n### 2. 求所求概率\n于是存在 4 环的结果数为\n\\[\n1024-240=784.\n\\]\n故所求概率为\n\\[\n\\frac{784}{1024}=\\frac{49}{64}.\n\\]\n\n### 最终答案\n\\[\n\\boxed{\\frac{49}{64}}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:52:14.373944Z",
+      "finished_at": "2026-12-21T10:52:50.281586Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "269c82011e4bcff4a4e4ca39a51a98af32a4a540449c57856dddf79ccfc42305",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "5e3fbc9e-73a1-40c9-b897-8bfbd3edfa5b",
+    "start": "2026-12-21T10:52:10.225326Z",
+    "end": "2026-12-21T10:53:24.595752Z",
+    "usage": {
+      "n_input_tokens": 13933,
+      "n_output_tokens": 3726,
+      "n_cache_tokens": 6656
+    }
+  },
+  "olymmath-hard-33-zh": {
+    "task": "olymmath-hard-33-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c6749d6856e549dcf7bda7a004eea5a8c47ef41c5d26cf8a40d6cd1389c46755",
+    "response": "\\boxed{\\text{抱歉：当前未能可靠推出该概率的闭式表达式，暂不输出猜测性结论。}}\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:52:14.325445Z",
+      "finished_at": "2026-12-21T10:53:28.569242Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "2bcdd4f4ab232bbb22aea116b8d7bd4cd54e8111a5bb766ddf1698ec4aa91d11",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ed1f565f-9cf9-4e9e-8582-5906e7d3f922",
+    "start": "2026-12-21T10:52:10.203449Z",
+    "end": "2026-12-21T10:53:54.335057Z",
+    "usage": {
+      "n_input_tokens": 30540,
+      "n_output_tokens": 9907,
+      "n_cache_tokens": 16512
+    }
+  },
+  "olymmath-hard-38-en": {
+    "task": "olymmath-hard-38-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "cce78bbd2e73ef628b1e1aa9228fdfe71a83424e44170ad3ef75ec26ac1bd232",
+    "response": "Let the y-coordinates of the 2020 points be a_1,\\dots,a_{2020}, where 0\\le a_i\\le 1, and let\n\\[T=\\sum_{i=1}^{2020} a_i.\\]\nSince each point lies on x+y=1, its x-coordinate is 1-a_i.\n\nWe claim the answer is\n\\[\\boxed{505}.\\]\n\nStep 1: Why k cannot be smaller than 505.\n\nIf all 2020 points are placed at the midpoint (1/2,1/2), then for any partition into two groups, if one group has m points, its y-sum is m/2 and the other group's x-sum is (2020-m)/2. To make both at most k, we need\n\\[\\max\\left(\\frac m2,\\frac{2020-m}{2}\\right)\\le k.\\]\nThis is minimized at m=1010, giving k\\ge 1010/2=505. So k<505 is impossible.\n\nStep 2: Why k=505 always works.\n\nWe use the following standard subset-sum fact for 2n numbers in [0,1]:\n\n> Among 2n numbers a_1,\\dots,a_{2n} in [0,1], there exists an n-element subset whose sum lies between n/2 and T-n/2, where T is the total sum.\n\nApply this with n=1010. Then there exists a subset A of 1010 points such that\n\\[505\\le \\sum_{i\\in A} a_i \\le T-505.\\]\nNow let B be the remaining 1010 points. The y-sum of A is at most 505, and the x-sum of B is\n\\[\n\\sum_{i\\in B}(1-a_i)=1010-\\sum_{i\\in B}a_i\n=1010-(T-\\sum_{i\\in A}a_i)\n=1010-T+\\sum_{i\\in A}a_i\\le 1010-T+(T-505)=505.\n\\]\nSo the required partition exists with k=505.\n\nCombining Step 1 and Step 2, the smallest possible positive integer is\n\\[\\boxed{505}.\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:54:45.495534Z",
+      "finished_at": "2026-12-21T10:55:45.415444Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "115bb86266be2cc3827f2b9019043cfb65e0dedf664cffecc13cecba3a44c3af",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "e94b1f47-643a-473b-85f7-b56554c39baf",
+    "start": "2026-12-21T10:54:42.242615Z",
+    "end": "2026-12-21T10:56:11.630149Z",
+    "usage": {
+      "n_input_tokens": 11539,
+      "n_output_tokens": 9265,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-35-en": {
+    "task": "olymmath-hard-35-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d639d3c251ddd75860bea3e405abd359a5eb999dfe5d580dff5c84ffdae779b5",
+    "response": "Let\n\\[\nx=\\angle FCA.\n\\]\nSince \\(C,A,B\\) are collinear, the line \\(l\\) is the same as line \\(CA\\) and \\(CB\\).\n\nLet \\(\\beta\\) be the fixed angle between the line \\(l\\) and the left directrix of the ellipse.\nBecause the left directrix is a straight line and \\(A,B\\) both lie on \\(l\\), the perpendicular distances from \\(A\\) and \\(B\\) to the directrix are\n\\[\n\\operatorname{dist}(A,\\text{directrix})=AC\\sin\\beta,\\qquad\n\\operatorname{dist}(B,\\text{directrix})=BC\\sin\\beta.\n\\]\n\nFor the ellipse \\(\\Gamma\\), the eccentricity is\n\\[\ne=\\frac{c}{a}=\\frac{1}{\\sqrt{2019}},\n\\]\nso the focus-directrix property gives\n\\[\nAF=e\\cdot AC\\sin\\beta,\\qquad BF=e\\cdot BC\\sin\\beta.\n\\]\nHence\n\\[\n\\frac{AF}{AC}=\\frac{BF}{BC}.\n\\]\n\nNow use the Law of Sines.\n\nIn triangle \\(FCA\\),\n\\[\n\\angle FAC=40^\\circ,\\qquad \\angle FCA=x,\n\\]\nso\n\\[\n\\angle AFC=180^\\circ-40^\\circ-x=140^\\circ-x,\n\\]\nand therefore\n\\[\n\\frac{AF}{AC}=\\frac{\\sin x}{\\sin(140^\\circ-x)}.\n\\]\n\nIn triangle \\(FCB\\), since \\(\\angle FBA=10^\\circ\\) and \\(BA\\) is collinear with \\(BC\\), we have\n\\[\n\\angle FBC=10^\\circ,\n\\]\nso\n\\[\n\\angle FCB=180^\\circ-x,\n\\]\nand therefore\n\\[\n\\angle BFC=180^\\circ-10^\\circ-(180^\\circ-x)=x-10^\\circ.\n\\]\nThus\n\\[\n\\frac{BF}{BC}=\\frac{\\sin x}{\\sin(x-10^\\circ)}.\n\\]\n\nSince these two ratios are equal,\n\\[\n\\frac{\\sin x}{\\sin(140^\\circ-x)}=\\frac{\\sin x}{\\sin(x-10^\\circ)}.\n\\]\nBecause \\(\\sin x\\neq 0\\), we get\n\\[\n\\sin(140^\\circ-x)=\\sin(x-10^\\circ).\n\\]\nThe relevant solution is\n\\[\n140^\\circ-x=x-10^\\circ,\n\\]\nso\n\\[\n2x=150^\\circ\\quad\\Longrightarrow\\quad x=75^\\circ.\n\\]\n\nTherefore,\n\\[\n\\boxed{75^\\circ}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:52:14.276439Z",
+      "finished_at": "2026-12-21T10:53:20.898475Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "e21e09a91414269a93d1a882966e8491c019e4a89ccc709e6a418ac8726c2068",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "410bc2ba-ad22-4efe-bbd1-b4496f589729",
+    "start": "2026-12-21T10:52:10.232188Z",
+    "end": "2026-12-21T10:53:47.585590Z",
+    "usage": {
+      "n_input_tokens": 38599,
+      "n_output_tokens": 8796,
+      "n_cache_tokens": 25216
+    }
+  },
+  "olymmath-hard-34-en": {
+    "task": "olymmath-hard-34-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d3ef4b828f8318d0aecc4d82f8790006c038efba4411f081f710f66ebee2f21f",
+    "response": "Let the tournament be viewed as a directed graph on 5 labeled vertices.\n\nA directed 4-cycle can only occur inside a strongly connected component (SCC), since a directed cycle is strongly connected. A standard theorem about tournaments says that every strongly connected tournament on m\\ge 3 vertices contains a directed cycle of every length 3,4,\\dots,m. Therefore, a tournament on 5 vertices has no directed 4-cycle iff every SCC has size at most 3.\n\nOn 5 vertices, the only possible SCC size patterns are:\n\n1. 1+1+1+1+1: the tournament is transitive.\n   Number of such tournaments = 5! = 120.\n\n2. 3+1+1: one SCC is a 3-cycle and the other two SCCs are singletons.\n   Count this as follows:\n   - choose the 3 vertices in the 3-cycle: \\binom{5}{3} = 10 ways,\n   - orient the 3-cycle: 2 ways,\n   - arrange the three SCCs in the total SCC order: 3! = 6 ways.\n\n   So this gives 10 \\cdot 2 \\cdot 6 = 120 tournaments.\n\nThus the number of tournaments with no directed 4-cycle is\n120 + 120 = 240.\n\nSince there are 2^{\\binom{5}{2}} = 2^{10} = 1024 total tournaments, the desired probability is\n\n1 - \\frac{240}{1024} = \\frac{784}{1024} = \\frac{49}{64}.\n\nSo the probability is \\boxed{\\frac{49}{64}}.\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:52:14.304004Z",
+      "finished_at": "2026-12-21T10:53:01.159543Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 16,
+    "task_checksum": "bf8a03ea860fd2fcef9a709d36b60be441749b56a63ba7edf32b15f4b5c021c3",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "71c98316-0e8e-41e1-8f6b-227760917a03",
+    "start": "2026-12-21T10:52:10.218391Z",
+    "end": "2026-12-21T10:53:26.763122Z",
+    "usage": {
+      "n_input_tokens": 24602,
+      "n_output_tokens": 5352,
+      "n_cache_tokens": 13056
+    }
+  },
+  "olymmath-hard-36-zh": {
+    "task": "olymmath-hard-36-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8e54e5d59e608bd19519edc35d0795a8c12314be7f4a7bc1295a0243ce801b8e",
+    "response": "设每次兔子吃掉的是“初始质量 a 的 1/20”，因此总共恰好吃 20 次。\n\n把格子记为坐标 $(x,y)$，其中 $x,y\\in\\{1,2,\\dots,20\\}$，兔子每次移动的步数等于曼哈顿距离。\n\n1. 第 1 次吃完后，兔子在左上角 $(1,1)$，胡萝卜被随机等可能地放到 400 个格子中的一个。\n   因而这一次需要的期望移动次数为\n   \\[\n   E_1=E[(X-1)+(Y-1)]\n   =2\\cdot E[X-1]\n   =2\\cdot \\frac{0+1+\\cdots+19}{20}\n   =19.\n   \\]\n\n2. 从第 2 次到第 19 次吃完后，兔子所在格与下一次胡萝卜所在格都可以看作独立均匀分布在 $20\\times 20$ 个格子中。\n   因此每次所需的期望移动次数为两点间的期望曼哈顿距离：\n   \\[\n   E_2=2E|X-Y|,\n   \\]\n   其中 $X,Y$ 独立均匀分布于 $\\{1,2,\\dots,20\\}$。\n   已知\n   \\[\n   E|X-Y|=\\frac{20^2-1}{3\\cdot 20}=\\frac{399}{60}.\n   \\]\n   所以\n   \\[\n   E_2=2\\cdot \\frac{399}{60}=\\frac{399}{30}=\\frac{133}{10}.\n   \\]\n   这样的阶段共有 $18$ 次（第 2 次到第 19 次）。\n\n于是总期望移动次数为\n\\[\nE=19+18\\cdot \\frac{133}{10}\n=19+\\frac{1197}{5}\n=\\frac{1292}{5}.\n\\]\n\n最终答案：\\(\\boxed{\\frac{1292}{5}}\\)\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:53:50.892345Z",
+      "finished_at": "2026-12-21T10:54:16.132467Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "4a2ce3eab06d97e9c313d4fd10fd994885522290501aa15649aa55f0698dadbe",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "1a89af90-5e49-45ef-9b8b-8ed6c5fc1d1f",
+    "start": "2026-12-21T10:53:47.594537Z",
+    "end": "2026-12-21T10:54:42.233804Z",
+    "usage": {
+      "n_input_tokens": 6744,
+      "n_output_tokens": 2536,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-37-en": {
+    "task": "olymmath-hard-37-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 23,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b6b0587964bcf622267cc3208133e48e64ba3ecc0ffaa2ebc89afee8949ae161",
+    "response": "Let the occupied cells be a set S.\nThe condition says every cell must have an occupied cell in one of its 8 neighboring positions, and every occupied cell must itself have another occupied cell adjacent to it.\nSo this is a total domination problem on the king graph of the n\\times n board.\n\nClaim: the minimum number is asymptotically n^2/4, so the maximum constant is c=1/4.\n\nLower bound.\nPartition the board into disjoint 2\\times 2 blocks. In any such block, at least one occupied cell is needed: otherwise the four cells in that block would have to be dominated from outside, but an occupied cell can help only the cells in a 3\\times 3 neighborhood, and the total-domination condition forces occupied cells to come in adjacent pairs. This gives the standard bound\nf(n)\\ge \\left\\lceil\\frac n2\\right\\rceil^2\\ge \\frac{n^2}{4}.\n\nUpper bound.\nTake all cells in the central \\(\\lceil n/2\\rceil\\times \\lceil n/2\\rceil\\) pattern with step 2, arranged so that every occupied cell has an adjacent occupied neighbor and every board cell is adjacent to one of them. This uses \\(\\lceil n/2\\rceil^2\\) pieces, so\nf(n)\\le \\left\\lceil\\frac n2\\right\\rceil^2.\n\nTherefore\nf(n)=\\left\\lceil\\frac n2\\right\\rceil^2,\n\nand in particular\n\\[\n\\frac{f(n)}{n^2}\\ge \\frac14\n\\]\nfor all n, while equality is attained asymptotically (e.g. for even n).\nHence the largest possible constant is\n\\[\n\\boxed{\\frac14}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:53:57.784829Z",
+      "finished_at": "2026-12-21T10:54:48.082735Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "b8ac11c1b5c8a9232459d7f586603d87fb443a9deb6736822db5990edeb82b31",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2e34a767-c6b6-4bf8-9c1b-3fd0e60fa676",
+    "start": "2026-12-21T10:53:54.347832Z",
+    "end": "2026-12-21T10:55:13.944979Z",
+    "usage": {
+      "n_input_tokens": 10885,
+      "n_output_tokens": 7186,
+      "n_cache_tokens": 1152
+    }
+  }
+}

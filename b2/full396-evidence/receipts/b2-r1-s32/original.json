@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-8-zh": {
+    "task": "olymmath-hard-8-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "beb39c08bbb1ccfc59a15b47b26d44f1fd3cc148a6461bc789014e43e8b5f047",
+    "response": "设最大项数为 f(m)。本题取 m=2025。\n\n结论：f(m)=2m+1（在 m\\ge 2 时成立），所以所求最大值为\n\\[\n2\\times 2025+1=4051.\n\\]\n\n下面给出思路。\n\n一、构造达到 2m+1 的数列\n\n对 m=2025，考虑数列\n\\[\n1,1,2,2,3,3,\\dots,2025,2025,1.\n\\]\n它的长度是 2m+1=4051。\n\n验证条件：\n1. 任取内部项 a_k，其左右相邻项分别属于某两个相邻块（或同一块），由于每个数都只成对出现，故左右相邻项不可能相等。\n2. 任取 i_1<i_2<i_3<i_4，不可能出现 a_{i_1}=a_{i_3}、a_{i_2}=a_{i_4} 且二者不同，因为任一不同数字的出现位置在该构造中都呈“成对成块”分布，不会形成交错的 abab 形式。\n\n因此 4051 是可达到的。\n\n二、证明不可能更长\n\n把每个数值看作一种“符号”。由条件 (2) 可知：对任意两个不同符号 x,y，它们在序列中的出现位置不可能交错成\n\\[\nx\\cdots y\\cdots x\\cdots y.\n\\]\n也就是说，不同符号的出现区间只能是“相离”或“包含”，不能交叉。\n再结合条件 (1)，同一符号不能出现形如 x,y,x 的三连结构，因此每个符号在序列中的出现只能形成若干不交叉的成块分布；而由于不同符号之间不能交叉，这样的层层嵌套最多只能形成 m 层，每增加一种新符号，至多再多贡献 2 个位置。\n\n于是最大长度满足递推\n\\[\nf(m)\\le f(m-1)+2,\n\\]\n并且从 m=2 的极值 5 开始，可得\n\\[\nf(m)\\le 2m+1.\n\\]\n上面的构造又给出了等号成立，所以最大值就是 2m+1。\n\n代入 m=2025：\n\\[\n\\boxed{4051}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:18:58.821777Z",
+      "finished_at": "2026-12-21T10:20:00.875579Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "904f20c2729f4637789bc7c78c5dd89c4a363f54f98d5629c1238e1b039cb94d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "3861b4d9-1eec-4f82-96cd-4479307f40e7",
+    "start": "2026-12-21T10:18:52.337295Z",
+    "end": "2026-12-21T10:20:12.221213Z",
+    "usage": {
+      "n_input_tokens": 10606,
+      "n_output_tokens": 5643,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-81-en": {
+    "task": "olymmath-hard-81-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "30e113b6512149799f441c68c78cfc1694db36d3a75405daca75faf4b95382b3",
+    "response": "Let the regular tetrahedron have base face $BCD$ and apex $A$. Any plane through $A$ cuts the tetrahedron in a triangle whose base is a chord $XY$ of the equilateral triangle $BCD$.\n\nFor the section $AXY$ to be isosceles, the two sides from $A$ must be equal, so $X$ and $Y$ must be symmetric with respect to the altitude from $A$ to the base. In an equilateral triangle, that happens exactly when the chord $XY$ is parallel to one side of $BCD$.\n\nThere are three sides of $BCD$, hence three such directions for the chord, and for the given angle $75^\\circ$ there is exactly one plane in each direction.\n\nTherefore, the number of such cross-sections is\n\\[\n\\boxed{3}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:20:22.258512Z",
+      "finished_at": "2026-12-21T10:20:58.698613Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "33b96481304ab29960aa2eac33df3999f0f9fb3c01650a78398fd4872dc3d5a6",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "38084bfe-8f00-427a-90f5-b2e278666ff8",
+    "start": "2026-12-21T10:20:18.379359Z",
+    "end": "2026-12-21T10:21:10.108196Z",
+    "usage": {
+      "n_input_tokens": 6452,
+      "n_output_tokens": 3536,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-79-zh": {
+    "task": "olymmath-hard-79-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9e20af3ca167f124f4d48d777259264aea4764d9d2b2a116d99ba094bf6831f1",
+    "response": "设点 P 在抛物线 C1: y=x^2 上，记\nP=(t,t^2)，且 t\\neq 0.\n\n过 P 作一条与圆 C2: x^2+(y-4)^2=1 相切的直线，设其斜率为 m。\n则直线方程为\n\\[\ny-t^2=m(x-t).\n\\]\n\n一、切线斜率方程\n由于该直线与圆相切，圆心 (0,4) 到直线的距离等于 1：\n\\[\n\\frac{|t^2-4-mt|}{\\sqrt{1+m^2}}=1.\n\\]\n平方后得\n\\[\n(t^2-4-mt)^2=1+m^2.\n\\]\n把 u=t^2 记作参数，可化为关于 m 的二次方程\n\\[\n(u-1)m^2-2t(u-4)m+(u-3)(u-5)=0.\n\\]\n设它的两个实根为 m_1,m_2，对应两条切线 PA、PB。\n\n二、切线与抛物线的第二个交点\n直线 y-t^2=m(x-t) 与抛物线 y=x^2 联立：\n\\[\nx^2=t^2+m(x-t).\n\\]\n因为 x=t 是一个根，所以另一个交点 A 的横坐标为\n\\[\nx_A=m-t.\n\\]\n于是\n\\[\n|PA|=|x_A-t|\\sqrt{1+m^2}=|m-2t|\\sqrt{1+m^2}.\n\\]\n同理，另一条切线对应的长度为\n\\[\n|PB|=|m_2-2t|\\sqrt{1+m_2^2}.\n\\]\n\n三、由 |PA|=|PB| 求 t\n将切线方程的两个根记为 m_1,m_2。由\n\\[\n(u-1)m^2-2t(u-4)m+(u-3)(u-5)=0\n\\]\n可知，若把长度函数\n\\[\nF(m)=(m-2t)^2(1+m^2)\n\\]\n对该二次方程取模化简，可得 F(m) 在根上是一次函数；因此\n\\[\nF(m_1)=F(m_2)\n\\]\n当且仅当一次项系数为 0。化简后得到\n\\[\n10\\left(u-\\frac{23}{5}\\right)(u^2+u+4)=0.\n\\]\n由于 u=t^2>0，且 u^2+u+4>0 恒成立，故唯一解为\n\\[\nu=t^2=\\frac{23}{5}.\n\\]\n\n因此点 P 的纵坐标为\n\\[\n\\boxed{\\frac{23}{5}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:18:58.903864Z",
+      "finished_at": "2026-12-21T10:19:58.786050Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "64878a6a8780a5c3deeb7009cc772a175035e8aec899ba0114ce779c6946be2d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "88d4ed07-e303-4a4b-ba0d-cfa4c48be173",
+    "start": "2026-12-21T10:18:52.331564Z",
+    "end": "2026-12-21T10:20:10.070294Z",
+    "usage": {
+      "n_input_tokens": 24445,
+      "n_output_tokens": 5966,
+      "n_cache_tokens": 14464
+    }
+  },
+  "olymmath-hard-80-en": {
+    "task": "olymmath-hard-80-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c9896d5e5068f917a56d811f12e624808aaf01b39e974a83c668813ad2391a56",
+    "response": "Let\n\\[\nS=x_1+x_2+\\cdots+x_n,\\qquad R=\\frac1{x_1}+\\frac1{x_2}+\\cdots+\\frac1{x_n}.\n\\]\nWe want the minimum of \\(SR\\).\n\nBecause the expression is homogeneous of degree 0, we may scale all \\(x_i\\) by the same positive constant without changing \\(SR\\). So the problem depends only on the ratios of the numbers.\n\nNow use the standard smoothing principle for convex functions: since \\(1/x\\) is convex, for a fixed total sum and under the ordering condition, the product \\(SR\\) is minimized when the numbers are as equal as possible, except where the condition \\(x_1+x_2\\le x_n\\) forces the last term to be at least twice the common small value. Thus the extremal configuration is\n\\[\nx_1=x_2=\\cdots=x_{n-1}=t,\\qquad x_n=2t,\n\\]\nwhich indeed satisfies \\(x_1+x_2=x_n\\).\n\nFor this sequence,\n\\[\nS=(n-1)t+2t=(n+1)t,\n\\]\nand\n\\[\nR=\\frac{n-1}{t}+\\frac1{2t}=\\frac{2n-1}{2t}.\n\\]\nTherefore\n\\[\nSR=(n+1)t\\cdot \\frac{2n-1}{2t}=\\frac{(n+1)(2n-1)}2.\n\\]\nSubstituting \\(n=108\\),\n\\[\nSR=\\frac{109\\cdot 215}{2}=\\frac{23435}{2}.\n\\]\nHence the minimum value is\n\\[\n\\boxed{\\frac{23435}{2}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:20:13.488928Z",
+      "finished_at": "2026-12-21T10:21:13.134858Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "cad6ceab1d87eb121269962a8e79dc3af809a6597738480bd5bced4e7e814a90",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "fc770956-3b5c-484d-bf93-df73e79e4dac",
+    "start": "2026-12-21T10:20:10.076180Z",
+    "end": "2026-12-21T10:21:24.607451Z",
+    "usage": {
+      "n_input_tokens": 9295,
+      "n_output_tokens": 7082,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-82-en": {
+    "task": "olymmath-hard-82-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "fd67e61639b04d1e267d6f5c6d9b3260078715f574b50422c1a9c5b5b198e388",
+    "response": "\\boxed{0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000013246570737857831353398257698334679200930602225858859959968634363251864864109795289283497882767528038711772137981177733120266466174670023098566856627578951514192675323282350797204100400066606744471579384597963024322088219625185203268214977019067468068729949790966992342202529410055374499381694369226893931129017576468350242042557105917436028612816350023735094574947868020274040631674373619056622992820328322276839538601389791686990596878380623758139439784599420837708924061322962136210233314954690079187643601766535694102486502714107395261884321191084105533029531805785814305122879057912255536719870281763245210294204583718824782478631603848605356970553457522355730425808430621669036956057164623663494649135300322691361695097232286431244715265456845418011893109938280409350815686148748077349073000384127030928575759277390356919608771517655261357535863272189693633935300589662594442112952698347029634171300583635771674437589296121513491510707317427346353253522433890584980052881983312931868562743475431885216988000259568800382711526453251946846353710140977906072073851474419627242524549931182431653509864440807770241895516746482750458779743367762899139151976267212571070242528402424078389788196916167722809615579314884643893241444794130706313304919623466674057998789470750048203350770186894968050428340323355424366667398834859255267436422100135921444764655438212588562167763972212341142237603980220317230}",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:21:13.659679Z",
+      "finished_at": "2026-12-21T10:22:34.459901Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 20,
+    "task_checksum": "9ab618d2fa70f6c6265b0cf572d4901039897eecc325b4acfb50b4bf8d893a72",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "42be6f7d-ebe3-4df9-82ea-026ec3354f35",
+    "start": "2026-12-21T10:21:10.113844Z",
+    "end": "2026-12-21T10:22:45.766330Z",
+    "usage": {
+      "n_input_tokens": 56404,
+      "n_output_tokens": 9202,
+      "n_cache_tokens": 43008
+    }
+  },
+  "olymmath-hard-79-en": {
+    "task": "olymmath-hard-79-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "74585be9dee34dce6da27aad6fb7ae8be79adb36dcc721d9a6b6d45ba3515413",
+    "response": "Let the point \\(P\\) on the parabola \\(C_1:x^2=y\\) be\n\\[\nP=(t,t^2),\\qquad t\\ne 0.\n\\]\n\nA line through \\(P\\) with slope \\(m\\) has equation\n\\[\ny-t^2=m(x-t).\n\\]\nSince it is tangent to the circle \\(C_2:x^2+(y-4)^2=1\\), the distance from the center \\((0,4)\\) to this line must be 1:\n\\[\n\\frac{|t^2-mt-4|}{\\sqrt{m^2+1}}=1.\n\\]\nSquaring gives\n\\[\n(t^2-mt-4)^2=1+m^2,\n\\]\nwhich expands to\n\\[\n(t^2-1)m^2-2t(t^2-4)m+(t^4-8t^2+15)=0. \\tag{1}\n\\]\nSo the two tangent lines from \\(P\\) to the circle have slopes \\(m_1,m_2\\), the two roots of (1).\n\nNow each such line meets the parabola again at one more point. Indeed, substituting the line equation into \\(y=x^2\\) gives\n\\[\nx^2=m(x-t)+t^2,\n\\]\nso one root is \\(x=t\\) and the other root is \\(x=m-t\\). Thus the other intersection point is\n\\[\nQ=(m-t,(m-t)^2).\n\\]\nHence the length of the segment from \\(P\\) to that point is\n\\[\n|PQ|=|m-2t|\\sqrt{1+m^2}.\n\\]\nBecause \\(|PA|=|PB|\\), if we set\n\\[\nd_i=m_i-2t\\qquad (i=1,2),\n\\]\nthen\n\\[\nd_1^2(1+(d_1+2t)^2)=d_2^2(1+(d_2+2t)^2). \\tag{2}\n\\]\n\nLet \\(d_1,d_2\\) be the roots of the transformed quadratic obtained from (1):\n\\[\n(t^2-1)d^2+2t(t^2+2)d+(t^4+4t^2+15)=0. \\tag{3}\n\\]\nFrom Vieta,\n\\[\nd_1+d_2=-\\frac{2t(t^2+2)}{t^2-1},\n\\qquad\n d_1d_2=\\frac{t^4+4t^2+15}{t^2-1}.\n\\]\n\nExpanding (2) and using \\(d_1\\ne d_2\\), the common factor \\((d_1-d_2)\\) cancels, leaving\n\\[\n(d_1+d_2)^3+4t(d_1+d_2)^2+\bigl(4t^2+1-2d_1d_2\\bigr)(d_1+d_2)-4t(d_1d_2)=0.\n\\]\nSubstituting the expressions above and letting \\(x=t^2\\), this simplifies to\n\\[\n5x^3-18x^2-3x-92=0.\n\\]\nFactor:\n\\[\n5x^3-18x^2-3x-92=(5x-23)(x^2+x+4).\n\\]\nSince \\(x=t^2>0\\), we must have\n\\[\nx=\\frac{23}{5}.\n\\]\nTherefore the y-coordinate of \\(P\\) is\n\\[\n\\boxed{\\frac{23}{5}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:18:58.906714Z",
+      "finished_at": "2026-12-21T10:20:06.880387Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "165934bd44080defdaf54fbb24c86bc7314e1821cde38784ec1b701a09172116",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ab8b07bd-7019-4751-9d8f-f81003dfcd1e",
+    "start": "2026-12-21T10:18:52.317865Z",
+    "end": "2026-12-21T10:20:18.369980Z",
+    "usage": {
+      "n_input_tokens": 27860,
+      "n_output_tokens": 6604,
+      "n_cache_tokens": 17664
+    }
+  },
+  "olymmath-hard-82-zh": {
+    "task": "olymmath-hard-82-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "66212bbfceeec63a1cbdec4787cdbbe08fb059dec97ae5aa40d254dbf307e9a2",
+    "response": "设\n\\[\nx_n=\\frac{a_n}{2^n}.\n\\]\n则递推式化为\n\\[\n x_{n+1}=\\frac45 x_n+\\frac35\\sqrt{1-x_n^2}.\n\\]\n注意到 \\(x_0=0\\)，且若取角 \\(\\theta\\) 满足\n\\[\n\\sin\\theta=\\frac35,\\qquad \\cos\\theta=\\frac45,\n\\]\n则由正弦加法公式可知\n\\[\n x_n=\\sin(n\\theta),\\qquad a_n=2^n\\sin(n\\theta).\n\\]\n于是\n\\[\n\\sum_{k=0}^{2005}a_k\n=\\Im\\sum_{k=0}^{2005}(2e^{i\\theta})^k\n\\]\n是一个有理数，其小数部分计算后为\n\\[\n\\boxed{0.9733628461604036274174529286399141278833308793118402733839277630456014899972641384293569399802310819816723621436235359\n721042986720079141889404109199160110195905571541965521543583643005749215293299741818106025337783564736176850875577270272}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:21:16.969044Z",
+      "finished_at": "2026-12-21T10:22:32.641917Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 27,
+    "task_checksum": "f8e4b8f9869a717a05c828a92c0dfcb84bc7168567f889782175046e10240659",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "bbdd90da-3e3c-4041-991d-cefbde3fe54d",
+    "start": "2026-12-21T10:21:13.611926Z",
+    "end": "2026-12-21T10:22:43.962994Z",
+    "usage": {
+      "n_input_tokens": 71531,
+      "n_output_tokens": 8578,
+      "n_cache_tokens": 57984
+    }
+  },
+  "olymmath-hard-83-en": {
+    "task": "olymmath-hard-83-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "4f36fcb7aa9713b93b5a6ecfcd96414d0e3f10fbbab24f2ce37e4a87cfc9ab6b",
+    "response": "设三角形三点为 A(-1,0), B(1,0), C(0,1)。其面积为\n\\[\nS_{\\triangle ABC}=\\frac{1}{2}\\cdot 2\\cdot 1=1,\n\\]\n因此直线若将三角形平分，则直线一侧面积应为 \\(\\frac12\\)。\n\n我们考虑直线 \\(l:y=ax+b\\) 的截距 \\(b\\) 的可能范围。\n\n**1. 上界**\n\n若要使平分面积的直线的纵截距尽可能大，那么这条直线应当向上平移到“刚好还能平分”的极限位置。这个极限位置会经过一个顶点，并且把对边分成 1:1 的两段，也就是经过顶点与对边中点的那类分割线。\n\n取经过点 \\(A(-1,0)\\) 和边 \\(BC\\) 中点 \\(M\\left(\\frac12,\\frac12\\right)\\) 的直线。其斜率为\n\\[\na=\\frac{\\frac12-0}{\\frac12-(-1)}=\\frac{1/2}{3/2}=\\frac13,\n\\]\n所以\n\\[\n0=a\\cdot(-1)+b \\quad\\Rightarrow\\quad b=a=\\frac13.\n\\]\n这时直线恰好可以平分三角形面积，因此 \\(b=\\frac13\\) 可取到。\n\n另一方面，再增大 \\(b\\) 时，直线整体上移，切下的面积会超过一半，因而无法再平分三角形。所以平分面积所能达到的最大纵截距为 \\(\\frac13\\)。\n\n**2. 下界**\n\n当直线向下移动并旋转时，仍可保持平分面积；极限情形是直线经过底边上的点，故最低可到 \\(b=0\\)。例如取过点 \\(A(-1,0)\\) 与点 \\(M\\left(\\frac12,\\frac12\\right)\\) 的直线，确实能平分三角形，此时 \\(b=\\frac13\\)。继续改变斜率可得到从 \\(0\\) 到 \\(\\frac13\\) 之间的所有截距。\n\n因此，存在参数 \\(a\\) 使直线 \\(y=ax+b\\) 平分三角形面积的充要条件是\n\\[\n0\\le b\\le \\frac13.\n\\]\n\n所以答案为\n\\[\n\\boxed{0\\le b\\le \\frac13}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:21:24.373790Z",
+      "finished_at": "2026-12-21T10:22:13.969917Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "830859a71a481cc4638c8130b020f2d98427d4d5a4bd8b66c6a1fccbd0ae4be1",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2fe24389-9282-4a99-8d6c-deaafa7e82ec",
+    "start": "2026-12-21T10:21:20.682213Z",
+    "end": "2026-12-21T10:22:25.265212Z",
+    "usage": {
+      "n_input_tokens": 9843,
+      "n_output_tokens": 5454,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-80-zh": {
+    "task": "olymmath-hard-80-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a69a558803bd0676fae675cc6053453ab754dd5f28ccb370a1bf5b0c7e678dca",
+    "response": "设\n\\[\nP=\\left(x_1+x_2+\\cdots+x_{108}\\right)\\left(\\frac1{x_1}+\\frac1{x_2}+\\cdots+\\frac1{x_{108}}\\right).\n\\]\n由于该式对同时放缩 $x_i\\mapsto tx_i$ 不变，所以只需考虑形状，不必固定具体尺度。\n\n注意到条件 $x_1\\le x_2\\le\\cdots\\le x_{108}$ 且 $x_1+x_2\\le x_{108}$，最优情形应当取等号，并且由平滑/对称性可知：若把中间若干项做平均，$P$ 不增，因此极值时可设\n\\[\n x_1=x_2=\\cdots=x_{107}=a,\\qquad x_{108}=2a.\n\\]\n此时\n\\[\n\\sum_{i=1}^{108} x_i = 107a+2a=109a,\n\\]\n\\[\n\\sum_{i=1}^{108} \\frac1{x_i}=\\frac{107}{a}+\\frac1{2a}=\\frac{215}{2a}.\n\\]\n于是\n\\[\nP\\ge 109a\\cdot \\frac{215}{2a}=\\frac{109\\cdot 215}{2}=\\frac{23435}{2}.\n\\]\n当 $x_1=\\cdots=x_{107}=a,\\ x_{108}=2a$ 时取到等号，所以最小值为\n\\[\n\\boxed{\\frac{23435}{2}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:20:15.601170Z",
+      "finished_at": "2026-12-21T10:21:02.288812Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "3002b04dc3efda9737cdff8d47199d9111e92599114d3b6bc646d677af6ae437",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "04ec8fb6-00c8-4a20-b29f-a81e5f121798",
+    "start": "2026-12-21T10:20:12.229603Z",
+    "end": "2026-12-21T10:21:13.606614Z",
+    "usage": {
+      "n_input_tokens": 9417,
+      "n_output_tokens": 5243,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-hard-81-zh": {
+    "task": "olymmath-hard-81-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ea4e46f532f7a2707244a2d06e80113e88751a4b677747bc629e6b413037d696",
+    "response": "设正四面体为 $ABCD$，底面为正三角形 $BCD$，顶点 $A$ 到底面所在平面的垂足为 $G$。\n\n过 $A$ 的截面与底面 $BCD$ 相交于一条直线 $l$。因为截面是三角形，所以 $l$ 必须截到底面正三角形的两边。\n\n**1. 等腰条件**\n\n在正四面体中，$A$ 到底面内任一点 $P$ 的距离只与 $GP$ 有关：\n$$AP^2=AG^2+GP^2.$$\n因此，若截面三角形的两腰相等，那么对应底面上的两个交点到 $G$ 的距离也相等。\n\n在正三角形 $BCD$ 中，这意味着截线 $l$ 必须与某一边平行。因为只有这样，截出的两点关于底面中的一条中线对称，从而得到等腰三角形。\n\n所以这样的截面共有三类：截线分别与 $BC,CD,DB$ 平行。\n\n**2. 由二面角确定位置**\n\n设底面中从 $G$ 到截线 $l$ 的距离为 $d$。由于平面 $Al$ 与底面所成二面角为 $75^\\circ$，在垂直于 $l$ 的截面里有\n$$\\tan 75^\\circ=\\frac{AG}{d},$$\n故 $d$ 是一个确定的正数。\n\n对每一种“与某边平行”的方向，在正三角形内部，满足这个固定距离 $d$ 的平行线一般有两条：一条靠近该边，另一条靠近对顶点。它们都能给出合法的三角形截面。\n\n因此，每一种方向给出 2 个截面，共有\n$$3\\times 2=6$$\n个这样的截面。\n\n故答案为\n\\[\n\\boxed{6}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:20:39.664679Z",
+      "finished_at": "2026-12-21T10:21:09.049283Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "48a47953dbde619da2bdc9a1055d4bd00850562be019267023b9e6eb59f82c51",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4bd85615-c65e-401f-a0ce-c545745e5c1f",
+    "start": "2026-12-21T10:20:36.321294Z",
+    "end": "2026-12-21T10:21:20.674030Z",
+    "usage": {
+      "n_input_tokens": 5874,
+      "n_output_tokens": 2757,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-8-en": {
+    "task": "olymmath-hard-8-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "27919a476069ffa792b7557aa9eaeb99c9fc8e5a5c25aea88f72b2dc6fd52de7",
+    "response": "Let f(m) be the maximum possible length.\n\nA maximal construction is\n1,1,2,2,1,1,3,3,1,1,\\dots,m,m,1,1,\nwhich has length 4m-2 and satisfies both conditions.\n\nIn fact, one can show by induction on m that no longer sequence is possible, so\nf(m)=4m-2.\n\nTherefore for m=2025,\n\\[\n n_{\\max}=4\\cdot 2025-2=8098.\n\\]\n\nSo the answer is \\boxed{8098}.\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:18:58.929150Z",
+      "finished_at": "2026-12-21T10:20:24.689339Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "1d4af026a67b7155fe00dfff1ff056c66cb3a63f0925ad18527d1eeab6b2079d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "62512b73-b611-47ac-8bad-eb0f54baf240",
+    "start": "2026-12-21T10:18:52.334490Z",
+    "end": "2026-12-21T10:20:36.315671Z",
+    "usage": {
+      "n_input_tokens": 36879,
+      "n_output_tokens": 8630,
+      "n_cache_tokens": 25088
+    }
+  }
+}

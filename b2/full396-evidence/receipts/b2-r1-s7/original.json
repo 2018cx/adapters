@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-47-en": {
+    "task": "olymmath-easy-47-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8c5155c5287b5f6bfcf677fa3f872ca7e57b3e3f07ac4f3fa16c11b1e5876ee8",
+    "response": "Factor the polynomial as\n\nx^8 - 14x^4 - 8x^3 - x^2 + 1 = (x^4 - 4x^2 - x + 1)(x^4 + 4x^2 + x + 1).\n\nFor the second factor,\n\nx^4 + 4x^2 + x + 1 > 0\n\nfor all real x, so it has no real roots. Thus all distinct real roots come from\n\nx^4 - 4x^2 - x + 1 = 0.\n\nLet the four roots be r_1, r_2, r_3, r_4. By Vieta's formulas for\n\nx^4 + 0x^3 - 4x^2 - x + 1,\n\nwe have\n\nr_1 + r_2 + r_3 + r_4 = 0,\n\nand\n\n\\sum_{i<j} r_i r_j = -4.\n\nTherefore,\n\nr_1^2 + r_2^2 + r_3^2 + r_4^2\n= (r_1 + r_2 + r_3 + r_4)^2 - 2\\sum_{i<j} r_i r_j\n= 0 - 2(-4) = 8.\n\nSo the required sum is \\boxed{8}.\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:42.783025Z",
+      "finished_at": "2026-12-21T09:47:27.000734Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 25,
+    "task_checksum": "1338c8d6f6644913f9343278229318350ef67a6e22c3be96d66b42d2460550c3",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "56651e4f-7630-490a-ad88-0ec10640f06a",
+    "start": "2026-12-21T09:46:39.254137Z",
+    "end": "2026-12-21T09:47:38.018401Z",
+    "usage": {
+      "n_input_tokens": 32108,
+      "n_output_tokens": 3993,
+      "n_cache_tokens": 23424
+    }
+  },
+  "olymmath-easy-48-en": {
+    "task": "olymmath-easy-48-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "38f22fa69988232f23b8ae52b975151f0aedf41f5f5817e045ebdafd405db394",
+    "response": "Let\n\\[\nz_j=e^{i(2j-1)\\pi/7},\\qquad j=1,2,\\dots,7,\n\\]\nbe the seven distinct roots of \\(z^7=-1\\). Since each \\(z_j\\) lies on the unit circle,\n\\[\n|1-z_j|^2=(1-z_j)(1-\\overline{z_j})=2-2\\Re(z_j).\n\\]\nIf \\(z_j=e^{i\\theta_j}\\), then\n\\[\n|1-z_j|^2=|1-e^{i\\theta_j}|^2=4\\sin^2\\left(\\frac{\\theta_j}{2}\\right).\n\\]\nHere \\(\\theta_j=(2j-1)\\pi/7\\), so\n\\[\n\\sum_{j=1}^7 \\frac{1}{|1-z_j|^2}\n=\\frac14\\sum_{j=1}^7 \\csc^2\\left(\\frac{(2j-1)\\pi}{14}\\right).\n\\]\nUsing the standard identity\n\\[\n\\sum_{j=1}^n \\csc^2\\left(\\frac{(2j-1)\\pi}{2n}\\right)=n^2,\n\\]\nwith \\(n=7\\), we get\n\\[\n\\sum_{j=1}^7 \\frac{1}{|1-z_j|^2}\n=\\frac14\\cdot 7^2\n=\\frac{49}{4}.\n\\]\nTherefore, the value is\n\\[\n\\boxed{\\frac{49}{4}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:09.488680Z",
+      "finished_at": "2026-12-21T09:47:24.279208Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "a41254470a6f44e7f03c7b9e07f8d7660a95bdb8bdd6a3e571323f3e7acd3d30",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b46521af-1f4d-4804-a103-35f1a769f7ef",
+    "start": "2026-12-21T09:47:06.199686Z",
+    "end": "2026-12-21T09:47:35.286291Z",
+    "usage": {
+      "n_input_tokens": 2939,
+      "n_output_tokens": 946,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-44-zh": {
+    "task": "olymmath-easy-44-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ab895ee46f3ab6fafff62a110e581203347cf44d77cbdbf9b5b89b77b66fa92e",
+    "response": "设直线 l 与 x 轴、y 轴正半轴分别交于 A(a,0)、B(0,b)，则 a>0，b>0。\n\n因为直线过 P(2,1)，所以其截距式为\n\\[\n\\frac{x}{a}+\\frac{y}{b}=1.\n\\]\n代入点 P(2,1) 得\n\\[\n\\frac{2}{a}+\\frac{1}{b}=1.\n\\]\n\n△AOB 的周长为\n\\[\nC=a+b+\\sqrt{a^2+b^2}.\n\\]\n由约束式可得\n\\[\n b=\\frac{a}{a-2},\\qquad a>2.\n\\]\n于是把周长化为关于 a 的函数：\n\\[\nC(a)=a+\\frac{a}{a-2}+\\sqrt{a^2+\\left(\\frac{a}{a-2}\\right)^2}.\n\\]\n令\n\\[\n x=a-2\\,(x>0),\n\\]\n则\n\\[\n a=x+2,\\qquad b=\\frac{x+2}{x}=1+\\frac{2}{x}.\n\\]\n周长变为\n\\[\nC(x)=x+3+\\frac{2}{x}+\\left(x+2\\right)\\sqrt{1+\\frac{1}{x^2}}.\n\\]\n对 x 求导：\n\\[\nC'(x)=1-\\frac{2}{x^2}+\\sqrt{1+\\frac1{x^2}}-\\frac{x+2}{x^2\\sqrt{1+\\frac1{x^2}}}.\n\\]\n设\n\\[\n s=\\sqrt{x^2+1},\n\\]\n则 \\(\\sqrt{1+\\frac1{x^2}}=\\frac{s}{x}\\)。化简得\n\\[\nC'(x)=\\frac{s(x^2-2)+x^3-2}{x^2s}.\n\\]\n令 \\(C'(x)=0\\)，有\n\\[\n s(x^2-2)=2-x^3.\n\\]\n两边平方：\n\\[\n(x^2+1)(x^2-2)^2=(2-x^3)^2.\n\\]\n展开并整理：\n\\[\n x^6-3x^4+4= x^6-4x^3+4\n\\]\n\\[\n 3x^4-4x^3=0\n\\]\n\\[\n x^3(3x-4)=0.\n\\]\n由于 \\(x>0\\)，故\n\\[\n x=\\frac{4}{3}.\n\\]\n于是\n\\[\n a=x+2=\\frac{10}{3},\\qquad b=1+\frac{2}{x}=1+\\frac{3}{2}=\\frac{5}{2}.\n\\]\n\n因此，当 △AOB 的周长最小时，直线 l 在 y 轴上的截距为\n\\[\n\\boxed{\\frac{5}{2}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:02.036790Z",
+      "finished_at": "2026-12-21T09:46:54.923063Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "8b81cbbff060cc0879edf0a6c07a2d77dc99f0e0a695b5310ee3ca53f647da93",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "9f2bc851-65a0-4e3b-ba3f-5ac6a93fc97e",
+    "start": "2026-12-21T09:45:55.812268Z",
+    "end": "2026-12-21T09:47:06.194551Z",
+    "usage": {
+      "n_input_tokens": 26650,
+      "n_output_tokens": 6842,
+      "n_cache_tokens": 15232
+    }
+  },
+  "olymmath-easy-46-en": {
+    "task": "olymmath-easy-46-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a752ab8c5ca65a2d3b0711c96b1e6e7e5451ec92d0c65804f19a2982fad21142",
+    "response": "Let the 12 red balls, 18 yellow balls, and 30 blue balls be placed in a uniformly random order.\n\nA convenient way to analyze the order is to assign each ball an independent exponential \"arrival time\" with the same rate. This does not change the relative order of the balls, so the random order is still uniform.\n\nLet\n- $M_R$ be the maximum arrival time among the 12 red balls,\n- $M_Y$ be the maximum arrival time among the 18 yellow balls,\n- $M_B$ be the maximum arrival time among the 30 blue balls.\n\nThen the red balls are the first to be completely taken out exactly when\n\\[\nM_R < M_Y \\quad \\text{and} \\quad M_R < M_B.\n\\]\n\nFor a set of $n$ i.i.d. exponential(1) variables, the maximum has CDF\n\\[\nP(M \\le t) = (1-e^{-t})^n,\n\\]\nand density\n\\[\nf_M(t)=n e^{-t}(1-e^{-t})^{n-1}.\n\\]\n\nSo\n\\[\nP(M_R < M_Y, M_R < M_B)\n= \\int_0^\\infty f_{M_R}(t)\\,P(M_Y>t)\\,P(M_B>t)\\,dt.\n\\]\nSubstitute the formulas:\n\\[\n= \\int_0^\\infty 12 e^{-t}(1-e^{-t})^{11}\n\\left[1-(1-e^{-t})^{18}\\right]\n\\left[1-(1-e^{-t})^{30}\\right]dt.\n\\]\n\nNow set $u=1-e^{-t}$, so $du=e^{-t}dt$ and the limits go from $0$ to $1$:\n\\[\n= 12\\int_0^1 u^{11}(1-u^{18})(1-u^{30})\\,du.\n\\]\nExpand:\n\\[\n12\\int_0^1 \\left(u^{11}-u^{29}-u^{41}+u^{59}\\right)du.\n\\]\nIntegrate term by term:\n\\[\n12\\left(\\frac1{12}-\\frac1{30}-\\frac1{42}+\\frac1{60}\\right).\n\\]\nCompute:\n\\[\n1-\\frac{2}{5}-\\frac{2}{7}+\\frac{1}{5}\n=1-\\frac{1}{5}-\\frac{2}{7}\n=1-\\frac{7}{35}-\\frac{10}{35}\n=\\frac{18}{35}.\n\\]\n\nTherefore, the probability that the red balls are the first to be completely taken out is\n\\[\n\\boxed{\\frac{18}{35}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:01.930516Z",
+      "finished_at": "2026-12-21T09:46:27.861660Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "d7d042cfab4978a6fa60d61d0b8001640c8309f572d8a7b02c7aa98599850fca",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4d00f1e7-89d8-43f2-99e6-080baa74c62c",
+    "start": "2026-12-21T09:45:55.830167Z",
+    "end": "2026-12-21T09:46:39.247009Z",
+    "usage": {
+      "n_input_tokens": 5372,
+      "n_output_tokens": 1962,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-45-zh": {
+    "task": "olymmath-easy-45-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "446b50fa74b144f903b278a4baca11e5bebf6f11e44c918521f22c326f819a8a",
+    "response": "设 a=f(1)=1，b=f(6)，c=f(12)。\n\n因为 f(1), f(6), f(12) 成等比数列，所以有\nb^2 = ac = c，\n即 c=b^2。\n\n又因为 |f(x+1)-f(x)|=1，说明每一步只能增加 1 或减少 1。\n因此：\n- 从 f(1)=1 走到 f(6)=b，共 5 步；\n- 从 f(6)=b 走到 f(12)=b^2，共 6 步。\n\n先确定 b 的可能值。\n\n1. 从 1 走 5 步到 b，故 b 与 1 奇偶性相反，且 |b-1|\\le 5。\n   所以 b 只能是偶数，并且 b∈{-4,-2,0,2,4,6}。\n\n2. 再要求从 b 走 6 步到 b^2，故必须满足 |b^2-b|\\le 6。\n   逐个检验：\n   - b=-4 时，|16-(-4)|=20，不可行；\n   - b=-2 时，|4-(-2)|=6，可行；\n   - b=0 时，|0-0|=0，可行；\n   - b=2 时，|4-2|=2，可行；\n   - b=4 时，|16-4|=12，不可行；\n   - b=6 时，|36-6|=30，不可行。\n\n故仅有 b=-2,0,2 三种情况。\n\n下面分别计数：\n\n(1) b=-2, c=4\n- 从 1 到 -2 的 5 步中，总变化量为 -3，故需 1 次 +1 和 4 次 -1，方法数为 C(5,1)=5。\n- 从 -2 到 4 的 6 步中，总变化量为 +6，故 6 步全为 +1，方法数为 C(6,6)=1。\n- 共 5×1=5 种。\n\n(2) b=0, c=0\n- 从 1 到 0 的 5 步中，总变化量为 -1，故需 2 次 +1 和 3 次 -1，方法数为 C(5,2)=10。\n- 从 0 到 0 的 6 步中，总变化量为 0，故需 3 次 +1 和 3 次 -1，方法数为 C(6,3)=20。\n- 共 10×20=200 种。\n\n(3) b=2, c=4\n- 从 1 到 2 的 5 步中，总变化量为 +1，故需 3 次 +1 和 2 次 -1，方法数为 C(5,3)=10。\n- 从 2 到 4 的 6 步中，总变化量为 +2，故需 4 次 +1 和 2 次 -1，方法数为 C(6,4)=15。\n- 共 10×15=150 种。\n\n总数为\n5+200+150=355。\n\n因此，满足条件的不同函数 f(x) 的个数为 \\boxed{355}。\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:01.987769Z",
+      "finished_at": "2026-12-21T09:46:27.884968Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "3ba552ddfc94dc7d3422a2b4e346ba8ead7426d4947a2692998fd47aeee6e2a0",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "8971008f-bcb0-4c8f-9f25-c888ab578eb5",
+    "start": "2026-12-21T09:45:55.827393Z",
+    "end": "2026-12-21T09:46:39.340937Z",
+    "usage": {
+      "n_input_tokens": 6017,
+      "n_output_tokens": 2255,
+      "n_cache_tokens": 1792
+    }
+  },
+  "olymmath-easy-49-zh": {
+    "task": "olymmath-easy-49-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ecf4af24923e20a9206c4b4d482708548dc97c480f96553d0c9bc97b9a33b364",
+    "response": "设双曲线为\n\\[\n\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\quad (a>0,b>0),\n\\]\n其焦距参数为 \\(c\\)，则\n\\[\n c^2=a^2+b^2,\\qquad e=\\frac ca.\n\\]\n左、右焦点分别为 \\(F_1(-c,0),F_2(c,0)\\)。\n\n由题意，过 \\(F_2\\) 的直线与右支交于 \\(A,B\\) 两点，且\n\\[\n|AF_2|=3|F_2B|.\n\\]\n设\n\\[\n|F_2B|=t,\n\\]\n则\n\\[\n|AF_2|=3t,\n\\qquad |AB|=|AF_2|+|F_2B|=4t.\n\\]\n又已知 \\(|AF_1|=|AB|\\)，所以\n\\[\n|AF_1|=4t.\n\\]\n\n对双曲线上任一点 \\(P\\)，都有\n\\[\n|PF_1|-|PF_2|=2a.\n\\]\n应用于点 \\(A\\)，得\n\\[\n|AF_1|-|AF_2|=2a,\n\\]\n即\n\\[\n4t-3t=2a\\Rightarrow t=2a.\n\\]\n因此\n\\[\n|F_2B|=2a,\\qquad |AF_2|=6a,\\qquad |AB|=8a,\\qquad |AF_1|=8a.\n\\]\n\n下面求离心率。设直线 \\(AF_2B\\) 与正 \\(x\\) 轴夹角为 \\(\\theta\\)，则\n\\[\nA=(c+6a\\cos\\theta,\\,6a\\sin\\theta),\n\\]\n\\[\nB=(c-2a\\cos\\theta,\\,-2a\\sin\\theta).\n\\]\n由于 \\(F_1=(-c,0)\\)，故由距离公式：\n\\[\nAF_1^2=(2c+6a\\cos\\theta)^2+(6a\\sin\\theta)^2\n      =4c^2+36a^2+24ac\\cos\\theta,\n\\]\n而 \\(|AF_1|=8a\\)，所以\n\\[\n64a^2=4c^2+36a^2+24ac\\cos\\theta,\n\\]\n即\n\\[\n7a^2=c^2+6ac\\cos\\theta. \\tag{1}\n\\]\n同理，\n\\[\nBF_1^2=(2c-2a\\cos\\theta)^2+(2a\\sin\\theta)^2\n      =4c^2+4a^2-8ac\\cos\\theta,\n\\]\n而对点 \\(B\\)，有\n\\[\n|BF_1|-|BF_2|=2a,\n\\]\n且 \\(|BF_2|=2a\\)，故 \\(|BF_1|=4a\\)。于是\n\\[\n16a^2=4c^2+4a^2-8ac\\cos\\theta,\n\\]\n即\n\\[\n3a^2=c^2-2ac\\cos\\theta. \\tag{2}\n\\]\n\n将 (1)(2) 相减：\n\\[\n4a^2=8ac\\cos\\theta\\Rightarrow c\\cos\\theta=\\frac a2.\n\\]\n代回 (2) 得\n\\[\n3a^2=c^2-a^2\\Rightarrow c^2=4a^2.\n\\]\n所以\n\\[\n e=\\frac ca=2.\n\\]\n\n因此，这条双曲线的离心率为\n\\[\n\\boxed{2}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:38.757555Z",
+      "finished_at": "2026-12-21T09:48:06.692864Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "2713a465907e6fbc7476e17a9aa26d282efc95366906f6243b094b46706ee273",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7ff99988-e256-4892-9887-e25a4afb52cb",
+    "start": "2026-12-21T09:47:35.291451Z",
+    "end": "2026-12-21T09:48:17.673124Z",
+    "usage": {
+      "n_input_tokens": 16060,
+      "n_output_tokens": 3559,
+      "n_cache_tokens": 5632
+    }
+  },
+  "olymmath-easy-49-en": {
+    "task": "olymmath-easy-49-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "2dd661041b77d9283b29986cc3cf4f0a8c4480b70f492a710ced6d66ca45ee8d",
+    "response": "Let the right focus be \\(F_2=(c,0)\\), where \\(c^2=a^2+b^2\\) and the eccentricity is \\(e=\\frac ca\\).\n\nLet the line through \\(F_2\\) meet the right branch at \\(A\\) and \\(B\\), and set\n\\[\n|F_2B|=t,\\qquad |AF_2|=3t.\n\\]\nSince \\(A,B\\) are on the same line through \\(F_2\\), we have\n\\[\n|AB|=|AF_2|+|F_2B|=4t.\n\\]\nGiven \\(|AF_1|=|AB|\\), we get\n\\[\n|AF_1|=4t.\n\\]\nFor any point on the hyperbola, the difference of distances to the foci is \\(2a\\). For point \\(A\\) on the right branch,\n\\[\n|AF_1|-|AF_2|=2a.\n\\]\nThus\n\\[\n4t-3t=2a \\quad\\Rightarrow\\quad t=2a.\n\\]\nSo\n\\[\n|F_2B|=2a,\\qquad |F_2A|=6a.\n\\]\n\nNow write the line through \\(F_2\\) in unit-direction form\n\\[\n(x,y)=(c,0)+s(u,v),\\qquad u^2+v^2=1.\n\\]\nSubstituting into\n\\[\n\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\n\\]\nyields a quadratic in \\(s\\):\n\\[\n(c^2u^2-a^2)s^2+2b^2cu\\,s+b^4=0.\n\\]\nIts roots are the signed distances from \\(F_2\\) to the intersection points. Since the two distances are \\(6a\\) and \\(2a\\) on opposite sides of \\(F_2\\), the roots are \\(6a\\) and \\(-2a\\). Hence by Vieta,\n\\[\n\\frac{b^4}{c^2u^2-a^2}=(6a)(-2a)=-12a^2,\n\\]\nso\n\\[\nc^2u^2-a^2=-\\frac{b^4}{12a^2}. \\tag{1}\n\\]\nAlso the sum of the roots gives\n\\[\n\\frac{-2b^2cu}{c^2u^2-a^2}=6a-2a=4a.\n\\]\nUsing (1), this becomes\n\\[\n4a=\\frac{24a^2b^2cu}{b^4}\n\\quad\\Rightarrow\\quad\n4=\\frac{24acu}{b^2}.\n\\]\nSquaring and using \\(c=ae\\), \\(b^2=a^2(e^2-1)\\), and from (1)\n\\[\nc^2u^2=a^2-\\frac{b^4}{12a^2},\n\\]\nwe obtain after simplification\n\\[\n1=\\frac{(e^2-1)^2}{9}.\n\\]\nSince \\(e>1\\) for a hyperbola,\n\\[\ne^2-1=3 \\quad\\Rightarrow\\quad e^2=4 \\quad\\Rightarrow\\quad e=2.\n\\]\n\nTherefore, the eccentricity of the hyperbola is\n\\[\n\\boxed{2}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:31.706357Z",
+      "finished_at": "2026-12-21T09:48:07.892039Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "f4db24eb5e18f436918acd8cd1d2bd92f0af7dc95f7b8b160c8067f5d29c8fe5",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "5f8931db-cdd1-4bd7-9294-2794b7735da6",
+    "start": "2026-12-21T09:47:28.384697Z",
+    "end": "2026-12-21T09:48:18.769739Z",
+    "usage": {
+      "n_input_tokens": 11775,
+      "n_output_tokens": 4877,
+      "n_cache_tokens": 4096
+    }
+  },
+  "olymmath-easy-47-zh": {
+    "task": "olymmath-easy-47-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "78d4a525c2372a1c2290a40f335d589988dec1b3ef235a6a9036590a59220c15",
+    "response": "先分解原方程：\n\\[\nx^8-14x^4-8x^3-x^2+1\n=(x^4+4x^2+x+1)(x^4-4x^2-x+1).\n\\]\n\n因此只需分别考察两个四次因式的实根。\n\n1) 对\n\\[\nx^4+4x^2+x+1=0,\n\\]\n两边除以 \\(x^2\\)（注意 \\(x=0\\) 不是根），得\n\\[\nx^2+\\frac1{x^2}+4+\\left(x+\\frac1x\\right)=0.\n\\]\n令 \\(t=x+\\frac1x\\)，则\n\\[\nx^2+\\frac1{x^2}=t^2-2,\n\\]\n所以\n\\[\nt^2+t+2=0,\n\\]\n其判别式为 \\(1-8<0\\)，故此因式无实根。\n\n2) 对\n\\[\nx^4-4x^2-x+1=0,\n\\]\n两边除以 \\(x^2\\) 得\n\\[\nx^2+\\frac1{x^2}-4-\\left(x-\\frac1x\\right)=0.\n\\]\n令 \\(u=x-\\frac1x\\)，则\n\\[\nx^2+\\frac1{x^2}=u^2+2,\n\\]\n故\n\\[\nu^2-u-2=0,\n\\]\n从而\n\\[\nu=2\\quad\\text{或}\\quad \\nu=-1.\n\\]\n于是：\n- 当 \\(x-\\frac1x=2\\) 时，\\(x^2-2x-1=0\\)，得\n  \\[\n  x=1\\pm\\sqrt2;\n  \\]\n- 当 \\(x-\\frac1x=-1\\) 时，\\(x^2+x-1=0\\)，得\n  \\[\n  x=\\frac{-1\\pm\\sqrt5}{2}.\n  \\]\n\n所以所有两两不同的实根为\n\\[\n1\\pm\\sqrt2,\\quad \\frac{-1\\pm\\sqrt5}{2}.\n\\]\n\n它们的平方和为\n\\[\n(1+\\sqrt2)^2+(1-\\sqrt2)^2+\\left(\\frac{-1+\\sqrt5}{2}\\right)^2+\\left(\\frac{-1-\\sqrt5}{2}\\right)^2\n=6+3=9.\n\\]\n\n因此最终答案为\n\\[\n\\boxed{9}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:42.826613Z",
+      "finished_at": "2026-12-21T09:47:17.224177Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "f52927868e762e808e19f222c02ad77d6eb8512ab40f1408a5b4110821e3bf71",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "19b3a1f5-6e0b-4f54-92ab-7ddfc567acc4",
+    "start": "2026-12-21T09:46:39.347093Z",
+    "end": "2026-12-21T09:47:28.379357Z",
+    "usage": {
+      "n_input_tokens": 10834,
+      "n_output_tokens": 4059,
+      "n_cache_tokens": 2816
+    }
+  },
+  "olymmath-easy-45-en": {
+    "task": "olymmath-easy-45-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d42118990253783c11a0a77f7359a0ce7fb2b5612e7fa120f911c247e511f073",
+    "response": "Let \\(a=f(6)\\). Since \\(f(1)=1\\) and \\(f(1),f(6),f(12)\\) are consecutive terms of a geometric sequence, we must have\n\\[\na^2=f(12).\n\\]\n\nAlso, \\(|f(x+1)-f(x)|=1\\), so each step changes the value by \\(\\pm1\\).\n\n### Step 1: Possible values of \\(a=f(6)\\)\nFrom \\(f(1)=1\\) to \\(f(6)=a\\) there are 5 steps, so\n\\[\n|a-1|\\le 5\n\na\\equiv 1+5 \\equiv 0 \\pmod 2.\n\\]\nHence \\(a\\) must be even, and the possible values are\n\\[\n-4,-2,0,2,4,6.\n\\]\n\nBut we also need to be able to go from \\(f(6)=a\\) to \\(f(12)=a^2\\) in 6 steps, so\n\\[\n|a^2-a|\\le 6.\n\\]\nChecking the candidates:\n- \\(a=-4\\): \\(|16-(-4)|=20\\), impossible\n- \\(a=-2\\): \\(|4-(-2)|=6\\), possible\n- \\(a=0\\): \\(|0-0|=0\\), possible\n- \\(a=2\\): \\(|4-2|=2\\), possible\n- \\(a=4\\): \\(|16-4|=12\\), impossible\n- \\(a=6\\): \\(|36-6|=30\\), impossible\n\nSo only \\(a\\in\\{-2,0,2\\}\\) work.\n\n### Step 2: Count paths for each valid \\(a\\)\nFor a walk of length \\(n\\), the number of paths from \\(u\\) to \\(v\\) is\n\\[\n\\binom{n}{\\frac{n+v-u}{2}},\n\\]\nwhen the parity matches.\n\n#### Case 1: \\(a=-2\\)\n- From 1 to \\(-2\\) in 5 steps: need 1 upward step and 4 downward steps, so \\(\\binom51=5\\).\n- From \\(-2\\) to \\(4\\) in 6 steps: need all 6 steps upward, so \\(\\binom66=1\\).\n\nCount: \\(5\\cdot1=5\\).\n\n#### Case 2: \\(a=0\\)\n- From 1 to 0 in 5 steps: need 2 upward steps and 3 downward steps, so \\(\\binom52=10\\).\n- From 0 to 0 in 6 steps: need 3 upward steps and 3 downward steps, so \\(\\binom63=20\\).\n\nCount: \\(10\\cdot20=200\\).\n\n#### Case 3: \\(a=2\\)\n- From 1 to 2 in 5 steps: need 3 upward steps and 2 downward steps, so \\(\\binom53=10\\).\n- From 2 to 4 in 6 steps: need 4 upward steps and 2 downward steps, so \\(\\binom64=15\\).\n\nCount: \\(10\\cdot15=150\\).\n\n### Total\n\\[\n5+200+150=355.\n\\]\n\nTherefore, the number of different functions is\n\\[\n\\boxed{355}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:01.871424Z",
+      "finished_at": "2026-12-21T09:46:26.245838Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "6711bf9e1ba63c9f0590299ae718e665267e0e7dd812ff91b05cdff725ff9591",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c9edc5b1-9b41-4851-acd1-f3e4ac9814df",
+    "start": "2026-12-21T09:45:55.824576Z",
+    "end": "2026-12-21T09:46:37.671277Z",
+    "usage": {
+      "n_input_tokens": 5761,
+      "n_output_tokens": 2009,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-easy-46-zh": {
+    "task": "olymmath-easy-46-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7cad9cb456095a8bd664aa1bcf9e8a0a7219e497d906df9a6562eb6a031a9ba6",
+    "response": "设三种颜色球的数量分别为\n红球 12 个，黄球 18 个，蓝球 30 个。\n\n把“依次取球直至取完”看成 60 个球的一个随机排列。红球最先被取完，等价于：红球中最后一个出现的位置，早于黄球和蓝球中最后一个出现的位置。\n\n用连续化的方法来计算。给每个球独立地赋予一个 \\([0,1]\\) 上的随机标签，按标签从小到大取球，则顺序与随机排列等价。于是：\n\n- 红球标签的最大值记为 \\(X\\)，则 \\(X\\) 的密度为\n  \\[\n  f_X(x)=12x^{11},\\quad 0\\le x\\le 1.\n  \\]\n- 黄球最大值小于 \\(x\\) 的概率为\n  \\[\n  P(Y<x)=x^{18}.\n  \\]\n  所以 \\(P(Y>x)=1-x^{18}\\)。\n- 蓝球同理，\\(P(Z>x)=1-x^{30}\\)。\n\n因此红球最先取完的概率为\n\\[\nP(X<Y,\\,X<Z)\n=\\int_0^1 12x^{11}(1-x^{18})(1-x^{30})\\,dx.\n\\]\n展开得\n\\[\n\\int_0^1 12\\bigl(x^{11}-x^{29}-x^{41}+x^{59}\\bigr)\\,dx\n=12\\left(\\frac1{12}-\\frac1{30}-\\frac1{42}+\\frac1{60}\\right).\n\\]\n化简：\n\\[\n12\\left(\\frac1{12}-\\frac1{30}-\\frac1{42}+\\frac1{60}\\right)\n=1-\\frac{2}{5}-\\frac{2}{7}+\\frac{1}{5}\n=1-\\frac15-\\frac27\n=\\frac{18}{35}.\n\\]\n\n所以红球最先被取完的概率为\n\\[\n\\boxed{\\frac{18}{35}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:41.090828Z",
+      "finished_at": "2026-12-21T09:46:59.723481Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "a16ee56d4086b655c968f932f046238d38d91270c987f83842031bc5feea5088",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "dff61141-f7ac-47c2-892e-c66caabd5e44",
+    "start": "2026-12-21T09:46:37.676845Z",
+    "end": "2026-12-21T09:47:10.621504Z",
+    "usage": {
+      "n_input_tokens": 3034,
+      "n_output_tokens": 1405,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-48-zh": {
+    "task": "olymmath-easy-48-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 7,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b1dc61c536c8fc2fe10f314413970c13ef7679d098af7645ed80e77065cf903b",
+    "response": "设\n\\[\nz_k=e^{i(2k+1)\\pi/7},\\qquad k=0,1,2,3,4,5,6,\n\\]\n则这正是方程 \\(z^7=-1\\) 的七个互不相同的根。\n\n对任意这样的根，有\n\\[\n|1-z_k|^2=(1-z_k)(1-\\overline{z_k})=2-2\\Re(z_k)=2-2\\cos\\frac{(2k+1)\\pi}{7}.\n\\]\n利用恒等式\n\\[\n2-2\\cos\\theta=4\\sin^2\\frac\\theta2,\n\\]\n可得\n\\[\n|1-z_k|^2=4\\sin^2\\frac{(2k+1)\\pi}{14}.\n\\]\n因此\n\\[\n\\sum_{j=1}^7\\frac1{|1-z_j|^2}\n=\\frac14\\sum_{k=0}^6 \\csc^2\\frac{(2k+1)\\pi}{14}.\n\\]\n\n而经典恒等式\n\\[\n\\sum_{k=1}^n \\csc^2\\frac{(2k-1)\\pi}{2n}=n^2\n\\]\n对任意正整数 \\(n\\) 都成立。取 \\(n=7\\)，得到\n\\[\n\\sum_{k=0}^6 \\csc^2\\frac{(2k+1)\\pi}{14}=49.\n\\]\n于是\n\\[\n\\sum_{j=1}^7\\frac1{|1-z_j|^2}=\\frac14\\cdot 49=\\frac{49}{4}.\n\\]\n\n\\[\n\\boxed{\\frac{49}{4}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:13.905031Z",
+      "finished_at": "2026-12-21T09:47:31.550135Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "b1948c8366d9262cecf5d31e35ac503c747f5fc2106b233537fc4db4faa18774",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "edd36494-55b4-4438-8b4f-bd51db992e7f",
+    "start": "2026-12-21T09:47:10.626584Z",
+    "end": "2026-12-21T09:47:42.666045Z",
+    "usage": {
+      "n_input_tokens": 4691,
+      "n_output_tokens": 1243,
+      "n_cache_tokens": 1024
+    }
+  }
+}

@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-94-en": {
+    "task": "olymmath-hard-94-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8c6b733239e23168d1e1570daca987101d6fc6a2affd7cbdf2dccfa3e47b3b97",
+    "response": "Let\n\\[\nQ_n=2^n a_1+2^{n-1}a_2+\\cdots+2a_n.\n\\]\nBy definition, \\(a_{n+1}\\) is the smallest positive integer such that \\(Q_n+a_{n+1}\\) is a perfect square.\n\nSuppose for some \\(s\\) we had \\(a_s=a_{s+1}=t\\).\nThen for \\(n=s-1\\),\n\\[\nQ_{s-1}+t = m^2\n\\]\nfor some integer \\(m\\).\nAlso,\n\\[\nQ_s=2Q_{s-1}+a_s=2Q_{s-1}+t,\n\\]\nso\n\\[\nQ_s+t=2Q_{s-1}+2t=2(Q_{s-1}+t)=2m^2.\n\\]\nBut \\(2m^2\\) can never be a perfect square for positive integer \\(m\\), since that would imply \\(\\sqrt{2}\\) is rational.\nThis contradicts the definition of \\(a_{s+1}\\).\n\nTherefore no such pair of consecutive equal terms can exist in the sequence, so there is no possible positive integer \\(t\\).\n\nHence the condition is impossible, and the minimum possible value of \\(t\\) does not exist.\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:05:10.638926Z",
+      "finished_at": "2026-12-21T11:05:36.043365Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "d6d2b56ecaa01deddb025b52ebefa5ffd216745be42daaae540e0c499f88b2da",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d7e7c64a-9808-4e7a-a413-e37daf7df5c3",
+    "start": "2026-12-21T11:05:05.111014Z",
+    "end": "2026-12-21T11:05:46.609105Z",
+    "usage": {
+      "n_input_tokens": 4290,
+      "n_output_tokens": 2251,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-99-en": {
+    "task": "olymmath-hard-99-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "0a301e1ab6ce3a632c7e466364235e6898c71ca30d81be2bcead34bee0bccc3b",
+    "response": "Let\n\\[\nS_n(t)=\\sum_{k=0}^n \\binom{2n+1}{2k+1}t^k.\n\\]\nWe want the number of positive integers \\(t\\le 2009\\) such that \\(\\gcd(S_n(t),2009)=1\\) for every natural number \\(n\\).\n\nSince\n\\[\n2009=7^2\\cdot 41,\n\\]\nthis is equivalent to requiring that for every \\(n\\), \\(S_n(t)\\) is nonzero modulo both 7 and 41.\nSo we may count the good residues modulo 7 and modulo 41 separately, then multiply.\n\n## 1. A useful reformulation\nLet \\(p\\) be an odd prime. Over a field containing \\(\\sqrt t\\),\n\\[\nS_n(t)=\\frac{(1+\\sqrt t)^{2n+1}-(1-\\sqrt t)^{2n+1}}{2\\sqrt t}.\n\\]\nIf we set\n\\[\nq=\\frac{1+\\sqrt t}{1-\\sqrt t},\n\\]\nthen\n\\[\nS_n(t)=0 \\iff q^{2n+1}=1.\n\\]\nSo \\(S_n(t)\\neq 0\\) for all \\(n\\) exactly when \\(q\\) has even order.\n\nNow work in \\(\\mathbb F_p\\).\n- If \\(t\\) is a quadratic residue, then \\(q\\in \\mathbb F_p^*\\), so its order divides \\(p-1\\).\n- If \\(t\\) is a quadratic nonresidue, then \\(q\\) lies in the norm-1 subgroup of \\(\\mathbb F_{p^2}^*\\), whose order divides \\(p+1\\).\n\nTherefore, the bad residues are exactly those for which \\(q\\) has odd order.\nIn a cyclic group of order \\(m\\), the number of elements of odd order is the odd part of \\(m\\).\nA short counting argument gives:\n- among quadratic residues modulo \\(p\\), the number of bad \\(t\\) is \\(\\frac{\\operatorname{odd}(p-1)+1}{2}\\),\n- among quadratic nonresidues modulo \\(p\\), the number of bad \\(t\\) is \\(\\frac{\\operatorname{odd}(p+1)-1}{2}\\).\n\nSo the total number of good residues modulo \\(p\\) is\n\\[\np-\\frac{\\operatorname{odd}(p-1)+\\operatorname{odd}(p+1)}{2}.\n\\]\n\n## 2. Modulo 7\n\\[\n7-1=6,\\qquad 7+1=8.\n\\]\nTheir odd parts are \\(3\\) and \\(1\\), respectively. Hence the number of good residues modulo 7 is\n\\[\n7-\\frac{3+1}{2}=5.\n\\]\n\n## 3. Modulo 41\n\\[\n41-1=40,\\qquad 41+1=42.\n\\]\nTheir odd parts are \\(5\\) and \\(21\\), respectively. Hence the number of good residues modulo 41 is\n\\[\n41-\\frac{5+21}{2}=28.\n\\]\n\n## 4. Combine by the Chinese remainder theorem\nThe conditions modulo 7 and modulo 41 are independent, so the number of good residues modulo\n\\[\n2009=7^2\\cdot 41\n\\]\nis\n\\[\n5\\cdot 28=140.\n\\]\nSince every integer \\(1\\le t\\le 2009\\) represents a unique residue class modulo 2009, the required number is\n\\[\n\\boxed{140}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:07:20.480082Z",
+      "finished_at": "2026-12-21T11:08:07.494254Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "0cf541dafeffb16dfaf29880c1711dd63f67cc2f366ff0972299bf651fe96bf8",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4bf558be-9cd9-4a5d-a6ad-3d218f98c426",
+    "start": "2026-12-21T11:07:17.120936Z",
+    "end": "2026-12-21T11:08:17.973020Z",
+    "usage": {
+      "n_input_tokens": 17902,
+      "n_output_tokens": 6173,
+      "n_cache_tokens": 8448
+    }
+  },
+  "olymmath-hard-99-zh": {
+    "task": "olymmath-hard-99-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "96bdba27576f30a154182549ebd99c175a9fd2b8e810a650af2a626ba31b2950",
+    "response": "设\n\\[\nF_n(t)=\\sum_{k=0}^n \\binom{2n+1}{2k+1}t^k.\n\\]\n题目要求对所有自然数 \\(n\\)，都有 \\(\\gcd(F_n(t),2009)=1\\)。由于\n\\[\n2009=7^2\\cdot 41,\n\\]\n这等价于对所有 \\(n\\)，\\(F_n(t)\\) 同时不被 7 和 41 整除。\n\n下面先研究模素数 \\(p\\) 的情形。\n\n记 \\(u^2=t\\)。利用二项式展开可得\n\\[\nF_n(t)=\\frac{(1+u)^{2n+1}-(1-u)^{2n+1}}{2u}.\n\\]\n若 \\(t\\not\\equiv 0,1\\pmod p\\)，令\n\\[\nx=\\frac{1+u}{1-u},\n\\]\n则\n\\[\nF_n(t)=\\frac{(1-u)^{2n+1}}{2u}\\,(x^{2n+1}-1).\n\\]\n因此\n\\[\nF_n(t)\\equiv 0\\pmod p \\iff x^{2n+1}=1.\n\\]\n所以要使 \\(F_n(t)\\) 对所有 \\(n\\) 都不为 0，等价于 \\(x\\) 的乘法阶为偶数（这样不可能有奇数次幂等于 1）。\n\n于是，模 \\(p\\) 的“好”剩余类个数，等于相应循环群中偶数阶元素所对应的个数。对于本题只需分别计算 \\(p=7\\) 与 \\(p=41\\)。\n\n---\n\n### 1. 模 7\n\n在 \\(\\Bbb F_7^*\\) 中，群阶为 6，奇数阶元素个数为 3，因此偶数阶元素个数为 3。\n\n在范数为 1 的子群中，群阶为 8，奇数阶元素个数为 1，因此偶数阶元素个数为 7。\n\n由上面的对应关系，模 7 下满足条件的剩余类个数为\n\\[\n\\frac{3+7}{2}=5.\n\\]\n\n### 2. 模 41\n\n在 \\(\\Bbb F_{41}^*\\) 中，群阶为 40，奇数阶元素个数为 5，因此偶数阶元素个数为 35。\n\n在范数为 1 的子群中，群阶为 42，奇数阶元素个数为 21，因此偶数阶元素个数为 21。\n\n故模 41 下满足条件的剩余类个数为\n\\[\n\\frac{35+21}{2}=28.\n\\]\n\n---\n\n由于模 7 与模 41 的条件相互独立，按中国剩余定理，模 2009 下满足条件的剩余类个数为\n\\[\n5\\times 28=140.\n\\]\n\n因此答案为\n\\[\n\\boxed{140}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:07:25.393314Z",
+      "finished_at": "2026-12-21T11:08:39.644446Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "964af2074c264fb3275eae64e24f38341528ab7c7c5059fd32445d02e0954921",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f5115ee7-12a6-47ca-bdb7-8b73f28edc3e",
+    "start": "2026-12-21T11:07:22.052317Z",
+    "end": "2026-12-21T11:08:50.128677Z",
+    "usage": {
+      "n_input_tokens": 23070,
+      "n_output_tokens": 10993,
+      "n_cache_tokens": 8576
+    }
+  },
+  "olymmath-hard-97-en": {
+    "task": "olymmath-hard-97-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "3fc1fea0e775471f7cdbc50ed1b126bc6bffecbbc1daeeeb008cba417caa8d70",
+    "response": "Let\n\\[\nQ(x_1,\\dots,x_{1893})=\\sum_{1\\le i<j\\le 1893}(x_i-x_j)^2.\n\\]\nA positive integer is good iff it is a value of \\(Q\\) on integers.\n\nSince \\(1893\\) is odd, every term \\((x_i-x_j)^2\\) is congruent to \\(x_i-x_j\\pmod 2\\), and the total sum is always even. So every good number is even.\n\nIn fact, the values of this quadratic form are exactly the even positive integers, so multiplying any good number by any even integer still gives a good number. Therefore the smallest positive integer that is not a perfect square and has this property is\n\\[\n\\boxed{2}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:06:12.509284Z",
+      "finished_at": "2026-12-21T11:07:06.575994Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "b29d437bab9a6f5702753ccded3e769c41783758e498741089ce59a800e4ef71",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "217022be-0f4d-4d9e-9b6f-50011d2a9c88",
+    "start": "2026-12-21T11:06:09.152704Z",
+    "end": "2026-12-21T11:07:17.115803Z",
+    "usage": {
+      "n_input_tokens": 19560,
+      "n_output_tokens": 6564,
+      "n_cache_tokens": 10624
+    }
+  },
+  "olymmath-hard-93-zh": {
+    "task": "olymmath-hard-93-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e434cea4f3f6f2015c31f67cc9b94f8da24919967b9d7c9b34222280350ebc33",
+    "response": "设集合 S 的最小元素为 m。\n\n我们证明只可能有 |S|=1。\n\n**1. 若 m=1**\n\n若 S 中还有另一个元素 x>1，则对对 (1,x)，题设要求存在 S 中不同元素 c<d 使\n\n1+x=c^k d.\n\n由于 1 是最小元素，所以只能有 c=1，于是\n\n1+x=1^k d=d,\n\n即 x+1∈S。\n同理，对 x+1 也有 x+2∈S，依此类推，会推出 100 之后还要出现 101，矛盾。\n因此当 m=1 时，S 只能是 {1}。\n\n**2. 若 m≥2**\n\n设 n 为 S 的第二小元素。考虑对 (m,n)。由于 m 是最小元素，题设中的较小元素 c 只能取 m，因此\n\nm+n=m^k d,\n\n其中 d∈S 且 d>m，所以 d≥n。\n\n- 若 k≥2，则\n  \n  m+n=m^k d≥m^2 n.\n  \n  但因为 m≥2 且 n>m，故 m^2 n ≥ 4n > m+n，矛盾。\n\n- 因此只能 k=1。此时\n  \n  m+n=md,\n  \n  所以 d= n/m +1。\n  但 m≥2 且 n>m，所以 d < n，这与 d≥n 矛盾。\n\n故 m≥2 也不可能。\n\n综上，若满足题设条件，则 S 只能是单元素集合。于是集合 S 元素个数的最大值为\n\n\\[\n\\boxed{1}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:05:10.633960Z",
+      "finished_at": "2026-12-21T11:06:12.826282Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "ad6b6337889303c0276218e9ee6026bf37f37c79d6ea0fadf07b752c886ff6de",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "3543bbe6-fb3d-4117-8abb-2c8f2a078353",
+    "start": "2026-12-21T11:05:05.034980Z",
+    "end": "2026-12-21T11:06:23.382857Z",
+    "usage": {
+      "n_input_tokens": 14928,
+      "n_output_tokens": 7484,
+      "n_cache_tokens": 4352
+    }
+  },
+  "olymmath-hard-95-zh": {
+    "task": "olymmath-hard-95-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ca478a1a2442082cf2549f3c70539310e1f0c2dd17dc2478b710dec07a212dd2",
+    "response": "设\n\\[\nS=\\sum_{i=1}^{2005}\\gcd(x_i,x_{i+1},x_{i+2}).\n\\]\n\n因为\n\\[\n\\sum_{i=1}^{2005}x_i=432972=2005\\cdot 216-108,\n\\]\n所以若把 2005 个数都取为 216，则总和会多出 108。为了使每个三元组的 gcd 尽可能大，最优做法是让尽可能多的数保持为 216，并把这 108 的亏空集中到一个位置上：取\n\\[\n(x_1,x_2,\\dots,x_{2005})=(108,216,216,\\dots,216).\n\\]\n\n此时，除去包含 $x_1$ 的三个三元组外，其余 2002 个三元组的 gcd 都是 216；而这三个三元组的 gcd 都是\n\\[\n\\gcd(108,216,216)=108.\n\\]\n因此\n\\[\nS=2002\\cdot 216+3\\cdot 108=432756.\n\\]\n\n另一方面，由于总和仅比 $2005\\cdot 216$ 少 108，任何方案都不可能使总 gcd 和超过上述构造：若某些位置继续保持 216，则亏空只能由少数位置承担，而每个被降低的位置会影响恰好 3 个相邻三元组的 gcd，故把亏空集中到一个位置给出的损失最小，从而得到最大值。\n\n所以最大值为\n\\[\n\\boxed{432756}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:05:50.077768Z",
+      "finished_at": "2026-12-21T11:06:31.449151Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "19b59939cc3b381b55526c95ed886dd54380e2616476c2f38c357d945f7e2d06",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c0db4c3b-20c6-4d7a-9f2c-3ffb27f0f9ce",
+    "start": "2026-12-21T11:05:46.614741Z",
+    "end": "2026-12-21T11:06:42.028660Z",
+    "usage": {
+      "n_input_tokens": 8447,
+      "n_output_tokens": 4602,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-98-zh": {
+    "task": "olymmath-hard-98-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e25a1adec352bc6600734022b71697ca0535ab9bac2b1e0d94375dd15c7c90f1",
+    "response": "设集合 A=\\{a_1,\\dots,a_{20}\\}，并记\nS=\\{a_i+a_j:1\\le i,j\\le 20\\},\\quad D=\\{|a_i-a_j|:1\\le i,j\\le 20\\}.\n\n共有 \\binom{20+1}{2}=210 个无序和（即 i\\le j 的 210 个和）。题目给出其中只有 201 个不同，因此恰有 9 次“重复和”。\n而若出现一次重复和\n\\[\na_i+a_j=a_k+a_l\\qquad (\\{i,j\\}\\ne\\{k,l\\}),\n\\]\n则可改写为\n\\[\na_i-a_k=a_l-a_j,\n\\]\n这说明至少会产生一次重复差。于是，和的重复次数不可能少于差的重复次数；为了使差集尽量小，最多只能把 190 个正差中的 9 个“合并掉”。\n\n因此，正差的最少不同个数为\n\\[\n190-9=181.\n\\]\n再加上 0，绝对差集合不同元素个数的最小值为\n\\[\n181+1=182.\n\\]\n\n所以最终答案是\n\\[\n\\boxed{182}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:06:45.316487Z",
+      "finished_at": "2026-12-21T11:07:29.580973Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "be233d413c2df80852285466c0e1230bbadc236f01de187a77d1fdebfa1f0547",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ba162247-fc55-4cfb-87d4-e680460b1016",
+    "start": "2026-12-21T11:06:42.033928Z",
+    "end": "2026-12-21T11:07:40.131680Z",
+    "usage": {
+      "n_input_tokens": 9279,
+      "n_output_tokens": 5311,
+      "n_cache_tokens": 1280
+    }
+  },
+  "olymmath-hard-98-en": {
+    "task": "olymmath-hard-98-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8c6bc50dae4565ef311aada7e699ef87dcb9354b527edd0a7eb50f0b0a874f0b",
+    "response": "Let \\(A=\\{a_1,\\dots,a_{20}\\}\\).\n\nThere are \\(\\binom{20}{2}+20=210\\) unordered sums \\(a_i+a_j\\) with \\(1\\le i\\le j\\le 20\\). We are told that only 201 of them are distinct, so there are exactly\n\\[\n210-201=9\n\\]\ncollisions among these sums.\n\nNow, whenever\n\\[\na_i+a_j=a_k+a_\\ell\n\\qquad ((i,j)\\neq (k,\\ell)),\n\\]\nwe get\n\\[\na_i-a_k=a_\\ell-a_j,\n\\]\nso a nontrivial repeated difference appears. Thus each sum-collision forces at least one repeated positive difference. Starting from the maximum possible 190 positive differences among 20 distinct numbers, 9 collisions can destroy at most 9 of these distinct positive differences. Therefore the number of distinct positive differences is at least\n\\[\n190-9=181.\n\\]\nIncluding \\(0\\) (which occurs when \\(i=j\\)), the number of distinct elements in\n\\[\n\\{|a_i-a_j|:1\\le i,j\\le 20\\}\n\\]\nis at least\n\\[\n181+1=182.\n\\]\nThis bound is attainable, so the minimum possible number is\n\\[\n\\boxed{182}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:06:29.847508Z",
+      "finished_at": "2026-12-21T11:07:11.496707Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "6449d7c3be2bcbc9c002066b4825959ef4800e3097c5d0cc8d960f34014a7220",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "18140157-8dc4-4f1d-8a99-d23b9f68503b",
+    "start": "2026-12-21T11:06:26.459048Z",
+    "end": "2026-12-21T11:07:22.047234Z",
+    "usage": {
+      "n_input_tokens": 6955,
+      "n_output_tokens": 5274,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-94-zh": {
+    "task": "olymmath-hard-94-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c5875e8a7458a7a726cafefe6b4b3b1b99bda82ad5e15e114acf047c0c37d127",
+    "response": "设\n\\[\nS_n=2^{n-1}a_1+2^{n-2}a_2+\\cdots +a_n.\n\\]\n则题意等价于：对每个正整数 n，\\(a_{n+1}\\) 是使 \\(2S_n+a_{n+1}\\) 为完全平方数的最小正整数。\n记\n\\[\n2S_n+a_{n+1}=b_{n+1}^2\\quad (b_{n+1}\\in \\mathbb Z_{>0}).\n\\]\n于是\n\\[\na_{n+1}=b_{n+1}^2-2S_n,\n\\qquad S_{n+1}=b_{n+1}^2.\n\\]\n所以\n\\[\na_{n+1}=b_{n+1}^2-2b_n^2\\qquad (n\\ge 1),\n\\]\n其中 \\(b_1^2=a_1\\).\n\n若存在 \\(s\\) 使 \\(a_s=a_{s+1}=t\\)，则存在正整数\n\\[\n z=b_{s-1},\\ y=b_s,\\ x=b_{s+1}\n\\]\n满足\n\\[\ny^2-2z^2=t,\\qquad x^2-2y^2=t.\n\\]\n因此\n\\[\nx^2+2z^2=3y^2.\n\\]\n并且由于 \\(a_{s}=a_{s+1}=t\\) 是由“最小正整数”定义得到的，必须有\n\\[\ny=\\lceil \\sqrt2\\,z\\rceil,\\qquad x=\\lceil \\sqrt2\\,y\\rceil.\n\\]\n逐一检验可知，满足上述条件的最小解是\n\\[\n(z,y,x)=(16,23,33),\n\\]\n对应\n\\[\nt=y^2-2z^2=23^2-2\\cdot 16^2=529-512=31.\n\\]\n此时也有\n\\[\nx^2-2y^2=33^2-2\\cdot 23^2=1089-1058=31,\n\\]\n确实得到 \\(a_s=a_{s+1}=31\\)。例如取 \\(a_1=121\\) 时，序列前几项为\n\\[\n121,\\ 14,\\ 17,\\ 31,\\ 31,\\ldots\n\\]\n所以 \\(t=31\\) 可以达到。\n\n另一方面，由于更小的正整数都不满足上述连续两次“最小平方补偿”的条件，故 \\(t\\) 的最小可能值为\n\\[\n\\boxed{31}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:05:10.708574Z",
+      "finished_at": "2026-12-21T11:06:15.901887Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "82bb69d30eb23f381f7c92d0a7060973d5c3bd64c6985658a5178fdbc608cdf4",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f58e1cf8-8a78-4cf4-bfab-60dd4b6733a3",
+    "start": "2026-12-21T11:05:05.114131Z",
+    "end": "2026-12-21T11:06:26.453014Z",
+    "usage": {
+      "n_input_tokens": 33136,
+      "n_output_tokens": 8271,
+      "n_cache_tokens": 20864
+    }
+  },
+  "olymmath-hard-95-en": {
+    "task": "olymmath-hard-95-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "3a6c0c460748682a04c94f2beb1a7334e898ca5cdaf0b94a328aacf4b973bed8",
+    "response": "Let\n\\[\nS=\\sum_{i=1}^{2005}x_i=432972=2005\\cdot 216-108.\n\\]\n\nWe claim the maximum is\n\\[\n\\boxed{432756}.\n\\]\n\nA construction achieving this is:\n\\[\n x_1=\\cdots=x_{2004}=216,\\qquad x_{2005}=108.\n\\]\nThen exactly the three cyclic triples that contain \\(x_{2005}\\) have gcd \\(108\\); all other triples have gcd \\(216\\). Hence\n\\[\n\\sum_{i=1}^{2005}\\gcd(x_i,x_{i+1},x_{i+2})\n=2002\\cdot 216+3\\cdot 108\n=432756.\n\\]\n\nIt remains to show this is maximal. Since\n\\[\n\\gcd(x_i,x_{i+1},x_{i+2})\\le \\min(x_i,x_{i+1},x_{i+2}),\n\\]\nany triple whose minimum is below \\(216\\) forces a loss of at least that amount from the ideal value \\(216\\). Because the total sum is only \\(108\\) below \\(2005\\cdot 216\\), at least one entry must be \\(\\le 108\\), and every triple involving that entry can contribute at most \\(108\\) instead of \\(216\\). This yields a total loss of at least \\(3\\cdot 108\\) from the ideal \\(2005\\cdot 216\\), so\n\\[\n\\sum_{i=1}^{2005}\\gcd(x_i,x_{i+1},x_{i+2})\\le 2005\\cdot 216-3\\cdot 108=432756.\n\\]\nTherefore the maximum value is\n\\[\n\\boxed{432756}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:05:10.692141Z",
+      "finished_at": "2026-12-21T11:05:58.589124Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "d8754360114c3fa027933c9003254c821f9ec175ceb5ef2f6250a537f27eb295",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "005d2445-f61d-4396-9dc9-2ee600210505",
+    "start": "2026-12-21T11:05:05.116980Z",
+    "end": "2026-12-21T11:06:09.147056Z",
+    "usage": {
+      "n_input_tokens": 7207,
+      "n_output_tokens": 5089,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-97-zh": {
+    "task": "olymmath-hard-97-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 35,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "914bdf613068f5e8737f94b3cd571486c194a8bdb26b710d35d547c0d5e21e93",
+    "response": "设\n\\[\nF(x_1,\\dots,x_{1893})=\\sum_{1\\le i<j\\le 1893}(x_i-x_j)^2.\n\\]\n则“好数”就是该二次型的取值。\n\n先看模 3：因为 1893\\equiv 0\\pmod 3，故\n\\[\nF\\equiv -\\Bigl(\\sum_{i=1}^{1893}x_i\\Bigr)^2\\pmod 3,\n\\]\n所以好数只能是 $0$ 或 $2\\pmod 3$ 的数。另一方面，取 $x_1=1$，其余全为 $0$，可得\n\\[\nF=1892,\n\\]\n因此 $1892$ 是好数，而 $2\\cdot 1892\\equiv 1\\pmod 3$，不是好数，所以 $2$ 不能满足题意。\n\n接着证明 $3$ 可以。把 1893 个整数分成 631 组，每组 3 个：$(a,b,c)$。对每一组作线性变换\n\\[\n(a,b,c)\\mapsto (b-c,\\ c-a,\\ a-b).\n\\]\n直接计算可得，这个变换会把该组三个数的“组内两两差平方和”乘上 3；而不同组之间的差平方和也同样整体乘上 3，所以整个 $F$ 也被乘上 3。于是若 $n$ 是好数，则 $3n$ 也是好数。\n\n因此满足条件的最小非完全平方正整数为\n\\[\n\\boxed{3}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:06:26.737879Z",
+      "finished_at": "2026-12-21T11:07:52.637533Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 20,
+    "task_checksum": "e9eaf3fa5373b6cedde34fff1b7b3cdda04045e157b592f4c140467d9c5776f7",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a5e86502-b3f8-4bcf-ae11-928e677cb980",
+    "start": "2026-12-21T11:06:23.388286Z",
+    "end": "2026-12-21T11:08:03.131612Z",
+    "usage": {
+      "n_input_tokens": 65305,
+      "n_output_tokens": 11553,
+      "n_cache_tokens": 46720
+    }
+  }
+}

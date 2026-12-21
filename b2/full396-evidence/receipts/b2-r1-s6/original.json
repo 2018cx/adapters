@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-42-zh": {
+    "task": "olymmath-easy-42-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "45f8950029c44d15399d410f95dc6985a7008c1ba0c8963ba4846761d8d13024",
+    "response": "设两只蚂蚁分别走的路径为：\n- 蚂蚁1：从 A(0,0) 到 D(4,4)\n- 蚂蚁2：从 B(2,0) 到 C(4,2)\n\n它们都只能沿坐标轴正方向走，因此每条路径都是格路径。\n\n先计算若不考虑“不相遇”限制时的路径数：\n\n1. 从 A 到 D 需要向右 4 步、向上 4 步，共 8 步，故路径数为\n   \\[\n   \\binom{8}{4}=70.\n   \\]\n\n2. 从 B 到 C 需要向右 2 步、向上 2 步，共 4 步，故路径数为\n   \\[\n   \\binom{4}{2}=6.\n   \\]\n\n现在计算会相遇的情形。对两个起点与终点按“从左下到右上”的顺序配对，使用格路径不相交计数公式（LGV 引理），不相交路径对数为\n\\[\n\\begin{vmatrix}\nN(A,D) & N(A,C)\\\\\nN(B,D) & N(B,C)\n\\end{vmatrix},\n\\]\n其中\n\\[\nN(P,Q)=\\text{从点 }P\\text{ 到点 }Q\\text{ 的单条格路径数}.\n\\]\n\n分别有：\n\\[\nN(A,D)=\\binom{8}{4}=70,\n\\]\n\\[\nN(A,C)=\\binom{6}{2}=15,\n\\]\n\\[\nN(B,D)=\\binom{6}{2}=15,\n\\]\n\\[\nN(B,C)=\\binom{4}{2}=6.\n\\]\n\n于是所求为\n\\[\n70\\cdot 6-15\\cdot 15=420-225=195.\n\\]\n\n因此，两只蚂蚁不相遇的路径数为\n\\[\n\\boxed{195}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:18.141143Z",
+      "finished_at": "2026-12-21T09:47:35.100643Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "8de4cc3a74be370c333449770f4cd9c329ce7f1fb4ba8f8c618e186e485e632d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b5a13e3b-7d4b-484d-9b5b-fa84fbbab5b3",
+    "start": "2026-12-21T09:47:14.754143Z",
+    "end": "2026-12-21T09:47:45.615019Z",
+    "usage": {
+      "n_input_tokens": 5169,
+      "n_output_tokens": 1213,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-4-zh": {
+    "task": "olymmath-easy-4-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "35e39c247bea45fd1793fff285d124155a2bda102bf1cec6c61add46485a317e",
+    "response": "设\n\\[\nf(x)=\\sum_{i=1}^{2017} i|x-i|, \\qquad x\\in[1,2017].\n\\]\n由于每一项都是关于 x 的凸函数，所以 f(x) 在区间上也是凸函数；因此只需找导数（或斜率）由负变正的位置。\n\n当 x 不等于整数时，令\n\\[\nk=\\lfloor x\\rfloor.\n\\]\n则\n\\[\n\\frac{d}{dx}f(x)=\\sum_{i\\le k} i-\\sum_{i>k} i=2\\sum_{i=1}^k i-\\sum_{i=1}^{2017} i.\n\\]\n记\n\\[\nT=\\sum_{i=1}^{2017} i=\\frac{2017\\cdot 2018}{2}=2\\,035\\,153.\n\\]\n又\n\\[\n\\sum_{i=1}^k i=\\frac{k(k+1)}{2}.\n\\]\n所以导数符号由\n\\[\n2\\cdot \\frac{k(k+1)}{2}-T=k(k+1)-2\\,035\\,153\n\\]\n决定。\n\n计算：\n\\[\n1426\\cdot 1427=2\\,034\\,902<2\\,035\\,153,\n\\]\n\\[\n1427\\cdot 1428=2\\,037\\,756>2\\,035\\,153.\n\\]\n因此斜率在 x=1427 左侧为负、右侧为正，故最小值取在\n\\[\nx=1427.\n\\]\n\n直接代入计算：\n\\[\nf(1427)=\\sum_{i=1}^{2017} i|1427-i|=801\\,730\\,806.\n\\]\n\n因此，最小值为\n\\[\n\\boxed{801730806}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:04.663957Z",
+      "finished_at": "2026-12-21T09:46:30.052106Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "f9e37e6f2e8f8b160ac2232039e7b74fe8042956767ac5d6a11d68aa486f5455",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "11d1806a-997f-446f-88fd-87d02dbbfb88",
+    "start": "2026-12-21T09:45:59.717257Z",
+    "end": "2026-12-21T09:46:40.579803Z",
+    "usage": {
+      "n_input_tokens": 9526,
+      "n_output_tokens": 1850,
+      "n_cache_tokens": 3968
+    }
+  },
+  "olymmath-easy-44-en": {
+    "task": "olymmath-easy-44-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6cec98f4b2bfa387fb7429043cfcfb0316b83bc0b3e6742ddb9c970a2a5f7301",
+    "response": "Let the intercepts of the line be A(a,0) and B(0,b), with a>0 and b>0.\nThen the line has intercept form\n\\[\n\\frac{x}{a}+\\frac{y}{b}=1.\n\\]\nSince it passes through P(2,1),\n\\[\n\\frac{2}{a}+\\frac{1}{b}=1.\n\\]\nThe perimeter of triangle AOB is\n\\[\n\\Pi=a+b+\\sqrt{a^2+b^2}.\n\\]\n\nUse the constraint to write a in terms of b:\n\\[\n\\frac{2}{a}=1-\\frac{1}{b}=\\frac{b-1}{b}\n\\quad\\Rightarrow\\quad\n a=\\frac{2b}{b-1},\\qquad b>1.\n\\]\nSo\n\\[\n\\Pi(b)=\\frac{2b}{b-1}+b+\\sqrt{\\left(\\frac{2b}{b-1}\\right)^2+b^2}.\n\\]\nLet u=b-1>0, so b=u+1. Then\n\\[\n\\Pi(u)=\\frac{(u+1)(u+2+\\sqrt{u^2+4})}{u}.\n\\]\nDifferentiate:\n\\[\n\\Pi'(u)=0\n\\quad\\Longleftrightarrow\\quad\n\\sqrt{u^2+4}\\,(u^2-2)=4-u^3.\n\\]\nSquaring both sides gives\n\\[\n(u^2-2)^2(u^2+4)=(4-u^3)^2.\n\\]\nExpanding and simplifying:\n\\[\n u^6-12u^2+16=u^6-8u^3+16\n\\quad\\Longrightarrow\\quad\n4u^2(2u-3)=0.\n\\]\nSince u>0, we get\n\\[\nu=\\frac32.\n\\]\nThus\n\\[\nb=u+1=\\frac52,\n\\qquad\na=\\frac{2b}{b-1}=\\frac{10}{3}.\n\\]\nTherefore the y-intercept is\n\\[\n\\boxed{\\frac52}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:48.817858Z",
+      "finished_at": "2026-12-21T09:48:27.080085Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 16,
+    "task_checksum": "f9d49eb3150737d58f42a65fd09c5ad48514743c0a8cec812476d8fafdea124e",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "45284f00-833d-4f88-9a5d-76cbfea4654a",
+    "start": "2026-12-21T09:47:45.620330Z",
+    "end": "2026-12-21T09:48:37.596842Z",
+    "usage": {
+      "n_input_tokens": 22788,
+      "n_output_tokens": 4457,
+      "n_cache_tokens": 14208
+    }
+  },
+  "olymmath-easy-41-zh": {
+    "task": "olymmath-easy-41-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "0d0ffde447147a2d256dd8df440e7227b1d7cf1b764729b05812a47348165aba",
+    "response": "设正三棱锥 $P-ABC$ 的底面 $ABC$ 在平面 $z=0$ 内，取\n\\[\nB(-2,0,0),\\quad C(2,0,0),\\quad A(0,2\\sqrt3,0).\n\\]\n因为 $ABC$ 是边长为 $4$ 的正三角形，且 $P-ABC$ 是正三棱锥，所以顶点 $P$ 在底面重心的正上方。底面重心为\n\\[\nG\\left(0,\\frac{2\\sqrt3}{3},0\\right).\n\\]\n又已知 $AP=3$，于是设\n\\[\nP\\left(0,\\frac{2\\sqrt3}{3},h\\right).\n\\]\n由 $AP=3$ 得\n\\[\n\\left(2\\sqrt3-\\frac{2\\sqrt3}{3}\\right)^2+h^2=9\n\\]\n\\[\n\\left(\\frac{4\\sqrt3}{3}\\right)^2+h^2=9\n\\]\n\\[\n\\frac{16}{3}+h^2=9,\\qquad h^2=\\frac{11}{3}.\n\\]\n\n设 $D$ 在直线 $BC$ 上，记\n\\[\nD(x,0,0).\n\\]\n平面 $APD$ 与直线 $BC$ 的夹角为 $45^\\circ$。取直线 $BC$ 的方向向量\n\\[\n\\vec v=(1,0,0).\n\\]\n平面 $APD$ 的法向量可由\n\\[\n\\vec n=(A-P)\\times(D-P)\n\\]\n求得。\n\n先算\n\\[\nA-P=\\left(0,\\frac{4\\sqrt3}{3},-\\sqrt{\\frac{11}{3}}\\right),\\qquad\nD-P=\\left(x,-\\frac{2\\sqrt3}{3},-\\sqrt{\\frac{11}{3}}\\right).\n\\]\n因此\n\\[\n\\vec n=\\left(-2\\sqrt3\\sqrt{\\frac{11}{3}},\\,-x\\sqrt{\\frac{11}{3}},\\,-\\frac{4\\sqrt3}{3}x\\right).\n\\]\n于是\n\\[\n|\\vec v\\cdot\\vec n|=2\\sqrt3\\sqrt{\\frac{11}{3}}=2\\sqrt{11}.\n\\]\n而\n\\[\n|\\vec n|^2=\\left(2\\sqrt{11}\\right)^2+\\frac{11}{3}x^2+\\frac{16}{3}x^2\n=44+9x^2.\n\\]\n线与面的夹角为 $45^\\circ$，故\n\\[\n\\sin45^\\circ=\\frac{|\\vec v\\cdot\\vec n|}{|\\vec v|\\,|\\vec n|}\n\\]\n即\n\\[\n\\frac{\\sqrt2}{2}=\\frac{2\\sqrt{11}}{\\sqrt{44+9x^2}}.\n\\]\n两边平方得\n\\[\n\\frac12=\\frac{44}{44+9x^2}\n\\]\n\\[\n44+9x^2=88\n\\]\n\\[\n9x^2=44\n\\]\n\\[\nx^2=\\frac{44}{9}.\n\\]\n\n最后求 $PD$：\n\\[\nPD^2=x^2+\\left(\\frac{2\\sqrt3}{3}\\right)^2+\\frac{11}{3}\n=\\frac{44}{9}+\\frac{4}{3}+\\frac{11}{3}\n=\\frac{44}{9}+5\n=\\frac{89}{9}.\n\\]\n所以\n\\[\nPD=\\frac{\\sqrt{89}}{3}.\n\\]\n\n因此最终答案为：\\[\n\\boxed{\\frac{\\sqrt{89}}{3}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:43.860920Z",
+      "finished_at": "2026-12-21T09:47:08.872636Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "bb2231baab8ae214685c3a54bb395328749f22e7a580f9391ddac0161d622626",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "542bbf90-70df-4bd2-abb8-ea3ef288e485",
+    "start": "2026-12-21T09:46:40.585333Z",
+    "end": "2026-12-21T09:47:19.482300Z",
+    "usage": {
+      "n_input_tokens": 8790,
+      "n_output_tokens": 2630,
+      "n_cache_tokens": 1920
+    }
+  },
+  "olymmath-easy-40-en": {
+    "task": "olymmath-easy-40-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "4257843bfb5dcbfbe596f0f22186866843ea066b3635d4c8f7a207203a6d1936",
+    "response": "Let the tangency point be Q=(2\\cos t,\\sqrt3\\sin t). Then the tangent line of\n\\[\\frac{x^2}{4}+\\frac{y^2}{3}=1\\]\nat Q is\n\\[\\frac{x\\cos t}{2}+\\frac{y\\sin t}{\\sqrt3}=1.\\]\nWrite c=\\cos t, s=\\sin t. The right focus is F_2=(1,0).\n\nUsing the reflection formula across the line\n\\[\\frac c2x+\\frac s{\\sqrt3}y-1=0,\\]\nthe reflected point P(m,n) is\n\\[\nm=\\frac{4-7c^2+12c}{4-c^2},\\qquad\nn=\\frac{4\\sqrt3\\,s(2-c)}{4-c^2}.\n\\]\nSo\n\\[\nS=|3m+4n-24|.\n\\]\nNow set u=\\tan\\frac t2, so\n\\[\nc=\\frac{1-u^2}{1+u^2},\\qquad s=\\frac{2u}{1+u^2}.\n\\]\nAfter substitution and simplification,\n\\[\n3m+4n-24\n=\\frac{-45-174u^2-117u^4+32\\sqrt3\\,u+96\\sqrt3\\,u^3}{3+10u^2+3u^4}.\n\\]\nHence\n\\[\n(3m+4n-24)+7\n=\\frac{-8(2u-\\sqrt3)^2(3u^2+1)}{3+10u^2+3u^4}\\le 0,\n\\]\nso\n\\[\n3m+4n-24\\le -7.\n\\]\nAlso,\n\\[\n(3m+4n-24)+47\n=\\frac{8(u+2\\sqrt3)^2(3u^2+1)}{3+10u^2+3u^4}\\ge 0,\n\\]\nso\n\\[\n3m+4n-24\\ge -47.\n\\]\nTherefore\n\\[\n-47\\le 3m+4n-24\\le -7.\n\\]\nSince this quantity is always negative,\n\\[\nS=|3m+4n-24|=-(3m+4n-24),\n\\]\nthus\n\\[\n7\\le S\\le 47.\n\\]\nSo the range of S is\n\\[\\boxed{[7,47]}.\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:04.674803Z",
+      "finished_at": "2026-12-21T09:47:33.779431Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 27,
+    "task_checksum": "a6b67c78654d6b639451a96bc817467034afc92c63f75a26689194012ddead7a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c1194a6b-a2f8-4bd0-a993-bccff501d5fc",
+    "start": "2026-12-21T09:45:59.720331Z",
+    "end": "2026-12-21T09:47:44.334014Z",
+    "usage": {
+      "n_input_tokens": 75064,
+      "n_output_tokens": 12393,
+      "n_cache_tokens": 57216
+    }
+  },
+  "olymmath-easy-42-en": {
+    "task": "olymmath-easy-42-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "60eeb0c754c2c6e9afcf08f81926ed455b8b2f556a955299348a9b1d2e72cd64",
+    "response": "Let P_1 be the path from A(0,0) to D(4,4), and P_2 the path from B(2,0) to C(4,2).\n\nEach ant moves only right (E) and up (N), so we count lattice paths.\n\nStep 1: Count all possible paths.\n- From A to D: 4 E-steps and 4 N-steps, so\n  \\[\n  \\binom{8}{4}=70.\n  \\]\n- From B to C: 2 E-steps and 2 N-steps, so\n  \\[\n  \\binom{4}{2}=6.\n  \\]\n\nStep 2: Count the pairs that intersect.\nA standard nonintersecting-path count (Lindström–Gessel–Viennot) gives\n\\[\n\\#(\\text{nonintersecting pairs})\n= \\det\\begin{pmatrix}\n\\#(A\\to D) & \\#(A\\to C)\\\\\n\\#(B\\to D) & \\#(B\\to C)\n\\end{pmatrix}.\n\\]\nNow compute the four entries:\n- \\(\\#(A\\to D)=\\binom{8}{4}=70\\)\n- \\(\\#(A\\to C)=\\binom{6}{2}=15\\)\n- \\(\\#(B\\to D)=\\binom{6}{2}=15\\)\n- \\(\\#(B\\to C)=\\binom{4}{2}=6\\)\n\nTherefore\n\\[\n\\#(\\text{nonintersecting pairs})\n=70\\cdot 6-15\\cdot 15\n=420-225\n=195.\n\\]\n\nSo the number of path pairs such that the two ants never meet is\n\\[\n\\boxed{195}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:11.478819Z",
+      "finished_at": "2026-12-21T09:47:42.012340Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "36e1cfbb60aa0b3b2462377ad32ad0e4aa0c0a52487b128d9017c679b08e48a1",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b616ed8d-cdc1-4dc0-9cfd-dbef524fc075",
+    "start": "2026-12-21T09:47:08.192589Z",
+    "end": "2026-12-21T09:47:52.734060Z",
+    "usage": {
+      "n_input_tokens": 12778,
+      "n_output_tokens": 3199,
+      "n_cache_tokens": 6400
+    }
+  },
+  "olymmath-easy-43-zh": {
+    "task": "olymmath-easy-43-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "53cbd064560728c228cea1af288901db7cdacca73522b13881f6d01bd5b65c7a",
+    "response": "设凸多边形有 m=n+2 条边。\n\n当把它的所有对角线都画出来，且没有三条对角线共点时：\n- 对角线总数为 C(m,2)-m；\n- 每一组 4 个顶点确定 1 个对角线交点，因此交点总数为 C(m,4)。\n\n由欧拉公式可得，内部区域数为\n\nR = 1 + \\bigl(C(m,2)-m\\bigr) + C(m,4)\n  = 1 + C(m,2) + C(m,4) - m.\n\n代入 m=n+2，得到\n\nh_n = C(n+2,4) + C(n+2,2) - (n+2) + 1\n    = C(n+2,4) + C(n+2,2) - n - 1.\n\n因此\n\nh_{26} = C(28,4) + C(28,2) - 27\n       = 20475 + 378 - 27\n       = 20826.\n\n所以最终答案是\n\\boxed{20826}.\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:47.550552Z",
+      "finished_at": "2026-12-21T09:48:22.309144Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "c872537e80760e7e859faa4e5b1e6798c0276922f3fd853b5a2c3aec5990276c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "030c0788-2739-417b-bcbb-315d1eb53d34",
+    "start": "2026-12-21T09:47:44.339696Z",
+    "end": "2026-12-21T09:48:32.844013Z",
+    "usage": {
+      "n_input_tokens": 6409,
+      "n_output_tokens": 3124,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-4-en": {
+    "task": "olymmath-easy-4-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d39be723489410461dbd0bd531987cd66a541f4d205b17261503ca4076229769",
+    "response": "Let\n\\[\nf(x)=\\sum_{i=1}^{2017} i|x-i|,\\qquad x\\in[1,2017].\n\\]\n\nTo minimize a weighted sum of absolute values, we look for a weighted median.\nThe total weight is\n\\[\n\\sum_{i=1}^{2017} i=\\frac{2017\\cdot 2018}{2}=2{,}035{,}153,\n\\]\nso half is\n\\[\n1{,}017{,}576.5.\n\\]\nNow\n\\[\n\\sum_{i=1}^{1426} i=\\frac{1426\\cdot 1427}{2}=1{,}017{,}451<1{,}017{,}576.5,\n\\]\nwhile\n\\[\n\\sum_{i=1}^{1427} i=\\frac{1427\\cdot 1428}{2}=1{,}018{,}878>1{,}017{,}576.5.\n\\]\nHence the minimizing point is $x=1427$.\n\nNow evaluate:\n\\[\nf(1427)=\\sum_{i=1}^{1426} i(1427-i)+\\sum_{i=1428}^{2017} i(i-1427).\n\\]\nThis gives\n\\[\nf(1427)=801{,}730{,}806.\n\\]\nTherefore, the minimum value of the function is\n\\[\n\\boxed{801730806}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:04.602126Z",
+      "finished_at": "2026-12-21T09:46:27.508034Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "8a1bf6f1740d94f03c28c4c270b3cb590a85ca157251e8b2aa447c319f3bb9ce",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "cf61f100-e6cf-4f92-b7fe-3321762540d6",
+    "start": "2026-12-21T09:45:59.664182Z",
+    "end": "2026-12-21T09:46:38.045521Z",
+    "usage": {
+      "n_input_tokens": 8854,
+      "n_output_tokens": 1595,
+      "n_cache_tokens": 4480
+    }
+  },
+  "olymmath-easy-40-zh": {
+    "task": "olymmath-easy-40-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "654d4f1a1804b3bc528791495efce33e819d4839a5d98784c7eb251ddfda5909",
+    "response": "已知椭圆\n\\[\n\\frac{x^2}{4}+\\frac{y^2}{3}=1\n\\]\n设其右焦点为 \\(F_2=(1,0)\\)。动直线 \\(l\\) 为椭圆的切线，右焦点关于 \\(l\\) 的对称点为 \\(P(m,n)\\)，求\n\\[\nS=|3m+4n-24|\n\\]\n的取值范围。\n\n---\n\n### 1. 切线参数化\n设切点为\n\\[\nT(2\\cos\\theta,\\sqrt3\\sin\\theta).\n\\]\n则椭圆在该点的切线方程为\n\\[\n\\frac{x\\cos\\theta}{2}+\\frac{y\\sin\\theta}{\\sqrt3}=1.\n\\]\n记\n\\[\nA=\\frac{\\cos\\theta}{2},\\qquad B=\\frac{\\sin\\theta}{\\sqrt3},\n\\]\n则切线可写成\n\\[\nAx+By=1,\n\\qquad 4A^2+3B^2=1.\n\\]\n\n### 2. 焦点关于直线的对称点\n点 \\(F_2=(1,0)\\) 关于直线 \\(Ax+By=1\\) 的对称点为\n\\[\nP\\left(1-\\frac{2A(A-1)}{A^2+B^2},\\; -\\frac{2B(A-1)}{A^2+B^2}\\right).\n\\]\n于是\n\\[\n3m+4n\n=3+\\frac{2(1-A)(3A+4B)}{A^2+B^2}.\n\\]\n再代入\n\\[\nA=\\frac{\\cos\\theta}{2},\\quad B=\\frac{\\sin\\theta}{\\sqrt3},\\quad A^2+B^2=\\frac{3+\\sin^2\\theta}{12},\n\\]\n可化为\n\\[\n3m+4n\n=3+\\frac{2(2-\\cos\\theta)(9\\cos\\theta+8\\sqrt3\\sin\\theta)}{3+\\sin^2\\theta}.\n\\]\n\n### 3. 求 \\(3m+4n\\) 的范围\n令 \\(t=\\tan\\dfrac{\\theta}{2}\\)，则\n\\[\n\\cos\\theta=\\frac{1-t^2}{1+t^2},\\qquad\n\\sin\\theta=\\frac{2t}{1+t^2}.\n\\]\n代入并整理可得一个关于 \\(t\\) 的有理式。对其求导后可得极值点对应的方程可化为二次形式，最后得到\n\\[\n-23\\le 3m+4n\\le 17.\n\\]\n（等号可取到。）\n\n### 4. 求 \\(S\\) 的范围\n因为 \\(24>17\\)，所以\n\\[\nS=|3m+4n-24|=24-(3m+4n).\n\\]\n当 \\(3m+4n\\in[-23,17]\\) 时，\n\\[\nS\\in[24-17,\\,24-(-23)]=[7,47].\n\\]\n\n因此，\\(S\\) 的取值范围为\n\\[\n\\boxed{[7,47]}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:04.600568Z",
+      "finished_at": "2026-12-21T09:46:57.633268Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "1e631b8f31ebee818ca15aa271b88daeee153fe98716466082ccdd1b75c73be1",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d6816720-e64e-4604-ad47-41412f1a88c8",
+    "start": "2026-12-21T09:45:59.723250Z",
+    "end": "2026-12-21T09:47:08.187270Z",
+    "usage": {
+      "n_input_tokens": 28233,
+      "n_output_tokens": 6924,
+      "n_cache_tokens": 16896
+    }
+  },
+  "olymmath-easy-43-en": {
+    "task": "olymmath-easy-43-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ca4eb1eb6bcecc0ddd12b2677c8e335d4896493edb4d00ae4a899a6b22ee34ec",
+    "response": "For a convex polygon with $m$ sides, the number of regions formed by all its diagonals is\n\\[\n1+\\binom{m}{2}+\\binom{m}{4}-m.\n\\]\nHere $m=n+2$, so for $n=26$ we have $m=28$.\n\nThus,\n\\[\nh_{26}=1+\\binom{28}{2}+\\binom{28}{4}-28.\n\\]\nCompute:\n\\[\n\\binom{28}{2}=378,\\qquad \\binom{28}{4}=20475.\n\\]\nSo\n\\[\nh_{26}=1+378+20475-28=20826.\n\\]\n\n\\[\n\\boxed{20826}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:22.739759Z",
+      "finished_at": "2026-12-21T09:47:42.841358Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "08d1bcea4bf33fd609d82828bfdba6c615fcb3b62f4e91d5f429165b365fb183",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "8addfc4a-3e73-4d69-8a65-d0565b6551a1",
+    "start": "2026-12-21T09:47:19.487462Z",
+    "end": "2026-12-21T09:47:53.472478Z",
+    "usage": {
+      "n_input_tokens": 5718,
+      "n_output_tokens": 1533,
+      "n_cache_tokens": 1152
+    }
+  },
+  "olymmath-easy-41-en": {
+    "task": "olymmath-easy-41-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 6,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9275de49e9b4cc556f0a2dad31a27ce42995d8edba2a64f16c2b87c58cc6b126",
+    "response": "Let the base \\(ABC\\) be an equilateral triangle of side \\(4\\), and let \\(O\\) be its center. Since the pyramid is regular, the apex \\(P\\) lies on the line perpendicular to the base through \\(O\\).\n\nWe place coordinates as follows:\n\\[\nB=(-2,0,0),\\quad C=(2,0,0),\\quad A=(0,2\\sqrt3,0).\n\\]\nThen the center of the equilateral triangle is\n\\[\nO=\\left(0,\\frac{2\\sqrt3}{3},0\\right).\n\\]\nSince \\(AP=3\\), we have\n\\[\nAP^2=AO^2+OP^2.\n\\]\nNow\n\\[\nAO=\\frac{4}{\\sqrt3},\n\\]\nso\n\\[\nOP^2=9-\\frac{16}{3}=\\frac{11}{3},\n\\qquad OP=\\frac{\\sqrt{33}}{3}.\n\\]\nThus\n\\[\nP=\\left(0,\\frac{2\\sqrt3}{3},\\frac{\\sqrt{33}}{3}\\right).\n\\]\n\nLet \\(D=(t,0,0)\\) be a point on line \\(BC\\). The plane \\(APD\\) has normal vector\n\\[\n\\vec n=(A-P)\\times(D-P).\n\\]\nCompute\n\\[\nA-P=\\left(0,\\frac{4\\sqrt3}{3},-\\frac{\\sqrt{33}}{3}\\right),\n\\qquad\nD-P=\\left(t,-\\frac{2\\sqrt3}{3},-\\frac{\\sqrt{33}}{3}\\right).\n\\]\nSo\n\\[\n\\vec n=\\left(-2\\sqrt{11},\\,-\\frac{\\sqrt{33}}{3}t,\\,-\\frac{4\\sqrt3}{3}t\\right).\n\\]\nThe direction vector of line \\(BC\\) is \\((1,0,0)\\), so the angle \\(\\theta\\) between line \\(BC\\) and plane \\(APD\\) satisfies\n\\[\n\\sin\\theta=\\frac{|n_x|}{\\lVert \\vec n\\rVert}.\n\\]\nGiven \\(\\theta=45^\\circ\\),\n\\[\n\\frac{1}{\\sqrt2}=\\frac{2\\sqrt{11}}{\\sqrt{\\left(2\\sqrt{11}\\right)^2+\\left(\\frac{\\sqrt{33}}{3}t\\right)^2+\\left(\\frac{4\\sqrt3}{3}t\\right)^2}}.\n\\]\nSquaring and simplifying gives\n\\[\n\\frac12=\\frac{44}{44+\\frac{11}{3}t^2+\\frac{16}{3}t^2}\n=\\frac{44}{44+9t^2}.\n\\]\nHence\n\\[\n88=44+9t^2 \\quad\\Rightarrow\\quad 9t^2=44 \\quad\\Rightarrow\\quad t^2=\\frac{44}{9}.\n\\]\nSo\n\\[\nDT=|t|=\\frac{2\\sqrt{11}}{3}.\n\\]\nNow compute \\(PD\\):\n\\[\nPD^2=t^2+\\left(\\frac{2\\sqrt3}{3}\\right)^2+\\left(\\frac{\\sqrt{33}}{3}\\right)^2\n=\\frac{44}{9}+\\frac{4}{3}+\\frac{11}{3}\n=\\frac{89}{9}.\n\\]\nTherefore\n\\[\nPD=\\frac{\\sqrt{89}}{3}.\n\\]\n\n\\[\n\\boxed{\\frac{\\sqrt{89}}{3}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:41.296743Z",
+      "finished_at": "2026-12-21T09:47:04.188355Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "bec378502023c9913184081f5b922b826731197c4e69d7c01a328fc4fed20a4a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "0910b560-f2cd-4ff7-ae5f-8669f9fd13e8",
+    "start": "2026-12-21T09:46:38.051088Z",
+    "end": "2026-12-21T09:47:14.746725Z",
+    "usage": {
+      "n_input_tokens": 6913,
+      "n_output_tokens": 2521,
+      "n_cache_tokens": 1664
+    }
+  }
+}

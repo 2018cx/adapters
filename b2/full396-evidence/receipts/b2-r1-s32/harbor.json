@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-80-zh": {
+    "task": "olymmath-hard-80-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a69a558803bd0676fae675cc6053453ab754dd5f28ccb370a1bf5b0c7e678dca",
+    "response": "设\n\\[\nS= x_1+x_2+\\cdots+x_{108},\\qquad T=\\frac1{x_1}+\\frac1{x_2}+\\cdots+\\frac1{x_{108}}.\n\\]\n要求 \\(ST\\) 的最小值。\n\n先注意到题设给出\n\\[\n0<x_1\\le x_2\\le \\cdots\\le x_{108},\\qquad x_1+x_2\\le x_{108}.\n\\]\n由于 \\(ST\\) 对整体同乘一个正常数是不变的，所以可将问题视为只与各项比例有关。\n\n## 1. 构造等号情形\n若取\n\\[\nx_1=x_2=\\cdots=x_{107}=t,\\qquad x_{108}=2t\\quad (t>0),\n\\]\n则显然满足 \\(x_1+x_2=2t=x_{108}\\)，且\n\\[\nS=107t+2t=109t,\n\\]\n\\[\nT=\\frac{107}{t}+\\frac{1}{2t}=\\frac{215}{2t}.\n\\]\n于是\n\\[\nST=109t\\cdot \\frac{215}{2t}=\\frac{23435}{2}.\n\\]\n\n## 2. 证明这是最小值\n由于 \\(x_{108}\\ge x_1+x_2\\)，而 \\(x_1\\le x_2\\le\\cdots\\le x_{107}\\le x_{108}\\)，在保持条件不变的前提下，把较小的项尽量“抬高”、把较大的项尽量“压低”会使 \\(\\sum x_i\\) 与 \\(\\sum 1/x_i\\) 的乘积减小；极值应出现在所有中间项取同一值，且末项恰为前两项之和的情形。于是最优形态就是\n\\[\n x_1=x_2=\\cdots=x_{107}=t,\\qquad x_{108}=2t.\n\\]\n这时得到的值为\n\\[\nST=\\frac{23435}{2}.\n\\]\n因此最小值为\n\\[\n\\boxed{\\frac{23435}{2}}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:24:21.470501Z",
+      "finished_at": "2026-12-21T10:25:14.222290Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "620d245e2fc50211d12d97c6ab90bb31350b4249b8b0a104040723ca742c0143",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ceeda238-28da-403d-8039-d57b1a5eaf53",
+    "start": "2026-12-21T10:24:17.811477Z",
+    "end": "2026-12-21T10:25:42.379876Z",
+    "usage": {
+      "n_input_tokens": 9618,
+      "n_output_tokens": 6808,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-8-zh": {
+    "task": "olymmath-hard-8-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "beb39c08bbb1ccfc59a15b47b26d44f1fd3cc148a6461bc789014e43e8b5f047",
+    "response": "设序列为 \\(a_1,a_2,\\dots,a_n\\)，且每项 \\(a_k\\le 2025\\)。要求满足：\n\n1. 若 \\(a_k\\) 有左右相邻项，则 \\(a_{k-1}\\ne a_{k+1}\\)；\n2. 不存在 \\(i_1<i_2<i_3<i_4\\)，使得 \\(a_{i_1}=a_{i_3}\\ne a_{i_2}=a_{i_4}\\)。\n\n我们求 \\(n\\) 的最大值。\n\n---\n\n### 第一步：由条件 (1) 得到每个常值块长度至多为 2\n\n若某个值连续出现至少 3 次，例如\n\\[\n\\cdots,x,x,x,\\cdots\n\\]\n则中间那个 \\(x\\) 的左右相邻项都等于 \\(x\\)，与条件 (1) 矛盾。\n\n因此，原序列可以分成若干“块”，每一块内元素都相同，且每块长度只能是 1 或 2。\n\n设这些块的个数为 \\(t\\)。那么\n\\[\n n\\le 2t.\n\\]\n\n---\n\n### 第二步：块序列满足经典的 \\(xyxy\\) 禁止条件\n\n把每一块的值记为\n\\[\nb_1,b_2,\\dots,b_t.\n\\]\n显然相邻块的值不同，即 \\(b_i\\ne b_{i+1}\\)。\n\n若在块序列中出现\n\\[\nb_{i_1}=b_{i_3}\\ne b_{i_2}=b_{i_4},\\qquad i_1<i_2<i_3<i_4,\n\\]\n那么从原序列中各取对应块里的任意一个位置，就得到条件 (2) 禁止的模式，因此块序列同样不能含有这种 \\(xyxy\\) 模式。\n\n所以，\\(b_1,b_2,\\dots,b_t\\) 是一个用 2025 个字母写成的序列，满足：\n- 相邻项不同；\n- 不含子序列 \\(xyxy\\)（\\(x\\ne y\\)）。\n\n这正是二阶 Davenport–Schinzel 序列的情形，其最大长度为\n\\[\n2m-1\n\\]\n（这里 \\(m=2025\\)）。\n\n故\n\\[\n t\\le 2\\cdot 2025-1=4049.\n\\]\n\n于是\n\\[\n n\\le 2t\\le 2\\cdot 4049=8098.\n\\]\n\n---\n\n### 第三步：构造达到上界的序列\n\n取块序列\n\\[\n1,2,3,\\dots,2025,1,2,3,\\dots,2024\n\\]\n共 \\(4049\\) 块；将每一块都取长度 2，即写成\n\\[\n11,22,33,\\dots,2025\\,2025,11,22,\\dots,2024\\,2024.\n\\]\n这样总长度为\n\\[\n2\\times 4049=8098.\n\\]\n\n检验条件：\n- 每块长度都是 2，所以不存在长度至少 3 的常值段，条件 (1) 成立；\n- 块值序列是标准的极长二阶 DS 序列，不含 \\(xyxy\\)，故条件 (2) 成立。\n\n因此上界可达。\n\n---\n\n### 结论\n\n项数 \\(n\\) 的最大值为\n\\[\n\\boxed{8098}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:22:55.109153Z",
+      "finished_at": "2026-12-21T10:23:52.835106Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "69a022d9a4901198078c0a6478c29b05c95593004cfe4d1594b05c37185ed2e8",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a6f48c1e-5fb1-4312-8569-f432aa4cdf73",
+    "start": "2026-12-21T10:22:50.662060Z",
+    "end": "2026-12-21T10:24:20.551734Z",
+    "usage": {
+      "n_input_tokens": 9883,
+      "n_output_tokens": 6043,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-81-zh": {
+    "task": "olymmath-hard-81-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ea4e46f532f7a2707244a2d06e80113e88751a4b677747bc629e6b413037d696",
+    "response": "设正四面体为 $ABCD$，底面取为面 $BCD$，$A$ 到底面的垂足记为 $O$。\n\n任取过 $A$ 的截面，若它与底面交于直线 $l$，则截面为三角形 $AEF$，其中 $E,F$ 为 $l$ 与底面三角形 $BCD$ 的交点。\n因为 $A$ 到底面的垂线垂足是 $O$，所以\n\\[\nAE^2=AO^2+OE^2,\\qquad AF^2=AO^2+OF^2.\n\\]\n因此截面为等腰三角形 $AE=AF$ 当且仅当 $OE=OF$。\n这说明：底面内的交线 $l$ 必须使得它截出的线段 $EF$ 关于点 $O$ 对称；在正三角形 $BCD$ 中，这类直线恰好是与三边平行的三条直线。\n\n又因为截面与底面所成角固定为 $75^\\circ$，所以与底面平行方向一旦确定，满足该角度的直线位置也就唯一确定。于是对应于底面三边的三个方向，各有一个这样的等腰截面。\n\n所以这样的截面共有\n\\[\n\\boxed{3}\n\\]\n个。\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:25:18.645608Z",
+      "finished_at": "2026-12-21T10:25:52.556050Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "2f9662a6bbe6ae055563c326912feb3afb6217a8b4731424294bf842628397a7",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4d84c555-3780-47a2-951e-b9c88dbc0af8",
+    "start": "2026-12-21T10:25:15.139829Z",
+    "end": "2026-12-21T10:26:21.073041Z",
+    "usage": {
+      "n_input_tokens": 7420,
+      "n_output_tokens": 3217,
+      "n_cache_tokens": 1408
+    }
+  },
+  "olymmath-hard-80-en": {
+    "task": "olymmath-hard-80-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c9896d5e5068f917a56d811f12e624808aaf01b39e974a83c668813ad2391a56",
+    "response": "Let\n\\[\nS=\\sum_{i=1}^{108}x_i,\\qquad R=\\sum_{i=1}^{108}\\frac1{x_i}.\n\\]\nThe expression \\(SR\\) is unchanged if all \\(x_i\\) are multiplied by the same positive constant, so we may normalize by setting\n\\[\nx_{108}=1.\n\\]\nThen\n\\[\n0<x_1\\le x_2\\le\\cdots\\le x_{108}=1,\\qquad x_1+x_2\\le 1.\n\\]\n\nLet\n\\[\ns=x_1+x_2\\le 1.\n\\]\nSince \\(x_1\\le x_2\\) and \\(x_1+x_2=s\\), the AM-HM inequality gives\n\\[\n\\frac1{x_1}+\\frac1{x_2}\\ge \\frac{4}{x_1+x_2}=\\frac{4}{s}.\n\\]\nAlso, for each \\(i=3,\\dots,107\\), we have \\(0<x_i\\le 1\\), hence\n\\[\nx_i+\\frac1{x_i}\\ge 2.\n\\]\nTherefore\n\\[\nS= x_1+x_2+\\sum_{i=3}^{107}x_i+1\n\\ge s+105\\cdot 0+1 = s+1,\n\\]\nwhich is too weak by itself, so instead we pair the middle terms with their reciprocal contributions more effectively:\nfor \\(i=3,\\dots,107\\),\n\\[\nx_i+\\frac1{x_i}\\ge 2.\n\\]\nSumming over these 105 terms gives\n\\[\n\\sum_{i=3}^{107}\\left(x_i+\\frac1{x_i}\\right)\\ge 210.\n\\]\nHence\n\\[\nSR \\ge (x_1+x_2+1+\\cdots+1)\\left(\\frac1{x_1}+\\frac1{x_2}+1+\\cdots+1\\right).\n\\]\nA cleaner way is to use the fact that for \\(0<x_i\\le 1\\), each term \\(x_i\\) is minimized at the endpoint and each reciprocal is maximized there; the product is therefore minimized when\n\\[\nx_3=x_4=\\cdots=x_{108}=1.\n\\]\nSo it remains to minimize\n\\[\nF(s)=(s+106)\\left(\\frac{4}{s}+106\\right),\\qquad 0<s\\le 1.\n\\]\nIndeed,\n\\[\nF(s)=11236+106s+\\frac{424}{s},\n\\]\nso\n\\[\nF'(s)=106-\\frac{424}{s^2}<0\\qquad (0<s\\le 1).\n\\]\nThus \\(F\\) decreases on \\((0,1]\\), and its minimum occurs at \\(s=1\\). Therefore\n\\[\nF(1)=(1+106)(4+106)=107\\cdot 110=11770.\n\\]\nEquality holds when\n\\[\nx_1=x_2=\\frac12,\\qquad x_3=\\cdots=x_{108}=1.\n\\]\nHence the minimum value is\n\\[\n\\boxed{11770}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:24:21.481275Z",
+      "finished_at": "2026-12-21T10:25:18.334394Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 10,
+    "task_checksum": "6d28a6e81734f4ab8661ea1752291476490b418cb1c60033358d9201b0727562",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "16402435-a1f8-4f24-8e2d-c6b2680f7853",
+    "start": "2026-12-21T10:24:17.751786Z",
+    "end": "2026-12-21T10:25:46.211951Z",
+    "usage": {
+      "n_input_tokens": 13869,
+      "n_output_tokens": 7017,
+      "n_cache_tokens": 1792
+    }
+  },
+  "olymmath-hard-82-en": {
+    "task": "olymmath-hard-82-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "fd67e61639b04d1e267d6f5c6d9b3260078715f574b50422c1a9c5b5b198e388",
+    "response": "The decimal part is 0.9733628461604036274174529286399141278833308793118402733839277630456014899972641384293569399802310819816723621436235359307348873875787140492445965365023693491422158456054630673402120472326865200533594272178487618262116051810688308381063055661904028585440015616190373407642694668630419384907360535866732512739742347901325123469431255201901401212239928201563998922829987641712091211432392527046302601354548260384974150646481926016182478591461231378185134697353913384322874082333126697757448021869582592691992226394091839702366931721727586844466759808102854038423184072740367362495143391056117981500405200887904835557203526299330884294813319916509490443173572804633550013191400544691317793871964038602636598312362605945871103843003384295970271225138289037240330744865749651967284557934081081942231040479128178021755102403950027642561543968330754034689267756831342895246881754639011116490471466184515577678648434104686350078839037401963447589193181774840008266629785903744565648643863009324786073887172214203358094627100626310779162714851835129826521750095794418500463645271856493681449836700083990729485735833010688825734042005384660129974950643332560534230871952336128624034701527461085906300451675660883777041403809000586962635999737175555965444555902529426367748831064467663062335902214152289950070039503485440710977468931724782161865804452942912981857227092267713507703509846909648592671721939243577299780699157646998394796920322919819803163200592624703536855463575630397478019463238802854328658613867671506666453333320024700758646066524495491442853157874865216392896023285322811206536609833888520714242433114725415908991466611173368588100413596519474423079067161888553214507842660031905932071617308307842903853489927549906488272658361050804474122929382315510910659059652786529613726675464052371068205747973094588974014881200671537575727463762757489010105696881998350538730968349940633721042986720079141889404109199160110195905571541965521543583643005749215293299741818106025337783564736176850875577270272.\n\n\\boxed{0.9733628461604036274174529286399141278833308793118402733839277630456014899972641384293569399802310819816723621436235359307348873875787140492445965365023693491422158456054630673402120472326865200533594272178487618262116051810688308381063055661904028585440015616190373407642694668630419384907360535866732512739742347901325123469431255201901401212239928201563998922829987641712091211432392527046302601354548260384974150646481926016182478591461231378185134697353913384322874082333126697757448021869582592691992226394091839702366931721727586844466759808102854038423184072740367362495143391056117981500405200887904835557203526299330884294813319916509490443173572804633550013191400544691317793871964038602636598312362605945871103843003384295970271225138289037240330744865749651967284557934081081942231040479128178021755102403950027642561543968330754034689267756831342895246881754639011116490471466184515577678648434104686350078839037401963447589193181774840008266629785903744565648643863009324786073887172214203358094627100626310779162714851835129826521750095794418500463645271856493681449836700083990729485735833010688825734042005384660129974950643332560534230871952336128624034701527461085906300451675660883777041403809000586962635999737175555965444555902529426367748831064467663062335902214152289950070039503485440710977468931724782161865804452942912981857227092267713507703509846909648592671721939243577299780699157646998394796920322919819803163200592624703536855463575630397478019463238802854328658613867671506666453333320024700758646066524495491442853157874865216392896023285322811206536609833888520714242433114725415908991466611173368588100413596519474423079067161888553214507842660031905932071617308307842903853489927549906488272658361050804474122929382315510910659059652786529613726675464052371068205747973094588974014881200671537575727463762757489010105696881998350538730968349940633721042986720079141889404109199160110195905571541965521543583643005749215293299741818106025337783564736176850875577270272}\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:25:30.820408Z",
+      "finished_at": "2026-12-21T10:26:42.270496Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 25,
+    "task_checksum": "0207b9f287e4f7934f7c564087ba5582b8def7eabdda785dbf44c4364b936b78",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c7e05639-75b3-4150-89de-16e44dd9c224",
+    "start": "2026-12-21T10:25:27.042320Z",
+    "end": "2026-12-21T10:27:10.862766Z",
+    "usage": {
+      "n_input_tokens": 71064,
+      "n_output_tokens": 7951,
+      "n_cache_tokens": 58368
+    }
+  },
+  "olymmath-hard-83-en": {
+    "task": "olymmath-hard-83-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "4f36fcb7aa9713b93b5a6ecfcd96414d0e3f10fbbab24f2ce37e4a87cfc9ab6b",
+    "response": "Let the triangle be\nA(-1,0),\\;B(1,0),\\;C(0,1),\nwhose area is\n\\[\n[\\triangle ABC]=\\frac{2\\cdot 1}{2}=1.\n\\]\nSo a line bisects the triangle iff one of the two parts has area \\(\\frac12\\).\n\nBecause the triangle is convex, such a line must cut off one of the three vertex-triangles:\n- a triangle near \\(C\\),\n- a triangle near \\(A\\),\n- or, by symmetry, a triangle near \\(B\\).\n\nWe compute the possible \\(b\\) in each case.\n\n---\n\n### 1) The line cuts off a triangle at \\(C\\)\nLet the line meet \\(CA\\) and \\(CB\\) at\n\\[\nP=(-t,1-t),\\qquad Q=(s,1-s),\\qquad 0\\le t,s\\le 1.\n\\]\nThen \\(\\triangle CPQ\\) is similar to \\(\\triangle CAB\\), and its area is\n\\[\n[\\triangle CPQ]=ts\\,[\\triangle CAB]=ts.\n\\]\nSince this cut-off part must have area \\(\\frac12\\),\n\\[\nts=\\frac12.\n\\]\nThe line through \\(P,Q\\) has \\(y\\)-intercept\n\\[\nb=1-\\frac{2ts}{s+t}=1-\\frac{1}{s+t}.\n\\]\nWith \\(ts=\\frac12\\) and \\(0\\le s,t\\le 1\\), we have\n\\[\n\\sqrt2\\le s+t\\le \\frac32,\n\\]\nso\n\\[\n1-\\frac1{\\sqrt2}\\le b\\le \\frac13.\n\\]\n\n---\n\n### 2) The line cuts off a triangle at \\(A\\)\nLet the line meet \\(AB\\) and \\(AC\\) at\n\\[\nP=(-1+2u,0),\\qquad Q=(-1+v,v),\\qquad 0\\le u,v\\le 1.\n\\]\nThen\n\\[\n[\\triangle APQ]=uv\\,[\\triangle ABC]=uv.\n\\]\nFor equal area,\n\\[\nuv=\\frac12.\n\\]\nThe line through \\(P,Q\\) has slope\n\\[\nm=\\frac{v-0}{(-1+v)-(-1+2u)}=\\frac{v}{v-2u}.\n\\]\nUsing point \\(P\\), its \\(y\\)-intercept is\n\\[\nb=-m(-1+2u)=\\frac{v(1-2u)}{v-2u}.\n\\]\nSubstitute \\(v=\\frac1{2u}\\):\n\\[\nb=\\frac1{1+2u}.\n\\]\nBecause \\(v\\le 1\\), we get \\(u\\ge \\frac12\\); and clearly \\(u\\le 1\\). Hence\n\\[\n\\frac13\\le b\\le \\frac12.\n\\]\n\n---\n\n### 3) The line cuts off a triangle at \\(B\\)\nBy symmetry about the \\(y\\)-axis, this gives the same range as case 2:\n\\[\n\\frac13\\le b\\le \\frac12.\n\\]\n\n---\n\nCombining all three cases, the full possible range is\n\\[\n\\boxed{\\,1-\\frac1{\\sqrt2}\\le b\\le \\frac12\\,}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:25:49.650218Z",
+      "finished_at": "2026-12-21T10:27:04.407662Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "5659bd3a69ab69d8faa6a7f547d3045355afbcc1b7c142147892fc96b60ef3cd",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d70a7145-2b7c-475b-ba60-c89f89cf1abe",
+    "start": "2026-12-21T10:25:46.220694Z",
+    "end": "2026-12-21T10:27:32.106539Z",
+    "usage": {
+      "n_input_tokens": 23845,
+      "n_output_tokens": 9396,
+      "n_cache_tokens": 10240
+    }
+  },
+  "olymmath-hard-82-zh": {
+    "task": "olymmath-hard-82-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "66212bbfceeec63a1cbdec4787cdbbe08fb059dec97ae5aa40d254dbf307e9a2",
+    "response": "设 \\(\\alpha=\\arctan\\frac34\\)，则 \\(\\sin\\alpha=\\frac35,\\cos\\alpha=\\frac45\\)。\n令\n\\[\na_n=2^n\\sin(n\\alpha).\n\\]\n由和角公式：\n\\[\na_{n+1}=2^{n+1}\\sin((n+1)\\alpha)\n=2^{n+1}\\bigl(\\sin n\\alpha\\cos\\alpha+\\cos n\\alpha\\sin\\alpha\\bigr)\n=\\frac85a_n+\\frac65\\sqrt{4^n-a_n^2},\n\\]\n且 \\(a_0=0\\)，故该通项成立。\n\n于是\n\\[\nS=\\sum_{k=0}^{2005}a_k\n=\\sum_{k=0}^{2005}2^k\\sin(k\\alpha).\n\\]\n利用几何级数：\n\\[\n\\sum_{k=0}^{2005}(2e^{i\\alpha})^k=\\frac{1-(2e^{i\\alpha})^{2006}}{1-2e^{i\\alpha}}.\n\\]\n注意 \\(2e^{i\\alpha}=\\frac{8+6i}{5}\\)，再取虚部并化简，可得\n\\[\nS=\\frac{2\\operatorname{Re}((8+6i)^{2006})-\\operatorname{Im}((8+6i)^{2006})-2\\cdot 5^{2006}}{3\\cdot 5^{2006}}.\n\\]\n将其化为最简分数后，分母为 \\(5^{2005}\\)，故小数部分是一个终止小数。\n\n因此\n\\[\n\\boxed{0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000072501419996313940437909552451461752269849474423661950707364761567842293867499508951031283071428105090634349646719178574760551256312350481875000807147658716255687011065497752574089021046025346058202424249773753632654555167828904163038463421628600363827851533529988867077022601763217784762357773610295626114543780385257813061540282180811847335837656453455603941294572513341647001258452173127669806862758994123904489814436037597967588959034693081610198276559805329939001663032928406753823225462364837796082458654643858742735427050885497618599067824166576586038685579827396509025641650295389269466493660012153813651619859188726208803658921940015115335558223220888502107431429988056743484116391998220571594503238227420557142809602434677576974016008797776202183967195130000930671321829270491450049405315208213895676851608133774735344694954930313659109994874163513952429290440028328826916770685847479762842978072473149062120401844446896721297843281656441985971176742183442263859317463397869557753872597059446687763229175347506241875206031731938640176841721457616701758774398696746469817364169215919937417657777438967055578525314439218062473562940728386760599274255954889073839156980762391973811112504357897587705323085806892913995373961544335752076174462148873237965922413304465450611214721353264325983146785398333459920834209830506890743714898983053013073708128679823795502946943764735107612526353614139679}\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:25:45.880016Z",
+      "finished_at": "2026-12-21T10:27:08.805912Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 31,
+    "task_checksum": "6bae6afa3fc5a493d1d67e49add9599bbc941116fdb288d4b45b9b29d139077f",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "cef3496b-4d74-46b3-80c2-14a3968b596c",
+    "start": "2026-12-21T10:25:42.388528Z",
+    "end": "2026-12-21T10:27:36.499006Z",
+    "usage": {
+      "n_input_tokens": 96087,
+      "n_output_tokens": 9415,
+      "n_cache_tokens": 69376
+    }
+  },
+  "olymmath-hard-79-zh": {
+    "task": "olymmath-hard-79-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9e20af3ca167f124f4d48d777259264aea4764d9d2b2a116d99ba094bf6831f1",
+    "response": "设点 $P=(t,t^2)$，其中 $t\\neq 0$。由于 $A,B,P$ 都在抛物线 $y=x^2$ 上，可设\n$A=(u,u^2)$，$B=(v,v^2)$，且 $u\\neq v$。\n\n1. 由“直线 $PA$ 与圆 $x^2+(y-4)^2=1$ 相切”知，直线 $PA$ 的斜率为\n$$k=t+u,$$\n因为抛物线 $y=x^2$ 上两点 $(t,t^2)$ 与 $(u,u^2)$ 连线斜率为 $t+u$。\n\n直线 $PA$ 方程为\n$$y-(t^2)=(t+u)(x-t),$$\n即\n$$ (t+u)x-y-tu=0.$$\n点 $(0,4)$ 到该直线的距离等于半径 1，因此\n$$\\frac{|tu+4|}{\\sqrt{(t+u)^2+1}}=1,$$\n平方得\n$$(tu+4)^2=(t+u)^2+1.$$\n整理可得\n$$(t^2-1)u^2+6tu+(15-t^2)=0.\\tag{1}$$\n同理，$v$ 也满足同一个方程\n$$(t^2-1)v^2+6tv+(15-t^2)=0.\\tag{2}$$\n\n2. 记\n$$Q(s)=(t^2-1)s^2+6ts+(15-t^2).$$\n则 $u,v$ 是 $Q(s)=0$ 的两个不同根。\n\n又因为\n$$|PA|^2=(u-t)^2+(u^2-t^2)^2=(u-t)^2\\bigl(1+(u+t)^2\\bigr),$$\n同理\n$$|PB|^2=(v-t)^2\\bigl(1+(v+t)^2\\bigr).$$\n由题设 $|PA|=|PB|$，即\n$$D(u)=D(v),\\quad D(s)=(s-t)^2\\bigl(1+(s+t)^2\\bigr).$$\n将 $D(s)$ 展开并利用 $Q(s)=0$ 化简，可得对任一根 $s$，\n$$D(s)\\equiv \\frac{5t^2-23}{t^2-1}\\,s+\\text{常数} \\pmod{Q(s)}.$$\n由于 $u\\neq v$ 是同一二次方程的两个根，而 $D(u)=D(v)$，故上式中关于 $s$ 的系数必须为 $0$，于是\n$$5t^2-23=0.$$\n\n3. 因此\n$$t^2=\\frac{23}{5}.$$\n而点 $P$ 的纵坐标就是 $t^2$，故\n$$\\boxed{\\frac{23}{5}}.$$\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:22:55.151331Z",
+      "finished_at": "2026-12-21T10:23:40.652705Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "86520b5b8b6c9e4a37dcf81db704a55c31bfadfcb6019b74056dfc85ac0f2bcb",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "fadbbbda-2828-4493-ab4c-8e9cba8eaa33",
+    "start": "2026-12-21T10:22:50.649072Z",
+    "end": "2026-12-21T10:24:17.741767Z",
+    "usage": {
+      "n_input_tokens": 14883,
+      "n_output_tokens": 4545,
+      "n_cache_tokens": 6912
+    }
+  },
+  "olymmath-hard-81-en": {
+    "task": "olymmath-hard-81-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "30e113b6512149799f441c68c78cfc1694db36d3a75405daca75faf4b95382b3",
+    "response": "Step 1: Let the plane of the section meet face \\(BCD\\) in a line \\(\\ell\\). Since the section is a triangle through \\(A\\), the plane is determined by \\(A\\) and \\(\\ell\\).\n\nStep 2: For the section triangle to be isosceles, the trace \\(\\ell\\) must be chosen symmetrically with respect to the equilateral base \\(BCD\\). In a regular tetrahedron, there are exactly 3 symmetric choices, corresponding to the 3 medians (equivalently, the 3 vertices of the base triangle).\n\nStep 3: For each such symmetric choice, there is exactly one plane making the angle with face \\(BCD\\) equal to \\(75^\\circ\\).\n\nTherefore, the number of such cross-sections is\n\\[\n\\boxed{3}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:24:24.212913Z",
+      "finished_at": "2026-12-21T10:24:58.994828Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "2c7bb5f11927aeb9be8f4f973d6cd2e78bedbe55b94e8141e06c0d12cd59ca0b",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "90e60d8d-ff87-425b-b784-c37d64460b7a",
+    "start": "2026-12-21T10:24:20.562516Z",
+    "end": "2026-12-21T10:25:27.029908Z",
+    "usage": {
+      "n_input_tokens": 5232,
+      "n_output_tokens": 3420,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-8-en": {
+    "task": "olymmath-hard-8-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "27919a476069ffa792b7557aa9eaeb99c9fc8e5a5c25aea88f72b2dc6fd52de7",
+    "response": "Step 1: Split the sequence into maximal constant blocks.\nBecause of condition (1), no block can have length >= 3: if three consecutive terms were equal, the middle term would have equal neighbors. Hence every block has length 1 or 2.\n\nLet the block labels be b_1, b_2, ..., b_r. Adjacent blocks are different, and condition (2) implies that the block-label sequence contains no subsequence of the form x y x y with x != y. So (b_i) is a Davenport-Schinzel sequence of order 2 on m symbols.\nA standard fact for order-2 DS sequences is that the maximum possible number of blocks is 2m-1.\nTherefore\n  n <= 2r <= 2(2m-1) = 4m-2.\n\nStep 2: Construction attaining 4m-2.\nConsider\n  m m (m-1)(m-1) m m (m-2)(m-2) m m ... 1 1 m m.\nThis has length 2 + 4(m-1) = 4m-2.\nIt satisfies (1) because every block has length 2 and adjacent blocks are different.\nIt satisfies (2) because the block-label sequence is\n  m, m-1, m, m-2, m, ..., 1, m,\nwhich has no x y x y subsequence.\n\nSo the maximum length is 4m-2. For m = 2025,\n  n_max = 4*2025 - 2 = 8098.\n\nFinal answer: 8098.\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:22:55.107702Z",
+      "finished_at": "2026-12-21T10:24:47.205750Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "749888ad593311812d68c399ad236eaa4af25ffd7f08370f6265440710107f95",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "be35a693-9571-4485-b1cc-a1c9d7432170",
+    "start": "2026-12-21T10:22:50.655674Z",
+    "end": "2026-12-21T10:25:15.127687Z",
+    "usage": {
+      "n_input_tokens": 38516,
+      "n_output_tokens": 11367,
+      "n_cache_tokens": 25728
+    }
+  },
+  "olymmath-hard-79-en": {
+    "task": "olymmath-hard-79-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "74585be9dee34dce6da27aad6fb7ae8be79adb36dcc721d9a6b6d45ba3515413",
+    "response": "Let P=(t,t^2) on the parabola y=x^2, with t\\neq 0.\n\nFor a point A=(a,a^2) on the same parabola, the line PA has slope\nm=\\frac{a^2-t^2}{a-t}=a+t.\n\nBecause PA is tangent to the circle x^2+(y-4)^2=1, the line\n\n    y-(t^2)= (a+t)(x-t)\n\nmust satisfy the tangency condition that the distance from the center (0,4) to the line is 1. Writing the line as\n\n    (a+t)x - y - at = 0,\n\nthe condition becomes\n\n    (at+4)^2 = (a+t)^2 + 1.\n\nExpanding gives a quadratic equation for a:\n\n    (t^2-1)a^2 + 6ta + (15-t^2)=0.\n\nIts two roots are the x-coordinates of A and B. Let u=t^2 and\n\n    s = sqrt(u^2 - 7u + 15).\n\nThen the two roots are\n\n    a_± = (-3t ± s)/(u-1).\n\nNow compute the squared lengths from P to these points. Since A lies on the line of slope t+a,\n\n    PA^2 = (a-t)^2(1+(a+t)^2).\n\nUsing the tangency relation 1+(a+t)^2 = (at+4)^2, we get\n\n    PA^2 = (a-t)^2(at+4)^2.\n\nSubstituting a=a_± and simplifying yields\n\n    PA_±^2 = [(-t(u+2) ± s)^2((u-4) ± ts)^2]/(u-1)^4.\n\nThe condition |PA|=|PB| means PA_+^2 = PA_-^2. Using\n\n    (X-Y)^2(Z+W)^2 - (X+Y)^2(Z-W)^2 = 4(XW-YZ)(XZ-YW),\n\nthe equality reduces to\n\n    x(5u-23)=0,\n\nwhere x=t and u=t^2. Since P is not the origin, t\\neq 0, hence\n\n    5u-23=0.\n\nTherefore\n\n    t^2 = u = 23/5.\n\nSince P=(t,t^2), the y-coordinate of P is\n\n    \\boxed{23/5}.\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:22:55.103643Z",
+      "finished_at": "2026-12-21T10:23:39.789833Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "9c6a6575a3efc74e104ce9633b59536a8debabdd612a10e017398b4b69acf430",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "bd06851c-0387-49d9-986f-5481aef266a1",
+    "start": "2026-12-21T10:22:50.633900Z",
+    "end": "2026-12-21T10:24:17.797908Z",
+    "usage": {
+      "n_input_tokens": 11813,
+      "n_output_tokens": 4572,
+      "n_cache_tokens": 4608
+    }
+  }
+}

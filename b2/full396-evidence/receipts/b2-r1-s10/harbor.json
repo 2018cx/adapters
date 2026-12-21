@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-62-zh": {
+    "task": "olymmath-easy-62-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "3697945e0bc5d6a97b8cb13b7d440b8dbdbe0552f0fe16c5513996e64ae8ac2e",
+    "response": "设幸运数对为 \\((m,n)\\)。令 \\(p\\) 为 \\(n\\) 的最小质因子。\n\n由于“与 \\(n\\) 不互质”的最小大于 \\(n\\) 的正整数一定是 \\(n+p\\)，所以\n\\[\nf(n)=m=n+p.\n\\]\n又题设给出\n\\[\n\\varphi(m)=n.\n\\]\n于是 \\(m=n+p\\) 且 \\(\\varphi(m)=n\\)。\n\n下面求所有可能的 \\((m,n)\\)。\n\n1. 若 \\(p\\ge 3\\)，则 \\(n\\) 为奇数，故\n\\[\nm=n+p\n\\]\n是偶数。因为 \\(m>2\\) 时 \\(\\varphi(m)\\) 必为偶数，而此时 \\(n\\) 是奇数，矛盾。\n所以只能有 \\(p=2\\)。\n\n2. 因此 \\(n\\) 为偶数，且\n\\[\nm=n+2.\n\\]\n若 \\(m>4\\)，则 \\(m\\) 是大于 4 的偶数，故\n\\[\n\\varphi(m)\\le \\frac m2.\n\\]\n但题设要求\n\\[\n\\varphi(m)=n=m-2.\n\\]\n而当 \\(m>4\\) 时，\\(m-2>\\frac m2\\)，矛盾。\n因此只能有 \\(m=4\\)。\n\n于是\n\\[\n\\varphi(4)=2,\n\\]\n对应 \\(n=2\\)，确实满足 \\(f(2)=4\\) 且 \\(\\varphi(4)=2\\)。\n所以唯一的幸运数对是\n\\[\n(m,n)=(4,2).\n\\]\n\n因此\n\\[\n\\sum_{(m,n)\\in S}(m+n)=4+2=6.\n\\]\n\n\\[\n\\boxed{6}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:57:37.451593Z",
+      "finished_at": "2026-12-21T09:58:03.262743Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "e15558413abbea1a6e871661e9ef3854332777d68c8cd5b35ce6c91423c36f41",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "494a38e0-698c-4b2f-9813-0709640cbfb6",
+    "start": "2026-12-21T09:57:32.489409Z",
+    "end": "2026-12-21T09:58:30.817686Z",
+    "usage": {
+      "n_input_tokens": 10167,
+      "n_output_tokens": 2196,
+      "n_cache_tokens": 4736
+    }
+  },
+  "olymmath-easy-61-zh": {
+    "task": "olymmath-easy-61-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "584c17e1fcd3da3762be86148bba68ec927b61114de20117c9abb0ad76c9493c",
+    "response": "设所求为 N。\n\n我们统计 2012 位偶数，数字只由 0,1,2 构成，且 0,1,2 都至少出现一次。\n因为是偶数，所以末位只能是 0 或 2。分两类讨论。\n\n一、末位是 0\n\n此时首位不能为 0，所以首位只能是 1 或 2；中间 2010 位每位可取 0,1,2。\n\n先不管“每个数字至少出现一次”的要求，总数为\n2\\cdot 3^{2010}。\n\n现在用容斥：\n- 缺少 1：首位必须是 2，中间每位只能从 {0,2} 中选，共 2\\cdot 2^{2010} 种。\n- 缺少 2：首位必须是 1，中间每位只能从 {0,1} 中选，共 2\\cdot 2^{2010} 种。\n- 同时缺少 1 和 2 不可能，因为首位不能是 0，而末位已是 0，因此整串只能全是 0，这与首位限制矛盾。\n\n所以末位为 0 时的个数为\n2\\cdot 3^{2010}-2\\cdot 2^{2010}.\n\n二、末位是 2\n\n此时首位也不能为 0，所以首位只能是 1 或 2；中间 2010 位每位可取 0,1,2。\n\n先不管“每个数字至少出现一次”的要求，总数仍为\n2\\cdot 3^{2010}。\n\n用容斥：\n- 缺少 0：整串只能由 1,2 组成。首位 1 或 2 均可，中间每位 1 或 2 均可，共 2\\cdot 2^{2010}=2^{2011} 种。\n- 缺少 1：由于首位不能是 0，而要缺少 1，所以首位必须是 2，中间每位只能从 {0,2} 中选，共 2^{2010} 种。\n- 同时缺少 0 和 1：整串只能由 2 组成，只有 1 种。\n\n因此末位为 2 时的个数为\n2\\cdot 3^{2010}-2^{2011}-2^{2010}+1\n=2\\cdot 3^{2010}-3\\cdot 2^{2010}+1.\n\n三、合并\n\n总数\nN=(2\\cdot 3^{2010}-2\\cdot 2^{2010})+(2\\cdot 3^{2010}-3\\cdot 2^{2010}+1)\n=4\\cdot 3^{2010}-5\\cdot 2^{2010}+1.\n\n故所求为\n\\[\n\\boxed{4\\cdot 3^{2010}-5\\cdot 2^{2010}+1}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:57:30.038255Z",
+      "finished_at": "2026-12-21T09:57:56.365004Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "96ac0bd4dc8c28afd05fddf4a472517c5d94d8649fccb5ec5021d912c5911a38",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "8ffb229f-e78a-468d-8c01-bc31fa42076c",
+    "start": "2026-12-21T09:57:25.876577Z",
+    "end": "2026-12-21T09:58:23.031041Z",
+    "usage": {
+      "n_input_tokens": 7699,
+      "n_output_tokens": 2353,
+      "n_cache_tokens": 1792
+    }
+  },
+  "olymmath-easy-62-en": {
+    "task": "olymmath-easy-62-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a064d26bfd68ab87c27d434cceb0fc921f37b5e5acb145dc8398897c52e7514f",
+    "response": "Let n be a positive integer, and let p be the smallest prime divisor of n.\nBecause the first integer greater than n that is not coprime to n is the first multiple of p after n, we have\n\nf(n) = n + p.\n\nA lucky pair (m,n) satisfies m = f(n) and φ(m) = n. So\n\nm = n + p,   and   φ(m) = n.\n\nWe now split into cases.\n\n1) If p is odd:\nThen n is odd, since the smallest prime divisor of n is odd.\nBut m = n + p is even, and for every even m > 2, φ(m) is even.\nSo φ(m) cannot equal the odd number n. This case is impossible.\n\n2) Therefore p = 2:\nThen n is even and m = n + 2.\nWe need φ(m) = n = m - 2.\n\nNow m is even.\n- If m = 2^a u with a ≥ 2, then\n  φ(m) = m(1 - 1/2)\\prod_{q|u}(1 - 1/q) ≤ m/2.\n  For m > 4, we have m/2 < m - 2, so equality φ(m) = m - 2 is impossible.\n- If a = 1, then m = 2u with u odd > 1, and\n  φ(m) = φ(u) ≤ u - 1 = m/2 - 1 < m - 2\n  for m > 4.\n\nHence the only possibility is m = 4, which gives n = 2.\nIndeed, f(2) = 4 and φ(4) = 2.\n\nSo the only lucky pair is (4,2).\nTherefore\n\n\\[\n\\sum_{(m,n)\\in S} (m+n) = 4+2 = 6.\n\\]\n\n\\boxed{6}\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:57:30.102326Z",
+      "finished_at": "2026-12-21T09:57:57.909743Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 12,
+    "task_checksum": "e01cd27f1c87b041942985801d0f12f8c6d1dce8be8426fb54e2452c55a9659d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "87d08f50-4faa-4c3f-a16e-1d0ce1d1b160",
+    "start": "2026-12-21T09:57:25.887675Z",
+    "end": "2026-12-21T09:58:24.831073Z",
+    "usage": {
+      "n_input_tokens": 10817,
+      "n_output_tokens": 2168,
+      "n_cache_tokens": 4864
+    }
+  },
+  "olymmath-easy-6-zh": {
+    "task": "olymmath-easy-6-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "461f2ee6cb6c25f6d16bb4ab1cd1e377f42ed14e136f286937862c50c6fc02bd",
+    "response": "设\n\\[\n(3x+4y-13)(7x-24y+3)=200.\n\\]\n\n先找中心。注意到当 \\(x=3, y=1\\) 时，\n\\[\n3x+4y-13=0,\\qquad 7x-24y+3=0,\n\\]\n所以曲线的中心是 \\((3,1)\\)。令\n\\[\nX=x-3,\\qquad Y=y-1,\n\\]\n则方程化为\n\\[\n(3X+4Y)(7X-24Y)=200.\n\\]\n展开得\n\\[\n21X^2-44XY-96Y^2=200.\n\\]\n\n将二次型写成矩阵形式，其对应矩阵为\n\\[\nA=\\begin{pmatrix}21&-22\\\\-22&-96\\end{pmatrix}.\n\\]\n其特征多项式为\n\\[\n\\lambda^2-\\operatorname{tr}(A)\\lambda+\\det(A)\n=\\lambda^2+75\\lambda-2500.\n\\]\n解得特征值\n\\[\n\\lambda=25,\\,-100.\n\\]\n因此在适当旋转坐标后，曲线可化为\n\\[\n25u^2-100v^2=200.\n\\]\n化为标准形式：\n\\[\n\\frac{u^2}{8}-\\frac{v^2}{2}=1.\n\\]\n所以\n\\[\na^2=8,\\qquad b^2=2,\n\\]\n双曲线焦距参数满足\n\\[\nc^2=a^2+b^2=10,\n\\]\n故两焦点之间的距离为\n\\[\n2c=2\\sqrt{10}.\n\\]\n\n\\[\n\\boxed{2\\sqrt{10}}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:56:20.976878Z",
+      "finished_at": "2026-12-21T09:56:46.384967Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "8437e1218aab6ec2d8410a6a07bd1c8ce09c0db856e96e8b8334690955aebe10",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "27e06a34-b788-4706-bfe7-d52238719400",
+    "start": "2026-12-21T09:56:16.130176Z",
+    "end": "2026-12-21T09:57:25.794727Z",
+    "usage": {
+      "n_input_tokens": 4256,
+      "n_output_tokens": 1936,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-61-en": {
+    "task": "olymmath-easy-61-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "dcb29d5ddb99310ebc3c41fdb58858563d0ab68c61e188aa88d8577e1a698498",
+    "response": "We count 2012-digit even numbers using digits 0, 1, and 2, with each digit appearing at least once.\n\nLet the number have length n = 2012.\nA valid number must:\n- start with 1 or 2 (so it is a 2012-digit number),\n- end with 0 or 2 (so it is even).\n\nStep 1: Count all such even numbers.\n- First digit: 2 choices (1 or 2)\n- Last digit: 2 choices (0 or 2)\n- Each of the middle 2010 digits: 3 choices each (0, 1, or 2)\n\nSo the total is\n2 \\cdot 3^{2010} \\cdot 2 = 4 \\cdot 3^{2010}.\n\nStep 2: Subtract numbers missing at least one digit.\nUse inclusion-exclusion.\n\nA_0: numbers with no 0.\nThen digits are only 1 and 2.\n- First digit: 2 choices (1 or 2)\n- Last digit must be 2 (the only even digit available)\n- Middle digits: 2 choices each\nSo\n|A_0| = 2 \\cdot 2^{2010} = 2^{2011}.\n\nA_1: numbers with no 1.\nThen digits are only 0 and 2.\n- First digit must be 2\n- Last digit: 2 choices (0 or 2)\n- Middle digits: 2 choices each\nSo\n|A_1| = 2^{2010} \\cdot 2 = 2^{2011}.\n\nA_2: numbers with no 2.\nThen digits are only 0 and 1.\n- First digit must be 1\n- Last digit must be 0\n- Middle digits: 2 choices each\nSo\n|A_2| = 2^{2010}.\n\nStep 3: Add back intersections.\n- A_0 \\cap A_1: only digit 2 is allowed, so the only number is 222...2, which works. Count = 1.\n- A_0 \\cap A_2: impossible (would need only 1s, but last digit must be even).\n- A_1 \\cap A_2: impossible (would need only 0s, but first digit cannot be 0).\n- A_0 \\cap A_1 \\cap A_2: impossible.\n\nTherefore, by inclusion-exclusion,\n\n4\\cdot 3^{2010} - \\big(2^{2011} + 2^{2011} + 2^{2010}\\big) + 1.\n\nSimplifying,\n\n4\\cdot 3^{2010} - 2^{2012} - 2^{2010} + 1\n= 4\\cdot 3^{2010} - 5\\cdot 2^{2010} + 1.\n\nSo the number of such integers is\n\n\\boxed{4\\cdot 3^{2010} - 5\\cdot 2^{2010} + 1}.\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:57:30.035251Z",
+      "finished_at": "2026-12-21T09:57:51.991970Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "407da7cb8b7edcf0a8134b3f7559107f9bc6828d08a7cedf1179b62e4b1c58a9",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "94991ba4-f9cf-42b5-bce1-36f5f8aa8922",
+    "start": "2026-12-21T09:57:25.805028Z",
+    "end": "2026-12-21T09:58:20.374806Z",
+    "usage": {
+      "n_input_tokens": 5485,
+      "n_output_tokens": 1646,
+      "n_cache_tokens": 1408
+    }
+  },
+  "olymmath-easy-6-en": {
+    "task": "olymmath-easy-6-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "54dd8c7bff6b513277a37bdc1bac5e4dd8d22948116c292345f5a748c6efb6c6",
+    "response": "Let\n\\[\n(3x+4y-13)(7x-24y+3)=200.\n\\]\n\nFirst find the center by solving the two asymptote lines:\n\\[\n3x+4y-13=0,\\qquad 7x-24y+3=0.\n\\]\nThis gives\n\\[\n(x,y)=(3,1).\n\\]\nSet\n\\[\nX=x-3,\\qquad Y=y-1.\n\\]\nThen the equation becomes\n\\[\n(3X+4Y)(7X-24Y)=200,\n\\]\nso\n\\[\n21X^2-60XY-96Y^2=200.\n\\]\nThe associated symmetric matrix is\n\\[\nA=\\begin{pmatrix}21&-30\\\\-30&-96\\end{pmatrix}.\n\\]\nIts eigenvalues satisfy\n\\[\n\\lambda^2+75\\lambda-2916=0,\n\\]\nso\n\\[\n\\lambda_{1,2}=\\frac{-75\\pm\\sqrt{17289}}{2}.\n\\]\nAfter rotation to principal axes, the hyperbola has the form\n\\[\n\\lambda_1 u^2+\\lambda_2 v^2=200,\n\\]\nwith one positive and one negative eigenvalue. Thus\n\\[\na^2=\\frac{200}{\\lambda_1},\\qquad b^2=\\frac{200}{-\\lambda_2},\n\\]\nand for a hyperbola the focal distance from the center is\n\\[\nc^2=a^2+b^2=200\\left(\\frac1{\\lambda_1}+\\frac1{-\\lambda_2}\\right).\n\\]\nUsing\n\\[\n\\lambda_1\\lambda_2=-2916,\\qquad \\lambda_1-\\lambda_2=\\sqrt{17289},\n\\]\nwe get\n\\[\nc^2=200\\cdot\\frac{\\sqrt{17289}}{2916}=\\frac{50\\sqrt{17289}}{729}.\n\\]\nTherefore the distance between the two foci is\n\\[\n2c=2\\sqrt{\\frac{50\\sqrt{17289}}{729}}=\\frac{10}{27}\\sqrt{2\\sqrt{17289}}.\n\\]\n\n\\[\n\\boxed{\\frac{10}{27}\\sqrt{2\\sqrt{17289}}}\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:56:20.700869Z",
+      "finished_at": "2026-12-21T09:57:05.157351Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "77483cf0007686d67f048a178c72643ff9f06fe78a118fe97f3720d7b7c8607f",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "1f46e5c6-9018-404e-a1f5-2589dfdf634e",
+    "start": "2026-12-21T09:56:16.110549Z",
+    "end": "2026-12-21T09:57:32.475549Z",
+    "usage": {
+      "n_input_tokens": 10715,
+      "n_output_tokens": 4824,
+      "n_cache_tokens": 2432
+    }
+  },
+  "olymmath-easy-64-en": {
+    "task": "olymmath-easy-64-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ba9523434c828046cd3076558e3d015e9aa618d1ab930dd3893c47c6494c74ec",
+    "response": "Let n=2019.\nWe count mappings f:[n]\\to[n] such that f(k)\\le k for every k, and |Im(f)|=n-1.\n\nStep 1: Understand the structure.\nSince |Im(f)|=n-1, exactly one value in [n] is not hit, and exactly one value is hit twice; all other values are hit exactly once.\n\nNow look at the values in order.\nFor k=1, we must have f(1)=1.\nSuppose for some k<n that among f(1),\\dots,f(k) there are exactly k distinct values. Then all values 1,2,\\dots,k have already appeared, so for f(k+1)\\le k+1, the only way to create a new value is to take f(k+1)=k+1.\nThus, as long as no repetition has occurred yet, the function is forced to be\nf(i)=i.\n\nSince the final image has size n-1, exactly one step must be a repetition. Let that repeated step be k (2\\le k\\le n). Then:\n- For i<k, we must have f(i)=i.\n- At step k, we must choose one of the already used values 1,2,\\dots,k-1, so there are k-1 choices.\n- After that, among the values 1,2,\\dots,i there is always exactly one missing value at each later step i, so for each i>k there are exactly 2 choices for f(i): either the new value i, or the unique missing smaller value.\nTherefore, for a fixed repetition position k, the number of such functions is\n(k-1)2^{n-k}.\n\nStep 2: Sum over all possible repetition positions.\nSo the total number is\n\\[\n\\sum_{k=2}^{n} (k-1)2^{n-k}.\n\\]\nLet r=k-1. Then r runs from 1 to n-1=2018, and the sum becomes\n\\[\n\\sum_{r=1}^{2018} r\\,2^{2018-r}.\n\\]\nUse the standard identity\n\\[\n\\sum_{r=1}^{m} r2^{m-r}=2^{m+1}-m-2.\n\\]\nWith m=2018, we get\n\\[\n2^{2019}-2020.\n\\]\n\nTherefore, the number of mappings is\n\\[\n\\boxed{2^{2019}-2020}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:58:28.280622Z",
+      "finished_at": "2026-12-21T09:58:59.700830Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "3564af0f82a24be7dbbfd4139b277dd5e9e18044f94d6c5b73201153dbde480f",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4a827589-f323-46bf-92a5-aee58e669411",
+    "start": "2026-12-21T09:58:24.840878Z",
+    "end": "2026-12-21T09:59:27.096813Z",
+    "usage": {
+      "n_input_tokens": 9075,
+      "n_output_tokens": 3315,
+      "n_cache_tokens": 3840
+    }
+  },
+  "olymmath-easy-63-en": {
+    "task": "olymmath-easy-63-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "1d83762e7fa3a5b4abaabce645ee5a303e63c5ca84d4545b149f69b2fa9c5c26",
+    "response": "We want to count the good numbers in\n\\[\nM=\\{1,2,\\dots,100\\}.\n\\]\n\nA positive integer \\(a\\) is called good if there exists a prime \\(p\\) such that\n\\[\na^2+p\n\\]\nis a perfect square. So for some integer \\(b\\), we have\n\\[\nb^2-a^2=p.\n\\]\nFactor the left-hand side:\n\\[\n(b-a)(b+a)=p.\n\\]\nSince \\(p\\) is prime and both factors are positive integers, the only possibility is\n\\[\nb-a=1,\\qquad b+a=p.\n\\]\n(We cannot have one factor equal to \\(p\\) and the other equal to \\(1\\) in any other way, since \\(b-a\\ge 1\\) and \\(b+a>b-a\\).)\n\nSolving these two equations gives\n\\[\n2b=p+1,\\qquad 2a=p-1,\n\\]\nso\n\\[\na=\\frac{p-1}{2}.\n\\]\nThus \\(a\\) is good if and only if \\(2a+1\\) is prime.\n\nNow count the integers \\(a\\in\\{1,2,\\dots,100\\}\\) such that \\(2a+1\\) is prime. These are exactly the odd primes from 3 up to 201.\n\nThe primes \\(\\le 201\\) are\n\\[\n2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,\n127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199.\n\\]\nThere are 46 primes up to 201, and one of them is 2. So the number of odd primes up to 201 is\n\\[\n46-1=45.\n\\]\nTherefore, the number of good numbers in \\(M\\) is\n\\[\n\\boxed{45}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:58:23.867040Z",
+      "finished_at": "2026-12-21T09:58:43.881332Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "63984e3be42b4e6dee80983310128eb329d471db2c01889757ead459af8cc35c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4bb63827-1c78-4096-bbcd-c658922ae355",
+    "start": "2026-12-21T09:58:20.384376Z",
+    "end": "2026-12-21T09:59:12.125133Z",
+    "usage": {
+      "n_input_tokens": 5375,
+      "n_output_tokens": 1376,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-easy-60-en": {
+    "task": "olymmath-easy-60-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "78ceb099f76508da42f023e03eaa8fe81e600e62ef63dfbb188b90836c2de9b0",
+    "response": "Let the chosen set be S.\n\n### Construction\nTake all numbers congruent to 1 mod 3:\n\\[\n\\{1,4,7,\\dots,2017\\}.\n\\]\nThere are\n\\[\n\\frac{2017-1}{3}+1=673\n\\]\nsuch numbers.\n\nIf two numbers in this set are \\(a\\) and \\(b\\), then \\(a\\equiv b\\equiv 1\\pmod 3\\). Hence\n\\[\na+b\\equiv 2\\pmod 3,\n\\]\nso \\(a+b\\) is not divisible by 3. But \\(a-b\\) is divisible by 3, so if \\(a-b\\) divided \\(a+b\\), then \\(a+b\\) would also be divisible by 3, impossible. Therefore this set satisfies the condition.\n\n### Upper bound\nPartition \\(\\{1,2,\\dots,2018\\}\\) into consecutive blocks of three:\n\\[\n\\{1,2,3\\},\\{4,5,6\\},\\dots,\\{2014,2015,2016\\},\n\\]\nand the final pair \\(\\{2017,2018\\}\\).\n\nNow check any two numbers in the same block:\n- For \\(x,x+1\\), we have \\((x)+(x+1)=2x+1\\), divisible by \\(1\\).\n- For \\(x,x+2\\), we have\n  \\[\n  (x)+(x+2)=2x+2=2(x+1),\n  \\]\n  which is divisible by \\(2\\).\n- For \\(x+1,x+2\\), we have\n  \\[\n  (x+1)+(x+2)=2x+3=2(x+1)+1,\n  \\]\n  and since the difference is \\(1\\), the sum is divisible by the difference.\n\nSo no two numbers from the same block can both be in S. Therefore S contains at most one number from each of the 672 triples, plus at most one from the last pair. Hence\n\\[\n|S|\\le 672+1=673.\n\\]\n\nSince 673 is achievable, the maximum possible size is\n\\[\n\\boxed{673}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:56:20.956792Z",
+      "finished_at": "2026-12-21T09:56:52.442143Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "30265cfecbe88ac2e00307b8812ccffa563f150604944da0e5e4324e7c3a5921",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "e0abdf2e-be21-4799-82ca-d6dc0e274326",
+    "start": "2026-12-21T09:56:16.139310Z",
+    "end": "2026-12-21T09:57:25.862855Z",
+    "usage": {
+      "n_input_tokens": 6462,
+      "n_output_tokens": 2092,
+      "n_cache_tokens": 1792
+    }
+  },
+  "olymmath-easy-63-zh": {
+    "task": "olymmath-easy-63-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7860925a75335849f755f3b4ddbd05fc3c0cd7e94aca9fb9c58b9fff572d0404",
+    "response": "设存在素数 \\(p\\)，使得 \\(a^2+p\\) 也是平方数。令\n\\[\na^2+p=b^2\\qquad (b\\in\\mathbb Z_{>0})\n\\]\n则\n\\[\np=b^2-a^2=(b-a)(b+a).\n\\]\n因为 \\(p\\) 是素数，所以正整数因子 \\(b-a\\) 与 \\(b+a\\) 的乘积只能是 1 与 \\(p\\)。又因为 \\(b+a>b-a>0\\)，故只能有\n\\[\nb-a=1,\\qquad b+a=p.\n\\]\n解得\n\\[\na=\\frac{p-1}{2}.\n\\]\n因此，\\(a\\) 是好数当且仅当 \\(2a+1\\) 是素数。\n\n现在只需统计 \\(1\\le a\\le 100\\) 时，\\(2a+1\\) 为素数的个数。也就是统计区间 \\([3,201]\\) 内的素数个数，且不包括素数 2。已知 \\(201\\) 以内共有 46 个素数，其中 2 不是形如 \\(2a+1\\) 的数，所以满足条件的 \\(a\\) 的个数为\n\\[\n46-1=45.\n\\]\n\n因此答案为\n\\[\n\\boxed{45}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:58:26.581165Z",
+      "finished_at": "2026-12-21T09:58:43.220327Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "84fc1224453395149a78ec6d036bb7b9ed42324fbc764dde23eb99a896a5c836",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "fd820b7a-aeb3-4d96-a2ca-22343cdb06f2",
+    "start": "2026-12-21T09:58:23.040870Z",
+    "end": "2026-12-21T09:59:12.132647Z",
+    "usage": {
+      "n_input_tokens": 3267,
+      "n_output_tokens": 912,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-60-zh": {
+    "task": "olymmath-easy-60-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 10,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b4729c5836484cc6c09aa952e3f0ccf6706a8468528d9465a4a2c9449ad2d78b",
+    "response": "设所取集合为 A。\n\n先观察一个关键事实：如果两个数相差 1 或 2，那么它们一定不满足题意。\n\n- 若差为 1，设较小数为 x，则两数和为 2x+1，必被 1 整除。\n- 若差为 2，设较小数为 x，则两数和为 2x+2 = 2(x+1)，必被 2 整除。\n\n因此，在任意三个连续整数\n\\[\n3k+1,\\ 3k+2,\\ 3k+3\n\\]\n中，最多只能取一个，因为其中任意两数的差只能是 1 或 2，而这两种情况都会违反条件。\n\n把 1,2,\\dots,2018 按照每 3 个分成一组：\n\\[\n\\{1,2,3\\},\\{4,5,6\\},\\dots,\\{2017,2018\\}\\,.\n\\]\n共有\n\\[\n\\left\\lceil \\frac{2018}{3} \\right\\rceil = 673\n\\]\n组，所以最多只能取 673 个数。\n\n接着证明 673 可以达到。取所有与 1 同余于 3 的数：\n\\[\n1,4,7,\\dots,2017.\n\\]\n它们共有 673 个。\n\n验证它们满足条件：任取其中两个数 x<y，则 y-x 是 3 的倍数。若 y-x 能整除 x+y，则它也应整除\n\\[\n(x+y)-(y-x)=2x.\n\\]\n但 y-x 是 3 的倍数，而 2x 不是 3 的倍数（因为 x\\equiv 1\\pmod 3），所以不可能整除。因此任意两数之和都不能被其差整除。\n\n故最多能取的数的个数为\n\\[\n\\boxed{673}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:56:20.894791Z",
+      "finished_at": "2026-12-21T09:56:51.561937Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "718df62b5698de4c5cce7993cdd373505da74c52a3273d7486e7998b54bd51d5",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "39ec24e0-575a-4ea8-a20a-333f9cd5fc0c",
+    "start": "2026-12-21T09:56:16.148417Z",
+    "end": "2026-12-21T09:57:25.864600Z",
+    "usage": {
+      "n_input_tokens": 9678,
+      "n_output_tokens": 2479,
+      "n_cache_tokens": 3968
+    }
+  }
+}

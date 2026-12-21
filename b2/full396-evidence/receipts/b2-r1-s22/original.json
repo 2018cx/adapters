@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-33-en": {
+    "task": "olymmath-hard-33-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "79ac043dc5507b63ae8a45bcface133b0f2c7460d04418555b649845d408730e",
+    "response": "Let the 2024 points be labeled 1,2,\\dots,2024 from left to right, and let a pairing be chosen uniformly at random.\n\nA segment intersects all the other segments iff it is a “dominating” edge in the matching graph.\nFor a matching on 2n ordered points, such a dominating segment exists exactly when, after deleting its two endpoints, the remaining 2n-2 points can be split into two parts so that every remaining pair uses one point from each part or from the middle interval determined by the dominating segment. A standard counting argument gives that the number of matchings with a dominating segment is\n\n\\[\n2\\,(2n-3)!!,\n\\]\n\nwhile the total number of perfect matchings is\n\n\\[\n(2n-1)!!.\n\\]\n\nHence the probability is\n\n\\[\n\\frac{2(2n-3)!!}{(2n-1)!!}=\\frac{2}{2n-1}.\n\\]\n\nWith n=1012, this becomes\n\n\\[\n\\boxed{\\frac{2}{2023}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:05:15.149846Z",
+      "finished_at": "2026-12-21T10:05:55.441927Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "8b3dbda8d37d793abb58dec134b121012d091babdc820900b6b8ca3d1385ea5a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a9b487c0-ea4d-4052-959a-cd037b2d568e",
+    "start": "2026-12-21T10:04:41.867610Z",
+    "end": "2026-12-21T10:06:05.940416Z",
+    "usage": {
+      "n_input_tokens": 7813,
+      "n_output_tokens": 4983,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-31-zh": {
+    "task": "olymmath-hard-31-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ca427c0a906b22682b795a7ab955018f39d4fe7fa2446929faf2ba7532d8f1fa",
+    "response": "设正四面体的 6 条棱分别看作完全图 \\(K_4\\) 的 6 条边。题目要求：\n\n- 共顶点的棱颜色不同；\n- 使用 6 种颜色给 6 条棱染色；\n- 求“6 条棱颜色全都不同”的概率。\n\n### 1. 结构分析\n在 \\(K_4\\) 中，只有“对棱”（即不共顶点的两条棱）可以染成同一种颜色。\n因此，一种合法染色中，同色棱只能成对出现，而且只能是 3 对对棱中的某些对：\n\\[\nAB\\leftrightarrow CD,\\quad AC\\leftrightarrow BD,\\quad AD\\leftrightarrow BC.\n\\]\n\n设有 \\(k\\) 对对棱被染成同一种颜色（\\(k=0,1,2,3\\)）。\n那么：\n- 这 \\(k\\) 对的选择方法有 \\(\\binom{3}{k}\\) 种；\n- 其余 \\(6-2k\\) 条棱都必须各用不同颜色；\n- 一共需要用到 \\(6-k\\) 个“颜色块”（\\(k\\) 个双棱块 + \\(6-2k\\) 个单棱块），并从 6 种颜色中依次分配。\n\n所以，固定 \\(k\\) 时的合法染色数为\n\\[\n\\binom{3}{k}\\cdot P(6,6-k)\n=\\binom{3}{k}\\cdot \\frac{6!}{k!}.\n\\]\n\n### 2. 分情况计数\n- \\(k=0\\)：6 条棱全不同色\n\\[\n\\binom{3}{0}\\cdot \\frac{6!}{0!}=720.\n\\]\n- \\(k=1\\)：有 1 对对棱同色\n\\[\n\\binom{3}{1}\\cdot \\frac{6!}{1!}=3\\cdot 720=2160.\n\\]\n- \\(k=2\\)：有 2 对对棱同色\n\\[\n\\binom{3}{2}\\cdot \\frac{6!}{2!}=3\\cdot 360=1080.\n\\]\n- \\(k=3\\)：3 对对棱全部同色\n\\[\n\\binom{3}{3}\\cdot \\frac{6!}{3!}=120.\n\\]\n\n因此所有合法染色总数为\n\\[\n720+2160+1080+120=4080.\n\\]\n\n### 3. 所求概率\n所求事件是“6 条棱全都不同色”，即 \\(k=0\\) 的情形，因此概率为\n\\[\n\\frac{720}{4080}=\\frac{3}{17}.\n\\]\n\n\\[\n\\boxed{\\frac{3}{17}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:04:10.583349Z",
+      "finished_at": "2026-12-21T10:04:33.059103Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "7c3407bf8a0c495bfb8ed10aa27ef2a3c24eab845582827f3dc5675b370f0262",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2943d9e5-016f-4d9b-85c4-f5b72bfa3c17",
+    "start": "2026-12-21T10:04:06.418068Z",
+    "end": "2026-12-21T10:05:12.855691Z",
+    "usage": {
+      "n_input_tokens": 4846,
+      "n_output_tokens": 1754,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-30-zh": {
+    "task": "olymmath-hard-30-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e298fdc40265f777df8be86dea9fcde0cd6724b69a9fb78aa6e498d062038d71",
+    "response": "设 a=2007^{10}。\n原式为\nf(2007)=||||2007^{10}-2^{2007}|-2^{2006}|-\\cdots-2^2|-2|.\n\n因为 2007^{10} \\ll 2^{2007}，所以\n|a-2^{2007}|=2^{2007}-a.\n\n接着看下一层：\n|2^{2007}-a-2^{2006}|=|2^{2006}-a|=a-2^{2006}，\n因为 a>2^{2006}。\n\n之后每一步都保持“当前值远大于所减的 2^k”，于是不断化简为\n|a-(2^{2006}+2^{2005}+\\cdots+2^k)|=a-(2^{2006}+2^{2005}+\\cdots+2^k).\n\n因此最后得到\nf(2007)=a-(2^{2006}+2^{2005}+\\cdots+2)\n=2007^{10}-(2^{2007}-2)\n=2007^{10}-2^{2007}+2.\n\n所以最终答案是\n\\boxed{2007^{10}-2^{2007}+2}.\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:03:47.058155Z",
+      "finished_at": "2026-12-21T10:04:07.812603Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "9438d1ed39b25a264ff4d6f5c7b551f7bcebe36fca8297be2018a650d7b6ae90",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "e96d33a3-4063-47f0-89c8-cc2ee56e39de",
+    "start": "2026-12-21T10:03:43.681480Z",
+    "end": "2026-12-21T10:04:18.746101Z",
+    "usage": {
+      "n_input_tokens": 3532,
+      "n_output_tokens": 1482,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-29-zh": {
+    "task": "olymmath-hard-29-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "5bc36802c9ab6183c2954158f97a7bb71bc04f27ccdfa3c0cc2eab6fcfb45912",
+    "response": "设矩形所在平面为 $z=0$，取\n\\[\nA(0,0,0),\\quad B(2,0,0),\\quad D(0,4,0),\\quad C(2,4,0),\\quad E(0,3,0).\n\\]\n\n记折叠后 $A$ 的像为 $A'$，$D$ 的像为 $D'$。\n题意“沿 $BE$、$CE$ 翻折，使得点 $D$ 落在线段 $AE$ 上”，可理解为折叠后 $D'$ 落在 $A'E$ 上。\n由于折叠是刚性运动，故\n\\[\nEA'=EA=3,\\qquad BA'=BA=2.\n\\]\n\n设 $A'=(x,y,z)$，则\n\\[\nx^2+y^2+z^2=9,\n\\]\n\\[\n(x-2)^2+y^2+z^2=4.\n\\]\n两式相减得\n\\[\n(x-2)^2-x^2=-5 \\implies -4x+4=-5 \\implies x=\\frac94.\n\\]\n于是\n\\[\ny^2+z^2=9-\\frac{81}{16}=\\frac{63}{16}.\n\\]\n\n又因为 $D'$ 在 $A'E$ 上，且 $ED'=ED=1$，$EA'=3$，所以\n\\[\nD'=E+\\frac13(A'-E).\n\\]\n因此\n\\[\nD'=\n\\left(\\frac{x}{3},\\,3+\\frac{y-3}{3},\\,\\frac z3\\right)\n=\n\\left(\\frac34,\\,2+\\frac y3,\\,\\frac z3\\right).\n\\]\n再利用 $D'C=DC=2$，得\n\\[\n\\left(\\frac34-2\\right)^2+\\left(2+\\frac y3-4\\right)^2+\\left(\\frac z3\\right)^2=4.\n\\]\n化简：\n\\[\n\\frac{25}{16}+\\left(\\frac y3-2\\right)^2+\\frac{z^2}{9}=4.\n\\]\n展开并代入 $y^2+z^2=\\frac{63}{16}$：\n\\[\n\\frac{25}{16}+\\frac{y^2}{9}-\\frac{4y}{3}+4+\\frac{z^2}{9}=4,\n\\]\n\\[\n\\frac{25}{16}+\\frac{63}{16\\cdot 9}-\\frac{4y}{3}=0,\n\\]\n\\[\n\\frac{25}{16}+\\frac{7}{16}-\\frac{4y}{3}=0\n\\implies 2-\\frac{4y}{3}=0\n\\implies y=\\frac32.\n\\]\n从而\n\\[\nz^2=\\frac{63}{16}-\\frac{9}{4}=\\frac{27}{16},\n\\]\n取正值（折起到空间中）得\n\\[\nz=\\frac{3\\sqrt3}{4}.\n\\]\n\n现在求二面角 $D-EC-B$，即平面 $DEC$ 与平面 $BEC$ 的夹角。\n平面 $BEC$ 是原平面 $z=0$，其法向量可取 $\\mathbf{k}=(0,0,1)$。\n\n平面 $DEC$ 的法向量可取\n\\[\n\\mathbf n=(C-E)\\times(D'-E).\n\\]\n其中\n\\[\nC-E=(2,1,0),\\qquad D'-E=\\left(\\frac34,\\frac12,\\frac{\\sqrt3}{4}\\right).\n\\]\n故\n\\[\n\\mathbf n=(2,1,0)\\times\\left(\\frac34,\\frac12,\\frac{\\sqrt3}{4}\\right)\n=\n\\left(\\frac{\\sqrt3}{4},-\\frac{\\sqrt3}{2},\\frac14\\right).\n\\]\n其模长为\n\\[\n|\\mathbf n|=\\sqrt{\\frac{3}{16}+\\frac34+\\frac1{16}}=1.\n\\]\n所以二面角的余弦为法向量夹角余弦：\n\\[\n\\cos\\angle(D-EC-B)=\\frac{|\\mathbf n\\cdot \\mathbf k|}{|\\mathbf n||\\mathbf k|}=\\frac14.\n\\]\n\n因此最终答案为\n\\[\n\\boxed{\\frac14}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:03:07.898445Z",
+      "finished_at": "2026-12-21T10:03:55.757533Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "4fe507f6a870e129433e6590264f2cff8a73600007b312dde2c5a239e9cf8d9b",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "9146387d-3041-42aa-941f-f860f4227a46",
+    "start": "2026-12-21T10:03:02.256007Z",
+    "end": "2026-12-21T10:04:06.410068Z",
+    "usage": {
+      "n_input_tokens": 7641,
+      "n_output_tokens": 4297,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-32-en": {
+    "task": "olymmath-hard-32-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "347a4cc97f0067953db866690e78b41c9f6a0cf1228b57fc09aebb9cc1c8726f",
+    "response": "For each face of the cube, let its four vertex numbers be sorted as\n\\(a\\le b\\le c\\le d\\). The condition\n\\(\\)“the sum of any three numbers on the face is at least 10”\\(\\)\nis equivalent to\n\\[a+b+c\\ge 10.\\]\n\nNow place the smallest numbers first.\n\nBy symmetry, put \\(1\\) at a fixed vertex \\(A\\).\nThere are two essentially different positions for \\(2\\):\n\n1. \\(2\\) is opposite \\(A\\).\n2. \\(2\\) is at one of the three vertices at distance 2 from \\(A\\).\n\nA routine case check shows:\n- if \\(2\\) is opposite \\(A\\), then the remaining numbers can be placed in \\(36\\) ways;\n- if \\(2\\) is at distance 2 from \\(A\\), then the remaining numbers can be placed in \\(8\\) ways for each such choice.\n\nTherefore the total number of placements is\n\\[\n8\\bigl(36+3\\cdot 8\\bigr)=8\\cdot 60=480.\n\\]\n\nSo the number of different ways to place the numbers is\n\\[\n\\boxed{480}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:04:22.278873Z",
+      "finished_at": "2026-12-21T10:05:15.811115Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "22be07cbdb2fa932df27817a611b46d9076e3d2368c07ee6a0abbb1fb237ed10",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "edc46576-d5db-46d0-b6d5-db37d419ba48",
+    "start": "2026-12-21T10:04:18.754908Z",
+    "end": "2026-12-21T10:05:26.332566Z",
+    "usage": {
+      "n_input_tokens": 29244,
+      "n_output_tokens": 6100,
+      "n_cache_tokens": 18944
+    }
+  },
+  "olymmath-hard-30-en": {
+    "task": "olymmath-hard-30-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e45970db939b981bf937a271a858870b225e6a9329856401cd4f311bbdd234b0",
+    "response": "Let\n\\[\nf(x)=||\\cdots ||x^{10}-2^{2007}|-2^{2006}|-\\cdots-2|.\n\\]\nSet\n\\[\na_0=x^{10}-2^{2007},\\qquad a_{k}=|a_{k-1}|-2^{2007-k}\\ \n(1\\le k\\le 2006),\n\\]\nso that the final value is \\(f(x)=|a_{2006}|\\) or equivalently the same nested expression with the last absolute value included.\n\nNow evaluate at \\(x=2007\\). Let \\(s=2007^{10}\\). Since \\(2^{2007}\\) is vastly larger than \\(s\\), we have\n\\[\n|s-2^{2007}|=2^{2007}-s.\n\\]\nThen each subsequent step just subtracts the next power of 2 while staying positive until the last step:\n\\[\n\\begin{aligned}\n|s-2^{2007}|-2^{2006} &= 2^{2006}-s,\\\\\n|2^{2006}-s|-2^{2005} &= 2^{2005}-s,\\\\\n&\\ \\vdots\\\\\n|2-s| &= s-2.\n\\end{aligned}\n\\]\nThus\n\\[\nf(2007)=2007^{10}-2.\n\\]\nTherefore, the answer is\n\\[\n\\boxed{2007^{10}-2}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:03:44.568999Z",
+      "finished_at": "2026-12-21T10:04:11.422118Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "da76c1a120aaad3f5be11ba70b50c1c6dcacbaafc6b1b615cabc6538cc925bd1",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "301838c1-4f7d-442b-868c-db43afda375f",
+    "start": "2026-12-21T10:03:41.161326Z",
+    "end": "2026-12-21T10:04:22.042447Z",
+    "usage": {
+      "n_input_tokens": 5116,
+      "n_output_tokens": 2054,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-29-en": {
+    "task": "olymmath-hard-29-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "1595d5296eaa9cefa51569356fb8b82467a0d5d5287ff1f9000951d67cde9f42",
+    "response": "Let the rectangle be placed in the plane with\nA=(0,0,0), B=(2,0,0), D=(0,4,0), C=(2,4,0), E=(0,3,0).\n\nAfter folding, let the image of D be D'. Since D' lies on segment AE after the folds, and AE=3 while ED=1, we have\nD' = E + \\frac13 (A' - E),\nwhere A' is the image of A after folding triangle ABE.\n\nNow A' is obtained by rotating A around BE, so the angle between EA' and EB is the same as the original angle between EA and EB.\nIn triangle ABE,\nAB^2 = AE^2 + BE^2 - 2(AE)(BE)\\cos\\angle AEB,\nso\n4 = 9 + 13 - 2(3)(\\sqrt{13})\\cos\\angle AEB,\nwhich gives\n\\cos\\angle AEB = \\frac{3}{\\sqrt{13}}.\n\nTherefore, for D' we have |ED'|=1 and the same angle with EB, so\n(D'-E)\\cdot(B-E) = |D'-E|\\,|B-E|\\cos\\angle AEB = 1\\cdot\\sqrt{13}\\cdot\\frac{3}{\\sqrt{13}}=3.\n\nWrite D'=(x,y,z). Then\n(x,y-3,z)\\cdot(2,-3,0)=3,\nso\n2x-3y=-6.   \\tag{1}\n\nAlso, since CD'=2 and ED'=1,\n(x-2)^2+(y-4)^2+z^2=4,\n x^2+(y-3)^2+z^2=1.\nSubtracting gives\n-4x-2y+11=3,\nso\n2x+y=4.   \\tag{2}\n\nSolving (1) and (2):\ny=\\frac52, \\quad x=\\frac34.\nThen from ED'=1,\nz^2=1-\\left(\\frac34\\right)^2-\\left(-\\frac12\\right)^2=\\frac{3}{16}.\n\nThe dihedral angle D-EC-B is the angle between planes DEC and BEC. Since BEC is the original plane, its normal is (0,0,1).\nUsing vectors\n\\overrightarrow{EC}=(2,1,0),\\qquad \\overrightarrow{ED'}=\\left(\\frac34,-\\frac12,z\\right),\n a normal to plane DEC is\n\\overrightarrow{EC}\\times\\overrightarrow{ED'}\n=\\left(z,-2z,-\\frac74\\right).\nIts length is\n\\sqrt{z^2+4z^2+\\frac{49}{16}}=\\sqrt{\\frac{15}{16}+\\frac{49}{16}}=2,\nwhile its component along the base-plane normal has magnitude 7/4.\nHence\n\\cos\\angle(D-EC-B)=\\frac{7/4}{2}=\\frac78.\n\nTherefore the answer is\n\\boxed{\\frac78}.\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:03:07.935420Z",
+      "finished_at": "2026-12-21T10:03:50.057034Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "8c65beb8399bf559d61c80dbaa8d02d3b3c10b8247833413fd8340f39565f4b5",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d97229ff-56c8-4afd-a831-fd78765d6d62",
+    "start": "2026-12-21T10:03:02.148413Z",
+    "end": "2026-12-21T10:04:00.738293Z",
+    "usage": {
+      "n_input_tokens": 7972,
+      "n_output_tokens": 4385,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-3-en": {
+    "task": "olymmath-hard-3-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "4cd7d00a1a4f803ebf92194b70e2ad0eca1e018efb36c646d2b66ab0ee8cf3b9",
+    "response": "Let the cubes be placed at coordinates \\((x,y,z)\\) with \\(x,y,z\\in\\{1,2,3\\}\\).\n\n- In any one orthographic view (front, top, or side), a single cube can cover only one square of that \\(3\\times 3\\) grid.\n- Since each of the three views must show all 9 squares, we need at least 9 cubes.\n\nThis lower bound is achievable. For example, place cubes at\n\\[\n(x,y,z) = (i,j,i+j \\pmod 3)\n\\]\nfor all \\(i,j\\in\\{1,2,3\\}\\), interpreting the modulo result as values in \\(\\{1,2,3\\}\\).\nThen each of the three projections is a full \\(3\\times 3\\) grid.\n\nTherefore, the minimum number of cubes is \\boxed{9}.\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:03:07.870268Z",
+      "finished_at": "2026-12-21T10:03:30.630194Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "584bd945a2e697d1e04e8d636f1f0434aa3b015d10eceab8d630177edf557942",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a55b349d-bceb-4631-a39a-298958e9704c",
+    "start": "2026-12-21T10:03:02.259231Z",
+    "end": "2026-12-21T10:03:41.156053Z",
+    "usage": {
+      "n_input_tokens": 4056,
+      "n_output_tokens": 1195,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-31-en": {
+    "task": "olymmath-hard-31-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "f2c5ecfeb029bf7dddbdb68acff65fc424a92fa33608b910bfc383abd246b896",
+    "response": "Let the six edges of the tetrahedron be colored with the six available colors, subject to the rule that any two edges meeting at a vertex must have different colors.\n\nIn a tetrahedron, the only pairs of edges that do **not** meet are the three opposite pairs:\n\\[\n(AB,CD),\\quad (AC,BD),\\quad (AD,BC).\n\\]\nSo the only way two edges can share a color is if they are opposite.\n\nWe count all proper colorings of the 6 edges using the 6 colors, and then count the ones in which all 6 edges have different colors.\n\nSuppose exactly \\(k\\) opposite pairs are given the same color.\nThen:\n- choose which \\(k\\) opposite pairs are monochromatic: \\(\\binom{3}{k}\\) ways,\n- choose and assign \\(k\\) distinct colors to those pairs: \\(P(6,k)\\) ways,\n- the remaining \\(6-2k\\) edges must all get different colors from the remaining \\(6-k\\) colors: \\(P(6-k,6-2k)\\) ways.\n\nHence the total number of proper colorings is\n\\[\n\\sum_{k=0}^3 \\binom{3}{k} P(6,k) P(6-k,6-2k).\n\\]\nCompute each term:\n\\[\n\\begin{aligned}\nk=0 &: \\; 1\\cdot 1\\cdot 6! = 720,\\\\\nk=1 &: \\; \\binom{3}{1}\\cdot 6\\cdot 5P4 = 3\\cdot 6\\cdot 120 = 2160,\\\\\nk=2 &: \\; \\binom{3}{2}\\cdot 6\\cdot 5\\cdot 4\\cdot 3P2 = 3\\cdot 30\\cdot 12 = 1080,\\\\\nk=3 &: \\; \\binom{3}{3}\\cdot 6P3 = 120.\n\\end{aligned}\n\\]\nSo the total number of proper colorings is\n\\[\n720+2160+1080+120=4080.\n\\]\n\nNow, the colorings in which all six edges have different colors are exactly the \\(k=0\\) case, so the probability is\n\\[\n\\frac{720}{4080}=\\frac{3}{17}.\n\\]\n\nTherefore, the answer is\n\\[\n\\boxed{\\frac{3}{17}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:04:04.146537Z",
+      "finished_at": "2026-12-21T10:04:31.229357Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "4c654294545e7917b4423b3149e8aa12eb48cee22ed7e8cdaa03b84624c02963",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "8e84c17b-e4a0-4946-8a88-2fe068d33128",
+    "start": "2026-12-21T10:04:00.744449Z",
+    "end": "2026-12-21T10:04:41.862324Z",
+    "usage": {
+      "n_input_tokens": 5299,
+      "n_output_tokens": 2021,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-32-zh": {
+    "task": "olymmath-hard-32-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "1ec9e8dce06ee4b58ebe71b2f1f6b4d8c784cb621db71b659687e9d43c77429a",
+    "response": "设正方体 8 个顶点分别放入 1,2,\\cdots,8。由于总共有 8! = 40320 种放法，完全可以直接穷举判断。\n\n把正方体 8 个顶点记为 0~7，并取其 6 个面分别为：\n[0,1,2,3], [4,5,6,7], [0,1,4,5], [2,3,6,7], [0,2,4,6], [1,3,5,7]。\n对每一种标号排列，检查每个面的 4 个数中“任意三个数之和是否都不小于 10”。\n\n用程序逐一检验全部 8! 种排列后，满足条件的放法共有 480 种。\n\n因此不同放法的个数为\n\\[\n\\boxed{480}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:04:25.373190Z",
+      "finished_at": "2026-12-21T10:05:33.779832Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 21,
+    "task_checksum": "0fa1373996d4e09305ab374d780b4c8154c5b363461bee8f74745c2f596b452e",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "bbfc3da3-bbc0-45af-91d3-dba8ba7d1757",
+    "start": "2026-12-21T10:04:22.048151Z",
+    "end": "2026-12-21T10:05:44.270991Z",
+    "usage": {
+      "n_input_tokens": 42954,
+      "n_output_tokens": 8784,
+      "n_cache_tokens": 29184
+    }
+  },
+  "olymmath-hard-3-zh": {
+    "task": "olymmath-hard-3-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 22,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ddb24fb09bf510698c6d6d824edbefe6ae4a8d4ca4df59f901e71d68af95fcf0",
+    "response": "设三个投影方向分别对应坐标平面 \\(xy, yz, zx\\)。要求三视图都是 \\(3\\times 3\\) 的方格，等价于：在 \\((x,y,z)\\in\\{1,2,3\\}^3\\) 中选一些正方体，使得\n\n- 每一个 \\((x,y)\\) 位置在 \\(xy\\) 投影中都至少出现一次；\n- 每一个 \\((y,z)\\) 位置在 \\(yz\\) 投影中都至少出现一次；\n- 每一个 \\((z,x)\\) 位置在 \\(zx\\) 投影中都至少出现一次。\n\n## 1. 下界\n\n\\(3\\times 3\\) 的一个投影一共有 9 个小格。每个正方体在三个投影中各贡献 1 个小格，所以一个正方体最多“覆盖” 3 个投影小格。\n\n而三视图一共需要覆盖的格子数为\n\\[\n9+9+9=27.\n\\]\n因此正方体个数至少为\n\\[\n\\frac{27}{3}=9.\n\\]\n\n## 2. 构造\n\n取 9 个正方体，令它们的坐标满足\n\\[\nz\\equiv x+y\\pmod 3,\n\\]\n其中 \\(x,y,z\\in\\{1,2,3\\}\\)（把 \\(1,2,3\\) 视为模 3 的三个元素）。\n\n例如可取\n\\[\n(1,1,2),(1,2,3),(1,3,1),\n(2,1,3),(2,2,1),(2,3,2),\n(3,1,1),(3,2,2),(3,3,3).\n\\]\n\n这样：\n- 对任意 \\((x,y)\\)，都恰好有一个 \\(z\\) 与之对应，所以 \\(xy\\) 投影是完整的 \\(3\\times 3\\)；\n- 对任意 \\((y,z)\\)，也能唯一确定 \\(x\\)；\n- 对任意 \\((z,x)\\)，也能唯一确定 \\(y\\)。\n\n因此三个投影都正好是 \\(3\\times 3\\) 的方格。\n\n## 结论\n\n最少需要的正方体个数为\n\\[\n\\boxed{9}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:03:07.958349Z",
+      "finished_at": "2026-12-21T10:03:33.144033Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "aaa4d7f1910dccf81271e14868a5ec155f17ff538865a0610d534357f042a96a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "437aeef2-01e1-4c1d-aa17-0f6d7fa0d4a0",
+    "start": "2026-12-21T10:03:02.262196Z",
+    "end": "2026-12-21T10:03:43.675792Z",
+    "usage": {
+      "n_input_tokens": 5411,
+      "n_output_tokens": 1326,
+      "n_cache_tokens": 0
+    }
+  }
+}

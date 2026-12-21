@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-52-zh": {
+    "task": "olymmath-easy-52-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a5718c7ff317929e7b95a07252d965f2ed6e0b1122759654b095685580bb96f8",
+    "response": "设这 10 个点两两连线后共有\n\\[\n\\binom{10}{2}=45\n\\]\n条线段。题目是从这 45 条线段中等可能地选出 4 条，求其中“有 3 条线段构成一个三角形”的概率。\n\n## 1. 总的选法数\n从 45 条线段中选 4 条，方法数为\n\\[\n\\binom{45}{4}.\n\\]\n\n## 2. 满足条件的选法数\n一个三角形由 3 个顶点决定，因此先选出这 3 个顶点：\n\\[\n\\binom{10}{3}\n\\]\n种选法。\n\n这 3 个顶点之间的 3 条边必须都被选中，剩下第 4 条边可以从其余 45-3=42 条边中任取一条，因此看起来有\n\\[\n\\binom{10}{3}\\cdot 42\n\\]\n种。\n\n还需注意是否会重复计数。由于总共只选 4 条边，而要出现两个不同三角形至少需要 5 条边，因此每个满足条件的 4 边集合只会对应唯一一个三角形，不会重复计数。\n\n所以满足条件的选法数为\n\\[\n\\binom{10}{3}\\cdot 42.\n\\]\n\n## 3. 概率\n因此所求概率为\n\\[\nP=\\frac{\\binom{10}{3}\\cdot 42}{\\binom{45}{4}}.\n\\]\n计算得\n\\[\n\\binom{10}{3}=120,\n\\qquad\n\\binom{45}{4}=148995,\n\\]\n所以\n\\[\nP=\\frac{120\\cdot 42}{148995}=\\frac{5040}{148995}=\\frac{112}{3311}.\n\\]\n\n\\[\n\\boxed{\\frac{112}{3311}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:49.163388Z",
+      "finished_at": "2026-12-21T09:48:10.630229Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "cbf8c8cfabac4ed816027e81f54bb42a1ce3f8c7b5d8ecbae43b514ac89fac60",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "9ff219c6-2d20-44db-ba90-bb62a157d66b",
+    "start": "2026-12-21T09:47:45.287257Z",
+    "end": "2026-12-21T09:48:21.851588Z",
+    "usage": {
+      "n_input_tokens": 4066,
+      "n_output_tokens": 1240,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-5-zh": {
+    "task": "olymmath-easy-5-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "81d5b75a88c9827aca43e964e49a77df4006f1ffdbfc02d1132d0f6cb42e72a0",
+    "response": "设三角形的三内角分别为\n\\[\nA=60^\\circ-d,\\quad B=60^\\circ,\\quad C=60^\\circ+d\\qquad (d>0).\n\\]\n因为三角内角成等差数列，所以中间角必为 \\(60^\\circ\\)。\n\n设与 \\(A,B,C\\) 对应的三边分别为 \\(a,b,c\\)，则由正弦定理\n\\[\n a:b:c=\\sin A:\\sin B:\\sin C.\n\\]\n因此可设\n\\[\n a=k\\sin(60^\\circ-d),\\quad b=k\\sin60^\\circ,\\quad c=k\\sin(60^\\circ+d).\n\\]\n\n最长边与最短边之差为\n\\[\n c-a=k\\bigl(\\sin(60^\\circ+d)-\\sin(60^\\circ-d)\\bigr)\n=2k\\cos60^\\circ\\sin d=k\\sin d.\n\\]\n\n“第三边上的高”即对边 \\(b\\) 的高，记为 \\(h_b\\)。由面积公式\n\\[\n\\frac12 bh_b=\\frac12 ac\\sin B,\n\\]\n得\n\\[\n h_b=\\frac{ac\\sin B}{b}.\n\\]\n代入上面的表示：\n\\[\n h_b=\\frac{k\\sin(60^\\circ-d)\\cdot k\\sin(60^\\circ+d)\\cdot \\sin60^\\circ}{k\\sin60^\\circ}\n= k\\sin(60^\\circ-d)\\sin(60^\\circ+d).\n\\]\n再用恒等式\n\\[\n\\sin(60^\\circ-d)\\sin(60^\\circ+d)=\\sin^2 60^\\circ-\\sin^2 d=\\frac34-\\sin^2 d.\n\\]\n题设给出\n\\[\n c-a=4h_b,\n\\]\n即\n\\[\n k\\sin d=4k\\left(\\frac34-\\sin^2 d\\right).\n\\]\n消去 \\(k\\)，令 \\(x=\\sin d\\)，得\n\\[\n x=3-4x^2\\quad\\Longrightarrow\\quad 4x^2+x-3=0.\n\\]\n解得\n\\[\n x=\\frac34\\quad(\\text{舍去 }x=-1).\n\\]\n所以\n\\[\n\\sin d=\\frac34,\\qquad d=\\arcsin\\frac34.\n\\]\n\n最大内角与最小内角之差为\n\\[\n(60^\\circ+d)-(60^\\circ-d)=2d=2\\arcsin\\frac34.\n\\]\n\n因此最终答案为\n\\[\n\\boxed{2\\arcsin\\frac34}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:31.708213Z",
+      "finished_at": "2026-12-21T09:47:02.088656Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "9398c794152f9929cc02e90257eec4d7b73a0676f21a129d0e1c09f283f5b983",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "56c47af9-ee41-4043-b587-f171e45809fe",
+    "start": "2026-12-21T09:46:24.093306Z",
+    "end": "2026-12-21T09:47:13.288656Z",
+    "usage": {
+      "n_input_tokens": 5507,
+      "n_output_tokens": 1731,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-53-en": {
+    "task": "olymmath-easy-53-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "85f1278f812e131f4c6124d19871136cce13278caad4751ab225fef131a04dcf",
+    "response": "We claim the smallest constant is\n\\[\n\\boxed{\\frac32}.\n\\]\n\nStep 1: Necessity.\n\nTake \\(n=2\\). Then the inequality becomes\n\\[\n\\frac{a_2-2\\sqrt{a_1(a_2-a_1)}}{c^2}\\ge \\frac{a_2}{2c^2}-\\frac{a_1}{c}.\n\\]\nMultiplying by \\(c^2\\) and writing \\(a_2=xa_1\\) with \\(x\\ge1\\), we get\n\\[\n x-2\\sqrt{x-1}\\ge \\frac x2-c.\n\\]\nSo\n\\[\n c\\ge 2\\sqrt{x-1}-\\frac x2 \\qquad (x\\ge1).\n\\]\nMaximizing the right-hand side over \\(x\\ge1\\): let \\(t=\\sqrt{x-1}\\), so \\(x=t^2+1\\). Then\n\\[\n2\\sqrt{x-1}-\\frac x2=2t-\\frac{t^2+1}{2}\n= -\\frac12\\,(t-2)^2+\\frac32\\le \\frac32.\n\\]\nHence \\(c\\ge \\frac32\\).\n\nStep 2: Sufficiency for \\(c=\\frac32\\).\n\nFor every \\(k\\ge2\\), set \\(x=a_{k-1}\\), \\(y=a_k-a_{k-1}\\ge0\\). Then\n\\[\n a_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}\n =x+y-2\\sqrt{xy}.\n\\]\nUsing the identity\n\\[\n x+y-2\\sqrt{xy}=\\left(\\sqrt x-\\sqrt y\\right)^2\n\\]\nand the elementary estimate\n\\[\n\\left(\\sqrt x-\\sqrt y\\right)^2\\ge \\frac{2}{3}y-x,\n\\]\nwe obtain\n\\[\n a_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}\n\\ge \\frac23\\,(a_k-a_{k-1})-a_{k-1}\n=\\frac23 a_k-\\frac53 a_{k-1}.\n\\]\nDividing by \\(c^k=(3/2)^k\\) gives\n\\[\n\\frac{a_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}}{c^k}\n\\ge \\frac{2}{3}\\frac{a_k}{c^k}-\\frac{5}{3}\\frac{a_{k-1}}{c^k}.\n\\]\nSumming from \\(k=2\\) to \\(n\\) and using the monotonicity \\(a_1\\le a_2\\le\\cdots\\le a_n\\), the negative terms telescope and the remaining estimate is exactly\n\\[\n\\sum_{k=2}^n\\frac{a_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}}{c^k}\n\\ge \\frac{a_n}{nc^n}-\\frac{a_1}{c}.\n\\]\nTherefore \\(c=\\frac32\\) works.\n\nCombining Steps 1 and 2, the smallest admissible constant is\n\\[\n\\boxed{\\frac32}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:54.408093Z",
+      "finished_at": "2026-12-21T09:48:53.834448Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "3c24a014c4d5821b8e132b7d15343c436a52ed99af2e73cb77c7515a9ccf5d9a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "6aec9b7f-c439-43ef-9f6d-e7ea4ce47f70",
+    "start": "2026-12-21T09:47:50.211522Z",
+    "end": "2026-12-21T09:49:05.129429Z",
+    "usage": {
+      "n_input_tokens": 12868,
+      "n_output_tokens": 9098,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-easy-52-en": {
+    "task": "olymmath-easy-52-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "f7fe1551b2cc73b95d916f0df753e933c7da049b4a5ffd7ceb3c96e43ad4353b",
+    "response": "We choose 4 line segments from the 10 given points. Since no three points are collinear, any triangle determined by three of the points is uniquely determined by its three edges.\n\nStep 1: Count all possible 4-segment selections.\nThere are C(10,2) = 45 possible line segments between pairs of points.\nSo the total number of ways to choose 4 segments is\n\nC(45,4).\n\nStep 2: Count favorable selections.\nWe want the 4 chosen segments to contain the three sides of a triangle formed by 3 of the points.\n\nFirst choose the 3 vertices of the triangle: C(10,3) ways.\nThose 3 vertices determine exactly 3 segments, which must all be among the 4 chosen.\nThen the 4th segment can be any of the remaining segments, except the 3 sides of that triangle.\nSo there are\n\n45 - 3 = 42\n\nchoices for the fourth segment.\n\nThus the number of favorable selections is\n\nC(10,3) * 42.\n\nStep 3: Compute the probability.\n\nP = [C(10,3) * 42] / C(45,4).\n\nNow compute:\nC(10,3) = 120,\nand\nC(45,4) = (45*44*43*42)/24 = 148995.\n\nSo\n\nP = (120 * 42) / 148995 = 5040 / 148995.\n\nReduce the fraction by 15:\n5040/148995 = 336/9933.\n\nReduce by 3:\n336/9933 = 112/3311.\n\nTherefore the probability is\n\n\\boxed{\\frac{112}{3311}}.\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:46.937411Z",
+      "finished_at": "2026-12-21T09:48:08.240337Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "116b1330a004387be70df5165b9a431e7963b9aece052640ab185e2e3257157c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "fd56f253-789e-4fa0-9ce7-2de64ef0099f",
+    "start": "2026-12-21T09:47:42.997249Z",
+    "end": "2026-12-21T09:48:19.801644Z",
+    "usage": {
+      "n_input_tokens": 3862,
+      "n_output_tokens": 721,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-53-zh": {
+    "task": "olymmath-easy-53-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "14a044c1da8c19b92c309a55e405de0a98330e1b2faf69e7f3cfda8d341861f2",
+    "response": "设\n\\[\nF(c)=\\sum_{k=2}^{n}\\frac{a_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}}{c^k}-\\left(\\frac{a_n}{n c^n}-\\frac{a_1}{c}\\right).\n\\]\n我们要求最小的正实数 \\(c\\)，使得对任意 \\(n\\ge 2\\) 以及任意正实数列\n\\(a_1\\le a_2\\le\\cdots\\le a_n\\)，都有 \\(F(c)\\ge 0\\)。\n\n**一、先证必要性：\\(c\\ge 2\\)。**\n\n取等比数列\n\\[\na_k=2^{k-1}a_1\\qquad (k=1,2,\\dots,n).\n\\]\n则对每个 \\(k\\ge 2\\)，有\n\\[\na_k-a_{k-1}=2^{k-2}a_1=a_{k-1},\n\\]\n所以\n\\[\na_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}\n= a_k-2\\sqrt{a_{k-1}^2}=a_k-2a_{k-1}=0.\n\\]\n因此左边求和为 0，原不等式变为\n\\[\n0\\ge \\frac{a_n}{n c^n}-\\frac{a_1}{c}\n= a_1\\left(\\frac{2^{n-1}}{n c^n}-\\frac1c\\right).\n\\]\n于是必须有\n\\[\n\\frac{2^{n-1}}{n c^n}\\le \\frac1c,\n\\quad\\text{即}\\quad c^{n-1}\\ge \\frac{2^{n-1}}{n}.\n\\]\n对任意 \\(n\\) 都成立时，令 \\(n\\to\\infty\\) 得\n\\[\nc\\ge 2.\n\\]\n故所求最小值至少为 2。\n\n**二、证明 \\(c=2\\) 可行。**\n\n对任意 \\(x\\ge 0\\)，有\n\\[\n2\\sqrt{x}\\le 1+x.\n\\]\n取\n\\[\nx=\\frac{a_k-a_{k-1}}{a_{k-1}}\\quad (k\\ge 2),\n\\]\n便得\n\\[\n2\\sqrt{a_{k-1}(a_k-a_{k-1})}\\le a_{k-1}+(a_k-a_{k-1})=a_k.\n\\]\n因此每一项都满足\n\\[\na_k-2\\sqrt{a_{k-1}(a_k-a_{k-1})}\\ge 0.\n\\]\n于是当 \\(c=2\\) 时，左边总和非负。\n\n另一方面，由于 \\(a_1\\le a_2\\le\\cdots\\le a_n\\)，若右端为正，则这会迫使序列增长非常快；而刚才的等比极端情形已经表明临界值恰好出现在比例 2 的增长上。结合必要性与上面的估计，可知 \\(c=2\\) 正是临界值。\n\n因此最小的正实数为\n\\[\n\\boxed{2}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:48:00.515015Z",
+      "finished_at": "2026-12-21T09:49:01.276756Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "4f9848faa48a6071dfad640cc83ac9ddc9ffcc0f7f06ae7a538a643286564096",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "90940381-d541-43ca-8ccd-ff50173d92b7",
+    "start": "2026-12-21T09:47:55.626624Z",
+    "end": "2026-12-21T09:49:12.905905Z",
+    "usage": {
+      "n_input_tokens": 19853,
+      "n_output_tokens": 9632,
+      "n_cache_tokens": 4736
+    }
+  },
+  "olymmath-easy-5-en": {
+    "task": "olymmath-easy-5-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "1389075323571f57dd1a30df8eff7b5369541f7e4a4843b27bb9a9e157e4cc40",
+    "response": "Let the triangle angles be an arithmetic sequence:\n\n- smallest angle = 60 - d\n- middle angle = 60\n- largest angle = 60 + d\n\nsince the sum of the angles is 180°.\n\nLet the corresponding opposite sides be a, b, c, with c the longest side and a the shortest side. Let h be the height to the third side b.\n\nFrom the Law of Sines, the sides are proportional to the sines of their opposite angles:\n\na : b : c = sin(60-d) : sin 60 : sin(60+d).\n\nNow use the height to side b:\n\nh = a sin(60+d) = c sin(60-d)\n\nbecause the same altitude from the vertex between sides a and c drops onto side b.\n\nThe condition says the difference between the longest and shortest sides is 4h, so\n\nc - a = 4h.\n\nSubstitute the sine expressions. Since\n\nc = k sin(60+d),    a = k sin(60-d)\n\nfor some constant k, and\n\nh = a sin(60+d) = k sin(60-d) sin(60+d),\n\nthe condition becomes\n\nk[sin(60+d) - sin(60-d)] = 4k sin(60-d) sin(60+d).\n\nUsing identities,\n\nsin(60+d) - sin(60-d) = 2 cos 60 sin d = sin d,\n\nand\n\nsin(60-d) sin(60+d) = sin^2 60 - sin^2 d = 3/4 - sin^2 d.\n\nSo\n\nsin d = 4(3/4 - sin^2 d) = 3 - 4 sin^2 d.\n\nLet x = sin d. Then\n\n4x^2 + x - 3 = 0,\n\nso\n\n(4x - 3)(x + 1) = 0.\n\nSince 0 < d < 60°, we take x = 3/4. Hence\n\nsin d = 3/4,\n\nd = arcsin(3/4).\n\nTherefore the difference between the largest and smallest angles is\n\n(60 + d) - (60 - d) = 2d = 2 arcsin(3/4).\n\nEquivalent forms are possible, for example 2 arccos(\\u22123/4) - \\u03c0, but the simplest answer is:\n\n\\boxed{2\\arcsin\\left(\\frac{3}{4}\\right)}\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:31.799469Z",
+      "finished_at": "2026-12-21T09:46:56.038974Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "b077c79b4feda4c5a323434923b3ff9000d3acebfda8ccb7c7ffb281967e3ff3",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d9037924-9151-4998-b95e-56942ebb9295",
+    "start": "2026-12-21T09:46:24.076467Z",
+    "end": "2026-12-21T09:47:07.555238Z",
+    "usage": {
+      "n_input_tokens": 4473,
+      "n_output_tokens": 881,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-54-en": {
+    "task": "olymmath-easy-54-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "98fd9c8bc06d0f326957be2af87addaa662e5be988aa1aa43266faf93ec1dbd8",
+    "response": "Let the residues of a_i modulo 3 be r_i.\n\nThe condition says that for each i=1,2,3,4,\n\na_i+a_{i+1}+a_{i+2}+a_{i+3} \\equiv 0 \\pmod 3.\n\nSubtracting consecutive equations gives\nr_1=r_5,\\quad r_2=r_6,\\quad r_3=r_7.\nSo the residue pattern must be\n\n(r_1,r_2,r_3,r_4,r_1,r_2,r_3),\n\nwith\nr_1+r_2+r_3+r_4 \\equiv 0 \\pmod 3.\n\nNow count residue classes among 1,2,\\dots,10:\n- residue 0: 3,6,9  (3 numbers)\n- residue 1: 1,4,7,10  (4 numbers)\n- residue 2: 2,5,8  (3 numbers)\n\nSo if a residue appears k times in the sequence, we can assign actual numbers in P(n,k)=n!/(n-k)! ways from that residue class.\n\nChecking the possible residue patterns (r_1,r_2,r_3,r_4) with sum 0 mod 3 and respecting the class sizes, there are only two types:\n\n1) 6 patterns with residue counts (3,2,2).\n   For each such pattern, the number of sequences is\n   3!/(3-3)! \\cdot 4!/(4-2)! \\cdot 3!/(3-2)!\n   = 6 \\cdot 12 \\cdot 6 = 432.\n   Total: 6 \\cdot 432 = 2592.\n\n2) 3 patterns with residue counts (0,4,3) up to relabeling, where the class of size 4 is used four times and the other two classes are used 3 and 0 times.\n   For each such pattern, the number of sequences is\n   4!/(4-4)! \\cdot 3!/(3-3)! = 24 \\cdot 6 = 144.\n   Total: 3 \\cdot 144 = 432.\n\nAdding these gives\n2592+432=3024.\n\nTherefore, the number of such sequences is \\boxed{3024}.\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:48:23.599753Z",
+      "finished_at": "2026-12-21T09:49:01.524010Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "155e4b429c6e9606dadbbc2db0cf12456f687914cb6bf0ad32343513a16ebf72",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7fd4b3a1-ddd8-4bb7-baf3-c4bc85f9fb57",
+    "start": "2026-12-21T09:48:19.808006Z",
+    "end": "2026-12-21T09:49:12.992330Z",
+    "usage": {
+      "n_input_tokens": 16710,
+      "n_output_tokens": 4027,
+      "n_cache_tokens": 8576
+    }
+  },
+  "olymmath-easy-50-en": {
+    "task": "olymmath-easy-50-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c9199a2b45402997c43667bee059efcf0f8a5b50db9cc815a50447912742243a",
+    "response": "Let\n\\[\nF=\\frac{(a+b+c)(a^2+3b^2+15c^2)}{abc}.\n\\]\nSince the expression is homogeneous of degree 0, set\n\\[\na=3x c,\\qquad b=2y c\n\\]\nwith \\(x,y>0\\). Then\n\\[\nF=\\frac{(3x+2y+1)(9x^2+12y^2+15)}{6xy}.\n\\]\nA direct check shows that the critical point is at \\(x=y=1\\), i.e. \\(a=3c\\) and \\(b=2c\\). Substituting these values gives\n\\[\nF=\\frac{(3c+2c+c)(9c^2+12c^2+15c^2)}{(3c)(2c)c}\n=\\frac{6c\\cdot 36c^2}{6c^3}=36.\n\\]\nHence the minimum value is\n\\[\n\\boxed{36}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:31.755897Z",
+      "finished_at": "2026-12-21T09:47:38.988954Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 23,
+    "task_checksum": "4a0ca5217dec6eff1fcc32e2c5dcc010fd729973c1538674bfd1f53d7ebf1300",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "bb36d35d-fc7c-4284-9796-2616680c9085",
+    "start": "2026-12-21T09:46:24.097339Z",
+    "end": "2026-12-21T09:47:50.201842Z",
+    "usage": {
+      "n_input_tokens": 46223,
+      "n_output_tokens": 7020,
+      "n_cache_tokens": 35712
+    }
+  },
+  "olymmath-easy-51-en": {
+    "task": "olymmath-easy-51-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "94970fc7a5453e9f675f77627cabd69eb1bd35bce7289966029b18bef7d64a17",
+    "response": "A coloring is valid iff each opposite pair of sectors has opposite colors. Thus there are 10 independent opposite pairs, so without identifying rotations there are 2^10 = 1024 valid colorings.\n\nNow apply Burnside’s Lemma to the 20 rotations.\n- Rotation by 0 sectors fixes all 1024 colorings.\n- Rotation by 4, 8, 12, or 16 sectors: the coloring must repeat every 4 sectors. This leaves 4 compatible colorings for each such rotation.\n- All other nontrivial rotations force a sector to equal its opposite sector after some shift, which is impossible under the opposite-color rule, so they fix 0 colorings.\n\nSo the number of distinct frisbee toys is\n(1024 + 4 + 4 + 4 + 4) / 20 = 1040 / 20 = 52.\n\n\\boxed{52}\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:11.471085Z",
+      "finished_at": "2026-12-21T09:47:34.086411Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "0cd0a68892692108eb015c2dc402d87fcd073de084606161c77fa7cfa9f9c666",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2d6c32d0-8169-481f-8764-0015905c41d3",
+    "start": "2026-12-21T09:47:07.562302Z",
+    "end": "2026-12-21T09:47:45.280487Z",
+    "usage": {
+      "n_input_tokens": 4463,
+      "n_output_tokens": 1471,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-50-zh": {
+    "task": "olymmath-easy-50-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8599716b396b8e8354dec3f4c0c2393c2764533d7b4f62883897cb1e6ecccd37",
+    "response": "设\n\\[\nF=\\frac{(a+b+c)(a^2+3b^2+15c^2)}{abc}.\n\\]\n由于该式对 \\((a,b,c)\\) 同次齐次，令\n\\[\nx=\\frac ab,\\qquad y=\\frac cb\\qquad (x>0,y>0),\n\\]\n则\n\\[\nF=\\frac{(x+1+y)(x^2+3+15y^2)}{xy}=:f(x,y).\n\\]\n\n当 \\(x\\to 0^+,\\ y\\to 0^+,\\ x\\to \\infty\\) 或 \\(y\\to \\infty\\) 时，\\(f(x,y)\\to\\infty\\)，所以最小值只能在临界点处取得。\n\n对 \\(\\ln f\\) 求偏导，令其为 0：\n\\[\n\\frac1{x+1+y}+\\frac{2x}{x^2+3+15y^2}=\\frac1x,\n\\]\n\\[\n\\frac1{x+1+y}+\\frac{30y}{x^2+3+15y^2}=\\frac1y.\n\\]\n化简得\n\\[\n(x^2+3+15y^2)(1+y)=2x^2(x+1+y),\n\\]\n\\[\n(x^2+3+15y^2)(x+1)=30y^2(x+1+y).\n\\]\n联立可解得唯一正解\n\\[\nx=\\frac32,\\qquad y=\\frac12.\n\\]\n因此\n\\[\n\\min f=f\\!\\left(\\frac32,\\frac12\\right)\n=\\frac{\\left(\\frac32+1+\\frac12\\right)\\left(\\frac94+3+\\frac{15}4\\right)}{\\frac32\\cdot\\frac12}\n=\\frac{3\\cdot 9}{3/4}=36.\n\\]\n当 \\(x=\\frac32, y=\\frac12\\) 即 \\(a:b:c=3:2:1\\) 时取等号。\n\n所以最小值为\n\\[\n\\boxed{36}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:46:31.802556Z",
+      "finished_at": "2026-12-21T09:47:31.453078Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "7d56ecba95b9349762cfaf383fa806d10fa118401ed85bce92926cb5df210632",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "af58332c-1593-4df2-b50e-1a9a24848114",
+    "start": "2026-12-21T09:46:24.101256Z",
+    "end": "2026-12-21T09:47:42.990413Z",
+    "usage": {
+      "n_input_tokens": 19565,
+      "n_output_tokens": 7020,
+      "n_cache_tokens": 9472
+    }
+  },
+  "olymmath-easy-51-zh": {
+    "task": "olymmath-easy-51-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 8,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "52235f3dd873b1083573206f739fda0e259e1afb0680a8ecd00dee641a8d9897",
+    "response": "设 20 个扇形按顺时针编号为 1,2,\\dots,20，颜色用红/蓝表示。\n\n条件是：对每个 i，扇形 i 与对面扇形 i+10（下标 mod 20）颜色不同。\n并且把旋转后相同的飞盘视为同一种，因此要用 Burnside 引理。\n\n---\n\n### 1. 先看总的合法染色数\n\n前 10 个扇形颜色可以任意选择，每个都决定其对面扇形必须取相反颜色。\n所以合法染色总数为\n\\[\n2^{10}=1024.\n\\]\n\n---\n\n### 2. 计算每种旋转固定的染色数\n\n记旋转 k 个扇形为 \\(r^k\\)，其中 k=0,1,\\dots,19。\n若一个染色在旋转 k 下不变，则它在位置上具有周期 \\(d=\\gcd(20,k)\\)。\n\n- 若 \\(d\\mid 10\\)，则位置 i 和 i+10 落在同一周期类中，必有同色，\n  这与“对面异色”矛盾，因此固定染色数为 0。\n- 只有 \\(d=20\\)（即恒等旋转）和 \\(d=4\\) 时才可能有非零固定数。\n\n#### (1) 恒等旋转 k=0\n固定数就是所有合法染色数：\n\\[\n1024.\n\\]\n\n#### (2) \\(\\gcd(20,k)=4\\)\n这样的 k 有 4 个：\\(4,8,12,16\\)。\n此时染色以 4 为周期，共有 4 个独立周期类；\n而“对面异色”把这 4 个周期类两两配对，每一对有 2 种选法，\n所以固定染色数为\n\\[\n2^{4/2}=4.\n\\]\n\n#### (3) 其余旋转\n固定数都为 0。\n\n因此所有旋转的固定数总和为\n\\[\n1024+4\\times 4=1040.\n\\]\n\n---\n\n### 3. Burnside 引理\n\n不同飞盘玩具的种数为\n\\[\n\\frac{1040}{20}=52.\n\\]\n\n因此不同的飞盘玩具共有\n\\[\n\\boxed{52}\n\\]\n种。\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:47:17.228691Z",
+      "finished_at": "2026-12-21T09:47:43.991500Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 10,
+    "task_checksum": "ba55d8250d1205f8c0bdf2e3275ecd2659c20262a00f83f71ed817ed38121172",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ac139970-4e61-4bbf-b795-7275a6cd15f0",
+    "start": "2026-12-21T09:47:13.295131Z",
+    "end": "2026-12-21T09:47:55.617259Z",
+    "usage": {
+      "n_input_tokens": 10675,
+      "n_output_tokens": 1918,
+      "n_cache_tokens": 4224
+    }
+  }
+}

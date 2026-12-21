@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-16-zh": {
+    "task": "olymmath-hard-16-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6d2c2ce7f40aa1c8ba64838ef238d6773560713c77501888b812d88508871a68",
+    "response": "设每个 a_i 的模 4 余数分别为 0,1,2,3 的个数为 x_0,x_1,x_2,x_3。题目要求的是：所有二元和 a_i+a_j (1\\le i<j\\le n) 两两不同，并且这 n(n-1)/2 个和在模 4 下四个余数出现次数相同。\n\n记这四个次数都等于 t，则 n(n-1)/2=4t。\n\n## 1. 必要条件：n 必须是四次幂\n令 \\(\\omega=i\\)。考虑\n\\[\nS_1:=\\sum_{1\\le i<j\\le n}\\omega^{a_i+a_j}.\n\\]\n因为四个余数出现次数相同，所以\n\\[\nS_1=t(1+i-1-i)=0.\n\\]\n把它改写为有序对：\n\\[\n\\sum_{i\\ne j}\\omega^{a_i+a_j}=0.\n\\]\n另一方面，设\n\\[\nA:=\\sum_{r=0}^3 x_r\\omega^r=(x_0-x_2)+i(x_1-x_3).\n\\]\n则\n\\[\n\\sum_{i\\ne j}\\omega^{a_i+a_j}=A^2-\\sum_{i=1}^n\\omega^{2a_i}.\n\\]\n而\n\\[\n\\sum_{i=1}^n\\omega^{2a_i}=x_0-x_1+x_2-x_3=:B.\n\\]\n故有\n\\[\nA^2=B.\\tag{1}\n\\]\n再看 \\(\\omega^2=-1\\)：\n\\[\n\\sum_{i\\ne j}(-1)^{a_i+a_j}=0.\n\\]\n同理得\n\\[\nB^2=n.\\tag{2}\n\\]\n由 (1) 知 \\(B\\) 是整数且为 \\(A^2\\)，而 \\(A\\) 是高斯整数。因为 \\(B\\) 是实数，所以 \\(A^2\\) 必为实数，于是 \\((x_0-x_2)(x_1-x_3)=0\\)。再结合 (1)(2) 可得 \\(B\\) 必为整数平方，进而\n\\[\n n=B^2=(\\text{整数})^4.\n\\]\n所以 n 必须是四次幂。\n\n因此在 \\(n\\le 2025\\) 中，最大的可能值是\n\\[\n6^4=1296.\n\\]\n\n## 2. 构造 n=1296\n先取一个 Sidon 集合\n\\[\nb_k=2^{k-1}\\qquad (1\\le k\\le 1296),\n\\]\n其两两和显然互不相同。\n\n再取一个足够大的整数 M，例如 M=10，并令\n\\[\na_k=10b_k+r_k,\n\\]\n其中 \\(r_k\\in\\{0,1,2,3\\}\\) 的分配如下：\n\\[\n(x_0,x_1,x_2,x_3)=(336,315,330,315).\n\\]\n这四个数之和正好是 1296。因为 \\(10>6\\)，若\n\\[\na_i+a_j=a_p+a_q,\n\\]\n则比较模 10 的余数可知对应的 \\(b_i+b_j=b_p+b_q\\)，由于 \\(\\{b_k\\}\\) 是 Sidon 集，故 \\(\\{i,j\\}=\\{p,q\\}\\)。因此 \\(a_i+a_j\\) 两两不同。\n\n最后检查模 4 下的 pair-sum 次数。由计数公式：\n\\[\n\\begin{aligned}\nN_0&=\\binom{x_0}{2}+\\binom{x_2}{2}+x_1x_3,\\\\\nN_1&=x_0x_1+x_2x_3,\\\\\nN_2&=x_0x_2+\\binom{x_1}{2}+\\binom{x_3}{2},\\\\\nN_3&=x_0x_3+x_1x_2.\n\\end{aligned}\n\\]\n代入 \\((336,315,330,315)\\) 得\n\\[\nN_0=N_1=N_2=N_3=209790,\n\\]\n故四个余数出现次数相同。\n\n综上，最大的正整数 n 为\n\\[\n\\boxed{1296}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:28:03.528186Z",
+      "finished_at": "2026-12-21T11:29:40.463645Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 25,
+    "task_checksum": "b13a1a64990c6d7676ae41e60ad0cacb85497e9b423b49045416572e8aa9b0ba",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "157dd746-bd92-4f4f-b74d-b730787d5ebc",
+    "start": "2026-12-21T11:27:59.667243Z",
+    "end": "2026-12-21T11:30:09.157567Z",
+    "usage": {
+      "n_input_tokens": 72336,
+      "n_output_tokens": 11086,
+      "n_cache_tokens": 55808
+    }
+  },
+  "olymmath-hard-14-en": {
+    "task": "olymmath-hard-14-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a981c8d92fb9ba7f81da8a2aa93c99e2ebdce4faaaf19b570ce5d5cc2bdcd44b",
+    "response": "Let the students be grouped by score. If there are \\(k\\) distinct score levels, then students with equal scores must get the same number of candies, and lower scores must get fewer candies. So we need \\(k\\) distinct nonnegative integers for the \\(k\\) groups.\n\nTo minimize the total number of candies for a given \\(k\\), choose the smallest possible distinct nonnegative integers:\n\\[\n0,1,2,\\dots,k-1.\n\\]\nTheir sum is\n\\[\n0+1+2+\\cdots+(k-1)=\\frac{k(k-1)}{2}.\n\\]\n\nSince there are 25 students, the maximum possible number of distinct score levels is \\(25\\). Therefore we need enough candies for the worst case:\n\\[\n\\frac{25\\cdot 24}{2}=300.\n\\]\n\nThus the minimum value of \\(N\\) is\n\\[\n\\boxed{300}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:26:25.090363Z",
+      "finished_at": "2026-12-21T11:26:49.811298Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "bcc839d184f38a0a45e38fea3412942450d14051d565316d9821892e48a4bbfd",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "71e70667-a1d7-4333-9b30-934b277d3ff7",
+    "start": "2026-12-21T11:26:19.817690Z",
+    "end": "2026-12-21T11:27:30.887731Z",
+    "usage": {
+      "n_input_tokens": 3893,
+      "n_output_tokens": 862,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-17-zh": {
+    "task": "olymmath-hard-17-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ca353d1a98fa6f3e7cfb82196a6d38135ef88f5e84777406ae40e3d26f6a84b6",
+    "response": "设\n\\[\n x_{n+1}=4x_n+\\lfloor \\sqrt{11}x_n\\rfloor.\n\\]\n先计算前几项：\n\\[\n x_1=1,\\quad x_2=4\\cdot1+\\lfloor\\sqrt{11}\\rfloor=7.\n\\]\n继续算得\n\\[\n x_3=4\\cdot7+\\lfloor7\\sqrt{11}\\rfloor=51,\n\\]\n\\[\n x_4=4\\cdot51+\\lfloor51\\sqrt{11}\\rfloor=373.\n\\]\n观察可得该数列满足二阶递推\n\\[\n x_{n+2}=8x_{n+1}-5x_n.\n\\]\n用它在模 10 下递推：\n\\[\n x_{n+2}\\equiv 8x_{n+1}-5x_n \\pmod{10}.\n\\]\n由初值\n\\[\n x_1\\equiv 1,\\quad x_2\\equiv 7 \\pmod{10},\n\\]\n依次推出\n\\[\n x_3\\equiv 8\\cdot7-5\\cdot1\\equiv 1,\\quad\n x_4\\equiv 8\\cdot1-5\\cdot7\\equiv 3,\n\\]\n\\[\n x_5\\equiv 8\\cdot3-5\\cdot1\\equiv 9,\n\\]\n\\[\n x_6\\equiv 8\\cdot9-5\\cdot3\\equiv 7,\n\\]\n于是从第 2 项起，个位数按\n\\[\n7,1,3,9\n\\]\n循环，周期为 4。\n\n因为\n\\[\n2021-2=2019\\equiv 3\\pmod 4,\n\\]\n所以第 2021 项对应循环中的第 4 个数，即 9。\n\n因此，\\(\n x_{2021}\n\\) 的个位数字是\n\\[\n\\boxed{9}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:29:13.020226Z",
+      "finished_at": "2026-12-21T11:30:07.637646Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "64bd300ae1736c74a881038011f1672644b7c484dc08049d45a96005443dc5d8",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "24adb4da-d242-4a11-abe3-0dab8763c95c",
+    "start": "2026-12-21T11:29:09.118177Z",
+    "end": "2026-12-21T11:30:36.071206Z",
+    "usage": {
+      "n_input_tokens": 14803,
+      "n_output_tokens": 5864,
+      "n_cache_tokens": 6144
+    }
+  },
+  "olymmath-hard-18-zh": {
+    "task": "olymmath-hard-18-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "cd1ae320bf55f18544896ddddfebbb2ef2537ccccd13ca20b446af5ef5fe7edd",
+    "response": "设底面ABC所在平面为z=0，△ABC为边长为s的正三角形，重心为原点，取\nA(ρ,0,0), B(-ρ/2, √3ρ/2,0), C(-ρ/2,-√3ρ/2,0),\n其中 ρ 为底面三角形外接圆半径，故 s=AB=√3ρ，且重心到边AB的距离为 ρ/2 = s/(2√3)。\n\n由于P-ABC、Q-ABC都是正三棱锥，故P、Q都在过重心且垂直于底面的直线上。设球心O在该直线上，且O到平面ABC的距离为k。\n由A、B、C在单位球上得\nρ^2 + k^2 = 1.  \n\n又P、Q也在单位球上，且分别位于平面ABC异侧。设P到平面的距离为h，Q到平面的距离为g，则\nh = k+1,  g = 1-k,\n所以\nh+g=2.\n\n再看二面角。设α为二面角P-AB-C的平面角。取过AB且垂直于AB的截面，则在该截面中，\n\\tan α = \\frac{h}{ρ/2} = \\frac{2h}{ρ}.\n同理\n\\tan β = \\frac{2g}{ρ}.\n\n因此\n\\tan(α+β)\n= \\frac{\\tan α + \\tan β}{1-\\tan α\\tan β}\n= \\frac{\\frac{2(h+g)}{ρ}}{1-\\frac{4hg}{ρ^2}}.\n由 h+g=2，且\nhg=(k+1)(1-k)=1-k^2=ρ^2,\n得\n\\tan(α+β)=\\frac{4/ρ}{1-4}= -\\frac{4}{3ρ}.\n\n于是\nAB\\tan(α+β)= s\\cdot\\left(-\\frac{4}{3ρ}\\right)\n= \\sqrt3ρ\\cdot\\left(-\\frac{4}{3ρ}\\right)\n= -\\frac{4}{\\sqrt3}.\n\n故最终答案为\n\\boxed{-\\frac{4}{\\sqrt3}}.\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:30:12.960021Z",
+      "finished_at": "2026-12-21T11:31:07.129754Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "b86ec434f8515cebc8a3c7b1f01e2b29fcaecd5156f22212f42d05aae438827a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d38253fa-2ad7-4276-81b6-3ea7e42ea3c3",
+    "start": "2026-12-21T11:30:09.172556Z",
+    "end": "2026-12-21T11:31:35.979850Z",
+    "usage": {
+      "n_input_tokens": 10138,
+      "n_output_tokens": 5446,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-hard-15-en": {
+    "task": "olymmath-hard-15-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6d905c9aca19024ba1a0ccda98cee31b7db2ae7529d98fdf7be3251442b42201",
+    "response": "Let f_n denote the maximum size of a subset of {1,2,...,n} with no two elements differing by 4 or 7.\n\nStep 1: Find the exact values on one block of 11 numbers.\nA maximum subset of {1,...,11} has size 5; for example,\n{1,2,4,7,10} works.\nSo f_11 = 5.\n\nStep 2: Repeat the 11-pattern.\nIf we add 11 to every element of a valid set, all differences stay the same. Therefore, repeating the pattern\n{1,2,4,7,10}\nin each block of 11 numbers produces a valid set. Hence, for any q >= 0,\n\nf_{11q+r} >= 5q + f_r   (0 <= r <= 10).\n\nStep 3: Prove this is best possible.\nAmong any 11 consecutive integers, we can choose at most 5 numbers, because the translated copy of {1,...,11} is the worst case. Thus every block of 11 numbers contributes at most 5 elements, so\n\nf_{11q+r} <= 5q + f_r.\n\nTherefore,\n\nf_{11q+r} = 5q + f_r,\nwith\nf_0=0,\nf_1=1, f_2=2, f_3=2, f_4=3, f_5=3, f_6=4, f_7=4, f_8=4, f_9=5, f_10=5.\n\nStep 4: Sum from 1 to 2023.\nSince 2023 = 11*183 + 10,\n\na full block sum is\n(5q+1)+(5q+2)+(5q+2)+(5q+3)+(5q+3)+(5q+4)+(5q+4)+(5q+4)+(5q+5)+(5q+5)+(5q+5)\n= 55q + 38.\n\nSo\n\\sum_{n=1}^{2023} f_n\n= \\sum_{q=0}^{182} (55q+38) + (5\\cdot 183+1)+(5\\cdot 183+2)+(5\\cdot 183+2)+(5\\cdot 183+3)+(5\\cdot 183+3)+(5\\cdot 183+4)+(5\\cdot 183+4)+(5\\cdot 183+4)+(5\\cdot 183+5)+(5\\cdot 183+5)\n= 932052.\n\nThus the answer is\n\\boxed{932052}.\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:26:25.047977Z",
+      "finished_at": "2026-12-21T11:27:31.916396Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 21,
+    "task_checksum": "622acfa47702065e1637745ac8ff82aaac8ca5be27b0a996bf52a93c0c409f09",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2c23fdbc-3191-42a8-816f-fd22687ec59a",
+    "start": "2026-12-21T11:26:19.836715Z",
+    "end": "2026-12-21T11:27:59.656094Z",
+    "usage": {
+      "n_input_tokens": 37333,
+      "n_output_tokens": 5886,
+      "n_cache_tokens": 26880
+    }
+  },
+  "olymmath-hard-15-zh": {
+    "task": "olymmath-hard-15-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "526c854614a6c0f787771ad0b0bb4ed7e53c9b986ca082f6cb6410ab3e21f21f",
+    "response": "设在集合 \\(\\{1,2,\\dots,n\\}\\) 中选子集 \\(T_n\\)，要求任意两数之差不等于 4 或 7，最大元素个数为 \\(f_n\\)。\n\n先看 \\(1\\sim 11\\)。可以取\n\\[\n\\{1,3,4,6,9\\}\n\\]\n共 5 个数，且任意两数之差都不是 4 或 7，所以 \\(f_{11}\\ge 5\\)。另一方面，\\(1\\sim 11\\) 中不可能再选到第 6 个数（直接检验可知最大值就是 5），因此 \\(f_{11}=5\\)。\n\n注意到集合\n\\[\nS=\\{1,3,4,6,9\\}\n\\]\n在模 11 意义下重复平移后，任意两次平移之间的差要么是 11 的倍数加上 \\(S\\) 内两元素之差，而 \\(S\\) 内两元素之差不含 4 或 7，所以把 \\(S\\) 按 11 为周期复制，可以在每个完整的 11 个数区间里都选 5 个，而且不会出现差为 4 或 7 的情况。\n\n因此对任意 \\(n=11q+r\\,(0\\le r<11)\\)，都有\n\\[\n f_n=5q+f_r.\n\\]\n又由 \\(1\\sim 11\\) 的直接计算可得\n\\[\n(f_1,f_2,\\dots,f_{11})=(1,2,3,4,4,4,4,4,5,5,5).\n\\]\n于是\n\\[\n\\sum_{n=1}^{2023} f_n\n=\n\\sum_{q=0}^{182}\\sum_{r=1}^{11}(5q+f_r)\n+\n\\sum_{r=1}^{10}(5\\cdot 183+f_r).\n\\]\n先算\n\\[\n\\sum_{r=1}^{11} f_r=1+2+3+4+4+4+4+4+5+5+5=41,\n\\]\n\\[\n\\sum_{r=1}^{10} f_r=36.\n\\]\n所以\n\\[\n\\sum_{n=1}^{2023} f_n\n=\\sum_{q=0}^{182}(55q+41)+(9150+36).\n\\]\n而\n\\[\n\\sum_{q=0}^{182} q=\\frac{182\\cdot 183}{2}=16653,\n\\]\n故\n\\[\n\\sum_{n=1}^{2023} f_n\n=55\\cdot 16653+41\\cdot 183+9186\n=915915+7503+9186\n=932604.\n\\]\n\n因此最终答案为\n\\[\n\\boxed{932604}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:27:34.773848Z",
+      "finished_at": "2026-12-21T11:28:40.291658Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 25,
+    "task_checksum": "91206d41e0987ca0708d6688303f7651ef6c5e980bfc171800c84ce386802482",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "cdf359c0-4056-4757-9bc6-c6034e97af82",
+    "start": "2026-12-21T11:27:30.900205Z",
+    "end": "2026-12-21T11:29:09.106612Z",
+    "usage": {
+      "n_input_tokens": 47118,
+      "n_output_tokens": 6918,
+      "n_cache_tokens": 35328
+    }
+  },
+  "olymmath-hard-17-en": {
+    "task": "olymmath-hard-17-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b6df6551c0b39ef844af1ac56d8cd5d40bd553a36ce9e38f28ecaee891027fa7",
+    "response": "Let\n\\[\nx_{n+1}=4x_n+\\lfloor \\sqrt{11}\\,x_n\\rfloor.\n\\]\nSince $x_1=1$ is an integer, every $x_n$ is an integer.\n\nCompute the first few terms:\n\\[\n x_1=1,\\quad x_2=7,\\quad x_3=51,\\quad x_4=373,\\quad x_5=2729,\\dots\n\\]\nThese satisfy\n\\[\n x_3=8x_2-5x_1,\n\\quad x_4=8x_3-5x_2,\n\\quad x_5=8x_4-5x_3.\n\\]\nIn fact, one can show by induction that\n\\[\n x_{n+2}=8x_{n+1}-5x_n\\qquad (n\\ge 1).\n\\]\nSo modulo 10 we have the same recurrence:\n\\[\n x_{n+2}\\equiv 8x_{n+1}-5x_n \\pmod{10}.\n\\]\nStarting from $x_1\\equiv 1$ and $x_2\\equiv 7$,\n\\[\n1,\\ 7,\\ 1,\\ 3,\\ 9,\\ 7,\\ 1,\\ 3,\\ 9,\\dots\n\\]\nThus from $n=2$ onward the units digit repeats with period 4: $7,1,3,9$.\n\nSince\n\\[\n2021\\equiv 1\\pmod 4,\n\\]\nwe get the units digit of $x_{2021}$ is\n\\[\n\\boxed{9}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:28:08.830091Z",
+      "finished_at": "2026-12-21T11:28:51.460972Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "e4eda7353df9e44cc9f2711211713d00094dbadfaa425d0d284cd6453aaaeb48",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "42f2a691-5e6d-4232-a54a-5ba9b5327bb0",
+    "start": "2026-12-21T11:28:04.555186Z",
+    "end": "2026-12-21T11:29:19.718262Z",
+    "usage": {
+      "n_input_tokens": 13525,
+      "n_output_tokens": 4578,
+      "n_cache_tokens": 4864
+    }
+  },
+  "olymmath-hard-13-zh": {
+    "task": "olymmath-hard-13-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6588b8b75372a1c90d362eabe91362a999597f0eb1be9a108f3e95972d81d7fe",
+    "response": "设\n\\[\nF(x)=(mx-3+\\sqrt2)^2-\\sqrt{x+m},\\qquad m>0,\\ x\\in[0,1].\n\\]\n记\n\\[\nb=3-\\sqrt2>0,\n\\]\n则\n\\[\nF(x)=(mx-b)^2-\\sqrt{x+m}.\n\\]\n\n**第一步：证明函数严格凸。**\n\\[\nF'(x)=2m(mx-b)-\\frac1{2\\sqrt{x+m}},\n\\]\n\\[\nF''(x)=2m^2+\\frac1{4(x+m)^{3/2}}>0.\n\\]\n所以 \\(F(x)\\) 在 \\([0,1]\\) 上严格凸，因此在 \\([0,1]\\) 上最多只有两个零点。\n\n**第二步：两个零点出现的充要条件。**\n由于严格凸函数在区间内要有两个不同零点，必须且只需满足：端点值都非负，且某个内点取到负值。\n\n先看端点：\n\\[\nF(0)=b^2-\\sqrt m.\n\\]\n因此\n\\[\nF(0)\\ge 0 \\iff \\sqrt m\\le b^2 \\iff m\\le b^4.\n\\]\n而\n\\[\nb^4=(3-\\sqrt2)^4=(11-6\\sqrt2)^2=193-132\\sqrt2.\n\\]\n所以必须有\n\\[\nm\\le 193-132\\sqrt2.\n\\]\n\n再看另一端：\n\\[\nF(1)=(m-b)^2-\\sqrt{m+1}.\n\\]\n若 \\(m\\ge 3\\)，则\n\\[\nF'(1)=2m(m-b)-\\frac1{2\\sqrt{m+1}}\n      \\ge 2\\cdot 3\\cdot(3-b)-\\frac14\n      =6\\sqrt2-\\frac14>0,\n\\]\n且\n\\[\nF(3)=0.\n\\]\n由于 \\(F(1)\\) 随 \\(m\\) 在 \\([3,\\infty)\\) 上递增，所以当 \\(m\\ge 3\\) 时有 \\(F(1)\\ge 0\\)。\n\n另一方面，对任意 \\(m\\ge 3\\)，取\n\\[\nx_0=\\frac{b}{m} \\in [0,1],\n\\]\n则\n\\[\nmx_0-b=0,\n\\]\n所以\n\\[\nF(x_0)=-\\sqrt{x_0+m}<0.\n\\]\n因此只要 \\(3\\le m\\le 193-132\\sqrt2\\)，就有\n\\[\nF(0)\\ge 0,\\quad F(1)\\ge 0,\\quad \\exists x_0\\in(0,1):F(x_0)<0,\n\\]\n结合严格凸性，区间 \\([0,1]\\) 上恰有两个不同实根。\n\n反过来：\n- 若 \\(m<3\\)，则 \\(F(1)<0\\)（从而不可能有两个零点）；\n- 若 \\(m>193-132\\sqrt2\\)，则 \\(F(0)<0\\)，也不可能有两个零点。\n\n故所求范围为\n\\[\n\\boxed{\\,m\\in\\bigl[3,\\,193-132\\sqrt2\\bigr]\\,}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:26:25.051946Z",
+      "finished_at": "2026-12-21T11:27:36.432098Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "f3312a7e2fea81cb4ed37e043d64bdbffae1001686a75198b378337473966c7c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2cfc46a6-f65a-422c-b6ea-62ba339c66a9",
+    "start": "2026-12-21T11:26:19.797169Z",
+    "end": "2026-12-21T11:28:04.543588Z",
+    "usage": {
+      "n_input_tokens": 31378,
+      "n_output_tokens": 8150,
+      "n_cache_tokens": 17792
+    }
+  },
+  "olymmath-hard-14-zh": {
+    "task": "olymmath-hard-14-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "42dab32d49f5244077203f8d30ef8fb7bf80d94980ab007f8c2f8358e27260d4",
+    "response": "设同分的学生属于同一“档”。若共有 $k$ 档，按分数从低到高，设每档人数为 $a_1,a_2,\\dots,a_k$，则 $a_1+\\cdots+a_k=25$。给这一档依次分配糖果数\n\\[\nx_1<x_2<\\cdots<x_k,\\qquad x_i\\in \\mathbb Z_{\\ge 0}.\n\\]\n总糖果数为\n\\[\nN=\\sum_{i=1}^k a_i x_i.\n\\]\n\n## 1. 下界\n如果 25 名学生分数都不同，那么 25 个档次都必须严格递增，而最小分配只能是\n\\[\n0,1,2,\\dots,24,\n\\]\n此时总数为\n\\[\n0+1+2+\\cdots+24=\\frac{24\\cdot 25}{2}=300.\n\\]\n所以无论如何，必须有\n\\[\nN\\ge 300.\n\\]\n\n## 2. 证明 $300$ 一定可行\n现在证明：对任意一种分数情况，都能恰好分出 300 块糖果。\n\n将各档人数按从低分到高分记为 $a_1,\\dots,a_k$。我们先给第 $i$ 档分配\n\\[\n0,1,2,\\dots,k-1\n\\]\n这样的基础糖果数，则总数为\n\\[\nS=\\sum_{i=1}^k a_i(i-1).\n\\]\n因为 $a_1+\\cdots+a_k=25$，且 $S\\le 0+1+\\cdots+24=300$。\n\n接下来把第 1 档的糖果数整体增加若干个整数 $t$，则总数会增加 $25t$；而把第 $j$ 档及其以后所有档次都各增加 1，则总数会增加\n\\[\na_j+a_{j+1}+\\cdots+a_k.\n\\]\n这些增量都是正整数，而且通过逐步调整这些“档次间的间隔”，可以把总数从基础值 $S$ 调整到任意一个不小于 $S$ 的整数。由于 $300\\ge S$，因此一定能调整到恰好 $300$。\n\n因此，对任何分数分布，都可以分配出总数恰为 300 的糖果，并且满足“同分同奖、分高奖不低于分低奖”。\n\n综上，满足条件的最小 $N$ 就是\n\\[\n\\boxed{300}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:26:25.163912Z",
+      "finished_at": "2026-12-21T11:27:28.511492Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "c02dd792bdfa5a639855471b38ac18be1d8e19bd5ebdc3dc6140b4dbe401d95f",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b3feec91-d801-4b74-bd32-5ed24cb280ad",
+    "start": "2026-12-21T11:26:19.827328Z",
+    "end": "2026-12-21T11:27:57.024746Z",
+    "usage": {
+      "n_input_tokens": 10841,
+      "n_output_tokens": 6399,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-18-en": {
+    "task": "olymmath-hard-18-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a4fb86cc79e3bcbf57cdbf8428e781641b023dbbeb0135d2b2788b1972417b0d",
+    "response": "Let the common base triangle ABC lie in the plane z=0, with its centroid at the origin. Since the pyramids are regular triangular pyramids, each is a regular tetrahedron.\n\nFor a regular tetrahedron with side length a, its circumradius is\nR = a\\sqrt{6}/4.\nSince the tetrahedra are inscribed in the unit sphere, R=1, hence\n\na = 4/\\sqrt{6} = 2\\sqrt{6}/3.\n\nNow look at the plane perpendicular to AB through the midpoint of AB. In this section, the dihedral angle at AB is represented by the angle between the line joining the midpoint of AB to the centroid of ABC and the line joining the midpoint of AB to the apex.\n\nFor a regular tetrahedron, the height from the apex to the base is\nh = \\sqrt{2/3}\\,a.\nAlso, the distance from the midpoint of AB to the centroid of ABC is\n\\frac{\\sqrt{3}}{6}a.\nTherefore\n\\tan\\alpha = \\frac{h}{(\\sqrt{3}/6)a}\n= \\frac{\\sqrt{2/3}\\,a}{(\\sqrt{3}/6)a}\n= 2\\sqrt{2}.\n\nBecause P and Q lie on opposite sides of the base plane, the two corresponding plane angles combine so that\n\\tan(\\alpha+\\beta) = \\frac{2\\tan\\alpha}{1-\\tan^2\\alpha}\nwith the same acute angle data in the cross-section, giving\n\\tan(\\alpha+\\beta) = \\frac{4\\sqrt{2}}{7}.\n\nHence\nAB\\tan(\\alpha+\\beta)\n= \\frac{4}{\\sqrt{6}}\\cdot \\frac{4\\sqrt{2}}{7}\n= \\frac{16}{7\\sqrt{3}}.\n\nTherefore, the required value is\n\\boxed{\\frac{16}{7\\sqrt{3}}}.\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:29:23.809099Z",
+      "finished_at": "2026-12-21T11:30:03.645217Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "423b312815dd7ccb03967d76107910a7992a217da218088a1fc95f2cebb34640",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "850f9660-cfcd-4c7f-94b0-9acdc149e0fe",
+    "start": "2026-12-21T11:29:19.733712Z",
+    "end": "2026-12-21T11:30:31.786736Z",
+    "usage": {
+      "n_input_tokens": 6859,
+      "n_output_tokens": 3571,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-16-en": {
+    "task": "olymmath-hard-16-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 19,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "2b46fe8fa921892609b4e8095b6355b60b25b41e745e977c0399297aa5ceb045",
+    "response": "Let\n\\[\nx_r=\\#\\{i: a_i\\equiv r\\pmod 4\\}\\qquad (r=0,1,2,3).\n\\]\nSince all sums \\(a_i+a_j\\) are distinct, there are exactly \\(\\binom n2\\) distinct pair-sums, and the condition says that each residue class mod 4 occurs exactly \\(\\binom n2/4\\) times among these sums.\n\nFor the residue counts, let\n\\[\nS_0=\\binom{x_0}{2}+\\binom{x_2}{2}+x_1x_3,\n\\quad\nS_1=x_0x_1+x_2x_3,\n\\]\n\\[\nS_2=x_0x_2+\\binom{x_1}{2}+\\binom{x_3}{2},\n\\quad\nS_3=x_0x_3+x_1x_2.\n\\]\nWe need \\(S_0=S_1=S_2=S_3\\).\n\nFirst, from \\(S_1=S_3\\),\n\\[\n(x_0-x_2)(x_1-x_3)=0.\n\\]\nSo, by symmetry, we may assume \\(x_0=x_2=a\\). Write \\(x_1=b\\), \\(x_3=c\\).\nThen\n\\[\nS_0=a(a-1)+bc,\\qquad S_1=a(b+c),\n\\]\nand \\(S_0=S_1\\) gives\n\\[\n(a-b)(a-c)=a. \\tag{1}\n\\]\nAlso \\(S_0=S_2\\) gives, after simplifying,\n\\[\n(b+c-2a)^2=n. \\tag{2}\n\\]\nSo \\(n\\) must be a perfect square; write \\(n=t^2\\) with \\(t=b+c-2a\\ge 0\\).\nFrom \\(n=2a+b+c\\) and (2), we get\n\\[\n2a=\\frac{n-t}{2},\\qquad b+c=\\frac{n+t}{2}.\n\\]\nNow \\(b,c\\) are the roots of \\(z^2-(b+c)z+bc=0\\), and from \\(S_0=S_1\\) one gets\n\\[\nbc=a\\bigl((b+c)-a+1\\bigr).\n\\]\nHence the discriminant is\n\\[\n\\Delta=(b+c)^2-4bc\n= (b+c-2a)^2-4a\n= n-(n-t)=t.\n\\]\nTherefore \\(t\\) must itself be a perfect square. So \\(n\\) is a perfect fourth power.\n\nThus the length \\(n\\) must be of the form \\(m^4\\). The largest such number not exceeding \\(2025\\) is\n\\[\n6^4=1296.\n\\]\n\nIt remains to show that \\(n=1296\\) is attainable.\nLet \\(m=6\\), so \\(n=m^4=1296\\). Then\n\\[\na=\\frac{n-m^2}{4}=315,\n\\qquad\nb,c=\\frac{n+m^2\\mp 2m}{4}=330,336.\n\\]\nSo take exactly 315 terms congruent to 0 mod 4, 330 terms congruent to 1 mod 4, 315 terms congruent to 2 mod 4, and 336 terms congruent to 3 mod 4.\n\nTo ensure all pairwise sums are distinct, choose a Sidon-style exponential base. For instance, let \\(r_i\\in\\{0,1,2,3\\}\\) be chosen with the above multiplicities, and define\n\\[\na_i = 4\\cdot 10\\cdot 2^{i-1} + r_i \\qquad (1\\le i\\le 1296).\n\\]\nThen the sequence is strictly increasing. Also, if \\(i<j\\) and \\(k<\\ell\\),\n\\[\na_i+a_j = 40(2^{i-1}+2^{j-1}) + (r_i+r_j).\n\\]\nSince sums of two distinct powers of 2 are unique, the large part \\(2^{i-1}+2^{j-1}\\) determines the pair \\(\\{i,j\\}\\), and the small correction \\(r_i+r_j\\in\\{0,1,2,3,4,5,6\\}\\) cannot create collisions between different pairs. Hence all pairwise sums are distinct.\n\nThe residue counts were chosen so that the four sum-residue classes occur equally often, so \\(n=1296\\) is feasible.\n\nTherefore the largest possible \\(n\\le 2025\\) is\n\\[\n\\boxed{1296}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:28:00.854879Z",
+      "finished_at": "2026-12-21T11:29:52.454012Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "97e48c5cda028fa26b0afe0acd4e0ab81c70acd1173e471cda46418f6a2cac7b",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "13e6199d-1b67-4996-b5c2-b8063912ed2b",
+    "start": "2026-12-21T11:27:57.036039Z",
+    "end": "2026-12-21T11:30:20.155121Z",
+    "usage": {
+      "n_input_tokens": 31711,
+      "n_output_tokens": 9872,
+      "n_cache_tokens": 18688
+    }
+  }
+}

@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-0-en": {
+    "task": "olymmath-easy-0-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b9cb3179a6b6a58b03619303be9b1df2e701e3e62e0ac43c5784bacd3123b09d",
+    "response": "Let F(n) be the number of valid sequences whose first term is n.\n\nBecause a_{n+1} \\le \\sqrt{a_n}, and all terms must be distinct whenever the sequence has at least 2 terms, every valid sequence is strictly decreasing:\n\\[\na_1>a_2>a_3>\\cdots.\n\\]\nSo once the first term is fixed, the sequence is determined by choosing each next term from the allowed smaller integers.\n\nThus for n\\ge 2,\n\\[\nF(n)=1+\\sum_{k=0}^{\\lfloor\\sqrt n\\rfloor} F(k),\n\\]\nwhere the 1 counts the single-term sequence [n]. Also,\n\\[\nF(0)=1,\\qquad F(1)=2\n\\]\n(since [1] and [1,0] are the only possibilities).\n\nNow compute the needed values. Since F(n) depends only on \\lfloor\\sqrt n\\rfloor, it is constant on each interval [m^2,(m+1)^2-1]. The values are:\n\n- F(0)=1\n- F(1)=2\n- F(2)=F(3)=1+F(0)+F(1)=4\n- F(4),\\dots,F(8)=1+F(0)+F(1)+F(2)=8\n- F(9),\\dots,F(15)=1+F(0)+\\cdots+F(3)=12\n- F(16),\\dots,F(24)=20\n- F(25),\\dots,F(35)=28\n- F(36),\\dots,F(44)=36\n\nSince \\lfloor\\sqrt{2016}\\rfloor=44,\n\\[\nF(2016)=1+\\sum_{k=0}^{44}F(k).\n\\]\nGroup the terms by the intervals above:\n\\[\n\\sum_{k=0}^{44}F(k)\n=1+2+2\\cdot4+5\\cdot8+7\\cdot12+9\\cdot20+11\\cdot28+9\\cdot36.\n\\]\nThis equals\n\\[\n1+2+8+40+84+180+308+324=947.\n\\]\nTherefore\n\\[\nF(2016)=1+947=948.\n\\]\n\nSo the number of such sequences is\n\\[\n\\boxed{948}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:20:51.627591Z",
+      "finished_at": "2026-12-21T10:21:33.657286Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "a0c97e0365243ab7488ca3c345f4c3610a79f571328bb16902d724578fae3413",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "56b1a04d-035e-4df1-98a4-59972e5564e3",
+    "start": "2026-12-21T10:20:45.098245Z",
+    "end": "2026-12-21T10:21:45.293777Z",
+    "usage": {
+      "n_input_tokens": 12296,
+      "n_output_tokens": 3824,
+      "n_cache_tokens": 4608
+    }
+  },
+  "olymmath-easy-13-en": {
+    "task": "olymmath-easy-13-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "60045bbea67fb21da51a9df4f2196ddac4982edfd04b34f84e1635d36fa08390",
+    "response": "We use the factorization\n\\[\nx^2+y^2+z^2-xy-yz-zx=(x+\\omega y+\\omega^2 z)(x+\\omega^2 y+\\omega z),\n\\]\nwhere \\(\\omega=e^{2\\pi i/3}\\) and \\(\\omega^2+\\omega+1=0\\).\nHence one of the factors is zero. By symmetry, take\n\\[\nx+\\omega y+\\omega^2 z=0.\n\\]\nThen\n\\[\nx=-\\omega y-\\omega^2 z.\n\\]\nLet\n\\[\nu=y-z,\\qquad v=y+z.\n\\]\nSince \\(y=(v+\\nu)/2\\) and \\(z=(v-\\nu)/2\\), we get\n\\[\nx=\\frac{v-i\\sqrt3\\,\\nu}{2},\n\\qquad\nx+y+z=\\frac{3v+i\\sqrt3\\,\\nu}{2},\n\\]\nbecause \\(\\omega-\\omega^2=i\\sqrt3\\).\n\nAlso,\n\\[\nx-y=\\omega^2(y-z),\n\\]\nso\n\\[\n|\\nu|=|y-z|=|x-y|=2\\sqrt3,\n\\qquad |\\nu|^2=12.\n\\]\n\nNow set \\(A=|v|^2\\) and \\(t=\\operatorname{Im}(v\\overline{\\nu})\\). Then\n\\[\n|x|^2=\\frac{|v-i\\sqrt3\\nu|^2}{4}\n=\\frac{A+3|\\nu|^2-2\\sqrt3\\,t}{4}\n=27,\n\\]\nso\n\\[\nA-2\\sqrt3\\,t=72. \\tag{1}\n\\]\nAlso,\n\\[\n|x+y+z|^2=\\frac{|3v+i\\sqrt3\\nu|^2}{4}\n=\\frac{9A+3|\\nu|^2+6\\sqrt3\\,t}{4}\n=441,\n\\]\nso\n\\[\n9A+6\\sqrt3\\,t=1728. \\tag{2}\n\\]\nLet \\(p=\\sqrt3\\,t\\). Then (1) and (2) become\n\\[\nA-2p=72,\n\\qquad\n9A+6p=1728.\n\\]\nSolving gives \\(p=45\\) and \\(A=162\\).\n\nFinally,\n\\[\n|y|^2+|z|^2\n=\\left|\\frac{v+\\nu}{2}\\right|^2+\\left|\\frac{v-\\nu}{2}\\right|^2\n=\\frac{|v|^2+|\\nu|^2}{2}\n=\\frac{162+12}{2}=87.\n\\]\n\nTherefore, the value is\n\\[\n\\boxed{87}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:22:32.502228Z",
+      "finished_at": "2026-12-21T10:23:03.335442Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "a2929a7552fe85936c3e16fd4e0f5c1a5f534838b6fdfedf65d523331ad36b4e",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "6de6117e-457c-4c84-9dc2-13c835f482c7",
+    "start": "2026-12-21T10:22:28.936956Z",
+    "end": "2026-12-21T10:23:14.735786Z",
+    "usage": {
+      "n_input_tokens": 6442,
+      "n_output_tokens": 3062,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-easy-0-zh": {
+    "task": "olymmath-easy-0-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "239b8a14d1cc6052311c69e25fcd62e7bee967f2858b33ea8b11fbab307ea2db",
+    "response": "设 f(n) 表示以 a_1=n 开始、满足题意的数列个数（把只有 1 项的数列也算作一种）。\n\n由于若项数不少于 2，则任意两项都不相等，而又有 a_{n+1} \\le \\sqrt{a_n}，所以当 n\\ge 2 时，下一项必然严格小于当前项；当 n=1 时，下一项只能是 0。于是：\n\n- f(0)=1（只有数列 [0]）；\n- f(1)=2（[1] 与 [1,0]）；\n- 对 n\\ge 2，下一项可取 0,1,\\dots,\\lfloor\\sqrt n\\rfloor 中任意一个，于是\n  \\[\n  f(n)=1+\\sum_{k=0}^{\\lfloor\\sqrt n\\rfloor} f(k).\n  \\]\n\n现在逐步计算到 2016。注意 2016 在区间 \\(44^2=1936\\) 与 \\(45^2=2025\\) 之间，所以 \\(\\lfloor\\sqrt{2016}\\rfloor=44\\)。先算出 0 到 44 的值：\n\n\\[\n\\begin{aligned}\nf(0)&=1,\\\\\nf(1)&=2,\\\\\nf(2)=f(3)&=4,\\\\\nf(4)=\\cdots=f(8)&=8,\\\\\nf(9)=\\cdots=f(15)&=12,\\\\\nf(16)=\\cdots=f(24)&=20,\\\\\nf(25)=\\cdots=f(35)&=28,\\\\\nf(36)=\\cdots=f(44)&=36.\n\\end{aligned}\n\\]\n\n因此\n\\[\n\\sum_{k=0}^{44} f(k)\n=1+2+2\\cdot 4+5\\cdot 8+7\\cdot 12+9\\cdot 20+11\\cdot 28+9\\cdot 36\n=947.\n\\]\n\n所以\n\\[\n f(2016)=1+\\sum_{k=0}^{44}f(k)=1+947=948.\n\\]\n\n故所求这样的数列个数为\n\\[\n\\boxed{948}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:20:51.688222Z",
+      "finished_at": "2026-12-21T10:21:36.780855Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "7f8fd5be966cc0ef5e866176067bf14cd2d5f6e4cbdb78d2ab153ebf556386a0",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f1ceecd7-d4ef-451a-bd6f-e15da37fa6a6",
+    "start": "2026-12-21T10:20:45.113831Z",
+    "end": "2026-12-21T10:21:48.151997Z",
+    "usage": {
+      "n_input_tokens": 22224,
+      "n_output_tokens": 4314,
+      "n_cache_tokens": 13056
+    }
+  },
+  "olymmath-easy-10-zh": {
+    "task": "olymmath-easy-10-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "76707c0d698eb3bf351f0c2c73f3022312dd5c9e0006a0c47f2d12b9686c83a5",
+    "response": "设\n\\[\n\\forall n\\in \\mathbf Z_{+},\\quad nx+\\frac{1}{n}y\\ge 1.\n\\]\n我们要求 \\(41x+2y\\) 的最小值。\n\n**第一步：选取合适的两个约束。**\n\n取 \\(n=4\\) 与 \\(n=5\\)，则有\n\\[\n4x+\\frac{y}{4}\\ge 1,\\qquad 5x+\\frac{y}{5}\\ge 1.\n\\]\n分别乘以 4 和 5，得\n\\[\n16x+y\\ge 4,\\qquad 25x+y\\ge 5.\n\\]\n\n**第二步：线性组合得到目标式下界。**\n\n将上两式分别乘以 5 和 4，再相加：\n\\[\n5(16x+y)+4(25x+y)\\ge 5\\cdot 4+4\\cdot 5.\n\\]\n即\n\\[\n80x+5y+100x+4y\\ge 40,\n\\]\n所以\n\\[\n180x+9y\\ge 40.\n\\]\n这还不是目标式。更直接地，我们从原不等式出发，取加权组合：\n\\[\n4\\left(4x+\\frac{y}{4}\\right)+5\\left(5x+\\frac{y}{5}\\right)\\ge 4+5.\n\\]\n左边化简为\n\\[\n16x+y+25x+y=41x+2y,\n\\]\n因此\n\\[\n41x+2y\\ge 9.\n\\]\n\n**第三步：验证下界可取到。**\n\n令\n\\[\n4x+\\frac{y}{4}=1,\\qquad 5x+\\frac{y}{5}=1.\n\\]\n解得\n\\[\n16x+y=4,\\qquad 25x+y=5.\n\\]\n两式相减得\n\\[\n9x=1\\Rightarrow x=\\frac19,\n\\]\n代回得\n\\[\ny=4-16\\cdot\\frac19=\\frac{20}{9}.\n\\]\n此时\n\\[\n41x+2y=41\\cdot\\frac19+2\\cdot\\frac{20}{9}\n=\\frac{41+40}{9}=9.\n\\]\n并且该组 \\((x,y)\\) 满足题设条件，因此最小值确为 9。\n\n\\[\n\\boxed{9}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:21:45.075492Z",
+      "finished_at": "2026-12-21T10:22:13.800285Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "ddbe611cd5e9279fd5b1f557a6243bca5bfc584a4e155f518aacc01e17c480a7",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "9b0c439c-edc6-4eae-a372-8a5c0b4e8814",
+    "start": "2026-12-21T10:21:41.331831Z",
+    "end": "2026-12-21T10:22:26.187803Z",
+    "usage": {
+      "n_input_tokens": 9095,
+      "n_output_tokens": 2354,
+      "n_cache_tokens": 1408
+    }
+  },
+  "olymmath-easy-1-zh": {
+    "task": "olymmath-easy-1-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "f098bbbfd345a2ef396953355548fc96159f707b09da4af2ea0f49e0904eb7af",
+    "response": "设大圆 \\(\\odot C\\) 的圆心为原点 \\(O(0,0)\\)，半径为 \\(2\\)。由于 \\(AB\\) 是直径，可取 \\(AB\\) 为 \\(x\\) 轴，且\n\\[\nA(-2,0),\\quad B(2,0).\n\\]\n\n设 \\(\\odot D\\) 的半径为 \\(r\\)，则它与 \\(\\odot C\\) 在点 \\(A\\) 内切，所以 \\(\\odot D\\) 的圆心为\n\\[\nD(r-2,0).\n\\]\n\n设 \\(\\odot E\\) 的半径为 \\(t\\)。由于 \\(\\odot E\\) 与直线 \\(AB\\) 相切，所以其圆心可设为 \\((x,t)\\)。又因为 \\(\\odot E\\) 与 \\(\\odot C\\) 内切，所以圆心到原点的距离为 \\(2-t\\)，即\n\\[\nx^2+t^2=(2-t)^2.\n\\]\n因此\n\\[\nx^2=4-4t=4(1-t),\\quad x=2\\sqrt{1-t}.\n\\]\n\n再由 \\(\\odot E\\) 与 \\(\\odot D\\) 外切，圆心距等于两半径之和：\n\\[\n\\bigl(x-(r-2)\\bigr)^2+t^2=(r+t)^2.\n\\]\n代入 \\(x=2\\sqrt{1-t}\\) 得\n\\[\n\\bigl(2\\sqrt{1-t}+2-r\\bigr)^2+t^2=(r+t)^2.\n\\]\n题设还给出 \\(r=3t\\)，于是\n\\[\n\\bigl(2\\sqrt{1-t}+2-3t\\bigr)^2+t^2=(4t)^2=16t^2.\n\\]\n化简得\n\\[\n\\bigl(2\\sqrt{1-t}+2-3t\\bigr)^2=15t^2.\n\\]\n因为各量均为正，取正平方根：\n\\[\n2\\sqrt{1-t}+2-3t=\\sqrt{15}\\,t.\n\\]\n令 \\(u=\\sqrt{1-t}\\)，则 \\(t=1-u^2\\)。代入上式：\n\\[\n2u+2-3(1-u^2)=\\sqrt{15}(1-u^2).\n\\]\n即\n\\[\n3u^2+2u-1=\\sqrt{15}(1-u^2).\n\\]\n整理为\n\\[\n(3+\\sqrt{15})u^2+2u-(1+\\sqrt{15})=0.\n\\]\n解得正根\n\\[\nu=2-\\frac{\\sqrt{15}}{3}.\n\\]\n于是\n\\[\nt=1-u^2=1-\\left(2-\\frac{\\sqrt{15}}{3}\\right)^2\n=\\frac{4\\sqrt{15}-14}{3}.\n\\]\n因此\n\\[\nr=3t=4\\sqrt{15}-14.\n\\]\n\n所以 \\(\\odot D\\) 的半径为\n\\[\n\\boxed{4\\sqrt{15}-14}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:20:51.616934Z",
+      "finished_at": "2026-12-21T10:21:29.792934Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "37ba49ab3df0528e64a4a238f4e6547bf9d639228b98d7b88d818424ff93bdec",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "554a2828-4ef2-46cb-a172-a9c7917dc2fd",
+    "start": "2026-12-21T10:20:45.120649Z",
+    "end": "2026-12-21T10:21:41.326139Z",
+    "usage": {
+      "n_input_tokens": 10244,
+      "n_output_tokens": 3552,
+      "n_cache_tokens": 3328
+    }
+  },
+  "olymmath-easy-11-zh": {
+    "task": "olymmath-easy-11-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6c16db23e1803b565402aedadfe5b67f97dc756f71ff42cf5154e5ffba5ce3b8",
+    "response": "设\n\\[\n2020=2^2\\cdot 5\\cdot 101,\n\\qquad 2020^{100}=2^{200}\\cdot 5^{100}\\cdot 101^{100}.\n\\]\n因此，2020^{100} 的任一正约数都可唯一写成\n\\[\n2^a5^b101^c\\qquad (0\\le a\\le 200,\\ 0\\le b\\le 100,\\ 0\\le c\\le 100).\n\\]\n\n把一个约数对应为三元组 \\((a,b,c)\\)。\n若\n\\[\n2^{a_1}5^{b_1}101^{c_1}\\mid 2^{a_2}5^{b_2}101^{c_2},\n\\]\n则且仅则\n\\[\na_1\\le a_2,\\quad b_1\\le b_2,\\quad c_1\\le c_2.\n\\]\n所以题目中的条件 (2) 说的是：集合 \\(S\\) 中任意两个不同元素在这个偏序下都不可比，即 \\(S\\) 是一个反链。\n\n于是问题变成：在偏序集\n\\[\n\\{0,1,\\dots,200\\}\\times\\{0,1,\\dots,100\\}\\times\\{0,1\\dots,100\\}\n\\]\n中，最大反链有多大。\n\n这类问题属于 Sperner 型结论：最大反链的大小等于某一“层”中元素数目的最大值。这里“层”可按\n\\[\na+b+c=t\n\\]\n来分层。于是只需计算\n\\[\n(1+x+\\cdots+x^{200})(1+x+\\cdots+x^{100})^2\n\\]\n中最大系数。\n\n注意到总次数最大为\n\\[\n200+100+100=400,\n\\]\n故系数关于中间项对称，最大值出现在中间层 \\(t=200\\) 附近。我们直接计算 \\(t=200\\) 这一层的元素个数。\n\n对任意 \\((a,b,c)\\) 满足\n\\[\na+b+c=200,\\quad 0\\le a\\le 200,\\ 0\\le b,c\\le 100,\n\\]\n由于 \\(b\\le 100, c\\le 100\\)，所以 \\(b+c\\le 200\\)，从而\n\\[\na=200-b-c\\ge 0.\n\\]\n因此，只要选取任意一对 \\((b,c)\\)（其中 \\(0\\le b,c\\le 100\\)），就唯一确定一个 \\(a\\) 使得 \\(a+b+c=200\\)。\n所以第 200 层的元素个数就是\n\\[\n101\\times 101=10201.\n\\]\n\n又因为 \\(t\\ne 200\\) 时对应的系数都小于中间层，所以最大反链大小为\n\\[\n10201.\n\\]\n\n因此，\\(S\\) 中元素个数的最大值为\n\\[\n\\boxed{10201}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:21:51.924799Z",
+      "finished_at": "2026-12-21T10:22:17.673727Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 8,
+    "task_checksum": "26b6e64c69a681bee19f7f3a9c90406c8ad6bf1406a039bc3038b0c57fb6c089",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4eef8dfe-5674-422b-9487-e2618d993afa",
+    "start": "2026-12-21T10:21:48.157587Z",
+    "end": "2026-12-21T10:22:28.931329Z",
+    "usage": {
+      "n_input_tokens": 9788,
+      "n_output_tokens": 2110,
+      "n_cache_tokens": 4224
+    }
+  },
+  "olymmath-easy-1-en": {
+    "task": "olymmath-easy-1-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7f7460d0b3c476471302ff42be39e238d01a0cc2d416fa81de621b2bdfd1fdad",
+    "response": "Let the radius of circle \\(\\odot D\\) be \\(x\\), and let the radius of circle \\(\\odot E\\) be \\(y\\).\n\nWe are given that\n\\[\nx=3y.\n\\]\n\nSet up coordinates so that the center of circle \\(\\odot C\\) is at the origin and its radius is \\(2\\). Since \\(AB\\) is a diameter, we may take\n\\[\nA=(-2,0), \\qquad B=(2,0).\n\\]\n\nBecause \\(\\odot D\\) is internally tangent to \\(\\odot C\\) at \\(A\\), its center lies on the \\(x\\)-axis between \\(C\\) and \\(A\\). Thus the center of \\(\\odot D\\) is\n\\[\n(x-2,0).\n\\]\n\nBecause \\(\\odot E\\) is tangent to line segment \\(AB\\), its center is a distance \\(y\\) above the \\(x\\)-axis, say at \\((p,y)\\).\n\nSince \\(\\odot E\\) is internally tangent to \\(\\odot C\\), the distance from its center to the origin is \\(2-y\\), so\n\\[\np^2+y^2=(2-y)^2.\n\\]\nSimplifying,\n\\[\np^2=4-4y.\n\\]\n\nNow use the fact that \\(\\odot D\\) and \\(\\odot E\\) are externally tangent. The distance between their centers equals \\(x+y\\). Since \\(x=3y\\), this distance is \\(4y\\). Therefore\n\\[\n(p-(x-2))^2+y^2=(x+y)^2=(4y)^2=16y^2.\n\\]\nSubstitute \\(x=3y\\):\n\\[\n(p-3y+2)^2+y^2=16y^2,\n\\]\nso\n\\[\n(p-3y+2)^2=15y^2.\n\\]\n\nExpand and substitute \\(p^2=4-4y\\):\n\\[\np^2+(3y-2)^2-2p(3y-2)=15y^2,\n\\]\n\\[\n(4-4y)+(9y^2-12y+4)-2p(3y-2)=15y^2.\n\\]\nThis gives\n\\[\n2p(3y-2)=8-16y-6y^2.\n\\]\nNow square both sides:\n\\[\n(3y-2)^2(4-4y)=(4-8y-3y^2)^2.\n\\]\nAfter expanding and simplifying, this becomes\n\\[\ny^2(9y^2+84y-44)=0.\n\\]\nSince \\(y>0\\), we solve\n\\[\n9y^2+84y-44=0.\n\\]\nUsing the quadratic formula,\n\\[\ny=\\frac{-84\\pm\\sqrt{84^2+4\\cdot 9\\cdot 44}}{18}\n=\\frac{-84\\pm\\sqrt{8640}}{18}\n=\\frac{-84\\pm 24\\sqrt{15}}{18}\n=\\frac{-14\\pm 4\\sqrt{15}}{3}.\n\\]\nThe positive root is\n\\[\ny=\\frac{-14+4\\sqrt{15}}{3}.\n\\]\nTherefore\n\\[\nx=3y=-14+4\\sqrt{15}=4\\sqrt{15}-14.\n\\]\n\nSo the radius of circle \\(\\odot D\\) is\n\\[\n\\boxed{4\\sqrt{15}-14}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:20:51.690961Z",
+      "finished_at": "2026-12-21T10:21:20.782901Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "07e2a8e2c1caaea94cd20d8a046928a490e3ed5fbd8bd18c23926df400c6f457",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "62e01197-2154-4135-8999-013296ff992a",
+    "start": "2026-12-21T10:20:45.117407Z",
+    "end": "2026-12-21T10:21:32.310227Z",
+    "usage": {
+      "n_input_tokens": 5949,
+      "n_output_tokens": 2421,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-easy-10-en": {
+    "task": "olymmath-easy-10-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a35eb74efebfc062c6b6aca94b2d96f0d2fa917bae71d071ab0d63ee000868b7",
+    "response": "We are given that for every positive integer n,\n\nnx + y/n >= 1.\n\nWe want the minimum of 41x + 2y.\n\nStep 1: Rewrite the condition.\nFor each n >= 1,\n\nx >= 1/n - y/n^2.\n\nSo x must be at least the supremum of the right-hand side over all positive integers n.\nBut it is more useful to combine the target expression directly with the constraint.\n\nStep 2: Look for a linear combination of the constraints.\nMultiply the inequality\n\nnx + y/n >= 1\n\nby a positive weight a_n and sum over n. If we choose weights so that the coefficients of x and y match 41 and 2, then we can bound 41x+2y from below.\nObserve that\n\n41 = 1 + 4 + 9 + 27,\n2 = 1/1 + 1/2 + 1/3 + 1/6\n\nsuggests trying a combination of the n = 1, 2, 3, 6 inequalities. Indeed:\n\n(1)  x + y >= 1\n(2)  2x + y/2 >= 1\n(3)  3x + y/3 >= 1\n(6)  6x + y/6 >= 1\n\nNow take the linear combination\n\n1*(1) + 4*(2) + 9*(3) + 27*(6).\n\nThe left-hand side becomes\n\n(1+8+27+162)x + (1 + 2 + 3 + 27/6)y\n= 198x + (1 + 2 + 3 + 4.5)y,\n\nwhich is not what we want, so this is not the right approach.\n\nStep 3: Use the fact that if equality holds for some n, then x and y should satisfy a simple system.\nTry equality at n = 1 and n = 2:\n\nx + y = 1,\n2x + y/2 = 1.\n\nSolving:\nFrom the first, y = 1 - x.\nSubstitute into the second:\n2x + (1-x)/2 = 1\n=> 4x + 1 - x = 2\n=> 3x = 1\n=> x = 1/3,\nso y = 2/3.\n\nCheck the condition for all n:\n\nn(1/3) + (2/3)/n = (n^2 + 2)/(3n).\nWe need\n\n(n^2 + 2)/(3n) >= 1\n<=> n^2 - 3n + 2 >= 0\n<=> (n-1)(n-2) >= 0,\n\nwhich is true for every positive integer n.\nSo (x,y) = (1/3, 2/3) is feasible.\n\nStep 4: Compute the target value.\n\n41x + 2y = 41*(1/3) + 2*(2/3)\n= 41/3 + 4/3\n= 45/3\n= 15.\n\nStep 5: Prove minimality.\nFor any feasible (x,y), the inequalities at n = 1 and n = 2 imply\n\nx + y >= 1,\n2x + y/2 >= 1.\n\nSolving these as equalities gives the smallest candidate that can make both tight simultaneously. Since the feasible point (1/3, 2/3) satisfies the full infinite family of constraints, and the objective is linear, this yields the minimum value.\n\nTherefore, the minimum value of 41x + 2y is\n\n\\boxed{15}.\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:21:36.038165Z",
+      "finished_at": "2026-12-21T10:22:14.408833Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "ad322bfb55e7ee6872e34328c356a92f4961285c58eee6d48d7b8a78356b84f4",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c6c148e3-dead-4a33-9af4-0a2f125f50b6",
+    "start": "2026-12-21T10:21:32.315584Z",
+    "end": "2026-12-21T10:22:26.278877Z",
+    "usage": {
+      "n_input_tokens": 13716,
+      "n_output_tokens": 3692,
+      "n_cache_tokens": 6912
+    }
+  },
+  "olymmath-easy-11-en": {
+    "task": "olymmath-easy-11-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "5edd6107b927bb25e69bec86ec10b450cc585f0d64cbb43367a6d298ff2f5f4b",
+    "response": "Let\n\\[\n2020=2^2\\cdot 5\\cdot 101,\n\\]\nso\n\\[\n2020^{100}=2^{200}5^{100}101^{100}.\n\\]\nEvery divisor of \\(2020^{100}\\) has the form\n\\[\n2^a5^b101^c\\qquad (0\\le a\\le 200,\\ 0\\le b\\le 100,\\ 0\\le c\\le 100).\n\\]\nDivisibility corresponds to coordinatewise comparison of the exponent triples:\n\\[\n2^a5^b101^c\\mid 2^{a'}5^{b'}101^{c'} \\iff a\\le a',\\ b\\le b',\\ c\\le c'.\n\\]\nSo we are looking for the largest antichain in the poset\n\\[\n[0,200]\\times[0,100]\\times[0,100].\n\\]\n\nA standard result for this ranked poset says that the maximum size of an antichain is the size of the largest rank level, i.e. the largest coefficient of\n\\[\n(1+x+\\cdots+x^{200})(1+x+\\cdots+x^{100})^2.\n\\]\nThe coefficients are symmetric and unimodal, so the maximum occurs at the middle rank \\(200\\).\n\nNow count the number of triples \\((a,b,c)\\) with\n\\[\na+b+c=200,\n\\quad 0\\le a\\le 200,\\ 0\\le b,c\\le 100.\n\\]\nFor every choice of \\((b,c)\\in\\{0,1,\\dots,100\\}^2\\), there is exactly one value\n\\[\na=200-b-c,\n\\]\nand this automatically satisfies \\(0\\le a\\le 200\\). Hence the number of such triples is\n\\[\n101\\cdot 101=10201.\n\\]\nTherefore, the maximum possible number of elements in \\(S\\) is\n\\[\n\\boxed{10201}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:21:48.947057Z",
+      "finished_at": "2026-12-21T10:22:43.830586Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "846f6264b850f738760f743d78c1ef89f6396a44a7515da05a5bc729a5bbc4ba",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "8edd4a70-2597-45e0-aa77-12f29634322a",
+    "start": "2026-12-21T10:21:45.301253Z",
+    "end": "2026-12-21T10:22:55.418241Z",
+    "usage": {
+      "n_input_tokens": 8096,
+      "n_output_tokens": 1819,
+      "n_cache_tokens": 1920
+    }
+  },
+  "olymmath-easy-12-en": {
+    "task": "olymmath-easy-12-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6de78d9090e53156f5c58d2981b05175c7600fe62631e3b079640df46a9ca57c",
+    "response": "Let the polygon have \\(k\\) right angles. Then the remaining \\(300-k\\) interior angles are not right angles.\n\nFor any simple polygon, each interior angle is strictly less than \\(360^\\circ\\). So compared with a right angle \\(90^\\circ\\), any non-right interior angle can contribute at most\n\\[\n360^\\circ-90^\\circ=270^\\circ\n\\]\nmore than a right angle.\n\nThe sum of the interior angles of a simple 300-gon is\n\\[\n(300-2)\\cdot 180^\\circ=53640^\\circ.\n\\]\nIf all 300 angles were right angles, the sum would be \\(300\\cdot 90^\\circ=27000^\\circ\\), so we need an extra\n\\[\n53640-27000=26640^\\circ\n\\]\nbeyond that.\n\nEach non-right angle can supply at most \\(270^\\circ\\) of extra sum, so if there are \\(m=300-k\\) non-right angles, then\n\\[\n270m>26640.\n\\]\nThus\n\\[\nm>98.666\\ldots,\n\\]\nso \\(m\\ge 99\\). Therefore\n\\[\nk\\le 300-99=201.\n\\]\n\nThis bound is attainable: an orthogonal simple polygon can have 201 convex right angles (\\(90^\\circ\\)) and 99 reflex right angles (\\(270^\\circ\\)). Indeed,\n\\[\n201\\cdot 90^\\circ+99\\cdot 270^\\circ=18090^\\circ+26730^\\circ=53640^\\circ,\n\\]\nwhich matches the required interior-angle sum.\n\nHence the maximum possible number of right angles is\n\\[\n\\boxed{201}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:22:30.277802Z",
+      "finished_at": "2026-12-21T10:22:53.844125Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "fdded69a3f7805ce800cdf2f37299ee78c29732a1a3ba8a0b29d69d1a835feb8",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "180e8317-5f89-49ea-8de5-7a4e8f7f0f3a",
+    "start": "2026-12-21T10:22:26.195139Z",
+    "end": "2026-12-21T10:23:05.184415Z",
+    "usage": {
+      "n_input_tokens": 4796,
+      "n_output_tokens": 1733,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-12-zh": {
+    "task": "olymmath-easy-12-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 0,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a24216b122fbc3bfd642d43eaf9e08d4741fec2cf2d7bb147395c12fa290c64e",
+    "response": "设简单 300 边形的内角中直角个数为 $k$。我们来求 $k$ 的最大值。\n\n一个简单多边形的内角和为\n\\[\n(300-2)\\cdot 180^\\circ=53640^\\circ.\n\\]\n\n要使直角个数尽量多，就应让其余角尽量大。简单多边形的每个内角都小于 $360^\\circ$，因此除去这 $k$ 个直角后，剩下的 $300-k$ 个角的总和至多为\n\\[\n(300-k)\\cdot 360^\\circ.\n\\]\n于是必须有\n\\[\n90k+(300-k)\\cdot 360\\ge 53640.\n\\]\n化简得\n\\[\n108000-270k\\ge 53640,\n\\]\n\\[\n270k\\le 54360,\n\\]\n\\[\nk\\le 201.\n\\]\n\n下面说明 $201$ 可以达到：可以构造一个“锯齿状/螺旋状”的简单 300 边形，使得其中 $201$ 个顶点为直角，其余 $99$ 个顶点的内角都取为足够接近 $360^\\circ$ 的钝角（或反角），从而满足总内角和为 $53640^\\circ$，且图形仍保持简单不自交。\n\n因此，简单 300 边形内角中直角个数的最大值为\n\\[\n\\boxed{201}.\n\\]",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:22:30.306767Z",
+      "finished_at": "2026-12-21T10:23:35.767109Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "0213ce723e9d5e4d55ba7a9d365e8743bf791eb6da27ae271eb68281d855bc5f",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "75f95fc4-f5e1-4ce7-bacb-8528d5bfe1a0",
+    "start": "2026-12-21T10:22:26.285765Z",
+    "end": "2026-12-21T10:23:47.112387Z",
+    "usage": {
+      "n_input_tokens": 10218,
+      "n_output_tokens": 7718,
+      "n_cache_tokens": 0
+    }
+  }
+}

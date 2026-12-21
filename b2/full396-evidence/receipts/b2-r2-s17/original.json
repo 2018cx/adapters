@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-96-zh": {
+    "task": "olymmath-easy-96-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6093dcde73116806a26e9558ec41f84feed471df2884bb59b733e3fa3756f8ec",
+    "response": "设\n\\[\nS_A=\\sum_{a\\in A}\\cos\\frac{a\\pi}{p},\\qquad S_B=\\sum_{b\\in B}\\cos\\frac{b\\pi}{p}.\n\\]\n记\n\\[\nT=\\sum_{\\substack{1\\le a\\le p-2\\\\ a\\text{ 为奇数}}}\\cos\\frac{a\\pi}{p},\n\\qquad\nU=\\sum_{\\substack{1\\le a\\le p-2\\\\ a\\text{ 为奇数}}}\\left(\\frac ap\\right)\\cos\\frac{a\\pi}{p},\n\\]\n其中 \\(\\left(\\frac ap\\right)\\) 为勒让德符号。因为奇数里二次剩余与非剩余分别对应 \\(\\left(\\frac ap\\right)=1\\) 与 \\(-1\\)，所以\n\\[\nS_A=\\frac{T+U}{2},\\qquad S_B=\\frac{T-U}{2}.\n\\]\n因此\n\\[\nS_A^2+S_B^2=\\frac{T^2+U^2}{2}.\n\\]\n\n先求 \\(T\\)。设 \\(p=2017\\)，则\n\\[\nT=\\sum_{m=1}^{(p-1)/2}\\cos\\frac{(2m-1)\\pi}{p}.\n\\]\n利用公式\n\\[\n\\sum_{m=1}^n \\cos((2m-1)x)=\\frac{\\sin(2nx)}{2\\sin x},\n\\]\n取 \\(n=(p-1)/2,\\ x=\\pi/p\\)，得\n\\[\nT=\\frac{\\sin\\bigl((p-1)\\pi/p\\bigr)}{2\\sin(\\pi/p)}\n=\\frac{\\sin(\\pi/p)}{2\\sin(\\pi/p)}=\\frac12.\n\\]\n\n再求 \\(U\\)。令\n\\[\nX=\\sum_{a=1}^{p-1}\\left(\\frac ap\\right)e^{i\\pi a/p}.\n\\]\n由于 \\(p\\equiv1\\pmod4\\)，有 \\(\\left(\\frac{-a}{p}\\right)=\\left(\\frac ap\\right)\\)。把 \\(a\\) 与 \\(p-a\\) 配对，可知 \\(X\\) 是纯虚数，因此 \\(\\Re X=0\\)。\n\n另一方面，奇数条件可写成\n\\[\n1_{a\\text{ 奇}}=\\frac{1-(-1)^a}{2}.\n\\]\n于是\n\\[\nU=\\Re\\left(\\frac12\\sum_{a=1}^{p-1}\\left(\\frac ap\\right)e^{i\\pi a/p}-\\frac12\\sum_{a=1}^{p-1}\\left(\\frac ap\\right)(-1)^ae^{i\\pi a/p}\\right).\n\\]\n第一项的实部为 0。对第二项，因\n\\[\n(-1)^ae^{i\\pi a/p}=e^{i\\pi a}e^{i\\pi a/p}=e^{2\\pi i\\cdot \\frac{p+1}{2}\\cdot a/p},\n\\]\n所以它是标准二次 Gauss 和，对 \\(k=(p+1)/2\\) 有\n\\[\n\\sum_{a=1}^{p-1}\\left(\\frac ap\\right)e^{2\\pi i ka/p}\n=\\left(\\frac kp\\right)\\sum_{a=1}^{p-1}\\left(\\frac ap\\right)e^{2\\pi i a/p}.\n\\]\n这里 \\(k=(p+1)/2=1009\\) 是模 \\(p\\) 的二次剩余，故 \\(\\left(\\frac kp\\right)=1\\)，而经典结论给出\n\\[\n\\sum_{a=1}^{p-1}\\left(\\frac ap\\right)e^{2\\pi i a/p}=\\sqrt p.\n\\]\n故上式第二项为 \\(\\sqrt p\\)，从而\n\\[\nU=-\\frac{\\sqrt p}{2}.\n\\]\n\n于是\n\\[\nS_A^2+S_B^2=\\frac{T^2+U^2}{2}\n=\\frac{\\frac14+\\frac p4}{2}\n=\\frac{p+1}{8}.\n\\]\n代入 \\(p=2017\\)，得\n\\[\nS_A^2+S_B^2=\\frac{2018}{8}=\\frac{1009}{4}.\n\\]\n\n\\[\n\\boxed{\\frac{1009}{4}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:42:42.578145Z",
+      "finished_at": "2026-12-21T10:43:26.472866Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "e4ef4ffade690f5d17c6d3a2d91b22ef85e3c6a1dc58156f4da6cefc67ec37e9",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "630ed6b8-a925-4790-af6d-6501e3e12e9f",
+    "start": "2026-12-21T10:42:38.411616Z",
+    "end": "2026-12-21T10:43:37.617733Z",
+    "usage": {
+      "n_input_tokens": 15731,
+      "n_output_tokens": 4726,
+      "n_cache_tokens": 8704
+    }
+  },
+  "olymmath-easy-98-en": {
+    "task": "olymmath-easy-98-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "5c7dca31612f716f512264ee3de40c7e65193563fcf1545ad5283b9bb50e6953",
+    "response": "We seek all integer solutions to\n\n2^x + 3^y = z^2.\n\nSince the left side is an integer, we must have x,y >= 0.\n\nCase 1: x = 0.\nThen\n1 + 3^y = z^2,\nso\n(z-1)(z+1) = 3^y.\nBoth factors are powers of 3 and differ by 2, so the only possibility is\nz-1 = 1, z+1 = 3.\nThus (x,y,z) = (0,1,2).\n\nCase 2: y = 0.\nThen\n2^x + 1 = z^2,\nso\n(z-1)(z+1) = 2^x.\nThe two factors are consecutive even integers whose product is a power of 2, so they must be 2 and 4. Hence z = 3 and x = 3.\nThus (x,y,z) = (3,0,3).\n\nCase 3: x > 0 and y > 0.\nReducing mod 3 gives\n2^x + 0 = z^2 (mod 3).\nSince squares mod 3 are 0 or 1, x must be even.\nAlso, if x = 1 or 2, then mod 8 we get\n2^x + 3^y \\equiv 2+3^y \\in \\{3,5\\},\n4+3^y \\in \\{5,7\\},\nwhich are never quadratic residues mod 8. So x >= 3.\nThen 2^x \\equiv 0 (mod 8), so z^2 \\equiv 3^y (mod 8).\nBecause z is odd, z^2 \\equiv 1 (mod 8), hence 3^y \\equiv 1 (mod 8), so y is even.\nWrite y = 2k.\n\nNow\nz^2 - 3^{2k} = 2^x,\nso\n(z-3^k)(z+3^k) = 2^x.\nBoth factors are positive even integers, and their product is a power of 2, so each factor is a power of 2.\nLet\nz-3^k = 2^a,  z+3^k = 2^b,  a < b.\nSubtracting gives\n2\\cdot 3^k = 2^a(2^{b-a}-1).\nThe factor in parentheses is odd, so a = 1.\nThus z-3^k = 2, and then\n2^x = (z-3^k)(z+3^k) = 2(2^{x-1}) = 4(3^k+1),\nso\n3^k + 1 = 2^{x-2}.\n\nIf k is even, then 3^k \\equiv 1 (mod 8), so 3^k+1 \\equiv 2 (mod 8), impossible for a power of 2.\nHence k is odd. For odd k,\n3^k + 1 = 4(3^{k-1} - 3^{k-2} + \\cdots - 3 + 1),\nand the parenthesis is an odd positive integer. Since the product is a power of 2, that odd factor must be 1, forcing k = 1.\nThen y = 2, and\n3^1 + 1 = 4 = 2^{x-2},\nso x = 4.\nFinally,\nz^2 = 2^4 + 3^2 = 25,\nso z = 5.\nThus (x,y,z) = (4,2,5).\n\nTherefore the full set of solutions is\n{(0,1,2), (3,0,3), (4,2,5)}.\nThe requested sum is\n(0+1+2^2) + (3+0+3^2) + (4+2+5^2)\n= 5 + 12 + 31\n= 48.\n\n\\boxed{48}\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:43:41.098034Z",
+      "finished_at": "2026-12-21T10:44:25.489406Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "2bcd7c35fda66230368beaaf25955e7b597f32c1545da558b8c53ec61314c776",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "68bd7e24-22ca-460b-ac7d-1fa9fe777950",
+    "start": "2026-12-21T10:43:36.718998Z",
+    "end": "2026-12-21T10:44:36.596287Z",
+    "usage": {
+      "n_input_tokens": 9729,
+      "n_output_tokens": 4596,
+      "n_cache_tokens": 1280
+    }
+  },
+  "olymmath-easy-95-zh": {
+    "task": "olymmath-easy-95-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "bc64d71348c66d6ebf9ae820da2312b86c9111b7059df57ee4e345718744f0bf",
+    "response": "设 \\(x=\\frac{A-B}{2}\\), \\(y=\\frac{A+B}{2}\\). 由于 \\(A+B+C=\\pi\\), 所以\n\\[\ny=\\frac{\\pi-C}{2}.\n\\]\n又已知\n\\[\n\\boldsymbol\\alpha=\\left(\\cos\\frac{A-B}{2},\\sqrt3\\sin\\frac{A+B}{2}\\right),\\qquad |\\boldsymbol\\alpha|=\\sqrt2,\n\\]\n故\n\\[\n\\cos^2 x+3\\sin^2 y=2.\n\\]\n于是\n\\[\n\\cos^2 x=2-3\\sin^2 y.\n\\]\n因为 \\(0<y<\\frac\\pi2\\), 所以 \\(0<\\sin^2 y\\le 1\\). 由 \\(0\\le \\cos^2 x\\le 1\\) 得\n\\[\n1\\le 3\\sin^2 y\\le 2,\n\\]\n即\n\\[\n\\frac13\\le \\sin^2 y\\le \\frac23.\n\\]\n题目要求“当角 \\(C\\) 最大时”，即 \\(y=\\frac{\\pi-C}{2}\\) 最小，因此应取\n\\[\n\\sin^2 y=\\frac13.\n\\]\n这时 \\(\\cos^2 x=1\\), 从而 \\(x=0\\), 即\n\\[\nA=B.\n\\]\n又\n\\[\n\\sin y=\\frac1{\\sqrt3},\\qquad \\cos y=\\sqrt{\\frac23},\n\\]\n所以\n\\[\nA=B=y,\\qquad C=\\pi-2y.\n\\]\n\n下面求 \\(\\frac{|MC|}{|AB|}\\) 的最大值。\n\n设 \\(|AB|=d\\). 因为 \\(A=B\\), 三角形 \\(ABC\\) 为以 \\(AB\\) 为底的等腰三角形。取坐标系\n\\[\nA\\left(-\\frac d2,0\\right),\\quad B\\left(\\frac d2,0\\right),\\quad C(0,h).\n\\]\n由于底角为 \\(A=B=y\\), 故\n\\[\n\\tan y=\\frac{h}{d/2}.\n\\]\n而 \\(\\sin y=\\frac1{\\sqrt3}\\), \\(\\cos y=\\sqrt{\\frac23}\\), 所以\n\\[\n\\tan y=\\frac{1/\\sqrt3}{\\sqrt{2/3}}=\\frac1{\\sqrt2}.\n\\]\n因此\n\\[\nh=\\frac d{2\\sqrt2}.\n\\]\n\n条件“\\(|MA|,|AB|,|MB|\\) 成等差数列”表示\n\\[\n|MA|+|MB|=2|AB|=2d.\n\\]\n所以点 \\(M\\) 的轨迹是以 \\(A,B\\) 为焦点、长轴长为 \\(2d\\) 的椭圆。其方程为\n\\[\n\\frac{x^2}{d^2}+\\frac{y^2}{\\frac{3d^2}{4}}=1.\n\\]\n即\n\\[\n\\frac{x^2}{d^2}+\\frac{4y^2}{3d^2}=1.\n\\]\n\n我们要求 \\(M\\) 在该椭圆上时，到 \\(C(0,h)\\) 的距离最大值。\n记\n\\[\nP(x,y)=|MC|^2=x^2+(y-h)^2.\n\\]\n由椭圆约束得\n\\[\nx^2=d^2\\left(1-\\frac{4y^2}{3d^2}\\right)=d^2-\\frac{4y^2}{3}.\n\\]\n于是\n\\[\n|MC|^2=d^2-\\frac{y^2}{3}-2hy+h^2.\n\\]\n代入 \\(h=\\frac d{2\\sqrt2}\\) 可知这是关于 \\(y\\) 的开口向下二次函数，因此最大值在端点处取得。由于椭圆的 \\(y\\) 取值范围为\n\\[\n-\\frac{\\sqrt3}{2}d\\le y\\le \\frac{\\sqrt3}{2}d,\n\\]\n且线性项 \\(-2hy\\) 使得 \\(y\\) 越小，\\(|MC|\\) 越大，所以最大值在\n\\[\ny=-\\frac{\\sqrt3}{2}d,\\quad x=0\n\\]\n处取得。此时\n\\[\n|MC|=\\left|\\,-\\frac{\\sqrt3}{2}d-\\frac d{2\\sqrt2}\\right|\n= d\\left(\\frac{\\sqrt3}{2}+\\frac1{2\\sqrt2}\\right).\n\\]\n因此\n\\[\n\\frac{|MC|}{|AB|}=\\frac{\\sqrt3}{2}+\\frac{1}{2\\sqrt2}.\n\\]\n\n故所求最大值为\n\\[\n\\boxed{\\frac{\\sqrt3}{2}+\\frac{1}{2\\sqrt2}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:48.923743Z",
+      "finished_at": "2026-12-21T10:42:27.310953Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "008f4d87579ef58182a770316e9167d6b388dbced5d2b086b293092258e728ae",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "0ce7a0e0-8687-434b-b798-2c3c3a7dc0cf",
+    "start": "2026-12-21T10:41:41.983145Z",
+    "end": "2026-12-21T10:42:38.402045Z",
+    "usage": {
+      "n_input_tokens": 6915,
+      "n_output_tokens": 3264,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-99-en": {
+    "task": "olymmath-easy-99-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "85e95998b7fb60e54c074cd61e4e563edfc83615630d13becac89b9f42b7d8ce",
+    "response": "Let the number of correct answers of contestant i be x_i. Since each correct answer is worth 7 points, the team’s total of 161 points means\n\nx_1 + x_2 + \\cdots + x_n = 161/7 = 23.\n\nWe want the minimum possible n.\n\nA useful observation is to count pairs of solved problems. A contestant who solved x_i problems contributes \\binom{x_i}{2} pairs of problems that they solved together. There are only \\binom{6}{2}=15 pairs of problems in total, and by the condition that no pair of problems is correctly solved by three contestants, each pair can be counted for at most 2 contestants. Hence\n\n\\sum_{i=1}^n \\binom{x_i}{2} \\le 2\\binom{6}{2} = 30.\n\nNow check small values of n.\n\n- For n=6, the average score would be 23/6, so the sizes must be as equal as possible. The minimum possible value of \\sum \\binom{x_i}{2} for six nonnegative integers summing to 23 occurs at 4,4,4,4,4,3, giving\n  5\\cdot\\binom{4}{2} + \\binom{3}{2} = 5\\cdot 6 + 3 = 33 > 30.\n  So 6 contestants are impossible.\n\nTherefore n \\ge 7.\n\nIt remains to show that 7 contestants are possible. Consider the following sets of correctly solved problems:\n\n1. \\{1,2,3,4\\}\n2. \\{1,2,5,6\\}\n3. \\{3,4,5,6\\}\n4. \\{1,3,5\\}\n5. \\{1,4,6\\}\n6. \\{2,3,6\\}\n7. \\{2,4\\}\n\nTheir sizes are 4,4,4,3,3,3,2, which sum to 23.\n\nAlso, any two of these sets intersect in at most 2 problems, and each pair of problems appears in at most 2 sets. So the stated conditions are satisfied.\n\nThus 7 contestants are achievable, and since 6 are impossible, the minimum number of contestants is\n\n\\boxed{7}.\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:43:53.552687Z",
+      "finished_at": "2026-12-21T10:44:20.884822Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "4b84bb917bd76df9f424a769ab0395c54c1fca26c3936cf43069f3151112a5d4",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "e843acad-2493-4588-b5f9-3ec9f8982175",
+    "start": "2026-12-21T10:43:49.038795Z",
+    "end": "2026-12-21T10:44:31.934050Z",
+    "usage": {
+      "n_input_tokens": 4558,
+      "n_output_tokens": 2313,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-97-en": {
+    "task": "olymmath-easy-97-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "085e377e3700a75a74d7f641d7b939889f4872a92ecebb1edc152d609d852762",
+    "response": "\\boxed{\\frac{11+19\\sqrt{2}}{3}}\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:42:54.086424Z",
+      "finished_at": "2026-12-21T10:43:25.598333Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "18c424c8c1c6cef497488e1c70676f641a60ce32e2fd4c842d84de5d0abe2712",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "9815ecdc-63b9-4d9b-9e84-cb0d6cd8d9fb",
+    "start": "2026-12-21T10:42:50.054331Z",
+    "end": "2026-12-21T10:43:36.711490Z",
+    "usage": {
+      "n_input_tokens": 5830,
+      "n_output_tokens": 2851,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-easy-95-en": {
+    "task": "olymmath-easy-95-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9495730a68d778f26b29e89e732845997b848d8d0bb512f5e0ba179c85dde3ba",
+    "response": "Let\n\\[\n\\boldsymbol{\\alpha}=\\left(\\cos\\frac{A-B}{2},\\ \\sqrt3\\sin\\frac{A+B}{2}\\right),\n\\qquad |\\boldsymbol{\\alpha}|=\\sqrt2.\n\\]\nSince \\(A+B=\\pi-C\\), we have\n\\[\n\\cos^2\\frac{A-B}{2}+3\\sin^2\\frac{\\pi-C}{2}=2.\n\\]\nBecause \\(\\sin\\frac{\\pi-C}{2}=\\cos\\frac C2\\), this becomes\n\\[\n\\cos^2\\frac{A-B}{2}+3\\cos^2\\frac C2=2.\n\\]\n\nTo maximize \\(C\\), we should make \\(\\cos^2\\frac{A-B}{2}\\) as large as possible, namely equal to \\(1\\). Thus\n\\[\n1+3\\cos^2\\frac C2=2\n\\quad\\Longrightarrow\\quad\n\\cos^2\\frac C2=\\frac13.\n\\]\nHence the maximum angle \\(C\\) occurs when \\(A=B\\), and then\n\\[\n\\cos\\frac C2=\\frac1{\\sqrt3},\n\\qquad\n\\sin\\frac C2=\\sqrt{\\frac23}.\n\\]\nSo the triangle is isosceles with \\(A=B\\).\n\nNow normalize \\(|AB|=1\\). Put\n\\[\nA\\left(-\\frac12,0\\right),\\qquad B\\left(\\frac12,0\\right).\n\\]\nSince \\(A=B\\), the vertex \\(C\\) lies on the perpendicular bisector of \\(AB\\). Its height above \\(AB\\) is\n\\[\nCH=\\frac12\\cot\\frac C2\n=\\frac12\\cdot \\frac{1/\\sqrt3}{\\sqrt{2/3}}\n=\\frac1{2\\sqrt2},\n\\]\nso\n\\[\nC\\left(0,\\frac1{2\\sqrt2}\\right).\n\\]\n\nLet \\(M=(x,y)\\). The condition that \\(|MA|,|AB|,|MB|\\) form an arithmetic sequence means, after possibly swapping \\(A\\) and \\(B\\),\n\\[\nMA=1-t,\\qquad MB=1+t\n\\]\nfor some real \\(t\\). Using the coordinates of \\(A,B\\),\n\\[\n(x+\\tfrac12)^2+y^2=(1-t)^2,\n\\qquad\n(x-\\tfrac12)^2+y^2=(1+t)^2.\n\\]\nSubtracting gives\n\\[\n2x=-4t\\quad\\Longrightarrow\\quad x=-2t.\n\\]\nSubstituting back,\n\\[\ny^2=(1-t)^2-(x+\\tfrac12)^2\n=\\frac34-3t^2\n=\\frac34-\\frac34x^2.\n\\]\nTherefore\n\\[\ny=\\frac{\\sqrt3}{2}\\sqrt{1-x^2},\\qquad |x|\\le 1.\n\\]\n\nNow compute \\(MC\\):\n\\[\nMC^2=x^2+\\left(y-\\frac1{2\\sqrt2}\\right)^2.\n\\]\nUsing \\(y^2=\\frac34-\\frac34x^2\\),\n\\[\nMC^2=x^2+y^2-\\frac1{\\sqrt2}y+\\frac18\n=\\frac78+\\frac{x^2}{4}-\\frac1{\\sqrt2}y.\n\\]\nSince \\(y=\\frac{\\sqrt3}{2}\\sqrt{1-x^2}\\), let \\(s=x^2\\in[0,1]\\). Then\n\\[\nMC^2=\\frac78+\\frac s4-\\frac{\\sqrt6}{4}\\sqrt{1-s}.\n\\]\nDifferentiate:\n\\[\n\\frac{d}{ds}MC^2=\\frac14+\\frac{\\sqrt6}{8\\sqrt{1-s}}>0.\n\\]\nSo \\(MC^2\\) is increasing on \\([0,1]\\), and its maximum occurs at \\(s=1\\), i.e. \\(x=\\pm1\\) and \\(y=0\\).\nThen\n\\[\nMC^2=1+\\left(\\frac1{2\\sqrt2}\\right)^2=1+\\frac18=\\frac98.\n\\]\nThus\n\\[\n\\max \\frac{MC}{AB}=\\sqrt{\\frac98}=\\frac{3}{2\\sqrt2}.\n\\]\n\nTherefore the answer is\n\\[\n\\boxed{\\frac{3}{2\\sqrt2}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:48.803812Z",
+      "finished_at": "2026-12-21T10:42:38.798859Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "fffad541006f1d8161ba03da0f1bd698c17433958d6adb84e4e3728e984694d7",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "9bc8e005-043c-4e1e-91ab-2fb1b2920e97",
+    "start": "2026-12-21T10:41:41.974821Z",
+    "end": "2026-12-21T10:42:50.046985Z",
+    "usage": {
+      "n_input_tokens": 8991,
+      "n_output_tokens": 4910,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-easy-99-zh": {
+    "task": "olymmath-easy-99-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8d91df74dcd91472749dc49228c81a67cd0f9e9187230f21018c161a098b717a",
+    "response": "设每位选手答对的题数为其得分除以 7。总分 161 分，所以全队一共答对了\n161/7=23 题次。\n\n记共有 n 名选手。每道题至多有 2 名选手答对，因为“任两名选手至多答对两道相同的题目”，等价于任意两人共同答对的题目数最多为 2；而“没有三名选手都答对两道相同的题目”说明对任意三人，共同答对同一题目的情况不能在两道题上同时发生。换句话说，每道题最多只能由 2 名选手答对，且每一对选手最多能在 2 道题上同时答对。\n\n于是，把 23 次“答对”看成由若干“选手—题目”配对组成。若某题由 2 人答对，就贡献 2 次答对，同时对应这两人形成一次“共同答对”；若某题只有 1 人答对，则只贡献 1 次答对。\n\n为了使人数尽量少，应该尽可能让每道题都由 2 人答对，因为这样每道题能用最少人数覆盖最多答对次数。设有 x 道题是两人共同答对，y 道题只有一人答对，则\n2x+y=23.\n\n又因为任何两人共同答对最多 2 道题，因此若每一对选手最多使用 2 次，则 n 名选手最多能提供的共同答对“容量”为\n2\\binom n2 = n(n-1).\n\n我们要让 23 次答对全部实现。若全部尽量成对，则至少需要\n\\binom n2 \\ge \\lceil 23/2\\rceil = 12\n对选手；因为每对最多贡献 2 次答对，所以 12 对选手最多可容纳 24 次答对，容量足够。\n\n检验 n=4 时，\\binom42=6，对应最大容量 12 次，远小于 23，不可能。\n检验 n=5 时，\\binom52=10，对应最大容量 20 次，仍小于 23，不可能。\n检验 n=6 时，\\binom62=15，对应最大容量 30 次，已经足够。\n\n因此至少需要 6 名选手。\n\n下面说明 6 名选手确实可行：取 6 人，两两之间尽量安排共同答对题目。共有 15 对选手，每对最多可共同答对 2 题，所以总共可安排至多 30 次“共同答对”。我们只需实现 23 次即可，完全可行；例如安排 11 道题各有 2 人答对，再安排 1 道题有 1 人答对，总答对次数为 11\\times 2+1=23，并且可选择这些共同答对分布在不同选手对之间，使任两名选手共同答对不超过 2 题。\n\n所以该队选手至少有 6 人。\n\n\\boxed{6}\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:43:57.479157Z",
+      "finished_at": "2026-12-21T10:44:17.265724Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "21960f6abb5c2ce809c08ae06add46fce141e2180fe1059ffb121a8abbb86b98",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a56c0da5-7c3d-4419-a137-d529c174a799",
+    "start": "2026-12-21T10:43:53.597407Z",
+    "end": "2026-12-21T10:44:28.251787Z",
+    "usage": {
+      "n_input_tokens": 5360,
+      "n_output_tokens": 990,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-98-zh": {
+    "task": "olymmath-easy-98-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b0fe627d59febe6987e48c6e9425eff1e4e06730bc401e60d97911471f857a3f",
+    "response": "设方程为\n\\[\n2^x+3^y=z^2,\n\\]\n其中 \\(x,y,z\\in\\mathbb Z\\)。要求\n\\[\n\\sum_{(x,y,z)\\in S}(x+y+z^2).\n\\]\n\n先证明 \\(x,y\\ge 0\\)。\n\n- 若只有一个指数为负，例如 \\(x<0\\le y\\)，则左边为“非整数 + 整数”，不可能等于整数 \\(z^2\\)。\n- 若 \\(x<0,y<0\\)，则\n  \\[\n  2^x+3^y<1+1=2,\n  \\]\n  故只能有 \\(z^2=1\\)，从而\n  \\[\n  2^x+3^y=1.\n  \\]\n  设 \\(x=-m,y=-n\\,(m,n\\ge1)\\)，则\n  \\[\n  \\frac1{2^m}+\\frac1{3^n}=1\n  \\iff 3^n+2^m=2^m3^n\n  \\iff (2^m-1)(3^n-1)=1,\n  \\]\n  不可能。\n\n因此只需考虑 \\(x,y\\ge0\\)。\n\n---\n\n### 1. \\(y\\) 为奇数\n此时 \\(3^y\\equiv 3\\pmod 8\\)。若 \\(x\\ge3\\)，则 \\(2^x\\equiv0\\pmod 8\\)，故\n\\[\nz^2\\equiv 3\\pmod 8,\n\\]\n矛盾，因为平方数模 8 只能是 \\(0,1,4\\)。所以 \\(x\\in\\{0,1,2\\}\\)。\n\n- \\(x=1\\): \\(2+3^y\\equiv 5\\pmod 8\\)，不是平方数，矛盾。\n- \\(x=2\\): \\(4+3^y\\equiv 7\\pmod 8\\)，矛盾。\n- \\(x=0\\):\n  \\[\n  z^2-1=3^y\n  \\iff (z-1)(z+1)=3^y.\n  \\]\n  两因子都是 3 的幂且差为 2，只能有\n  \\[\n  z-1=1,\\quad z+1=3,\n  \\]\n  从而 \\((y,z)=(1,2)\\)。\n\n故得到一组解：\\((0,1,2)\\)。\n\n---\n\n### 2. \\(y\\) 为偶数\n设 \\(y=2n\\,(n\\ge0)\\)。则\n\\[\n(z-3^n)(z+3^n)=2^x.\n\\]\n右边是 2 的幂，因此左边两个因子都必须是 2 的幂。设\n\\[\nz-3^n=2^a,\\qquad z+3^n=2^b\\qquad(a<b),\n\\]\n则 \\(a+b=x\\)。两式相减得\n\\[\n2\\cdot 3^n=2^a(2^{b-a}-1).\n\\]\n左边的 2-adic 估值恰为 1，所以 \\(a=1\\)。于是\n\\[\nz-3^n=2,\n\\qquad z+3^n=2^b.\n\\]\n相减得\n\\[\n2^{b-1}-1=3^n.\n\\]\n即\n\\[\n2^{b-1}=3^n+1.\n\\]\n于是要解 \\(3^n+1\\) 为 2 的幂。\n\n- \\(n=0\\): \\(3^0+1=2\\)，得 \\(b-1=1\\Rightarrow b=2\\)。此时\n  \\[\n  z-1=2,\\ z+1=4 \\Rightarrow z=3,\n  \\]\n  且 \\(x=a+b=1+2=3\\)。得到 \\((3,0,3)\\)。\n- \\(n=1\\): \\(3^1+1=4\\)，得 \\(b-1=2\\Rightarrow b=3\\)。此时\n  \\[\n  z-3=2,\\ z+3=8 \\Rightarrow z=5,\n  \\]\n  且 \\(x=1+3=4\\)。得到 \\((4,2,5)\\)。\n- \\(n\\ge2\\): 若 \\(n\\) 偶数，则 \\(3^n\\equiv1\\pmod{16}\\)，故 \\(3^n+1\\equiv2\\pmod{16}\\)，不可能是 2 的幂（除 2 外均被 4 整除）；若 \\(n\\) 奇数且 \\(n\\ge3\\)，则 \\(3^n+1>4\\) 且 \\(3^n+1\\equiv4\\pmod 8\\)，也不可能是 2 的幂。故无其他解。\n\n---\n\n综上，所有整数解为\n\\[\nS=\\{(0,1,2),(3,0,3),(4,2,5)\\}.\n\\]\n因此\n\\[\n\\sum_{(x,y,z)\\in S}(x+y+z^2)\n=(0+1+2^2)+(3+0+3^2)+(4+2+5^2)\n=5+12+31=48.\n\\]\n\n\\[\n\\boxed{48}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:43:41.766532Z",
+      "finished_at": "2026-12-21T10:44:25.179763Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "30fd5c4a10cfb1c7e76d529bd9c5d322941fe235cb78ede3976e2cffe288a4e5",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "3797495a-d686-4280-b671-159b5283d071",
+    "start": "2026-12-21T10:43:37.629856Z",
+    "end": "2026-12-21T10:44:36.514976Z",
+    "usage": {
+      "n_input_tokens": 7798,
+      "n_output_tokens": 4754,
+      "n_cache_tokens": 1280
+    }
+  },
+  "olymmath-easy-96-en": {
+    "task": "olymmath-easy-96-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "60610a51dea806a84a383ff2993975f1dc26d0ab1a9866f3b7754369269d1734",
+    "response": "Let\n\\[\nS_A=\\sum_{a\\in A}\\cos\\frac{a\\pi}{p},\\qquad S_B=\\sum_{b\\in B}\\cos\\frac{b\\pi}{p}.\n\\]\n\nDefine\n\\[\nU=\\sum_{\\substack{1\\le n\\le p-2\\\\ n\\text{ odd}}}\\cos\\frac{n\\pi}{p},\n\\qquad\nV=\\sum_{\\substack{1\\le n\\le p-2\\\\ n\\text{ odd}}}\\left(\\frac np\\right)\\cos\\frac{n\\pi}{p},\n\\]\nwhere \\(\\left(\\frac np\\right)\\) is the Legendre symbol. Then\n\\[\nS_A=\\frac{U+V}{2},\\qquad S_B=\\frac{U-V}{2},\n\\]\nso\n\\[\nS_A^2+S_B^2=\\frac{U^2+V^2}{2}.\n\\]\n\nFirst, using the standard trigonometric sum,\n\\[\nU=\\sum_{k=0}^{\\frac{p-3}{2}}\\cos\\frac{(2k+1)\\pi}{p}\n=\\frac{\\sin\\left(\\frac{p-1}{p}\\pi\\right)}{2\\sin\\left(\\frac\\pi p\\right)}\n=\\frac12.\n\\]\n\nNext, since \\(p=2017\\equiv 1\\pmod 8\\), we have \\(\\left(\\frac 2p\\right)=1\\). The corresponding quadratic Gauss sum evaluation for the odd-character sum gives\n\\[\nV^2=\\frac p4.\n\\]\n(Equivalently, \\(V=\\pm\\frac{\\sqrt p}{2}\\); only the square is needed.)\n\nTherefore,\n\\[\nS_A^2+S_B^2=\\frac{\\left(\\frac12\\right)^2+\\frac p4}{2}\n=\\frac{1+p}{8}.\n\\]\nWith \\(p=2017\\),\n\\[\nS_A^2+S_B^2=\\frac{2018}{8}=\\frac{1009}{4}.\n\\]\n\n\\[\n\\boxed{\\frac{1009}{4}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:48.662688Z",
+      "finished_at": "2026-12-21T10:42:43.116117Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "00cf6dfe60a99a8178ddf7a7f805da76c3120f7a3c9bdb1552398fd3716b7553",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f967764e-0142-45a5-8e41-b73d1a0233d2",
+    "start": "2026-12-21T10:41:41.991458Z",
+    "end": "2026-12-21T10:42:54.180069Z",
+    "usage": {
+      "n_input_tokens": 17288,
+      "n_output_tokens": 5503,
+      "n_cache_tokens": 8960
+    }
+  },
+  "olymmath-easy-97-zh": {
+    "task": "olymmath-easy-97-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9da8fcf861e6463254f5494929a778289d4362fc740314ce330e52910e0ad779",
+    "response": "设椭圆为\n\\[\n\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\quad(a>b>0),\n\\]\n其右焦点为 \\(F_2(c,0)\\)，其中\n\\[\nc^2=a^2-b^2.\n\\]\n\n下面求过焦点的直线 \\(l\\) 与椭圆交于 \\(P,Q\\) 时，\\(\\triangle MPQ\\) 的最大面积。\n\n---\n\n## 1. 设直线方程\n\n不妨设过焦点 \\(F_2(c,0)\\) 的直线为\n\\[\nl: y=k(x-c) \\quad (k\\ge 0).\n\\]\n\n令\n\\[\nP,Q\n\\]\n为直线与椭圆的交点。\n\n---\n\n## 2. 求弦长 \\(PQ\\)\n\n把 \\(y=k(x-c)\\) 代入椭圆方程：\n\\[\n\\frac{x^2}{a^2}+\\frac{k^2(x-c)^2}{b^2}=1.\n\\]\n这是关于 \\(x\\) 的二次方程。计算可得两交点对应的参数差为\n\\[\n|x_P-x_Q|=\\frac{2ab^2\\sqrt{1+k^2}}{b^2+a^2k^2}.\n\\]\n而直线方向向量可取 \\((1,k)\\)，其长度为 \\(\\sqrt{1+k^2}\\)，故弦长\n\\[\nPQ=\\frac{2ab^2(1+k^2)}{b^2+a^2k^2}.\n\\]\n\n---\n\n## 3. 求点 \\(M\\) 到直线 \\(l\\) 的最大距离\n\n\\(M\\) 在圆\n\\[\nx^2+y^2=b^2\n\\]\n上。三角形面积\n\\[\nS_{\\triangle MPQ}=\\frac12\\,PQ\\cdot d(M,l).\n\\]\n\n对固定直线 \\(l\\)，点 \\(M\\) 到直线的最大距离等于“圆心到直线的距离 + 半径”。\n\n直线 \\(y=k(x-c)\\) 即\n\\[\nkx-y-kc=0,\n\\]\n故原点到直线的距离为\n\\[\n\\frac{kc}{\\sqrt{1+k^2}}.\n\\]\n于是\n\\[\n\\max d(M,l)=b+\\frac{kc}{\\sqrt{1+k^2}}.\n\\]\n\n因此\n\\[\nS(k)=\\frac12\\,PQ\\left(b+\\frac{kc}{\\sqrt{1+k^2}}\\right)\n=ab^2\\frac{1+k^2}{b^2+a^2k^2}\\left(b+\\frac{kc}{\\sqrt{1+k^2}}\\right).\n\\]\n\n---\n\n## 4. 化简并求最大值\n\n令\n\\[\nu=\\frac{k}{\\sqrt{1+k^2}},\\qquad 0\\le u<1,\n\\]\n则\n\\[\n1+k^2=\\frac1{1-u^2},\\qquad k^2=\\frac{u^2}{1-u^2}.\n\\]\n代入得\n\\[\nS(u)=ab^2\\cdot \\frac{b+cu}{b^2+c^2u^2}.\n\\]\n所以只需最大化\n\\[\n\\phi(u)=\\frac{b+cu}{b^2+c^2u^2},\\qquad 0\\le u<1.\n\\]\n求导：\n\\[\n\\phi'(u)=\\frac{c(b^2+c^2u^2)-(b+cu)2c^2u}{(b^2+c^2u^2)^2}\n=\\frac{c\\,(b^2-2bcu-c^2u^2)}{(b^2+c^2u^2)^2}.\n\\]\n令分子为 0，得\n\\[\nc^2u^2+2bcu-b^2=0,\n\\]\n正根为\n\\[\nu_0=\\frac{b(\\sqrt2-1)}{c}.\n\\]\n\n### 情况 1：\\(\\nu_0<1\\)\n此时最大值在 \\(u=\\nu_0\\) 处取得。代入可得\n\\[\n\\max \\phi(u)=\\frac{\\sqrt2+1}{2b},\n\\]\n从而\n\\[\nF(a,b)=\\frac{ab(\\sqrt2+1)}{2}.\n\\]\n\n### 情况 2：\\(\\nu_0\\ge 1\\)\n此时 \\(\\phi(u)\\) 在区间 \\([0,1)\\) 上单调递增，最大值取于 \\(u\\to 1\\)：\n\\[\n\\max \\phi(u)=\\frac{b+c}{b^2+c^2}=\\frac{b+c}{a^2}.\n\\]\n因此\n\\[\nF(a,b)=ab^2\\cdot \\frac{b+c}{a^2}=\\frac{b^2(b+c)}{a}.\n\\]\n\n---\n\n## 5. 代入两组数值\n\n### (1) \\(F(3,2\\sqrt2)\\)\n\n\\[\nc=\\sqrt{3^2-(2\\sqrt2)^2}=\\sqrt{9-8}=1.\n\\]\n\n\\[\n\\nu_0=\\frac{b(\\sqrt2-1)}{c}=2\\sqrt2(\\sqrt2-1)=4-2\\sqrt2>1,\n\\]\n故用情况 2：\n\\[\nF(3,2\\sqrt2)=\\frac{b^2(b+c)}{a}\n=\\frac{8(2\\sqrt2+1)}{3}.\n\\]\n\n### (2) \\(F(2,1)\\)\n\n\\[\nc=\\sqrt{2^2-1^2}=\\sqrt3,\n\\]\n\n\\[\n\\nu_0=\\frac{\\sqrt2-1}{\\sqrt3}<1,\n\\]\n故用情况 1：\n\\[\nF(2,1)=\\frac{2\\cdot 1\\cdot (\\sqrt2+1)}{2}=\\sqrt2+1.\n\\]\n\n---\n\n## 6. 求和\n\n\\[\nF(3,2\\sqrt2)+F(2,1)\n=\\frac{8(2\\sqrt2+1)}{3}+\\left(\\sqrt2+1\\right)\n=\\frac{16\\sqrt2+8+3\\sqrt2+3}{3}\n=\\frac{19\\sqrt2+11}{3}.\n\\]\n\n\\[\n\\boxed{\\frac{11+19\\sqrt2}{3}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:42:57.983686Z",
+      "finished_at": "2026-12-21T10:43:37.533715Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "005e7561f51cc6af39ef214a21b00d5f3fca2c96d193bfa17f37863aaa2c945a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c4a22e00-02c9-4c08-99d0-c9dde7a9c598",
+    "start": "2026-12-21T10:42:54.189415Z",
+    "end": "2026-12-21T10:43:49.028217Z",
+    "usage": {
+      "n_input_tokens": 9425,
+      "n_output_tokens": 4431,
+      "n_cache_tokens": 2688
+    }
+  },
+  "olymmath-easy-94-zh": {
+    "task": "olymmath-easy-94-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 17,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a016a5909747a7f6be45e4c9d977ffc9396c00ccaa7d882c4cfd23cd011b266f",
+    "response": "设过点 P(1,1) 的直线为\n\\[\nl: y-1=k(x-1).\n\\]\n与椭圆\n\\[\n\\frac{x^2}{a^2}+\\frac{y^2}{20}=1\\quad (a>2\\sqrt5)\n\\]\n联立后，设交点对应参数为 t_1,t_2（即令 x=1+t,\\ y=1+kt），则\n\\[\n(20+a^2k^2)t^2+2(20+a^2k)t+(20-19a^2)=0.\n\\]\n因为题目要求“存在”这样一条直线，所以只需验证最小整数候选是否可行。\n\n由于 a>2\\sqrt5\\approx4.472，故最小正整数候选只能是 a=5。\n下面验证 a=5 时确实可行。\n\n当 a=5 时，令左焦点 F(-\\sqrt5,0)。定义函数\n\\[\n\\Phi(k)=|FM|^2-|FA|\\,|FB|,\n\\]\n其中 A,B 为直线与椭圆交点，M 为 AB 的中点。\\(\\Phi(k)\\) 随 k 连续变化。\n\n直接代入计算可得：\n- 当 k=-5 时，\\(\\Phi(-5)>0\\)；\n- 当 k=-4.9 时，\\(\\Phi(-4.9)<0\\)。\n\n因此由介值定理，存在某个 k\\in(-5,-4.9) 使得 \\(\\Phi(k)=0\\)，即存在过 P(1,1) 的直线满足题意。\n\n所以最小正整数 a 为 5。\n\n\\[\n\\boxed{5}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:48.867103Z",
+      "finished_at": "2026-12-21T10:43:42.499877Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "b74b20d22ebd2a310257a78bb89dbe87e8a0dc128f9db0be1b510beb5d1f6190",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "43421389-2a33-45c1-bf4f-7b588003670e",
+    "start": "2026-12-21T10:41:41.957292Z",
+    "end": "2026-12-21T10:43:53.588967Z",
+    "usage": {
+      "n_input_tokens": 28856,
+      "n_output_tokens": 9560,
+      "n_cache_tokens": 17152
+    }
+  }
+}

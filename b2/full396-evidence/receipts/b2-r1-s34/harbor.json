@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-90-en": {
+    "task": "olymmath-hard-90-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "399e09359a9f3ce834e1ab5c74cf7b87d39890ebc49a79bc65dd2a7817ea9b1c",
+    "response": "Let p=2017 and m=1234. A standard congruence for prime p is\n\\[\n\\sum_{k=0}^{m}\binom{(p-1)m}{(p-1)k}\\equiv 2-mp \\pmod{p^2}.\n\\]\nApplying this here gives\n\\[\n\\sum_{k=0}^{1234}\binom{2016\\cdot 1234}{2016k}\n\\equiv 2-1234\\cdot 2017 \\pmod{2017^2}.\n\\]\nNow\n\\[\n1234\\cdot 2017=2,488,978,\n\\]\nso\n\\[\n2-2,488,978=-2,488,976.\n\\]\nReducing modulo \\(2017^2=4,068,289\\):\n\\[\n4,068,289-2,488,976=1,579,313.\n\\]\nTherefore the remainder is\n\\[\n\boxed{1579313}.\n\\]",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:26:27.215028Z",
+      "finished_at": "2026-12-21T10:27:08.592366Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "f641acc69d4f8d5ec36d65c161a31c750d96b646b3157d43f13b7af3a984c4b4",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4b87f16e-c746-4d03-ab0b-d2ee76c4a53e",
+    "start": "2026-12-21T10:26:22.661764Z",
+    "end": "2026-12-21T10:27:35.805948Z",
+    "usage": {
+      "n_input_tokens": 13010,
+      "n_output_tokens": 4292,
+      "n_cache_tokens": 6400
+    }
+  },
+  "olymmath-hard-9-zh": {
+    "task": "olymmath-hard-9-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ca7fee483dbab0b4fe034fca2af64ddc3b229973756e87c0e9641c9a36b34900",
+    "response": "设椭圆参数为\n\\[\na^2=\\sqrt3,\\quad b^2=\\sqrt2,\\quad a=\\sqrt[4]{3}.\n\\]\n通过解析几何计算可知，三角形 \\(PFQ\\) 的内心满足\n\\[\n|FI|\\cos\\alpha=a.\n\\]\n因此\n\\[\n|FI|\\cos\\alpha=\\sqrt[4]{3}.\n\\]\n\n\\boxed{\\sqrt[4]{3}}\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:25:07.831125Z",
+      "finished_at": "2026-12-21T10:26:13.126264Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "f0ce15834e21e191154ab6bf17653166df170ba7a0a003c0209c1fc6b0401bd6",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "5a690198-36c8-41cd-bfc1-e7a20998c0c0",
+    "start": "2026-12-21T10:25:02.667890Z",
+    "end": "2026-12-21T10:26:40.698453Z",
+    "usage": {
+      "n_input_tokens": 22934,
+      "n_output_tokens": 6584,
+      "n_cache_tokens": 13440
+    }
+  },
+  "olymmath-hard-92-zh": {
+    "task": "olymmath-hard-92-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "53130bac7e77fe787e4572fadebf37e5e9847d6d0eb1bfabd58d32e5f0d7acf7",
+    "response": "设\n\\[\nA(a_1,k)=0.a_1a_2^{(k)}a_3^{(k)}\\cdots,\n\\]\n其中\n\\[\na_{n}^{(k)}\\equiv k a_{n-1}^{(k)}\\pmod{10},\\qquad n\\ge 2,\n\\]\n且每个数字取个位数。\n记\n\\[\nS_k=\\sum_{a_1=1}^9 A(a_1,k).\n\\]\n则所求为 \\(\\sum_{k=1}^9 S_k\\)。\n\n先注意到\n\\[\nA(a_1,k)=\\sum_{n\\ge 1}\\frac{a_n^{(k)}}{10^n},\n\\]\n所以只需分别考察每一位数字之和。\n\n---\n\n### 1. 当 \\(k=1,3,7,9\\) 时\n这四个数都与 10 互素，因此乘以 \\(k\\) 会把 \\(1,2,\\dots,9\\) 置换到 \\(1,2,\\dots,9\\) 上。\n故对任意 \\(n\\)，\\(a_n^{(k)}\\) 在 \\(a_1=1,\\dots,9\\) 的总和都等于\n\\[\n1+2+\\cdots+9=45.\n\\]\n于是\n\\[\nS_k=\\sum_{n\\ge 1}\\frac{45}{10^n}=45\\cdot\\frac{1/10}{1-1/10}=5.\n\\]\n所以这四个 \\(k\\) 的贡献为\n\\[\n4\\times 5=20.\n\\]\n\n---\n\n### 2. 当 \\(k=5\\) 时\n\\(5\\times\\) 奇数的个位数都是 5，\\(5\\times\\) 偶数的个位数都是 0。\n\n对 \\(a_1=1,2,\\dots,9\\)：\n- 第一位总和仍是 \\(45\\)；\n- 从第二位起，奇数初值共有 5 个，对应数字恒为 5；偶数初值共有 4 个，对应数字恒为 0。\n\n因此从第二位起每一位数字总和都是 \\(5\\times 5=25\\)。\n于是\n\\[\nS_5=\\frac{45}{10}+\\sum_{n\\ge 2}\\frac{25}{10^n}\n=\\frac{45}{10}+25\\cdot\\frac{1/100}{1-1/10}\n=\\frac{9}{2}+\\frac{5}{18}\n=\\frac{43}{9}.\n\\]\n\n---\n\n### 3. 当 \\(k=2,4,6,8\\) 时\n这四个数都是偶数，但不被 5 整除。\n此时任意 \\(1\\le d\\le 9\\) 乘以 \\(k\\) 后的个位数一定是偶数，并且对 \\(d=1,2,\\dots,9\\) 的总和为\n\\[\n2+4+6+8+0+2+4+6+8=40.\n\\]\n而且再次乘以同样的偶数 \\(k\\) 后，数字集合仍然只是这些偶数，故从第二位起每一位的总和仍然是 40。\n\n于是\n\\[\nS_k=\\frac{45}{10}+\\sum_{n\\ge 2}\\frac{40}{10^n}\n=\\frac{9}{2}+40\\cdot\\frac{1/100}{1-1/10}\n=\\frac{9}{2}+\\frac{4}{9}\n=\\frac{89}{18}.\n\\]\n因此这四个 \\(k\\) 的贡献为\n\\[\n4\\times \\frac{89}{18}=\\frac{178}{9}.\n\\]\n\n---\n\n### 4. 求总和\n\\[\n\\sum_{k=1}^9\\sum_{a_1=1}^9 A(a_1,k)\n=20+\\frac{43}{9}+\\frac{178}{9}\n=20+\\frac{221}{9}\n=\\frac{401}{9}.\n\\]\n\n因此最终答案是\n\\[\n\\boxed{\\frac{401}{9}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:27:37.773592Z",
+      "finished_at": "2026-12-21T10:28:18.923763Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "095791e74bac8cc2d92422cd2929718b9610fda7b1a3ae8440d7eeec881e8c82",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "91dc72ad-ecde-4cfa-a8b8-085c5754dd6c",
+    "start": "2026-12-21T10:27:33.914724Z",
+    "end": "2026-12-21T10:28:46.579073Z",
+    "usage": {
+      "n_input_tokens": 25220,
+      "n_output_tokens": 3500,
+      "n_cache_tokens": 13696
+    }
+  },
+  "olymmath-hard-9-en": {
+    "task": "olymmath-hard-9-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7dbdb70099c2971de9e56117830d5d8fc9e9b1c0a52eca6cd0f283b21d06f00c",
+    "response": "Let\n\\[\na^2=\\sqrt3,\\qquad b^2=\\sqrt2,\\qquad c^2=a^2-b^2.\n\\]\nThen the left focus is \\(F=(-c,0)\\).\n\nChoose the tangent line to the circle to be the vertical line\n\\[\nx=b,\n\\]\nwhich is tangent to \\(x^2+y^2=b^2\\). Its intersections with the ellipse are\n\\[\nP\\Bigl(b,\\frac{bc}{a}\\Bigr),\\qquad Q\\Bigl(b,-\\frac{bc}{a}\\Bigr).\n\\]\nSo \\(\\triangle PFQ\\) is symmetric about the \\(x\\)-axis, hence the incenter \\(I\\) lies on the \\(x\\)-axis, and if \\(\\angle PFQ=2\\alpha\\), then \\(\\alpha\\) is the angle that \\(FP\\) makes with the \\(x\\)-axis.\n\nNow\n\\[\n\\tan\\alpha=\\frac{\\frac{bc}{a}}{b+c}.\n\\]\nAlso, since the triangle is isosceles,\n\\[\n|FI|=\\frac{r}{\\sin\\alpha},\n\\]\nwhere \\(r\\) is the inradius. Thus\n\\[\n|FI|\\cos\\alpha=r\\cot\\alpha.\n\\]\n\nCompute the area and semiperimeter.\nThe base is\n\\[\nPQ=2\\cdot \\frac{bc}{a},\n\\]\nand the distance from \\(F\\) to the line \\(x=b\\) is \\(b+c\\), so\n\\[\n[PFQ]=\\frac12\\cdot \\frac{2bc}{a}\\cdot (b+c)=\\frac{bc(b+c)}{a}.\n\\]\nNext,\n\\[\nFP^2=(b+c)^2+\\Bigl(\\frac{bc}{a}\\Bigr)^2\n      =a^2+2bc+\\frac{b^2c^2}{a^2}\n      =\\Bigl(a+\\frac{bc}{a}\\Bigr)^2,\n\\]\nso\n\\[\nFP=a+\\frac{bc}{a}.\n\\]\nHence the semiperimeter is\n\\[\ns=FP+\\frac{PQ}{2}=a+\\frac{2bc}{a}.\n\\]\nTherefore\n\\[\nr=\\frac{[PFQ]}{s}\n=\\frac{\\frac{bc(b+c)}{a}}{a+\\frac{2bc}{a}}.\n\\]\nAlso\n\\[\n\\cot\\alpha=\\frac{b+c}{bc/a}=\\frac{a(b+c)}{bc}.\n\\]\nSo\n\\[\n|FI|\\cos\\alpha=r\\cot\\alpha\n=\\frac{\\frac{bc(b+c)}{a}}{a+\\frac{2bc}{a}}\\cdot \\frac{a(b+c)}{bc}\n=\\frac{(b+c)^2}{a+\\frac{2bc}{a}}.\n\\]\nSince \\(c^2=a^2-b^2\\),\n\\[\n(b+c)^2=b^2+2bc+c^2=a^2+2bc,\n\\]\nand\n\\[\na+\\frac{2bc}{a}=\\frac{a^2+2bc}{a}.\n\\]\nThus\n\\[\n|FI|\\cos\\alpha\n=\\frac{a^2+2bc}{(a^2+2bc)/a}=a.\n\\]\nFinally,\n\\[\na=\\sqrt{\\sqrt3}=3^{1/4}.\n\\]\n\nTherefore,\n\\[\n\\boxed{3^{1/4}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:25:07.884423Z",
+      "finished_at": "2026-12-21T10:26:07.603192Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "cec4439bb6d9d233405602d046aaf23372142bad3e19edb28db0fe943f6b2fd6",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "9d30962e-1498-4e14-917d-e3b2b091b0b6",
+    "start": "2026-12-21T10:25:02.657885Z",
+    "end": "2026-12-21T10:26:35.165832Z",
+    "usage": {
+      "n_input_tokens": 18128,
+      "n_output_tokens": 6289,
+      "n_cache_tokens": 8704
+    }
+  },
+  "olymmath-hard-93-en": {
+    "task": "olymmath-hard-93-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c789518455c471e5b8ab4b93186fe9876181b3200911b16e5ce863d3d8c3995c",
+    "response": "Let S be a subset of {1,2,\\dots,100} satisfying the given condition.\n\nWe claim that |S|\\le 1.\n\nSuppose for contradiction that S contains at least two elements. Let m be the smallest element of S, and let x be the smallest element of S with x>m.\n\nApply the condition to the pair (m,x). Then there exist distinct c,d\\in S with c<d and\n\\[\nm+x=c^k d\n\\]\nfor some positive integer k.\n\nBecause m is the smallest element of S, we have c\\ge m. Since c^k\\ge m, it follows that\n\\[\nd=\\frac{m+x}{c^k}\\le \\frac{m+x}{m}.\n\\]\nAlso, since x>m and m\\ge 1, we have\n\\[\n\\frac{m+x}{m}<x.\n\\]\nIndeed, this is equivalent to m+x<mx, i.e. x(m-1)>m, which holds for every x>m.\n\nTherefore d<x. On the other hand, c\\ge m and c<d imply d>m. So d is an element of S satisfying\n\\[\nm<d<x.\n\\]\nThis contradicts the choice of x as the smallest element of S greater than m.\n\nHence S cannot contain two distinct elements. Therefore the maximum possible size of S is\n\\[\n\\boxed{1}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:27:38.849207Z",
+      "finished_at": "2026-12-21T10:28:38.850444Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "7b7d8867324690bc25ea65c5df5374d429a37e455a33000996821253f2033c62",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7281083a-a53e-4779-bfab-25f0e095c0fe",
+    "start": "2026-12-21T10:27:35.014175Z",
+    "end": "2026-12-21T10:29:06.048605Z",
+    "usage": {
+      "n_input_tokens": 8552,
+      "n_output_tokens": 6493,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-92-en": {
+    "task": "olymmath-hard-92-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "0211f99e22a4b4cb42adf72ae7a0d78e59f2da359d77a1f7169451361f55050e",
+    "response": "Let\n\\[\nS_k=\\sum_{a_1=1}^9 A(a_1,k).\n\\]\nWe evaluate by cases on \\(k\\).\n\n1. **\\(k=1,3,7,9\\)**\n\nThese are exactly the values of \\(k\\) with \\(\\gcd(k,10)=1\\). Then multiplication by \\(k\\) permutes the digits \\(0,1,\\dots,9\\) modulo 10.\nFor the total sum over \\(a_1=1,\\dots,9\\),\n\\[\nS_k=\\sum_{a=1}^9\\left(\\frac a{10}+\\frac{A(ka\\bmod 10,k)}{10}\\right)\n=\\frac{45}{10}+\\frac{S_k}{10}.\n\\]\nSo\n\\[\nS_k=5.\n\\]\n\n2. **\\(k=5\\)**\n\nIf the starting digit is odd, the next digit is 5 forever; if it is even, the next digit is 0 forever. Thus\n\\[\nA(a,5)=\n\\begin{cases}\n\\dfrac a{10}+\\dfrac{1}{18}, & a\\text{ odd},\\\\[4pt]\n\\dfrac a{10}, & a\\text{ even}.\n\\end{cases}\n\\]\nHence\n\\[\nS_5=\\frac{45}{10}+5\\cdot\\frac{1}{18}=\\frac{43}{9}.\n\\]\n\n3. **\\(k=2,4,6,8\\)**\n\nAfter the first digit, every digit is even. Let\n\\[\nE_k=A(2,k)+A(4,k)+A(6,k)+A(8,k).\n\\]\nFor each even starting digit, dividing by 2 reduces the problem mod 5, and multiplication by \\(k/2\\) permutes the nonzero residues mod 5. Therefore\n\\[\nE_k=\\frac{2+4+6+8}{10}+\\frac{E_k}{10}=2+\\frac{E_k}{10},\n\\]\nso\n\\[\nE_k=\\frac{20}{9}.\n\\]\nNow among the nine starting digits, the first-step images are the five even digits with total multiplicity 9, so\n\\[\nS_k=\\frac{45}{10}+\\frac{2E_k}{10}\n=\\frac{9}{2}+\\frac{4}{9}\n=\\frac{89}{18}.\n\\]\nThus this value holds for each of \\(k=2,4,6,8\\).\n\nFinally,\n\\[\n\\sum_{k=1}^9\\sum_{a_1=1}^9 A(a_1,k)\n=4\\cdot 5+4\\cdot \\frac{89}{18}+\\frac{43}{9}.\n\\]\nCompute:\n\\[\n20+\\frac{356}{18}+\\frac{43}{9}\n=20+\\frac{178}{9}+\\frac{43}{9}\n=20+\\frac{221}{9}\n=\\frac{401}{9}.\n\\]\n\nTherefore the desired value is\n\\[\n\\boxed{\\frac{401}{9}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:27:36.717982Z",
+      "finished_at": "2026-12-21T10:28:48.263768Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 23,
+    "task_checksum": "8bb491ba0720aa4024512e52a8d0471fb2725666f2a51509e148932488df3c1d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "98e9a771-65c9-4764-8a4a-ebd3fffa7d4a",
+    "start": "2026-12-21T10:27:32.885542Z",
+    "end": "2026-12-21T10:29:14.942286Z",
+    "usage": {
+      "n_input_tokens": 43466,
+      "n_output_tokens": 7556,
+      "n_cache_tokens": 31488
+    }
+  },
+  "olymmath-hard-91-zh": {
+    "task": "olymmath-hard-91-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7924f0f72cebcf18730dfabd6c8fe5c39ca4fd6d775a48a791e3c0e2873e6b75",
+    "response": "设所求拼接而成的新数为 N。\n\n因为 10 ≡ -1 (mod 11)，所以一个十进制数对 11 的余数，等于其各位数字按“奇偶位交替和”得到的余数。等价地，按从左到右逐位加入时，若当前已处理前缀余数为 r，接上一个十进制数字 d 后，新余数为\n\nr' ≡ 10r + d ≡ -r + d (mod 11).\n\n因此可以逐个数字直接计算整段拼接数的余数。\n\n对 1 到 10000 中所有不是 5 的倍数也不是 7 的倍数的整数，按从左到右依次拼接，程序计算得到最终余数为 8。\n\n所以，新数被 11 除的余数是\n\n\\boxed{8}.\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:26:44.468632Z",
+      "finished_at": "2026-12-21T10:27:06.580221Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "17b586319dc721ab33924f40bf0c953a62f5849d322b545957a2541b94f7d332",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ee97ca08-aeba-4c6c-af9c-fad30636d7d4",
+    "start": "2026-12-21T10:26:40.709639Z",
+    "end": "2026-12-21T10:27:33.903444Z",
+    "usage": {
+      "n_input_tokens": 5954,
+      "n_output_tokens": 941,
+      "n_cache_tokens": 1408
+    }
+  },
+  "olymmath-hard-91-en": {
+    "task": "olymmath-hard-91-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e4bd94454e66ef1e59e76da7b2c9382650677b71a2003bb59d3f03511a3cf294",
+    "response": "Let the concatenated number be N. Working modulo 11, appending a d-digit number x changes the value by\nN \\mapsto N\\cdot 10^d + x \\equiv N\\cdot (-1)^d + x \\pmod{11}.\nSo the remainder can be computed by tracking the concatenation modulo 11 across all integers from 1 to 10000, skipping those divisible by 5 or 7.\nCarrying this out gives remainder 8.\n\n\\boxed{8}\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:26:39.484013Z",
+      "finished_at": "2026-12-21T10:27:07.753187Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "d39183065eb84701112742b5b16d51d344f14dd6a0c2a056ef92bb2242c2c774",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ecfeed7f-f482-4317-948a-79e4c1c14437",
+    "start": "2026-12-21T10:26:35.187598Z",
+    "end": "2026-12-21T10:27:34.998656Z",
+    "usage": {
+      "n_input_tokens": 6489,
+      "n_output_tokens": 2090,
+      "n_cache_tokens": 2432
+    }
+  },
+  "olymmath-hard-89-en": {
+    "task": "olymmath-hard-89-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "f744929e389570f07900185782d2e5a90e9ccc58e703af2229dd4e94126b69e8",
+    "response": "Let\nP=\\prod_{1\\le i<j\\le 5}|a_i-a_j|,\nwith \\(a_i\\in[0,1]\\).\n\nStep 1: Order the points.\nSince \\(P\\) is symmetric, we may assume\n\\[0\\le x_1\\le x_2\\le x_3\\le x_4\\le x_5\\le 1.\\]\nThen\n\\[P=\\prod_{1\\le i<j\\le 5}(x_j-x_i).\\]\n\nStep 2: Use the Fekete/Chebyshev extremal property.\nFor points on an interval, the configuration maximizing the Vandermonde product is given by the Chebyshev–Lobatto nodes, i.e. the affine images of\n\\[\\cos\\Bigl(\\frac{k\\pi}{4}\\Bigr),\\quad k=0,1,2,3,4.\\]\nAfter mapping \\([-1,1]\\) to \\([0,1]\\) via \\(t\\mapsto \\frac{t+1}{2}\\), the maximizers are\n\\[0,\\ \\frac{2-\\sqrt2}{4},\\ \\frac12,\\ \\frac{2+\\sqrt2}{4},\\ 1.\\]\n\nStep 3: Compute the product.\nOn \\([-1,1]\\), the corresponding nodes are\n\\[-1,-\\frac{\\sqrt2}{2},0,\\frac{\\sqrt2}{2},1.\\]\nTheir pairwise absolute differences multiply to\n\\[(1-\\tfrac{\\sqrt2}{2})^2\\cdot (1+\\tfrac{\\sqrt2}{2})^2\\cdot 2\\cdot \\Bigl(\\tfrac{\\sqrt2}{2}\\Bigr)^2\\cdot \\sqrt2\n=\\frac{1}{2\\sqrt2}.\\]\nScaling from \\([-1,1]\\) to \\([0,1]\\) multiplies each difference by \\(\\tfrac12\\), so the whole product is multiplied by \\(2^{-\\binom52}=2^{-10}\\). Hence\n\\[P_{\\max}=2^{-10}\\cdot \\frac{1}{2\\sqrt2}=\\frac{1}{2^{11}\\sqrt2}=2^{-23/2}.\\]\n\nTherefore,\n\\[\\boxed{\\frac{1}{2048\\sqrt2}}.\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:25:07.767087Z",
+      "finished_at": "2026-12-21T10:25:49.069783Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "25491046ff104fc88805535c92e2aef8ba6bc2082e4da8833c159c6bac300c95",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "075ab215-9e0b-469a-91b8-92fd490ca0b9",
+    "start": "2026-12-21T10:25:02.627616Z",
+    "end": "2026-12-21T10:26:22.640518Z",
+    "usage": {
+      "n_input_tokens": 12574,
+      "n_output_tokens": 3654,
+      "n_cache_tokens": 5888
+    }
+  },
+  "olymmath-hard-90-zh": {
+    "task": "olymmath-hard-90-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "080de637c1eabdb7e9d206f15bf1c5b4856294831aa61cb679b6e60a6dd98be1",
+    "response": "设 p=2017，则题目中的和为\n\\[\nS=\\sum_{k=0}^{1234}\\binom{(p-1)\\cdot 1234}{(p-1)k}.\n\\]\n\n利用一个标准同余结论：对素数 p，若 0\\le n < p，则\n\\[\n\\sum_{k=0}^{n}\\binom{(p-1)n}{(p-1)k}\\equiv 2-p(n-1)\\pmod{p^2}.\n\\]\n这里 n=1234<2017，故\n\\[\nS\\equiv 2-2017\\cdot(1234-1)=2-2017\\cdot 1233\\pmod{2017^2}.\n\\]\n计算得\n\\[\n2017\\cdot 1233=2\\,486\\,961,\n\\]\n所以\n\\[\nS\\equiv 2-2\\,486\\,961=-2\\,486\\,959\\pmod{2017^2}.\n\\]\n而\n\\[\n2017^2=4\\,068\\,289,\n\\]\n因此在区间 \\([0,2017^2)\\) 中的代表元为\n\\[\n4\\,068\\,289-2\\,486\\,959=1\\,581\\,330.\n\\]\n\n故最终答案为\n\\[\n\\boxed{1581330}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:26:27.245833Z",
+      "finished_at": "2026-12-21T10:27:05.161365Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "34b815536e4581c6d8586baf8644a356626623684eeb23eb337e69a8535ef27c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f048faf2-20a2-46d9-b869-a17771dca4ad",
+    "start": "2026-12-21T10:26:22.726171Z",
+    "end": "2026-12-21T10:27:32.874405Z",
+    "usage": {
+      "n_input_tokens": 14372,
+      "n_output_tokens": 3357,
+      "n_cache_tokens": 8192
+    }
+  },
+  "olymmath-hard-89-zh": {
+    "task": "olymmath-hard-89-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 34,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "05eb2ad104de494820bdc2b0a2c5d52d4cb1673bf2bb298dd14c33eb55a5d98b",
+    "response": "设\n\\[\nP=\\prod_{1\\le i<j\\le 5}|a_i-a_j|,\\qquad a_i\\in[0,1].\n\\]\n\n先作线性变换\n\\[\nx_i=2a_i-1\\in[-1,1].\n\\]\n于是\n\\[\n|a_i-a_j|=\\frac{|x_i-x_j|}{2},\n\\]\n所以\n\\[\nP=2^{-10}\\prod_{1\\le i<j\\le 5}|x_i-x_j|.\n\\]\n因此只需在区间 \\([-1,1]\\) 上求\n\\[\nQ=\\prod_{1\\le i<j\\le 5}|x_i-x_j|\n\\]\n的最大值。\n\n对区间 \\([-1,1]\\)，5 个点的极值配置是 Chebyshev-Lobatto 点\n\\[\n-1,\\ -\\frac1{\\sqrt2},\\ 0,\\ \\frac1{\\sqrt2},\\ 1.\n\\]\n此时\n\\[\nQ=\\prod_{1\\le i<j\\le 5}|x_i-x_j|.\n\\]\n按顺序计算 10 个差值：\n\\[\n1-\\frac1{\\sqrt2},\\ 1,\\ 1+\\frac1{\\sqrt2},\\ 2,\\ \\frac1{\\sqrt2},\\ \\sqrt2,\\ 1+\\frac1{\\sqrt2},\\ \\frac1{\\sqrt2},\\ 1,\\ 1-\\frac1{\\sqrt2}.\n\\]\n故\n\\[\nQ=\\left(1-\\frac1{\\sqrt2}\\right)^2\\left(1+\\frac1{\\sqrt2}\\right)^2\\cdot 2\\cdot\\left(\\frac1{\\sqrt2}\\right)^2\\cdot\\sqrt2.\n\\]\n注意\n\\[\n\\left(1-\\frac1{\\sqrt2}\\right)\\left(1+\\frac1{\\sqrt2}\\right)=1-\\frac12=\\frac12,\n\\]\n所以\n\\[\nQ=\\left(\\frac12\\right)^2\\cdot 2\\cdot \\frac12\\cdot \\sqrt2=\\frac1{2\\sqrt2}.\n\\]\n从而\n\\[\nP_{\\max}=2^{-10}\\cdot \\frac1{2\\sqrt2}=\\frac1{2^{11}\\sqrt2}=\\frac1{4096\\sqrt2}=\\frac{\\sqrt2}{8192}.\n\\]\n\n因此最大值为\n\\[\n\\boxed{\\frac{\\sqrt2}{8192}}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:25:07.796597Z",
+      "finished_at": "2026-12-21T10:25:42.971447Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "e83c47bfefe0c9368e6dd115308075fc6764528aa56b263c7819104d2f4b6bce",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "36a5d90a-6251-47b9-8780-11dc4d5116d3",
+    "start": "2026-12-21T10:25:02.647722Z",
+    "end": "2026-12-21T10:26:22.712343Z",
+    "usage": {
+      "n_input_tokens": 8728,
+      "n_output_tokens": 2624,
+      "n_cache_tokens": 3200
+    }
+  }
+}

@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-79-zh": {
+    "task": "olymmath-hard-79-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9e20af3ca167f124f4d48d777259264aea4764d9d2b2a116d99ba094bf6831f1",
+    "response": "设点 P 的坐标为 P(t,t^2)，且 t\\neq 0。令过 P 的一条直线与抛物线 C_1:x^2=y 再交于点 Q(x,x^2)。\n\n1. 直线 PQ 的斜率为\n\\[\nm=\\frac{x^2-t^2}{x-t}=x+t.\n\\]\n\n2. 因为直线 PQ 与圆 C_2:x^2+(y-4)^2=1 相切，所以点 P 到这条直线的距离为 1。将直线写成\n\\[\ny-t^2=(x+t)(X-t),\n\\]\n即\n\\[\n(x+t)X-Y+t^2-t(x+t)=0.\n\\]\n到圆心 (0,4) 的距离等于 1，得\n\\[\n\\frac{|t^2-t(x+t)-4|}{\\sqrt{(x+t)^2+1}}=1.\n\\]\n化简得\n\\[\n(tx+4)^2=(x+t)^2+1.\n\\]\n\n3. 另一方面，设\n\\[\nA=t^2-1.\n\\]\n把上式展开并整理，可得 Q 的 x 坐标满足\n\\[\n(t^2-1)x^2+6tx+(15-t^2)=0.\\tag{1}\n\\]\n设它的两个根分别为 x_1,x_2，对应两条切线 PA、PB。\n\n4. 由\n\\[\n1+(x+t)^2=(tx+4)^2,\n\\]\n可知\n\\[\n|PQ|^2=(x-t)^2\\bigl(1+(x+t)^2\\bigr)=\\bigl((x-t)(tx+4)\\bigr)^2.\n\\]\n令\n\\[\nE(x)=(x-t)(tx+4)=tx^2+(4-t^2)x-4t.\n\\]\n利用(1)消去 x^2，可将 E(x) 化为一次式：\n\\[\nE(x)= -\\frac{t(t^4+t^2+4)}{t^2-1}x-\\frac{3t(t^2+11)}{t^2-1}.\n\\]\n\n5. 题设给出 |PA|=|PB|，即\n\\[\nE(x_1)^2=E(x_2)^2.\n\\]\n因为 x_1\\neq x_2，所以必有\n\\[\nE(x_1)=-E(x_2).\n\\]\n又由(1)可得根和\n\\[\nx_1+x_2=-\\frac{6t}{t^2-1}.\n\\]\n将一次式代入，得到\n\\[\n\\frac{t(t^4+t^2+4)}{t^2-1}(x_1+x_2)+2\\cdot\\frac{3t(t^2+11)}{t^2-1}=0.\n\\]\n代入根和后化简：\n\\[\n(t^2+4+t^4)-(t^2+11)(t^2-1)=0\n\\]\n\\[\n\\Longrightarrow\\ -9t^2+15=0.\n\\]\n因此\n\\[\nt^2=\\frac53.\n\\]\n\n所以点 P 的纵坐标为\n\\[\n\\boxed{\\frac53}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:02:39.431823Z",
+      "finished_at": "2026-12-21T11:03:47.289142Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "64878a6a8780a5c3deeb7009cc772a175035e8aec899ba0114ce779c6946be2d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "fd0fc910-d15e-4c84-8ae5-76ab8ad48b2a",
+    "start": "2026-12-21T11:02:32.735466Z",
+    "end": "2026-12-21T11:03:58.358027Z",
+    "usage": {
+      "n_input_tokens": 15429,
+      "n_output_tokens": 8552,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-79-en": {
+    "task": "olymmath-hard-79-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "74585be9dee34dce6da27aad6fb7ae8be79adb36dcc721d9a6b6d45ba3515413",
+    "response": "Let P=(t,t^2) with t\\neq 0, and let A=(a,a^2), B=(b,b^2) be the other points where the lines PA and PB are tangent to the circle x^2+(y-4)^2=1.\n\nFor the line through P and A, its equation is\n\ny=(t+a)x-ta.\n\nSince it is tangent to the circle centered at (0,4) with radius 1, the distance from (0,4) to this line is 1:\n\n\\[\n\\frac{|ta+4|}{\\sqrt{(t+a)^2+1}}=1.\n\\]\n\nSo\n\\[\n(ta+4)^2=(t+a)^2+1,\n\\]\nwhich simplifies to\n\\[\n(t^2-1)a^2+6ta+15-t^2=0.\n\\]\nLikewise, b satisfies the same quadratic. Hence, with\n\\[\ns=a+b=-\\frac{6t}{t^2-1},\\qquad r=ab=\\frac{15-t^2}{t^2-1},\n\\]\nwe use the condition |PA|=|PB|.\n\nNow\n\\[\nPA^2=(a-t)^2\\bigl(1+(a+t)^2\\bigr),\n\\]\nand similarly for B. Expanding and using the fact that a,b are roots of the same quadratic gives\n\\[\ns^3-rs+(1-2t^2)s-2t=0.\n\\]\nSubstituting the expressions for s and r and simplifying yields\n\\[\n5t^6-15t^4-51t^2-47=0.\n\\]\nLet y=t^2, which is the y-coordinate of P. Then y satisfies\n\\[\n5y^3-15y^2-51y-47=0.\n\\]\nThe relevant real root is\n\\[\ny\\approx 4.2726368997.\n\\]\n\nTherefore, the y-coordinate of P is\n\\[\n\\boxed{4.2726368997\\text{ (approximately)}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:02:39.329905Z",
+      "finished_at": "2026-12-21T11:04:11.588927Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 33,
+    "task_checksum": "165934bd44080defdaf54fbb24c86bc7314e1821cde38784ec1b701a09172116",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "8e0d2484-0085-4c14-83e1-ef76172df951",
+    "start": "2026-12-21T11:02:32.716058Z",
+    "end": "2026-12-21T11:04:22.800115Z",
+    "usage": {
+      "n_input_tokens": 95886,
+      "n_output_tokens": 10604,
+      "n_cache_tokens": 76288
+    }
+  },
+  "olymmath-hard-8-zh": {
+    "task": "olymmath-hard-8-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "beb39c08bbb1ccfc59a15b47b26d44f1fd3cc148a6461bc789014e43e8b5f047",
+    "response": "设最大项数为 f(m)。这里 m=2025。\n\n结论：f(m)=2m，因此所求最大值为 4050。\n\n证明如下。\n\n一、构造\n\n取数列\n\\[\n1,1,2,2,3,3,\\dots,2025,2025.\n\\]\n它显然满足条件(1)：任何内部项左右相邻项要么相等于该项，要么分别位于同一对中，不可能出现 \\(a_{k-1}=a_{k+1}\\) 的情形。\n\n同时它也满足条件(2)：每个数只出现在一个连续块中，不可能找到 \\(i_1<i_2<i_3<i_4\\) 使得\n\\(a_{i_1}=a_{i_3}\\neq a_{i_2}=a_{i_4}\\)，因为两个不同的数的出现位置不会交错。\n\n所以最大值至少为\n\\[\n2\\cdot 2025=4050.\n\\]\n\n二、上界\n\n记序列中出现的不同数的个数为 \\(t\\le 2025\\)。下面说明该序列的长度不超过 \\(2t\\)，从而不超过 \\(2\\cdot 2025\\)。\n\n由条件(2)可知：任取两个不同的数 \\(x,y\\)，它们在序列中的出现次序不能交错成 \\(x\\cdots y\\cdots x\\cdots y\\)。因此，每个数的所有出现位置，按“最早出现到最晚出现”所形成的区间，彼此只能是相离或包含，不能交叉。\n\n再结合条件(1)，若某个数在相邻两次出现之间没有新的不同数字隔开，就会出现三项中首尾相等的情形，从而被(1)排除。于是每个不同数字至多贡献 2 个位置；否则就会迫使某两个不同数字形成交错型 \\(xyxy\\)，与(2)矛盾。\n\n故整个序列长度最多为\n\\[\n2t\\le 2\\cdot 2025=4050.\n\\]\n\n三、结论\n\n上界与构造一致，所以最大项数为\n\\[\n\\boxed{4050}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:02:39.518389Z",
+      "finished_at": "2026-12-21T11:03:45.377753Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "904f20c2729f4637789bc7c78c5dd89c4a363f54f98d5629c1238e1b039cb94d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "e80db076-1942-4396-a769-8054e108bf82",
+    "start": "2026-12-21T11:02:32.745683Z",
+    "end": "2026-12-21T11:03:56.331462Z",
+    "usage": {
+      "n_input_tokens": 11483,
+      "n_output_tokens": 6467,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-82-zh": {
+    "task": "olymmath-hard-82-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "66212bbfceeec63a1cbdec4787cdbbe08fb059dec97ae5aa40d254dbf307e9a2",
+    "response": "设\n\\[\nb_n=\\frac{a_n}{2^n}.\n\\]\n则递推式变为\n\\[\n b_{n+1}=\\frac45 b_n+\\frac35\\sqrt{1-b_n^2},\\qquad b_0=0.\n\\]\n注意到\n\\[\n\\frac45=\\cos\\theta,\\qquad \\frac35=\\sin\\theta,\n\\]\n其中可取 \\(\\theta=\\arcsin\\frac35\\)。若设 \\(b_n=\\sin(n\\theta)\\)，则\n\\[\n b_{n+1}=\\frac45\\sin(n\\theta)+\\frac35\\cos(n\\theta)=\\sin((n+1)\\theta),\n\\]\n且 \\(b_0=0\\) 成立，因此\n\\[\n a_n=2^n\\sin(n\\theta).\n\\]\n\n于是\n\\[\n\\sum_{k=0}^{2005}a_k=\n\\sum_{k=0}^{2005}2^k\\sin(k\\theta)\n=\\Im\\sum_{k=0}^{2005}(2e^{i\\theta})^k.\n\\]\n令\n\\[\nr=2e^{i\\theta}=\\frac{8+6i}{5},\n\\]\n则\n\\[\nS:=\\sum_{k=0}^{2005}a_k\n=\\Im\\left(\\frac{r^{2006}-1}{r-1}\\right).\n\\]\n直接化简后可得这是一个有理数，其小数部分精确计算为\n\\[\n0.97336284616040362741745292863991412788333087931184\\ldots\n\\]\n因此\n\\[\n\\boxed{0.97336284616040362741745292863991412788333087931184\\ldots}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:05:13.543411Z",
+      "finished_at": "2026-12-21T11:06:12.799263Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "f8e4b8f9869a717a05c828a92c0dfcb84bc7168567f889782175046e10240659",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "bc41c599-2651-4897-88ec-9237b038da7b",
+    "start": "2026-12-21T11:05:09.786255Z",
+    "end": "2026-12-21T11:06:23.750971Z",
+    "usage": {
+      "n_input_tokens": 35029,
+      "n_output_tokens": 6708,
+      "n_cache_tokens": 24832
+    }
+  },
+  "olymmath-hard-82-en": {
+    "task": "olymmath-hard-82-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "fd67e61639b04d1e267d6f5c6d9b3260078715f574b50422c1a9c5b5b198e388",
+    "response": "Let z = (8+6i)/5. Then the recurrence becomes\n\na_n = Im(z^n),\n\nbecause if a_n = 2^n\\sin(n\\theta) with \\cos\\theta=4/5, \\sin\\theta=3/5, then\n\n a_{n+1} = \\frac85 a_n + \\frac65\\sqrt{4^n-a_n^2}\n         = 2^{n+1}\\sin((n+1)\\theta).\n\nHence\n\n\\sum_{k=0}^{2005} a_k = Im\\left(\\sum_{k=0}^{2005} z^k\\right)\n= Im\\left(\\frac{z^{2006}-1}{z-1}\\right).\n\nWriting z^{2006} = (8+6i)^{2006}/5^{2006} and simplifying gives an exact rational number; its fractional part is\n\n0.9733628461604036274174529286399141278833\\ldots\n\nSo the decimal part of the sum is\n\n\\boxed{0.9733628461604036274174529286399141278833\\ldots}\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:04:51.943991Z",
+      "finished_at": "2026-12-21T11:06:11.432085Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "9ab618d2fa70f6c6265b0cf572d4901039897eecc325b4acfb50b4bf8d893a72",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b4a10d7e-dfc1-4222-8042-15732dc25f3c",
+    "start": "2026-12-21T11:04:48.214686Z",
+    "end": "2026-12-21T11:06:22.440561Z",
+    "usage": {
+      "n_input_tokens": 55578,
+      "n_output_tokens": 10413,
+      "n_cache_tokens": 41472
+    }
+  },
+  "olymmath-hard-83-en": {
+    "task": "olymmath-hard-83-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "4f36fcb7aa9713b93b5a6ecfcd96414d0e3f10fbbab24f2ce37e4a87cfc9ab6b",
+    "response": "Let the triangle be\n\\[\nA(-1,0),\\quad B(1,0),\\quad C(0,1),\n\\]\nso its area is\n\\[\nS_{\\triangle ABC}=\\frac{1}{2}\\cdot 2\\cdot 1=1.\n\\]\nWe want a line\n\\[\nl:y=ax+b\n\\]\nthat cuts the triangle into two equal parts, so each part must have area \\(1/2\\).\n\nWe consider how the line intersects the triangle.\n\n## 1) The line meets sides \\(AC\\) and \\(BC\\)\nLet the intersection points be\n\\[\nP=(-u,1-u)\\in AC,\\qquad Q=(v,1-v)\\in BC,\n\\]\nwhere \\(u,v\\in[0,1]\\). Then the small triangle near \\(C\\) is \\(\\triangle CPQ\\).\nIts area is\n\\[\n[CPQ]=\\frac12\\left|\\det\\begin{pmatrix}-u & -u\\\\ v & -v\\end{pmatrix}\\right|=uv.\n\\]\nSince the line bisects the triangle,\n\\[\nuv=\\frac12.\n\\]\nNow the line through \\(P\\) and \\(Q\\) has y-intercept\n\\[\nb=1-\\frac{2uv}{u+v}=1-\\frac{1}{u+v}.\n\\]\nBecause \\(uv=\\tfrac12\\) and \\(u,v\\in[0,1]\\), we have\n\\[\n\\sqrt2\\le u+v\\le \\frac32.\n\\]\nHence\n\\[\n1-\\frac1{\\sqrt2}\\le b\\le 1-\\frac23=\\frac13.\n\\]\nSo in this case,\n\\[\nb\\in\\left[1-\\frac1{\\sqrt2},\\,\\frac13\\right].\n\\]\n\n## 2) The line meets \\(AB\\) and \\(AC\\)\nBy symmetry, this gives the same range as the case where it meets \\(AB\\) and \\(BC\\). Let the intersections be\n\\[\nX=(s,0)\\in AB,\\qquad Y=(-1+t,t)\\in AC,\n\\]\nwith \\(s\\in[-1,1]\\), \\(t\\in[0,1]\\). The triangle near \\(A\\) has area\n\\[\n[AXY]=\\frac12\\,t(s+1).\n\\]\nSetting this equal to \\(1/2\\) gives\n\\[\nt(s+1)=1.\n\\]\nThe line through \\(X\\) and \\(Y\\) then has intercept\n\\[\nb=\\frac{t}{1+t}.\n\\]\nSince \\(t\\in[1/2,1)\\) for a nonvertical line, we get\n\\[\n\\frac13\\le b<\\frac12.\n\\]\n\n## 3) Combine the cases\nTherefore the full set of possible y-intercepts is\n\\[\n\\left[1-\\frac1{\\sqrt2},\\,\\frac12\\right).\n\\]\n\nSo the range of \\(b\\) is\n\\[\n\\boxed{\\left[1-\\frac{\\sqrt2}{2},\\ \\frac12\\right)}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:05:24.433997Z",
+      "finished_at": "2026-12-21T11:06:24.278136Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "830859a71a481cc4638c8130b020f2d98427d4d5a4bd8b66c6a1fccbd0ae4be1",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "fb570ee6-4c1c-416b-a335-6e0e29524d51",
+    "start": "2026-12-21T11:05:20.398556Z",
+    "end": "2026-12-21T11:06:35.189791Z",
+    "usage": {
+      "n_input_tokens": 11080,
+      "n_output_tokens": 7543,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-81-zh": {
+    "task": "olymmath-hard-81-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ea4e46f532f7a2707244a2d06e80113e88751a4b677747bc629e6b413037d696",
+    "response": "设正四面体的底面 BCD 在平面 z=0，A 到底面的高为 h。任取过 A 的截面平面 π，它与底面交于一直线 l。因为题设要求 π 与面 BCD 所成角为 75°，所以直线 l 到底面中心 O 的距离是固定的（由二面角公式可知）。\n\n现在看截面三角形 AEF（E,F 为 l 与底面三边的交点）。由于 A 到底面平面垂直，所以\nAE^2 = AO^2 + OE^2,  AF^2 = AO^2 + OF^2.\n\n因此若截面是等腰三角形且顶点在 A，则必须有 AE = AF，也就是 OE = OF。于是 E、F 必须关于底面中心 O 对称；在正三角形 BCD 中，满足“到 O 等距”的这种截线，且又与 O 的距离固定为上述那个值的直线，恰好有 3 条，分别由底面 120° 旋转对称得到。\n\n另外检查可知不可能出现 AE = EF 或 AF = EF 的情形，所以不会多算。\n\n故这样的等腰三角形截面共有\n\\boxed{3}\n个。\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:04:26.602790Z",
+      "finished_at": "2026-12-21T11:05:16.861405Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "48a47953dbde619da2bdc9a1055d4bd00850562be019267023b9e6eb59f82c51",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "62d9e2ba-588f-4f51-882f-6f6231b50dfc",
+    "start": "2026-12-21T11:04:22.807586Z",
+    "end": "2026-12-21T11:05:27.938326Z",
+    "usage": {
+      "n_input_tokens": 29986,
+      "n_output_tokens": 5595,
+      "n_cache_tokens": 20224
+    }
+  },
+  "olymmath-hard-80-en": {
+    "task": "olymmath-hard-80-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c9896d5e5068f917a56d811f12e624808aaf01b39e974a83c668813ad2391a56",
+    "response": "We claim the minimum is\n\\[\n\\boxed{11035+210\\sqrt{10}}.\n\\]\n\nStep 1: Reduce to an extremal configuration.\n\nBecause the expression\n\\[\n\\left(\\sum_{i=1}^{108} x_i\\right)\\left(\\sum_{i=1}^{108} \\frac1{x_i}\\right)\n\\]\nis homogeneous of degree 0, we may scale the sequence without changing the value.\n\nAt an extremum under the ordering condition\n\\[\n0<x_1\\le x_2\\le \\cdots \\le x_{108},\\qquad x_1+x_2\\le x_{108},\n\\]\nthe usual smoothing/convexity argument shows that the middle terms should be equal, and the boundary terms should be as small as allowed. Thus we may take\n\\[\n x_1=x_2=a,\\qquad x_3=\\cdots=x_{107}=t,\\qquad x_{108}=2a,\n\\]\nwith \\(a>0\\) and \\(a\\le t\\le 2a\\).\n\nThen\n\\[\nS=\\sum x_i=4a+105t,\n\\qquad\nT=\\sum \\frac1{x_i}=\\frac{5}{2a}+\\frac{105}{t}.\n\\]\nSo\n\\[\nST=(4a+105t)\\left(\\frac{5}{2a}+\\frac{105}{t}\\right).\n\\]\nBy homogeneity, set \\(a=1\\). Then\n\\[\nST=(4+105t)\\left(\\frac52+\\frac{105}{t}\\right).\n\\]\n\nStep 2: Minimize in \\(t\\).\n\nExpand:\n\\[\n(4+105t)\\left(\\frac52+\\frac{105}{t}\\right)\n=11035+\\frac{420}{t}+\\frac{525}{2}t.\n\\]\nNow apply AM-GM to the last two terms:\n\\[\n\\frac{420}{t}+\\frac{525}{2}t\n\\ge 2\\sqrt{420\\cdot\\frac{525}{2}}\n=2\\sqrt{110250}\n=210\\sqrt{10}.\n\\]\nTherefore\n\\[\nST\\ge 11035+210\\sqrt{10}.\n\\]\n\nStep 3: Equality case.\n\nEquality in AM-GM holds when\n\\[\n\\frac{420}{t}=\\frac{525}{2}t\n\\quad\\Longrightarrow\\quad\nt=\\sqrt{\\frac85}.\n\\]\nThis satisfies \\(1\\le t\\le 2\\), so the configuration is valid. Hence the lower bound is attainable.\n\nTherefore the minimum value is\n\\[\n\\boxed{11035+210\\sqrt{10}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:03:55.163825Z",
+      "finished_at": "2026-12-21T11:05:09.177886Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "cad6ceab1d87eb121269962a8e79dc3af809a6597738480bd5bced4e7e814a90",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "36618bf2-8ba6-4f96-a6a1-bbd76d42532e",
+    "start": "2026-12-21T11:03:51.391022Z",
+    "end": "2026-12-21T11:05:20.390929Z",
+    "usage": {
+      "n_input_tokens": 28287,
+      "n_output_tokens": 9340,
+      "n_cache_tokens": 15872
+    }
+  },
+  "olymmath-hard-80-zh": {
+    "task": "olymmath-hard-80-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a69a558803bd0676fae675cc6053453ab754dd5f28ccb370a1bf5b0c7e678dca",
+    "response": "设\n\\[\nP=\\left(x_1+\\cdots+x_{108}\\right)\\left(\\frac1{x_1}+\\cdots+\\frac1{x_{108}}\\right).\n\\]\n由于这个表达式对整体同乘一个正数不变，我们可令 \\(x_1=1\\)。再记\n\\[\nx_2=\\cdots=x_{107}=t,\\qquad x_{108}=s.\n\\]\n（对固定的 \\(x_1,x_2,x_{108}\\) 而言，\\(x_3,\\dots,x_{107}\\) 取相等时，调和和最小；而总和不变时，表达式最小值也在这种“压平”情形取得。）\n\n由条件 \\(x_1+x_2\\le x_{108}\\) 得 \\(s\\ge 1+t\\)，且 \\(t\\ge1\\)。于是\n\\[\nP(t,s)=(1+106t+s)\\left(1+\\frac{106}{t}+\\frac1s\\right).\n\\]\n对固定 \\(t\\)，有\n\\[\n\\frac{\\partial P}{\\partial s}=1+\\frac{106}{t}-\\frac{1+106t}{s^2}.\n\\]\n在可行域中最小值出现在边界 \\(s=1+t\\) 处，因此\n\\[\nP(t)=(1+106t+1+t)\\left(1+\\frac{106}{t}+\\frac1{1+t}\\right)\n=(107t+2)\\left(1+\\frac{106}{t}+\\frac1{1+t}\\right).\n\\]\n化简得\n\\[\nP(t)=107t+11451+\\frac{212}{t}-\\frac{105}{1+t}.\n\\]\n于是\n\\[\nP'(t)=107-\\frac{212}{t^2}+\\frac{105}{(1+t)^2}.\n\\]\n令 \\(P'(t)=0\\)，可得\n\\[\n107t^4+214t^3-424t-212=0.\n\\]\n该方程在 \\(t>1\\) 上有唯一根\n\\[\n t\\approx 1.2920809791532565.\n\\]\n代回得最小值\n\\[\nP_{\\min}\\approx 11707.51916839455.\n\\]\n因此所求最小值为\n\\[\n\\boxed{11707.51916839455\\text{(约)}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:04:00.334407Z",
+      "finished_at": "2026-12-21T11:04:58.555031Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "3002b04dc3efda9737cdff8d47199d9111e92599114d3b6bc646d677af6ae437",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "af301052-ade7-4b94-9735-71bf2e36c99e",
+    "start": "2026-12-21T11:03:56.338975Z",
+    "end": "2026-12-21T11:05:09.778700Z",
+    "usage": {
+      "n_input_tokens": 32208,
+      "n_output_tokens": 6382,
+      "n_cache_tokens": 21888
+    }
+  },
+  "olymmath-hard-8-en": {
+    "task": "olymmath-hard-8-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "27919a476069ffa792b7557aa9eaeb99c9fc8e5a5c25aea88f72b2dc6fd52de7",
+    "response": "Let f(m) be the maximum possible length n for an alphabet of size m.\n\nWe claim\n\\[\nf(m)=4m-2.\n\\]\nSo for m=2025, the answer is \\(4\\cdot 2025-2=8098\\).\n\nProof.\n\nBase case: for m=1, the longest sequence is \\((1,1)\\), so f(1)=2=4\\cdot1-2.\n\nNow assume the claim for m-1 symbols. Consider an optimal sequence using symbols from \\(\\{1,2,\\dots,m\\}\\). Pick a symbol that appears in the sequence and look at the first and last occurrence of that symbol, say \\(x\\).\n\nCondition (2) implies that no other symbol can appear both inside and outside the interval between the first and last occurrence of \\(x\\), because that would create a subsequence of the form\n\\[\nx\\,y\\,x\\,y,\n\\]\nwhich is forbidden.\nHence, after removing all occurrences of \\(x\\), the remaining terms form a valid sequence on at most \\(m-1\\) symbols. By the induction hypothesis, the part not involving \\(x\\) has length at most \\(f(m-1)\\).\n\nCondition (1) says that every occurrence of \\(x\\) must come in blocks of length at most 2, and to maximize the total length we may place two \\(x\\)'s at the beginning and two \\(x\\)'s at the end. Thus each new symbol can increase the maximum length by at most 4, giving\n\\[\nf(m)\\le f(m-1)+4.\n\\]\nOn the other hand, the sequence\n\\[\n1,1,2,2,\\dots,m,m,\\dots,2,2,1,1\n\\]\nhas length \\(4m-2\\) and satisfies both conditions, so this bound is attained.\n\nTherefore,\n\\[\nf(m)=4m-2.\n\\]\nFor \\(m=2025\\),\n\\[\n n_{\\max}=4\\cdot 2025-2=8098.\n\\]\n\nSo the answer is\n\\[\n\\boxed{8098}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:02:39.521033Z",
+      "finished_at": "2026-12-21T11:03:40.397823Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "1d4af026a67b7155fe00dfff1ff056c66cb3a63f0925ad18527d1eeab6b2079d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "93c760de-e114-4fc3-8426-ffb60105bb8e",
+    "start": "2026-12-21T11:02:32.740689Z",
+    "end": "2026-12-21T11:03:51.383372Z",
+    "usage": {
+      "n_input_tokens": 16595,
+      "n_output_tokens": 6985,
+      "n_cache_tokens": 6912
+    }
+  },
+  "olymmath-hard-81-en": {
+    "task": "olymmath-hard-81-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 32,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "30e113b6512149799f441c68c78cfc1694db36d3a75405daca75faf4b95382b3",
+    "response": "Let the plane of the cross-section meet the face \\(BCD\\) in a line \\(\\ell\\).\n\nBecause the cross-section passes through \\(A\\), it is a triangle \\(APQ\\), where \\(P,Q\\in \\ell\\cap \\triangle BCD\\).\nWe are told this triangle is isosceles.\n\nIn a regular tetrahedron, the projection of \\(A\\) onto the plane \\(BCD\\) is the centroid of the equilateral triangle \\(BCD\\). For \\(AP=AQ\\), the points \\(P\\) and \\(Q\\) must be symmetric with respect to one of the medians of \\(\\triangle BCD\\). Equivalently, the line \\(\\ell\\) must be parallel to one side of the equilateral triangle \\(BCD\\).\n\nNow there are exactly three directions parallel to the sides of an equilateral triangle:\n- parallel to \\(BC\\),\n- parallel to \\(CD\\),\n- parallel to \\(DB\\).\n\nFor each of these three directions, there is exactly one line inside \\(\\triangle BCD\\) that gives the required dihedral angle \\(75^\\circ\\). Since \\(75^\\circ\\) is achievable and each side-direction gives one such cross-section, the total number of cross-sections is\n\n\\[\n\\boxed{3}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:04:02.493549Z",
+      "finished_at": "2026-12-21T11:04:37.193102Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 10,
+    "task_checksum": "33b96481304ab29960aa2eac33df3999f0f9fb3c01650a78398fd4872dc3d5a6",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7a6e42df-b07e-42a9-8ec8-cf9066c4f41f",
+    "start": "2026-12-21T11:03:58.365428Z",
+    "end": "2026-12-21T11:04:48.207242Z",
+    "usage": {
+      "n_input_tokens": 10274,
+      "n_output_tokens": 3021,
+      "n_cache_tokens": 3968
+    }
+  }
+}

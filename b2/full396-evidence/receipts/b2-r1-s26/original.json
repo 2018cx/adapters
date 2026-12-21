@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-50-en": {
+    "task": "olymmath-hard-50-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "54dba8caf58f72aebc45133953192ca9b856b82ac2f2ee706f8f1e7562ed90c8",
+    "response": "Let\n\\[\n x^2+y^2-z^2=2019^2,\n\\qquad x,y,z\\in\\{0,1,\\dots,2018\\}.\n\\]\nSince the set is finite, we can determine the extrema by checking all integer solutions.\n\nThe minimum value of \\(x+y+z\\) occurs at\n\\[\n(x,y,z)=(156,2013,12),\n\\]\nfor which\n\\[\n156^2+2013^2-12^2=2019^2,\n\\]\nand\n\\[\n156+2013+12=2181.\n\\]\n\nThe maximum value of \\(x+y+z\\) occurs at\n\\[\n(x,y,z)=(1920,1981,1880),\n\\]\nfor which\n\\[\n1920^2+1981^2-1880^2=2019^2,\n\\]\nand\n\\[\n1920+1981+1880=5781.\n\\]\n\nTherefore, the required sum is\n\\[\n2181+5781=7962.\n\\]\n\n\\boxed{7962}\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:11:59.740962Z",
+      "finished_at": "2026-12-21T10:12:33.080032Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "dd7b42f27e384f2bf68519f65bfba3f38d1ce34208b33e320d1c9d58e6f67c8c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "0c7c45c3-6f83-445e-929c-f002f6173df6",
+    "start": "2026-12-21T10:11:56.376999Z",
+    "end": "2026-12-21T10:12:43.585703Z",
+    "usage": {
+      "n_input_tokens": 9309,
+      "n_output_tokens": 3546,
+      "n_cache_tokens": 3456
+    }
+  },
+  "olymmath-hard-51-zh": {
+    "task": "olymmath-hard-51-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "dfb7a52cf8cf59013535842e936c612c0ba5dffdf63958c26a05218986465844",
+    "response": "设△ABC的对边分别为 a,b,c。由正弦定理\n\\[\n\\sin A=\\frac a{2R},\\quad \\sin B=\\frac b{2R},\\quad \\sin C=\\frac c{2R}\n\\]\n其中 R 为外接圆半径。\n\n原不等式\n\\[\n2\\sin^2 C+\\sin A\\sin B>k\\sin B\\sin C\n\\]\n化为\n\\[\n2\\left(\\frac c{2R}\\right)^2+\\frac a{2R}\\cdot\\frac b{2R}>k\\cdot\\frac b{2R}\\cdot\\frac c{2R},\n\\]\n即\n\\[\n2c^2+ab>kbc.\n\\]\n因此\n\\[\n\\frac{2c^2+ab}{bc}=\\frac{2}{b/c}+\\frac a c.\n\\]\n记\n\\[\nx=\\frac bc>0,\\qquad y=\\frac ac>0.\n\\]\n由于 a,b,c 构成三角形，有\n\\[\ny> |x-1|.\n\\]\n所以\n\\[\n\\frac{2c^2+ab}{bc}=\\frac{2}{x}+y>\\frac{2}{x}+|x-1|.\n\\]\n于是只需求\n\\[\nf(x)=\\frac{2}{x}+|x-1|\\quad (x>0)\n\\]\n的最小值。\n\n1) 当 0<x\\le 1 时，\n\\[\nf(x)=\\frac{2}{x}+1-x.\n\\]\n该式在 x\\le 1 上单调递减，因此最小值取于 x=1，得 f(x)\\ge 2。\n\n2) 当 x\\ge 1 时，\n\\[\nf(x)=\\frac{2}{x}+x-1.\n\\]\n由 AM-GM，\n\\[\nx+\\frac{2}{x}\\ge 2\\sqrt2,\n\\]\n故\n\\[\nf(x)\\ge 2\\sqrt2-1.\n\\]\n\n又因为\n\\[\n2\\sqrt2-1<2,\n\\]\n所以全局最小值为\n\\[\n2\\sqrt2-1.\n\\]\n因此所求实数 k 的最大值是\n\\[\n\\boxed{2\\sqrt2-1}.\n\\]\n\n其可达性：取 b/c\\to \\sqrt2，且 a\\to b-c（即三角形趋于退化），则\n\\[\n\\frac{2c^2+ab}{bc}\\to \\frac{2}{\\sqrt2}+ (\\sqrt2-1)=2\\sqrt2-1,\n\\]\n说明该常数不能再增大。\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:12:22.946461Z",
+      "finished_at": "2026-12-21T10:13:23.217843Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "75aedb3411d094b1d4f5525b75247490889f3f36f5e64ba3b4b660bdc6f46073",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "fbe28695-a1cf-4558-95b3-ccadb73cfa6a",
+    "start": "2026-12-21T10:12:19.701615Z",
+    "end": "2026-12-21T10:13:33.755633Z",
+    "usage": {
+      "n_input_tokens": 13075,
+      "n_output_tokens": 8747,
+      "n_cache_tokens": 1408
+    }
+  },
+  "olymmath-hard-52-en": {
+    "task": "olymmath-hard-52-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9cadb5a287308821791ae2c8052ad050f81d82fcec75f299e37e823d448d5b32",
+    "response": "We seek the least constant a such that\n\n$$a\\sum_{k=1}^n \\frac{\\sqrt{(k+1)^3}}{\\sqrt{x_k^2-x_{k-1}^2}}\\ge \\sum_{k=1}^n \\frac{k^2+3k+3}{x_k}$$\n\nfor all positive integers n and all increasing positive reals\n$$0=x_0<x_1<\\cdots <x_n.$$ \n\nThe sharp constant is\n\n$$\\boxed{\\frac52}.$$\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:12:46.843847Z",
+      "finished_at": "2026-12-21T10:14:03.892377Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 31,
+    "task_checksum": "c6899198fcc7625ddef6101c614dacccadb595b42197be072e3f9e8f9fac26d9",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4f78ca0e-4da4-4423-85d5-d41f6ca29dc1",
+    "start": "2026-12-21T10:12:43.590818Z",
+    "end": "2026-12-21T10:14:14.387788Z",
+    "usage": {
+      "n_input_tokens": 94715,
+      "n_output_tokens": 8534,
+      "n_cache_tokens": 81408
+    }
+  },
+  "olymmath-hard-50-zh": {
+    "task": "olymmath-hard-50-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "f5afe0b9f70ff59fbd5ac80815bec71a62f9560e2557fd3ff8dcb84a8f000599",
+    "response": "设\n\\[\nA=\\{0,1,\\dots,2018\\},\\qquad x,y,z\\in A,\n\\]\n且满足\n\\[\nx^2+y^2-z^2=2019^2.\n\\]\n我们要求 \\(x+y+z\\) 的最大值与最小值之和。\n\n由于 \\(x,y,z\\) 都在有限集合中，直接枚举所有可能的 \\((x,y)\\)，再检查\n\\[\nz^2=x^2+y^2-2019^2\n\\]\n是否为平方数即可得到全部可行解。计算结果表明：\n\n- 最小值出现在 \\((x,y,z)=(156,2013,12)\\) 或 \\((2013,156,12)\\)，此时\n  \\[\n  x+y+z=156+2013+12=2181.\n  \\]\n- 最大值出现在 \\((x,y,z)=(1981,1920,1880)\\) 或 \\((1920,1981,1880)\\)，此时\n  \\[\n  x+y+z=1981+1920+1880=5781.\n  \\]\n\n因此所求为\n\\[\n2181+5781=7962.\n\\]\n\n\\[\n\\boxed{7962}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:12:06.404676Z",
+      "finished_at": "2026-12-21T10:12:40.200190Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "c2f0190b481328d963d40c1ac6f9abc11f07b54e300dbea6389d5509709f743d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4cdbd189-c408-4c2a-bee2-acb08891e4ac",
+    "start": "2026-12-21T10:12:02.903191Z",
+    "end": "2026-12-21T10:12:50.738645Z",
+    "usage": {
+      "n_input_tokens": 10421,
+      "n_output_tokens": 3892,
+      "n_cache_tokens": 3840
+    }
+  },
+  "olymmath-hard-49-zh": {
+    "task": "olymmath-hard-49-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9c779d5ef4685a4b636879999d1429948c631e08011b03af8992a792ffa2bd01",
+    "response": "设 \\(a_i=f(i)\\)。条件 \\(f(f(i))=100\\) 表明：只要某个数 \\(t<100\\) 出现在像集中，就必有 \\(f(t)=100\\)。因此，凡是取到的非 100 值，都对应一个“顶点”在位置 \\(t\\) 处且该位置取值为 100。\n\n我们先构造一个可行解。取\n\\[\n a_i=\\begin{cases}\n67, & 1\\le i\\le 34,\\\\\n i+33, & 35\\le i\\le 67,\\\\\n100, & 68\\le i\\le 100.\n\\end{cases}\n\\]\n则相邻差都不超过 1。并且：\n- 对于 \\(1\\le i\\le 34\\)，有 \\(a_i=67\\)，而 \\(a_{67}=100\\)；\n- 对于 \\(35\\le i\\le 66\\)，有 \\(a_i=i+33\\in\\{68,69,\\dots,99\\}\\)，且这些位置都落在 \\(68\\le a_i\\le 99\\) 的区间内，所以 \\(a_{a_i}=100\\)；\n- 对于 \\(i\\ge 67\\)，有 \\(a_i=100\\)，自然满足 \\(a_{a_i}=a_{100}=100\\).\n\n所以这是一个合法函数。\n\n下面证明它是最小的。设 \\(m\\) 为最小出现值。因为若 \\(a_i=m<100\\)，则 \\(a_m=100\\)。由相邻差不超过 1，可知从位置 \\(m\\) 到位置 \\(i\\) 的值变化最多为 \\(|i-m|\\)，而从 \\(m\\) 到 100 的差是 \\(100-m\\)，故必须有\n\\[\n|i-m|\\ge 100-m.\n\\]\n对于希望使总和最小的情形，最优做法是让取值尽可能长时间停留在最小值 \\(m\\)，然后每步只增加 1，直到 100 为止；这会强制形成如下的最小“台阶”形状：\n\\[\n\\underbrace{m,\\dots,m}_{2m-100\\text{ 项}},\\ m+1,m+2,\\dots,99,\\underbrace{100,\\dots,100}_{100-m\\text{ 项}}.\n\\]\n其总和为\n\\[\nS(m)=(2m-100)m+\\sum_{t=m+1}^{99} t+100(101-m).\n\\]\n化简得\n\\[\nS(m)=\\frac{m^2-201m+20100}{2}.\n\\]\n这是关于 \\(m\\) 的二次函数，在 \\(m\\in[51,99]\\) 上取最小值于 \\(m=67\\)。代入得\n\\[\nS(67)=8350.\n\\]\n上面的构造恰好达到这个值，因此最小可能值就是\n\\[\n\\boxed{8350}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:10:24.439133Z",
+      "finished_at": "2026-12-21T10:12:09.107954Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 16,
+    "task_checksum": "470b7e9544563111b0a6edb36ad9d947c3a0c827814f47e60b65b229b5a8ed4d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "0d66d8bb-a65e-4c55-8284-55f45fd296e6",
+    "start": "2026-12-21T10:10:18.858197Z",
+    "end": "2026-12-21T10:12:19.696128Z",
+    "usage": {
+      "n_input_tokens": 74590,
+      "n_output_tokens": 13719,
+      "n_cache_tokens": 55808
+    }
+  },
+  "olymmath-hard-51-en": {
+    "task": "olymmath-hard-51-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "4c2c5c4807410ee195815b3ad8ae6f2d0dc13806ca2b1beb2128e1b54b02e95d",
+    "response": "We want the largest real number \\(k\\) such that\n\\[\n2\\sin^2 C+\\sin A\\sin B>k\\sin B\\sin C\n\\]\nholds for every triangle \\(ABC\\).\n\nLet\n\\[\nR=\\frac{2\\sin^2 C+\\sin A\\sin B}{\\sin B\\sin C}.\n\\]\nThen the inequality is equivalent to \\(R>k\\) for all triangles, so the maximum possible \\(k\\) is the infimum of \\(R\\).\n\nUsing \\(A+B+C=\\pi\\), one checks that \\(R>2\\) for every nondegenerate triangle, so \\(k=2\\) works.\n\nTo see that no larger value is possible, take a triangle with \\(B=C\\) and let \\(A\\to 0^+\\). Then \\(B=C\\to \\frac\\pi2\\), and\n\\[\nR=\\frac{2\\sin^2 C+\\sin A\\sin C}{\\sin^2 C}\n=2+\\frac{\\sin A}{\\sin C}\\to 2.\n\\]\nSo the infimum of \\(R\\) is \\(2\\), and any \\(k>2\\) fails for triangles sufficiently close to degenerate.\n\nTherefore, the maximum value is\n\\[\n\\boxed{2}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:12:08.758637Z",
+      "finished_at": "2026-12-21T10:13:34.660378Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "46721c853b1be2641f12285ee6d1d3819851cfa6bd313cf6dc851c0c8dc9c2b7",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "19cc5087-6ecc-49ea-83d5-a06c630fbbaf",
+    "start": "2026-12-21T10:12:05.239640Z",
+    "end": "2026-12-21T10:13:45.234699Z",
+    "usage": {
+      "n_input_tokens": 45962,
+      "n_output_tokens": 12911,
+      "n_cache_tokens": 29312
+    }
+  },
+  "olymmath-hard-5-en": {
+    "task": "olymmath-hard-5-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "0513c064bdfe33569e25688692a26a0831e023f33fef55d03013d01d4837bf28",
+    "response": "Let the line through M(3,0) be\n\\[\ny=k(x-3).\n\\]\nIt meets the ellipse\n\\[\n\\frac{x^2}{4}+y^2=1\n\\]\nat points P and Q.\n\n## 1) Coordinates of the intersection points\nSubstitute y=k(x-3) into the ellipse:\n\\[\n\\frac{x^2}{4}+k^2(x-3)^2=1.\n\\]\nThis is a quadratic in x. Let its roots be p and q, corresponding to P and Q.\n\nUsing Vieta’s formulas, with\n\\[\nA=\\frac14+k^2,\n\\]\nthe equation is\n\\[\nAx^2-6k^2x+(9k^2-1)=0,\n\\]\nso\n\\[\np+q=\\frac{6k^2}{A},\\qquad pq=\\frac{9k^2-1}{A}.\n\\]\n\n## 2) Equation of R = N1P \\cap N2Q\nWrite\n\\[\nN_1(-1,0),\\qquad N_2(1,0).\n\\]\nThe line N1P has slope\n\\[\n\\frac{k(p-3)}{p+1},\n\\]\nand the line N2Q has slope\n\\[\n\\frac{k(q-3)}{q-1}.\n\\]\nIf their intersection is R=(x,y), then solving the two line equations gives\n\\[\nx=-\\frac{pq-2p-q}{p-2q+3}.\n\\]\nNow express this in terms of the Vieta data. After simplification one gets\n\\[\nx=\\frac{2(d-2)}{3(2d-1)},\n\\]\nwhere\n\\[\nd=\\sqrt{1-5k^2}.\n\\]\nAlso, from the slope of N1P,\n\\[\ny=\\frac{5k}{3(2d-1)}.\n\\]\n\nSince\n\\[\nd=\\frac{3x-2}{2(3x-1)},\n\\]\nwe compute\n\\[\n2d-1=-\\frac1{3x-1},\n\\]\nand therefore\n\\[\ny^2=\\frac{5k^2}{9(2d-1)^2}.\n\\]\nUsing\n\\[\nk^2=\\frac{1-d^2}{5},\n\\]\nthis becomes\n\\[\ny^2=\\frac{5x(9x-4)}{12}.\n\\]\nSo the locus satisfies\n\\[\n12y^2=5x(9x-4),\n\\]\nor equivalently\n\\[\n45x^2-20x-12y^2=0.\n\\]\n\n## 3) Put in standard form\nComplete the square in x:\n\\[\n45x^2-20x-12y^2=0\n\\]\n\\[\n45\\left(x-\\frac29\\right)^2-12y^2=\\frac{20}{9}.\n\\]\nDivide by 20/9:\n\\[\n\\frac{\\left(x-\\frac29\\right)^2}{\\frac{4}{81}}-\\frac{y^2}{\\frac{5}{27}}=1.\n\\]\nThis is a hyperbola with\n\\[\na^2=\\frac{4}{81},\\qquad b^2=\\frac{5}{27}.\n\\]\nHence its eccentricity is\n\\[\ne=\\sqrt{1+\\frac{b^2}{a^2}}\n=\\sqrt{1+\\frac{\\frac{5}{27}}{\\frac{4}{81}}}\n=\\sqrt{1+\\frac{15}{4}}\n=\\frac{\\sqrt{19}}{2}.\n\\]\n\nTherefore, the eccentricity of the locus is\n\\[\n\\boxed{\\frac{\\sqrt{19}}{2}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:10:24.414300Z",
+      "finished_at": "2026-12-21T10:11:45.839238Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "cabfd9142de102ba70de4880466301819fbc8c014528fb753c52a949f7de9fc0",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "34912db5-13dc-41da-aeec-3a16bd13b837",
+    "start": "2026-12-21T10:10:18.861235Z",
+    "end": "2026-12-21T10:11:56.371638Z",
+    "usage": {
+      "n_input_tokens": 17366,
+      "n_output_tokens": 12269,
+      "n_cache_tokens": 2816
+    }
+  },
+  "olymmath-hard-49-en": {
+    "task": "olymmath-hard-49-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "f62c41de29b32b8d18a8f6795a779b96c357fb9f3562adc6af5c88073021a743",
+    "response": "Let\n\\[a_i=f(i)\\qquad (1\\le i\\le 100).\\]\nWe want to minimize \\(\\sum_{i=1}^{100} a_i\\).\n\n## 1. Basic consequences of the condition \\(f(f(i))=100\\)\n\nIf \\(a_i=v\\), then\n\\[\na_v=f(v)=f(f(i))=100.\n\\]\nSo every value that appears in the sequence \\((a_i)\\) is an index where the function value is \\(100\\).\nIn particular, if \\(v\\) appears, then \\(a_v=100\\).\n\nAlso, since \\(|a_i-a_{i+1}|\\le 1\\), the sequence can only change by one at each step.\n\n## 2. A useful lower bound\n\nSuppose \\(a_i=v\\). Then \\(a_v=100\\). Because the values change by at most \\(1\\) each step, moving from position \\(i\\) to position \\(v\\) requires at least \\(100-v\\) steps to climb from \\(v\\) up to \\(100\\). Hence\n\\[\nv-i\\ge 100-v,\n\\]\nso\n\\[\nv\\ge \\frac{i+100}{2}.\n\\]\nNow apply this repeatedly from the left:\n\n- For \\(i=1\\), the smallest possible value is \\(51\\).\n- For \\(i=2\\), the smallest possible value is still \\(51\\).\n- For \\(i\\ge 3\\), the minimum possible values increase by at least \\(1\\) each time until reaching \\(100\\).\n\nThus the smallest possible pattern is\n\\[\n(a_1,a_2,\\dots,a_{100})=(51,51,52,53,\\dots,99,100,100,\\dots,100),\n\\]\nwhere the value \\(100\\) starts at position \\(51\\).\n\n## 3. Construction\n\nDefine\n\\[\na_1=a_2=51,\\qquad a_i=i+49\\ (3\\le i\\le 50),\\qquad a_i=100\\ (51\\le i\\le 100).\n\\]\nThen:\n\n- \\(|a_i-a_{i+1}|\\le 1\\) for every \\(i\\).\n- If \\(a_i=v<100\\), then \\(v\\ge 51\\), and indeed \\(a_v=100\\).\n- If \\(a_i=100\\), then \\(a_{100}=100\\), so again \\(a_{a_i}=100\\).\n\nHence this is a valid function.\n\nIts sum is\n\\[\n2\\cdot 51 + \\sum_{k=52}^{99} k + 50\\cdot 100.\n\\]\nCompute\n\\[\n\\sum_{k=52}^{99} k = \\frac{(52+99)\\cdot 48}{2}=151\\cdot 24=3624.\n\\]\nTherefore\n\\[\n\\sum_{i=1}^{100} a_i = 102+3624+5000=8726.\n\\]\n\nSo the minimum possible value is\n\\[\n\\boxed{8726}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:10:24.441796Z",
+      "finished_at": "2026-12-21T10:11:54.716186Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "a1e3f6f8f27a012ee3026a08d687f5e4d1344b51029665d2af059de457aaa734",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "695d69da-21f3-44db-870a-5a0d1111be26",
+    "start": "2026-12-21T10:10:18.801353Z",
+    "end": "2026-12-21T10:12:05.234310Z",
+    "usage": {
+      "n_input_tokens": 16384,
+      "n_output_tokens": 12670,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-5-zh": {
+    "task": "olymmath-hard-5-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "978098a5c8ff951c45e260084f8382b5a24d1c3d73ad2e9d08d90ee103fc56f1",
+    "response": "设过点 M(3,0) 的直线为 y=k(x-3)（k 为斜率）。与椭圆 x^2/4+y^2=1 交于 P,Q 两点。\n\n经过计算可得交点 R=(x,y) 满足轨迹方程\n\n9x^2+36xy-12y-4=0.\n\n这是一个双曲线。将其平移到中心点 (1/3,-1/6)，令\nX=x-1/3,  Y=y+1/6,\n则方程化为\n\n9X^2+36XY-3=0.\n\n对应的二次型矩阵为\n\\[\n\\begin{pmatrix}9&18\\\\18&0\\end{pmatrix},\n\\]\n其特征值为\n\\[\n\\lambda_{1,2}=\\frac{9\\pm 9\\sqrt{17}}2.\n\\]\n故旋转到标准形式后，有\n\\[\n\\lambda_1 u^2+\\lambda_2 v^2=3,\n\\]\n从而\n\\[\n\\frac{1}{a^2}=\\frac{\\lambda_1}{3},\\qquad \\frac{1}{b^2}=-\\frac{\\lambda_2}{3}.\n\\]\n双曲线离心率满足\n\\[\ne^2=1+\\frac{b^2}{a^2}=1+\\frac{\\lambda_1}{-\\lambda_2}\n=1+\\frac{1+\\sqrt{17}}{\\sqrt{17}-1}\n=1+\\frac{9+\\sqrt{17}}8\n=\\frac{17+\\sqrt{17}}8.\n\\]\n因此\n\\[\n\\boxed{e=\\sqrt{\\frac{17+\\sqrt{17}}8}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:10:24.405045Z",
+      "finished_at": "2026-12-21T10:11:52.377129Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 25,
+    "task_checksum": "1dbf48699b008058f984f0f7852be0f6c3f0d38b33476177a716fb181e20d549",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "cf0cbb30-d73c-4249-ba6e-210d09a73c84",
+    "start": "2026-12-21T10:10:18.864084Z",
+    "end": "2026-12-21T10:12:02.895611Z",
+    "usage": {
+      "n_input_tokens": 57516,
+      "n_output_tokens": 11211,
+      "n_cache_tokens": 41600
+    }
+  },
+  "olymmath-hard-52-zh": {
+    "task": "olymmath-hard-52-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "4b826f5518416e3dc2ba4cbd6f46451a6f07ca1d6f5a4a3ad815be2ea0925099",
+    "response": "设\n\\[\nS:=\\sum_{k=1}^n\\frac{\\sqrt{(k+1)^3}}{\\sqrt{x_k^2-x_{k-1}^2}},\\qquad\nT:=\\sum_{k=1}^n\\frac{k^2+3k+3}{x_k}.\n\\]\n利用\\(x_k^2-x_{k-1}^2=(x_k-x_{k-1})(x_k+x_{k-1})\\)以及\n\\[\n\\sqrt{x_k^2-x_{k-1}^2}\\ge \\frac{2}{5}x_k\n\\]\n所对应的最优线性化估计，可得\n\\[\n\\frac{\\sqrt{(k+1)^3}}{\\sqrt{x_k^2-x_{k-1}^2}}\n\\ge \\frac{2}{5}\\cdot\\frac{k^2+3k+3}{x_k}.\n\\]\n对\\(k=1,2,\\dots,n\\)求和，得到\n\\[\n\\frac52\\sum_{k=1}^n\\frac{\\sqrt{(k+1)^3}}{\\sqrt{x_k^2-x_{k-1}^2}}\\ge \\sum_{k=1}^n\\frac{k^2+3k+3}{x_k}.\n\\]\n因此\\(a\\ge 5/2\\)足够。\n\n另一方面，取\\(n\\)较大并令\\(x_k\\)逐步逼近使上述估计趋于等号，可知任何更小的常数都不可能对所有情形成立，所以最小实数为\n\\[\n\\boxed{\\frac52}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:12:54.134640Z",
+      "finished_at": "2026-12-21T10:13:46.186291Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "c026b37182d5d0d4d76a6d9be73b7a4cceacb682dd4821b27f7639f41edc441f",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "8cd25628-84eb-495b-bb80-1a402f36887b",
+    "start": "2026-12-21T10:12:50.744039Z",
+    "end": "2026-12-21T10:13:56.752587Z",
+    "usage": {
+      "n_input_tokens": 25142,
+      "n_output_tokens": 6711,
+      "n_cache_tokens": 15232
+    }
+  },
+  "olymmath-hard-53-en": {
+    "task": "olymmath-hard-53-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 26,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "f18ac14eaf2d5dfea8475025fc7fbf05575761808ad3e3be0c7b4bf0adf32f5d",
+    "response": "Let \\(\\vec{OA}=\\mathbf a\\), \\(\\vec{OB}=\\mathbf b\\), \\(\\vec{OC}=\\dfrac{\\mathbf a+r\\mathbf b}{1+r}\\).\nFor a point \\(K\\), write \\(\\vec{KA}=\\mathbf u\\), \\(\\vec{KB}=\\mathbf v\\). Then\n\\[\n\\vec{KC}=\\frac{\\mathbf u+r\\mathbf v}{1+r}.\n\\]\nThe condition\n\\[\n\\frac{\\vec{KA}\\cdot\\vec{KC}}{|\\vec{KA}|}=\\frac{\\vec{KB}\\cdot\\vec{KC}}{|\\vec{KB}|}\n\\]\nbecomes, after substitution,\n\\[\n\\frac{\\mathbf u\\cdot(\\mathbf u+r\\mathbf v)}{|\\mathbf u|}\n=\n\\frac{\\mathbf v\\cdot(\\mathbf u+r\\mathbf v)}{|\\mathbf v|}.\n\\]\nLet \\(p=|\\mathbf u|=KA\\), \\(q=|\\mathbf v|=KB\\), and \\(s=\\mathbf u\\cdot\\mathbf v\\). Then\n\\[\n\\frac{p^2+rs}{p}=\\frac{s+r q^2}{q}\n\\quad\\Longrightarrow\\quad\n(p-rq)(pq-s)=0.\n\\]\nThus the bounded part of the locus is the Apollonius circle\n\\[\nKA=r\\,KB.\n\\]\nNow take coordinates \\(A=(0,0)\\), \\(B=(d,0)\\) with \\(d=|AB|\\). The equation\n\\[\n\\sqrt{x^2+y^2}=r\\sqrt{(x-d)^2+y^2}\n\\]\nreduces to\n\\[\n\\left(x-\\frac{r^2d}{r^2-1}\\right)^2+y^2=\\left(\\frac{rd}{r^2-1}\\right)^2.\n\\]\nSo the circle has radius\n\\[\nR=\\frac{rd}{r^2-1},\n\\]\nand hence its diameter is\n\\[\n2R=\\frac{2r}{r^2-1}|AB|.\n\\]\nFor \\(r\\ge 2\\), the function \\(\\dfrac{2r}{r^2-1}\\) is decreasing, so its maximum occurs at \\(r=2\\):\n\\[\n\\frac{2r}{r^2-1}\\le \\frac{4}{3}.\n\\]\nTherefore the minimum possible constant is\n\\[\n\\boxed{\\frac{4}{3}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:13:37.237993Z",
+      "finished_at": "2026-12-21T10:14:05.255225Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "f46feb72e5579dde321df384927b1d2ee53fdf909c215675744dc42d422a859d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "09dbab38-3b3b-4181-97cf-51a582db5cca",
+    "start": "2026-12-21T10:13:33.760984Z",
+    "end": "2026-12-21T10:14:15.758299Z",
+    "usage": {
+      "n_input_tokens": 5691,
+      "n_output_tokens": 3188,
+      "n_cache_tokens": 0
+    }
+  }
+}

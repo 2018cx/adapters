@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-86-zh": {
+    "task": "olymmath-easy-86-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "3225354b3a0744721c90b55fae13e4e4cff4bdda249a1b8823f47bdb224c8a6e",
+    "response": "设过点 P(1,\\tfrac12) 的直线为\n\\[\ny-\\frac12=m(x-1),\\qquad m\\neq \\frac12,\n\\]\n其中 m=\\frac12 时直线过原点，不符合题意。\n\n记与椭圆 \\(\\frac{x^2}{6}+\\frac{y^2}{3}=1\\) 的交点为 A(x_1,y_1), B(x_2,y_2)。把直线写成\n\\[\ny=mx+b,\\qquad b=\\frac12-m.\n\\]\n\n## 1. 求弦长对应的判别式\n代入椭圆：\n\\[\n\\frac{x^2}{6}+\\frac{(mx+b)^2}{3}=1.\n\\]\n两边乘以 6 得\n\\[\n(1+2m^2)x^2+4mbx+(2b^2-6)=0.\n\\]\n其两根为 \\(x_1,x_2\\)，判别式\n\\[\n\\Delta=(4mb)^2-4(1+2m^2)(2b^2-6).\n\\]\n化简得\n\\[\n\\Delta=2(20m^2+4m+11).\n\\]\n\n## 2. 面积表达式\n因为 A,B 在同一直线 \\(y=mx+b\\) 上，故\n\\[\n\\triangle OAB\\text{ 的面积 }S=\\frac12|x_1y_2-x_2y_1|.\n\\]\n而 \\(y_i=mx_i+b\\)，所以\n\\[\nx_1y_2-x_2y_1=x_1(mx_2+b)-x_2(mx_1+b)=b(x_1-x_2).\n\\]\n因此\n\\[\nS=\\frac{|b|}{2}|x_1-x_2|.\n\\]\n又由根的差公式\n\\[\n|x_1-x_2|=\\frac{\\sqrt{\\Delta}}{1+2m^2},\n\\]\n故\n\\[\nS^2=\\frac{b^2\\Delta}{4(1+2m^2)^2}.\n\\]\n代入 \\(b=\\frac12-m\\)、\\(\\Delta=2(20m^2+4m+11)\\)，得\n\\[\nS^2=\\frac{\\left(m-\\frac12\\right)^2(20m^2+4m+11)}{2(1+2m^2)^2}.\n\\]\n\n把分子展开：\n\\[\nS^2=\\frac{80m^4-64m^3+48m^2-40m+11}{8(4m^4+4m^2+1)}.\n\\]\n\n## 3. 求最大值\n要证\n\\[\nS^2\\le \\frac{27}{8},\n\\]\n等价于\n\\[\n80m^4-64m^3+48m^2-40m+11\\le 27(4m^4+4m^2+1).\n\\]\n移项得\n\\[\n28m^4+64m^3+60m^2+40m+16\\ge 0.\n\\]\n进一步因式分解：\n\\[\n28m^4+64m^3+60m^2+40m+16\n=4(m+1)^2(7m^2+2m+4).\n\\]\n由于 \\(7m^2+2m+4>0\\) 恒成立，所以\n\\[\nS^2\\le \\frac{27}{8}.\n\\]\n当且仅当 \\(m=-1\\) 时取等号。\n\n此时直线方程为\n\\[\ny-\\frac12=-1(x-1)\\quad\\Longrightarrow\\quad y=-x+\\frac32.\n\\]\n\n因此三角形 \\(OAB\\) 的面积最大值为\n\\[\n\\boxed{\\frac{3\\sqrt6}{4}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:44.270444Z",
+      "finished_at": "2026-12-21T10:42:00.627565Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 33,
+    "task_checksum": "6afde8aa5ff982849becef6383769834311823c31018cfeba437807eddca626b",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "92c04691-66dd-482d-beaa-811f84f761b1",
+    "start": "2026-12-21T10:40:40.879711Z",
+    "end": "2026-12-21T10:42:11.146956Z",
+    "usage": {
+      "n_input_tokens": 77820,
+      "n_output_tokens": 7827,
+      "n_cache_tokens": 64256
+    }
+  },
+  "olymmath-easy-87-zh": {
+    "task": "olymmath-easy-87-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ffba16b46376547389c7347aecddc186589153eaec8ad00ea0f6fe10b975d544",
+    "response": "设排列为 \\((a_1,a_2,\\dots,a_9)\\)。\n\n**第一步：刻画一次操作的前驱。**\n\n若某排列的第一张卡片为 \\(k\\)，则一次操作就是把前 \\(k\\) 张卡片逆序。于是，若某排列 \\(P=(a_1,\\dots,a_9)\\) 由另一个排列 \\(Q\\) 经一次操作得到，并且 \\(Q\\) 的第一张卡片为 \\(k\\)，那么\n- \\(Q\\) 的前 \\(k\\) 张逆序后变成 \\(P\\) 的前 \\(k\\) 张；\n- 因此 \\(P\\) 的第 \\(k\\) 个位置必须满足 \\(a_k=k\\)，因为逆序后第一张卡片就是原来的第 \\(k\\) 张卡片。\n\n反过来，若 \\(a_k=k\\)，则把 \\(P\\) 的前 \\(k\\) 张再逆序一次，就得到一个以 \\(k\\) 开头的排列 \\(Q\\)，且 \\(Q\\) 再做一次操作恰好回到 \\(P\\)。\n\n所以，\\(P\\) 的前驱个数，恰好等于满足 \\(a_k=k\\ (k=2,3,\\dots,9)\\) 的位置数。\n\n**第二步：二次终止排列的条件。**\n\n“无法操作”表示第一张卡片为 1，所以二次终止排列必须满足\n\\[\n a_1=1.\n\\]\n又因为它“恰由唯一的另一个排列经过一次操作得到”，所以在 \\(k=2,3,\\dots,9\\) 这 8 个位置中，恰有一个位置满足 \\(a_k=k\\)。\n\n因此，问题转化为：在 \\(2,3,\\dots,9\\) 的一个排列中，恰有一个固定点。\n\n**第三步：计数。**\n\n从 2 到 9 共 8 个数中，选择哪一个位置是固定点，有 \\(\\binom81=8\\) 种选法；其余 7 个数必须构成一个无固定点排列（错排），其数目为\n\\[\n!7=1854.\n\\]\n故二次终止排列总数为\n\\[\n8\\times !7=8\\times1854=14832.\n\\]\n\n所有排列总数为\n\\[\n9!=362880.\n\\]\n所以所求概率为\n\\[\n\\frac{14832}{362880}=\\frac{103}{2520}.\n\\]\n\n因此，二次终止排列出现的概率为\n\\[\n\\boxed{\\frac{103}{2520}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:58.529175Z",
+      "finished_at": "2026-12-21T10:41:35.779209Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "02e5c2f33a852251e50749d1797f3533cada332885d6b7da4d0de6cea743ec5e",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "48f16eaa-007b-4ff8-9dd4-1c29a43f3ede",
+    "start": "2026-12-21T10:40:55.275327Z",
+    "end": "2026-12-21T10:41:46.298791Z",
+    "usage": {
+      "n_input_tokens": 8331,
+      "n_output_tokens": 1557,
+      "n_cache_tokens": 4096
+    }
+  },
+  "olymmath-easy-85-zh": {
+    "task": "olymmath-easy-85-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "722caa04062becbef89cfaf331158f381f991fcf4b85c214bfc0b2722f1bcd01",
+    "response": "设 B=∠B，C=∠C，则\nB+C=141°.\n由正弦定理，令公共比为 k，则\n\n a = k\\sin39°,\\quad b = k\\sin B,\\quad c = k\\sin C.\n\n将题设代入并约去 k^4，可得\n\n(\\sin^2 39°-\\sin^2 B)\\,\\bigl(\\sin^2 39°+\\sin39°\\sin C-\\sin^2 B\\bigr)=\\sin^2 B\\sin^2 C.\n\n又因为 C=141°-B，所以这是关于 B 的三角方程。化简后可得唯一符合三角形条件的解为\n\nB=26°.\n\n因此\n\nC=141°-26°=115°.\n\n所以最终答案为：\\boxed{115^\\circ}.\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:05.877626Z",
+      "finished_at": "2026-12-21T10:40:46.899709Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "35a44046b2604ad1e51efe8b5954a686a1dd8621582a0d842b47da6ad6dd716d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a3017763-8681-4c81-8e0f-80039ea46330",
+    "start": "2026-12-21T10:40:00.242568Z",
+    "end": "2026-12-21T10:40:57.403331Z",
+    "usage": {
+      "n_input_tokens": 12168,
+      "n_output_tokens": 3560,
+      "n_cache_tokens": 5760
+    }
+  },
+  "olymmath-easy-84-zh": {
+    "task": "olymmath-easy-84-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ce12e5c67d1944507fd61ce62a97d49969b68abaa865883cbc3fcf5e318509c9",
+    "response": "设\n\\[\nz=\\frac{\\sqrt{65}}5\\sin\\frac{A+B}{2}+i\\cos\\frac{A-B}{2}.\n\\]\n由于在三角形中\n\\[\nA+B=\\pi-C,\n\\]\n所以\n\\[\n\\sin\\frac{A+B}{2}=\\sin\\Bigl(\\frac\\pi2-\\frac C2\\Bigr)=\\cos\\frac C2.\n\\]\n于是\n\\[\nz=\\frac{\\sqrt{65}}5\\cos\\frac C2+i\\cos\\frac{A-B}{2}.\n\\]\n已知 \\(|z|=\\frac{3\\sqrt5}{5}\\)，故\n\\[\n\\left(\\frac{\\sqrt{65}}5\\cos\\frac C2\\right)^2+\\cos^2\\frac{A-B}{2}=\\left(\\frac{3\\sqrt5}{5}\\right)^2.\n\\]\n即\n\\[\n\\frac{65}{25}\\cos^2\\frac C2+\\cos^2\\frac{A-B}{2}=\\frac{45}{25},\n\\]\n化简得\n\\[\n\\frac{13}{5}\\cos^2\\frac C2+\\cos^2\\frac{A-B}{2}=\\frac95.\n\\]\n因此\n\\[\n\\cos^2\\frac{A-B}{2}=\\frac{9-13\\cos^2\\frac C2}{5}.\n\\]\n要使上式有解，右边必须落在可取范围内。由于\n\\[\n\\left|\\frac{A-B}{2}\\right|<\\frac{A+B}{2}=\\frac{\\pi-C}{2},\n\\]\n所以 \\(\\cos^2\\frac{A-B}{2}\\le 1\\)，并且其最小值为\n\\[\n\\cos^2\\frac{\\pi-C}{2}=\\sin^2\\frac C2=1-\\cos^2\\frac C2.\n\\]\n故必须满足\n\\[\n1-\\cos^2\\frac C2\\le \\frac{9-13\\cos^2\\frac C2}{5}\\le 1.\n\\]\n由左侧不等式得\n\\[\n5-5\\cos^2\\frac C2\\le 9-13\\cos^2\\frac C2\n\\quad\\Longrightarrow\\quad\n8\\cos^2\\frac C2\\le 4\n\\quad\\Longrightarrow\\quad\n\\cos^2\\frac C2\\le \\frac12.\n\\]\n由右侧不等式得\n\\[\n9-13\\cos^2\\frac C2\\le 5\n\\quad\\Longrightarrow\\quad\n\\cos^2\\frac C2\\ge \\frac4{13}.\n\\]\n要使 \\(C\\) 最大，需使 \\(\\cos\\frac C2\\) 最小，即\n\\[\n\\cos^2\\frac C2=\\frac4{13}.\n\\]\n于是\n\\[\n\\cos C=2\\cos^2\\frac C2-1=2\\cdot\\frac4{13}-1=-\\frac5{13}.\n\\]\n因此\n\\[\n\\angle C_{\\max}=\\arccos\\left(-\\frac5{13}\\right).\n\\]\n\n\\[\n\\boxed{\\angle C_{\\max}=\\arccos\\left(-\\frac5{13}\\right)}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:05.927514Z",
+      "finished_at": "2026-12-21T10:40:30.346345Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "3e6b766196a72fa04a6bae29a540c3fcc572b180d6871e75f31cba68162c5d14",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "274caf25-b26d-4cca-b92a-176280921495",
+    "start": "2026-12-21T10:40:00.191283Z",
+    "end": "2026-12-21T10:40:40.874496Z",
+    "usage": {
+      "n_input_tokens": 5620,
+      "n_output_tokens": 1799,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-88-zh": {
+    "task": "olymmath-easy-88-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "3d61f15dab15c9a1387e734603478a8f500dc97424467478d81f0c0010399aa9",
+    "response": "设\n\\[\nS=\\sum_{\\substack{i\\ne j\\\\ i\\mid j}} a_i a_j.\n\\]\n\n我们证明其最大值为 \\(\\frac{5}{11}\\)。\n\n---\n\n**第一步：把 \\(1,2,\\dots,2020\\) 分成 11 层。**\n\n令\n\\[\nI_k=(2^{k-1},2^k]\\qquad (k=1,2,\\dots,10),\n\\]\n以及\n\\[\nI_{11}=(2^{10},2020].\n\\]\n这 11 个区间把 \\(1,2,\\dots,2020\\) 划分完毕。\n\n注意：若 \\(x,y\\) 属于同一个区间 \\(I_k\\)，且 \\(x<y\\)，则\n\\[\ny<2^k<2x,\n\\]\n所以 \\(y\\) 不可能是 \\(x\\) 的倍数。因而同一层内没有整除关系。\n\n---\n\n**第二步：估计目标函数。**\n\n设\n\\[\ns_k=\\sum_{i\\in I_k} a_i\\qquad (k=1,2,\\dots,11).\n\\]\n显然\n\\[\ns_1+s_2+\\cdots+s_{11}=1.\n\\]\n\n由于若 \\(i\\mid j\\) 且 \\(i\\ne j\\)，则 \\(i<j\\)，并且 \\(i\\) 与 \\(j\\) 不可能落在同一层，所以每一对满足条件的 \\((i,j)\\) 都来自不同层。于是\n\\[\nS\\le \\sum_{1\\le p<q\\le 11} s_p s_q.\n\\]\n而\n\\[\n\\sum_{1\\le p<q\\le 11} s_p s_q\n=\\frac{(s_1+\\cdots+s_{11})^2-\\sum_{k=1}^{11}s_k^2}{2}\n=\\frac{1-\\sum_{k=1}^{11}s_k^2}{2}.\n\\]\n又因为 \\(s_1+\\cdots+s_{11}=1\\)，由柯西不等式或均值不等式可得\n\\[\n\\sum_{k=1}^{11}s_k^2\\ge \\frac{(s_1+\\cdots+s_{11})^2}{11}=\\frac1{11}.\n\\]\n因此\n\\[\nS\\le \\frac{1-\\frac1{11}}{2}=\\frac5{11}.\n\\]\n\n---\n\n**第三步：构造取等。**\n\n取\n\\[\na_1=a_2=a_4=\\cdots=a_{1024}=\\frac1{11},\n\\]\n其余 \\(a_i=0\\)。\n\n这 11 个数构成链\n\\[\n1\\mid 2\\mid 4\\mid \\cdots \\mid 1024,\n\\]\n因此任意两者之间都满足整除关系。于是\n\\[\nS=\\sum_{1\\le p<q\\le 11}\\frac1{11}\\cdot\\frac1{11}\n=\\binom{11}{2}\\frac1{121}\n=\\frac{55}{121}\n=\\frac5{11}.\n\\]\n\n所以最大值确为\n\\[\n\\boxed{\\frac5{11}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:19.443058Z",
+      "finished_at": "2026-12-21T10:41:53.249319Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "afbd21870141a66179f3e6f401c9c903e38a0ebcaa9904b4d6f7bafa6f60837c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "9feefe6b-93ee-4600-97f0-7359de24bbac",
+    "start": "2026-12-21T10:41:16.202951Z",
+    "end": "2026-12-21T10:42:03.817659Z",
+    "usage": {
+      "n_input_tokens": 7757,
+      "n_output_tokens": 3487,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-easy-87-en": {
+    "task": "olymmath-easy-87-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "353694de6d2bb339cffb291afc4c2621d9f092c0821607373663679037ceba19",
+    "response": "Let the final arrangement be a permutation q of \\(1,2,\\dots,9\\).\n\nA terminating arrangement must have first card \\(1\\), since the game stops exactly when the first card is 1.\n\nNow ask: when does such an arrangement arise from exactly one other arrangement after one operation?\n\nIf we reverse the first \\(k\\) cards of some arrangement, then reversing the first \\(k\\) cards again returns to the original arrangement. So for a terminating arrangement \\(q\\) with \\(q_1=1\\), a preimage exists exactly when reversing the first \\(k\\) cards of \\(q\\) gives an arrangement whose first card is \\(k\\).\n\nThat condition is equivalent to \\(q_k=k\\). Thus, each fixed point among positions \\(2,3,\\dots,9\\) gives one possible preimage. Therefore, a secondary terminating arrangement is exactly a permutation with:\n\n- \\(q_1=1\\), and\n- exactly one fixed point among positions \\(2\\) through \\(9\\).\n\nCount them:\n\n1. Choose the unique fixed point among positions \\(2\\) to \\(9\\): \\(8\\) choices.\n2. Arrange the remaining 7 numbers among the remaining 7 positions with no fixed points: \\(!7\\) ways.\n\nSince \\(!7=1854\\), the number of such arrangements is\n\\[\n8\\cdot 1854=14832.\n\\]\nThe total number of arrangements is \\(9!=362880\\). Hence the probability is\n\\[\n\\frac{14832}{362880}=\n\\frac{103}{2520}.\n\\]\n\nSo the required probability is\n\\[\n\\boxed{\\frac{103}{2520}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:45.769880Z",
+      "finished_at": "2026-12-21T10:41:05.666380Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "d6cb378e5ed77303b01293f4b0ba010317fd83eeb23dbcfb795c6b112174a258",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "bd7a6c77-8782-4d23-b30b-29c80bcead9b",
+    "start": "2026-12-21T10:40:42.511195Z",
+    "end": "2026-12-21T10:41:16.197757Z",
+    "usage": {
+      "n_input_tokens": 3683,
+      "n_output_tokens": 1523,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-85-en": {
+    "task": "olymmath-easy-85-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "39f5463b6ec7ae2477b20f3e9663ff59ae278526d1bbeaea6d69e3008f130979",
+    "response": "Let \\(B=\\angle B\\) and \\(C=\\angle C\\). Then\n\\[\nB+C=180^\\circ-39^\\circ=141^\\circ.\n\\]\n\nBy the Law of Sines, for some constant \\(k\\),\n\\[\na=k\\sin39^\\circ,\\qquad b=k\\sin B,\\qquad c=k\\sin C.\n\\]\nSubstitute these into\n\\[\n(a^2-b^2)(a^2+ac-b^2)=b^2c^2.\n\\]\nAfter canceling the common factor \\(k^4\\), we get\n\\[\n(\\sin^2 39^\\circ-\\sin^2 B)\n\\bigl(\\sin^2 39^\\circ+\\sin39^\\circ\\sin C-\\sin^2 B\\bigr)\n=\\sin^2 B\\,\\sin^2 C.\n\\]\nSince \\(C=141^\\circ-B\\), we have \\(\\sin C=\\sin(141^\\circ-B)=\\sin(B+39^\\circ)\\). Using this and simplifying the trigonometric expression, the equation factors to\n\\[\n\\sin(B-26^\\circ)=0.\n\\]\nBecause \\(B\\) is an angle of a triangle, \\(B=26^\\circ\\).\nTherefore\n\\[\nC=141^\\circ-B=141^\\circ-26^\\circ=115^\\circ.\n\\]\n\nSo the value of \\(\\angle C\\) is\n\\[\n\\boxed{115^\\circ}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:05.866970Z",
+      "finished_at": "2026-12-21T10:40:44.741040Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "82172bac5bf98420ee34d098779baca28f89108c68034684c60fb059e4ccbb42",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ed3601ba-4bc3-463c-8278-b1006335a2b4",
+    "start": "2026-12-21T10:40:00.239514Z",
+    "end": "2026-12-21T10:40:55.270193Z",
+    "usage": {
+      "n_input_tokens": 11480,
+      "n_output_tokens": 3306,
+      "n_cache_tokens": 4608
+    }
+  },
+  "olymmath-easy-88-en": {
+    "task": "olymmath-easy-88-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6ad16ee67aa1197f4dc452de1a52e856c6498a3196f0cdef352554103b4ce6b4",
+    "response": "Let\n\\[\nS=\\sum_{\\substack{i\\ne j\\\\ i\\mid j}} a_i a_j,\n\\qquad a_i\\ge 0,\\qquad \\sum_{i=1}^{2020} a_i=1.\n\\]\nWe will show that\n\\[\n\\max S=\\frac{5}{11}.\n\\]\n\nStep 1: Partition \\(\\{1,2,\\dots,2020\\}\\) into 11 antichains.\n\nFor each integer \\(k=0,1,\\dots,10\\), define\n\\[\nA_k=\\{n:2^k\\le n\\le \\min(2^{k+1}-1,2020)\\}.\n\\]\nThese 11 sets partition \\(\\{1,2,\\dots,2020\\}\\).\n\nIf \\(x,y\\in A_k\\) and \\(x<y\\), then \\(y<2^{k+1}\\le 2x\\). But if \\(x\\mid y\\) and \\(x<y\\), then \\(y\\ge 2x\\), a contradiction. Hence no two distinct numbers in the same \\(A_k\\) are divisible.\nSo each \\(A_k\\) is an antichain under divisibility.\n\nStep 2: Reduce to 11 variables.\n\nLet\n\\[\nb_k=\\sum_{n\\in A_k} a_n \\qquad (k=0,1,\\dots,10).\n\\]\nThen\n\\[\nb_k\\ge 0,\\qquad \\sum_{k=0}^{10} b_k=1.\n\\]\nSince there is no divisibility inside any \\(A_k\\), every contributing ordered pair \\((i,j)\\) in \\(S\\) must come from two different blocks. Therefore\n\\[\nS\\le \\sum_{0\\le r<s\\le 10} b_r b_s.\n\\]\nNow\n\\[\n\\sum_{0\\le r<s\\le 10} b_r b_s\n=\\frac{\\left(\\sum_{k=0}^{10} b_k\\right)^2-\\sum_{k=0}^{10} b_k^2}{2}\n=\\frac{1-\\sum_{k=0}^{10} b_k^2}{2}.\n\\]\nBy Cauchy (or the QM-AM inequality),\n\\[\n\\sum_{k=0}^{10} b_k^2\\ge \\frac{(\\sum b_k)^2}{11}=\\frac1{11}.\n\\]\nHence\n\\[\nS\\le \\frac{1-1/11}{2}=\\frac{5}{11}.\n\\]\n\nStep 3: Check attainability.\n\nTake\n\\[\na_1=a_2=a_4=\\cdots = a_{1024}=\\frac1{11},\n\\]\nand all other \\(a_i=0\\).\nThese 11 indices form a chain under divisibility, so every pair of distinct chosen indices contributes exactly once. Thus\n\\[\nS=\\binom{11}{2}\\left(\\frac1{11}\\right)^2\n=\\frac{55}{121}\n=\\frac{5}{11}.\n\\]\n\nTherefore the maximum value is\n\\[\n\\boxed{\\frac{5}{11}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:00.646180Z",
+      "finished_at": "2026-12-21T10:41:30.539048Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "ceac9bd303b3afe8a01e399ebfd3af37c58ee15153f964c3088f145789147786",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "26a608b3-c743-4667-af51-6fff36512679",
+    "start": "2026-12-21T10:40:57.408496Z",
+    "end": "2026-12-21T10:41:41.045750Z",
+    "usage": {
+      "n_input_tokens": 5370,
+      "n_output_tokens": 2925,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-89-zh": {
+    "task": "olymmath-easy-89-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "58e887919c74cad85fcf02986f3f7ea1271343a57985eca9d33e301ff272bc2c",
+    "response": "设椭圆为\n\\[\nC:\\frac{x^2}{25}+\\frac{y^2}{9}=1,\n\\]\n动圆为\n\\[\n\\Gamma:x^2+y^2=r^2\\quad(3<r<5).\n\\]\n\n因为直线 \\(MN\\) 同时与椭圆和圆相切，所以它是它们的一条公切线。设这条公切线的法向量为\n\\[\n(\\cos\\theta,\\sin\\theta),\n\\]\n则可将直线写成\n\\[\nx\\cos\\theta+y\\sin\\theta=d.\n\\]\n\n## 1. 利用“切线到中心距离”\n对圆 \\(x^2+y^2=r^2\\)，切线到原点的距离就是半径，因此\n\\[\nd=r.\n\\]\n对椭圆 \\(\\dfrac{x^2}{25}+\\dfrac{y^2}{9}=1\\)，其切线的法线式满足\n\\[\nd^2=25\\cos^2\\theta+9\\sin^2\\theta.\n\\]\n于是公切线要求\n\\[\nr^2=25\\cos^2\\theta+9\\sin^2\\theta.\n\\]\n\n记\n\\[\nu=\\cos^2\\theta,\\qquad v=\\sin^2\\theta,\n\\]\n则 \\(u+v=1\\)，并且\n\\[\nr^2=25u+9v.\n\\]\n\n## 2. 求切点坐标\n对于椭圆，切点为\n\\[\nM\\left(\\frac{25\\cos\\theta}{r},\\frac{9\\sin\\theta}{r}\\right);\n\\]\n对于圆，切点为\n\\[\nN(r\\cos\\theta,r\\sin\\theta).\n\\]\n因此\n\\[\n|MN|^2=\n\\left(\\frac{25}{r}-r\\right)^2\\cos^2\\theta+\n\\left(\\frac{9}{r}-r\\right)^2\\sin^2\\theta.\n\\]\n\n由\n\\[\nr^2=25u+9v\n\\]\n可得\n\\[\n25-r^2=25-(25u+9v)=16v,\n\\]\n\\[\n9-r^2=9-(25u+9v)=-16u.\n\\]\n所以\n\\[\n|MN|^2\n=\\frac{(25-r^2)^2}{r^2}u+\\frac{(r^2-9)^2}{r^2}v\n=\\frac{(16v)^2u+(16u)^2v}{r^2}\n=\\frac{256uv(u+v)}{r^2}.\n\\]\n由于 \\(u+v=1\\)，故\n\\[\n|MN|^2=\\frac{256uv}{r^2}.\n\\]\n又\n\\[\nr^2=25u+9v=9+16u,\n\\]\n也可化为\n\\[\n|MN|^2=\\frac{(r^2-9)(25-r^2)}{r^2}.\n\\]\n令 \\(s=r^2\\,(9<s<25)\\)，则\n\\[\n|MN|^2=\\frac{(s-9)(25-s)}{s}=34-s-\\frac{225}{s}.\n\\]\n\n## 3. 求最大值\n对\n\\[\nf(s)=34-s-\\frac{225}{s}\n\\]\n求导：\n\\[\nf'(s)=-1+\\frac{225}{s^2}.\n\\]\n令 \\(f'(s)=0\\)，得\n\\[\ns^2=225\\Rightarrow s=15.\n\\]\n此时\n\\[\n|MN|^2=\\frac{(15-9)(25-15)}{15}=\\frac{6\\cdot10}{15}=4,\n\\]\n故\n\\[\n|MN|_{\\max}=2.\n\\]\n\n最终答案：\\[\n\\boxed{2}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:49.709527Z",
+      "finished_at": "2026-12-21T10:42:15.557215Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "fc9fb2a002a354088eee5adcf3d583087daf2f558c7b6ac05147c71a610970fd",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2fa97417-a798-4a48-b6af-e57e5b18fd1f",
+    "start": "2026-12-21T10:41:46.303901Z",
+    "end": "2026-12-21T10:42:26.065918Z",
+    "usage": {
+      "n_input_tokens": 7532,
+      "n_output_tokens": 2632,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-easy-89-en": {
+    "task": "olymmath-easy-89-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b2dbd4c7d3ca90fffdebdb30231d77c14c3f741d85b5c6e807977087ceb5ace4",
+    "response": "Let the common tangent line be written in normal form\n\\[\n x\\cos\\theta+y\\sin\\theta=r,\n\\]\nbecause it is tangent to the circle \\(x^2+y^2=r^2\\). Let\n\\[\n c=\\cos\\theta,\\qquad s=\\sin\\theta.\n\\]\nSince this same line is tangent to the ellipse\n\\[\n\\frac{x^2}{25}+\\frac{y^2}{9}=1,\n\\]\nits distance from the origin must also equal the ellipse support function:\n\\[\n r^2=25c^2+9s^2.\n\\]\nUsing \\(c^2+s^2=1\\), we get\n\\[\n r^2=25c^2+9(1-c^2)=9+16c^2,\n\\]\nso\n\\[\n c^2=\\frac{r^2-9}{16},\\qquad s^2=\\frac{25-r^2}{16}.\n\\]\n\nThe tangency point on the circle is\n\\[\nN=(rc,rs),\n\\]\nand the tangency point on the ellipse is\n\\[\nM=\\left(\\frac{25c}{r},\\frac{9s}{r}\\right).\n\\]\nHence\n\\[\n\\overrightarrow{MN}=\\left(\\left(\\frac{25}{r}-r\\right)c,\\left(\\frac{9}{r}-r\\right)s\\right),\n\\]\nso\n\\[\n|MN|^2=\\left(\\frac{25-r^2}{r}\\right)^2c^2+\\left(\\frac{9-r^2}{r}\\right)^2s^2.\n\\]\nSubstitute the expressions for \\(c^2\\) and \\(s^2\\):\n\\[\n|MN|^2\n=\\frac{(25-r^2)^2(r^2-9)+(r^2-9)^2(25-r^2)}{16r^2}\n=\\frac{(25-r^2)(r^2-9)}{r^2}.\n\\]\nLet \\(t=r^2\\), where \\(9<t<25\\). Then\n\\[\n|MN|^2=\\frac{(25-t)(t-9)}{t}=34-t-\\frac{225}{t}.\n\\]\nDifferentiate:\n\\[\n\\frac{d}{dt}\\left(34-t-\\frac{225}{t}\\right)=-1+\\frac{225}{t^2}.\n\\]\nSetting this to zero gives \\(t=15\\). Then\n\\[\n|MN|^2=\\frac{(25-15)(15-9)}{15}=\\frac{10\\cdot 6}{15}=4,\n\\]\nso\n\\[\n|MN|_{\\max}=2.\n\\]\n\n\\[\n\\boxed{2}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:44.290274Z",
+      "finished_at": "2026-12-21T10:42:05.528683Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "9497a0c4c7973bdf24066c3c4961e0f5fb53641fe3b3e6699084e85d0ff34c48",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c2e03538-39e1-48e7-b2ce-4da0d1301b48",
+    "start": "2026-12-21T10:41:41.050813Z",
+    "end": "2026-12-21T10:42:16.032946Z",
+    "usage": {
+      "n_input_tokens": 5980,
+      "n_output_tokens": 1774,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-easy-86-en": {
+    "task": "olymmath-easy-86-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 15,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6687f8e6acb99616be2b6fb663fdfc3462c4a529fa154d87a3605c414e5a9942",
+    "response": "Let\n\\[\n\\frac{x^2}{6}+\\frac{y^2}{3}=1.\n\\]\nMake the linear change of variables\n\\[\nx=\\sqrt6\\,u,\\qquad y=\\sqrt3\\,v.\n\\]\nThen the ellipse becomes the unit circle\n\\[\nu^2+v^2=1.\n\\]\nThe point \\(P(1,\\tfrac12)\\) maps to\n\\[\nP'\\left(\\frac1{\\sqrt6},\\frac1{2\\sqrt3}\\right).\n\\]\nIts distance from the origin is\n\\[\n|OP'|=\\sqrt{\\frac16+\\frac1{12}}=\\sqrt{\\frac14}=\\frac12.\n\\]\n\nNow consider any line through \\(P'\\) cutting the unit circle at \\(A',B'\\). If the distance from the origin to this line is \\(d\\), then the chord length is\n\\[\nA'B' = 2\\sqrt{1-d^2},\n\\]\nand the area of triangle \\(OA'B'\\) is\n\\[\n[OA'B'] = \\frac12\\cdot A'B'\\cdot d = d\\sqrt{1-d^2}.\n\\]\nBecause the line passes through the fixed interior point \\(P'\\), the possible values of \\(d\\) satisfy\n\\[\n0\\le d\\le |OP'|=\\frac12.\n\\]\nOn \\([0,\\tfrac12]\\), the function \\(f(d)=d\\sqrt{1-d^2}\\) is increasing, since its unconstrained maximum occurs at \\(d=\\frac1{\\sqrt2}\\), which is outside the interval. Therefore the maximum occurs at\n\\[\nd=\\frac12.\n\\]\nSo the maximum area in the unit circle coordinates is\n\\[\n\\frac12\\sqrt{1-\\frac14} = \\frac12\\cdot\\frac{\\sqrt3}{2}=\\frac{\\sqrt3}{4}.\n\\]\n\nFinally, areas scale by the determinant of the linear map\n\\[\n(u,v)\\mapsto (x,y)=(\\sqrt6\\,u,\\sqrt3\\,v),\n\\]\nwhich is\n\\[\n\\sqrt6\\cdot\\sqrt3=\\sqrt{18}=3\\sqrt2.\n\\]\nHence the maximum area in the original coordinates is\n\\[\n3\\sqrt2\\cdot\\frac{\\sqrt3}{4}=\\frac{3\\sqrt6}{4}.\n\\]\n\nTherefore, the maximum value of the area of \\(\\triangle OAB\\) is\n\\[\n\\boxed{\\frac{3\\sqrt6}{4}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:40:05.914499Z",
+      "finished_at": "2026-12-21T10:40:31.979845Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "ff5d47f59cbab8137c68e73a88ee4f0bc8a92ecc6d4ba11a761dfec830598ac4",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4e7f2d8e-a725-462c-8d42-7f94a2055e11",
+    "start": "2026-12-21T10:40:00.245454Z",
+    "end": "2026-12-21T10:40:42.506031Z",
+    "usage": {
+      "n_input_tokens": 6199,
+      "n_output_tokens": 1881,
+      "n_cache_tokens": 1792
+    }
+  }
+}

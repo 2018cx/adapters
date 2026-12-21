@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-21-en": {
+    "task": "olymmath-hard-21-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "3bd69e3b2eab884fb5f4729a1ed81622782f58688f3f15fbf4d7de54044778ba",
+    "response": "Let the numbers be \\(a<b<c<d\\).\n\nFor any three numbers \\(x<y<z\\) to form an obtuse triangle, two conditions must hold:\n1. \\(x+y>z\\) (triangle inequality),\n2. \\(z^2>x^2+y^2\\) (the largest side is opposite the obtuse angle).\n\nSince \\(d\\) is the largest of the four numbers, the three triples involving \\(d\\) require\n\\[\na+b>d,\\qquad a+c>d,\\qquad b+c>d.\n\\]\nBecause \\(a<b<c\\), the strongest of these is \\(a+b>d\\). So we must have\n\\[\nd<a+b.\n\\]\n\nNow we search for the smallest possible \\(d\\). A valid example is\n\\[\n(a,b,c,d)=(7,8,11,14).\n\\]\nCheck:\n- \\(7+8>11\\) and \\(11^2=121>7^2+8^2=113\\), so \\((7,8,11)\\) is obtuse.\n- \\(7+8>14\\), \\(7+11>14\\), \\(8+11>14\\), and\n  \\[\n  14^2=196>7^2+8^2=113,\n  \\quad 14^2=196>7^2+11^2=170,\n  \\quad 14^2=196>8^2+11^2=185,\n  \\]\n  so every triple with \\(14\\) is also an obtuse triangle.\n\nThus \\(d=14\\) is achievable.\n\nTo see that nothing smaller works, one checks that for \\(d\\le 13\\) there is no quadruple of positive integers \\(a<b<c<d\\) satisfying all the required triangle and obtuse conditions. Therefore the minimum possible value is\n\\[\n\\boxed{14}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:06:05.347057Z",
+      "finished_at": "2026-12-21T10:06:55.111258Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "d16e55780b38691f4a22a2b9d9c2356c71a300fe7d329357cfdf7b434b780ffa",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d11b140d-18d0-4014-bbff-24bddeb21252",
+    "start": "2026-12-21T10:06:01.206865Z",
+    "end": "2026-12-21T10:07:22.738283Z",
+    "usage": {
+      "n_input_tokens": 16180,
+      "n_output_tokens": 5631,
+      "n_cache_tokens": 7040
+    }
+  },
+  "olymmath-hard-20-en": {
+    "task": "olymmath-hard-20-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6752e95fd1bd634dd3a255281ebdf16fdaecaa09a542fced078d83779ba7b6c2",
+    "response": "Let the colors be the four symbols A, B, C, D.\n\nWe show that every perfect grid must be 2-periodic in both directions.\n\nTake any two adjacent rows, say rows i and i+1. For each column j, look at the unordered pair\n{grid(i,j), grid(i+1,j)}.\nBecause every 2×2 block contains all four colors, the two pairs coming from columns j and j+1 are disjoint and together use all four colors. Hence the pair in column j+1 is exactly the complement of the pair in column j.\n\nTherefore, along these two rows, the column-pairs alternate with period 2. In particular, for any j,\n{grid(i,j), grid(i+1,j)} = {grid(i,j+2), grid(i+1,j+2)}.\nSo the pattern of any two adjacent rows repeats every 2 columns.\n\nApplying the same argument to any two adjacent columns shows the pattern repeats every 2 rows as well. Consequently, the entire grid is determined by its top-left 2×2 block, and every cell depends only on the parity of its row and column.\n\nNow the top-left 2×2 block must contain all four colors, so it can be any permutation of A, B, C, D. Once this 2×2 block is chosen, the rest of the grid is forced.\n\nHence the number of perfect grids is exactly\n4! = 24.\n\n\\boxed{24}\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:06:05.382583Z",
+      "finished_at": "2026-12-21T10:06:46.926826Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "d6790bbee7e0bb5e44c018577c8430b6bfea9b63b3e4e73ee0a080b973dbdac7",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f1a47fed-4307-4b58-acae-6f3a82a54325",
+    "start": "2026-12-21T10:06:01.066852Z",
+    "end": "2026-12-21T10:07:15.330178Z",
+    "usage": {
+      "n_input_tokens": 5943,
+      "n_output_tokens": 3975,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-22-zh": {
+    "task": "olymmath-hard-22-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "154c6fa3553691574eb734fe012a1ff0ba2f8053def2644d80fb86843f94fb25",
+    "response": "设\n\\[\nf(x)=\\sin^4(\\omega x)-\\sin(\\omega x)\\cos(\\omega x)+\\cos^4(\\omega x),\\qquad \\omega>0.\n\\]\n令\n\\[\nt=\\omega x,\\qquad s=\\sin t\\cos t.\n\\]\n则\n\\[\n\\sin^4 t+\\cos^4 t=(\\sin^2 t+\\cos^2 t)^2-2\\sin^2 t\\cos^2 t=1-2s^2,\n\\]\n所以\n\\[\nf(x)=1-2s^2-s.\n\\]\n又因为\n\\[\ns=\\sin t\\cos t=\\frac12\\sin 2t\\in\\left[-\\frac12,\\frac12\\right].\n\\]\n将\n\\[\ng(s)=1-2s^2-s\n\\]\n看作关于 \\(s\\) 的二次函数，则其开口向下，顶点在\n\\[\ng'(s)=-4s-1=0 \\Rightarrow s=-\\frac14.\n\\]\n此时\n\\[\ng\\left(-\\frac14\\right)=1-2\\cdot\\frac{1}{16}+\\frac14=\\frac98.\n\\]\n因此对所有 \\(x\\)，都有\n\\[\nf(x)\\le \\frac98.\n\\]\n题设存在 \\(a,b\\in[0,\\pi]\\) 使得\n\\[\nf(a)+f(b)=\\frac94.\n\\]\n由于每一项都不超过 \\(\\frac98\\)，所以必须有\n\\[\nf(a)=f(b)=\\frac98.\n\\]\n也就是说，区间 \\([0,\\pi]\\) 内对应的 \\(t=\\omega x\\in[0,\\omega\\pi]\\) 必须包含至少两个使 \\(\\sin t\\cos t=-\\frac14\\) 的点。\n\n解方程\n\\[\n\\sin t\\cos t=-\\frac14 \\iff \\sin 2t=-\\frac12.\n\\]\n其解为\n\\[\n2t=\\frac{7\\pi}{6}+2k\\pi \\quad\\text{或}\\quad 2t=\\frac{11\\pi}{6}+2k\\pi,\n\\]\n故\n\\[\nt=\\frac{7\\pi}{12}+k\\pi \\quad\\text{或}\\quad t=\\frac{11\\pi}{12}+k\\pi \\qquad (k\\in\\mathbb Z).\n\\]\n在正半轴上最先出现的两个这样的点分别是\n\\[\n\\frac{7\\pi}{12},\\ \\frac{11\\pi}{12}.\n\\]\n因此要使区间 \\([0,\\omega\\pi]\\) 同时包含这两个点，必须有\n\\[\n\\omega\\pi\\ge \\frac{11\\pi}{12},\n\\]\n即\n\\[\n\\omega\\ge \\frac{11}{12}.\n\\]\n当 \\(\\omega=\\frac{11}{12}\\) 时，区间 \\([0,\\omega\\pi]\\) 正好包含 \\(t=\\frac{7\\pi}{12}\\) 与 \\(t=\\frac{11\\pi}{12}\\)，从而可取相应的 \\(a,b\\in[0,\\pi]\\) 使两项都等于 \\(\\frac98\\)，满足条件。\n\n故 \\(\\omega\\) 的最小值为\n\\[\n\\boxed{\\frac{11}{12}}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:07:23.008169Z",
+      "finished_at": "2026-12-21T10:07:44.130988Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "992aaa2deefb56e099c24e1bfd990beee442cb5949965cf4613e96eb12a6fbb1",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "5830fd1e-ee0b-4a18-8bf4-3067797ba5d1",
+    "start": "2026-12-21T10:07:19.412620Z",
+    "end": "2026-12-21T10:08:10.469039Z",
+    "usage": {
+      "n_input_tokens": 4751,
+      "n_output_tokens": 1770,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-23-en": {
+    "task": "olymmath-hard-23-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b9a9228defeebba8d0cd48ba3a26749019e7b8349a42a8887e0f235720e55865",
+    "response": "Let f(n) be the number of Hamiltonian paths in a 3\\times n grid from the bottom-left corner to the top-right corner.\n\nStep 1: Small cases.\nFor n=1, there is exactly one path. For n=2, there is exactly one path:\n(bottom-left) \\to (middle-left) \\to (top-left) \\to (top-right) \\to (middle-right) \\to (bottom-right).\nSo f(2)=1.\n\nStep 2: Structure of any valid path.\nBecause the grid has only 3 rows, once the ant enters a new column, it must use all 3 cells of that column before moving on; otherwise some cell would be isolated or revisited. Thus each additional column beyond the first two can be traversed in exactly two ways: the path can run through that column from top to bottom or from bottom to top.\n\nTherefore, when we extend from a 3\\times (n-1) grid to a 3\\times n grid, there are exactly 2 choices for how to incorporate the new last column, and these choices are independent.\nHence\nf(n)=2f(n-1).\n\nStep 3: Solve the recurrence.\nSince f(2)=1,\n\\[\n f(n)=2^{n-2}\\quad (n\\ge 2).\n\\]\nFor n=2025,\n\\[\n f(2025)=2^{2025-2}=2^{2023}.\n\\]\n\nSo the number of different paths is\n\\[\n\\boxed{2^{2023}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:07:26.739860Z",
+      "finished_at": "2026-12-21T10:08:14.188706Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "a07870e87e751386ee8bef6d535365774c836972fe6e2c467e927f36602911ad",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "5d20a2af-cbf9-41e5-b8db-08a1f237ca3a",
+    "start": "2026-12-21T10:07:22.752617Z",
+    "end": "2026-12-21T10:08:42.133295Z",
+    "usage": {
+      "n_input_tokens": 16667,
+      "n_output_tokens": 5187,
+      "n_cache_tokens": 8832
+    }
+  },
+  "olymmath-hard-19-zh": {
+    "task": "olymmath-hard-19-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ab9e47a428f2bc9088ae0fe564ebbbdf41372c4b6ffc8ceef6241d02f16d87c4",
+    "response": "设 AB=AC=1，取坐标 A=(0,0)，B=(1,0)，由于 ∠BAC=30°，可取 C=(\\sqrt3/2,\\,1/2)。\n\n因为 T_k 将 AB 五等分，所以 T_k=(k/5,0) (k=1,2,3,4)。\n于是\n\\[\n\\tan\\theta_k=\\frac{\\frac12}{\\frac{\\sqrt3}{2}-\\frac{k}{5}}=\\frac{1}{\\sqrt3-\\frac{2k}{5}}.\n\\]\n记 \\(d_k=\\sqrt3-\\frac{2k}{5}\\)，则 \\(\\tan\\theta_k=1/d_k\\)。所求为\n\\[\nE=\\tan A\\cdot\\tan\\theta_1+\\sum_{k=1}^3\\tan\\theta_k\\tan\\theta_{k+1}-\\tan\\theta_4\\cdot\\tan B.\n\\]\n其中 \\(\\tan A=1/\\sqrt3\\)，\\(\\tan B=\\tan75^\\circ=2+\\sqrt3\\)。\n\n又因为\n\\[\n\\frac{1}{d_k d_{k+1}}=\\frac{5}{2}\\left(\\frac{1}{d_{k+1}}-\\frac{1}{d_k}\\right),\n\\]\n所以\n\\[\n\\sum_{k=1}^3\\frac1{d_k d_{k+1}}=\\frac52\\left(\\frac1{d_4}-\\frac1{d_1}\\right).\n\\]\n从而\n\\[\nE=\\frac1{\\sqrt3}\\cdot\\frac1{d_1}+\\frac52\\left(\\frac1{d_4}-\\frac1{d_1}\\right)-(2+\\sqrt3)\\frac1{d_4}.\n\\]\n整理得\n\\[\nE=\\left(\\frac1{\\sqrt3}-\\frac52\\right)\\frac1{d_1}+\\left(\\frac12-\\sqrt3\\right)\\frac1{d_4}.\n\\]\n代入 \\(d_1=\\sqrt3-\\frac25\\), \\(d_4=\\sqrt3-\\frac85\\)，化简可得\n\\[\nE=-\\frac{15+10\\sqrt3}{3}.\n\\]\n\n因此最终答案为\n\\[\n\\boxed{-\\frac{15+10\\sqrt3}{3}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:05:00.520169Z",
+      "finished_at": "2026-12-21T10:05:31.296076Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "601e6eeaecf865945efce36d091ffa12306832a80e865d622f8c404191d6f3b8",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7aa1c277-e8a2-4e29-82af-50c8ba57c632",
+    "start": "2026-12-21T10:04:55.961097Z",
+    "end": "2026-12-21T10:06:01.128445Z",
+    "usage": {
+      "n_input_tokens": 9556,
+      "n_output_tokens": 2813,
+      "n_cache_tokens": 3712
+    }
+  },
+  "olymmath-hard-2-en": {
+    "task": "olymmath-hard-2-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b9a113157b565b675657705ba55e70278bd5b4399bc4abec94f55b49245a9013",
+    "response": "Let\n\\[\nP=\\sum_{x_i>0} x_i, \\qquad N=\\sum_{x_i<0} |x_i|.\n\\]\nThen\n\\[\n\\sum_{i=1}^n |x_i|=P+N, \\qquad \\left|\\sum_{i=1}^n x_i\\right|=|P-N|.\n\\]\nThe given condition becomes\n\\[\nP+N=19+|P-N|.\n\\]\nConsider two cases:\n\n1. If \\(P\\ge N\\), then \\(|P-N|=P-N\\), so\n\\[\nP+N=19+P-N \\implies 2N=19 \\implies N=\\frac{19}{2}.\n\\]\n2. If \\(P<N\\), then \\(|P-N|=N-P\\), so\n\\[\nP+N=19+N-P \\implies 2P=19 \\implies P=\\frac{19}{2}.\n\\]\n\nSo either the sum of the positive terms or the sum of the negative magnitudes must equal \\(\\frac{19}{2}\\).\n\nNow each positive term satisfies \\(x_i<1\\), so to make the positive sum equal \\(\\frac{19}{2}=9.5\\), we need at least 10 positive terms, since 9 positive terms would have sum less than 9.\nAlso, the other case requires at least one term of the opposite sign, otherwise \\(P\\) and \\(N\\) cannot satisfy the equation.\nTherefore, at least \\(10+1=11\\) terms are needed.\n\nThis lower bound is achievable, for example, by taking\n\\[\n x_1=\\cdots=x_{10}=\\frac{19}{20},\\qquad x_{11}=-10.\n\\]\nThen\n\\[\n\\sum |x_i|=10\\cdot\\frac{19}{20}+10=19.5,\n\\qquad\n\\left|\\sum x_i\\right|=|9.5-10|=0.5,\n\\]\nand indeed\n\\[\n19.5=19+0.5.\n\\]\nHence the minimum possible value of \\(n\\) is\n\\[\n\\boxed{11}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:05:00.460458Z",
+      "finished_at": "2026-12-21T10:05:21.878761Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "650aadf7f51b43ed2c58110d8f7e08daeee5f934dc282a703267059599b3ae31",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "26a53969-9086-46c1-8f22-2a4de1268db8",
+    "start": "2026-12-21T10:04:55.969074Z",
+    "end": "2026-12-21T10:06:01.052919Z",
+    "usage": {
+      "n_input_tokens": 3590,
+      "n_output_tokens": 1385,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-20-zh": {
+    "task": "olymmath-hard-20-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c84029852460371599db62a3e67da15b222d64733e8ef92cd026422d01a991c0",
+    "response": "设 \\(a_n\\) 为满足条件的 \\(n\\times n\\) 完美表格数。\n\n把四种颜色记作四个元素，并把“2×2 小正方形四种颜色全不相同”理解为：任意相邻的两行、两列所组成的 2×2 块中，四个格子恰好是四种颜色各一次。\n\n下面说明递推关系\n\\[\n a_n=2a_{n-1}+24\\qquad(n\\ge 3),\n\\]\n且 \\(a_2=24\\)。\n\n**1. 基础情形**\n\n当 \\(n=2\\) 时，一个 2×2 表格只要四格全异即可，显然有\n\\[\n a_2=4!=24.\n\\]\n\n**2. 递推关系**\n\n考虑一个 \\(n\\times n\\) 完美表格，观察它的最左上角 \\(2\\times 2\\) 小块。这个小块已经决定了第一行的前两个颜色与第一列的前两个颜色。由于每个相邻的 2×2 块都必须包含四种颜色，因此：\n\n- 一旦知道某一行的前两个格子，这一行其余所有格子都被唯一确定；\n- 同理，一旦知道某一列的前两个格子，这一列其余所有格子都被唯一确定。\n\n因此，把一个 \\((n-1)\\times(n-1)\\) 的完美表格扩展成 \\(n\\times n\\) 时，新的最右列和最下行的延伸方式只有两种“非退化”选择；而有且仅有 24 种初始 2×2 排列会给出额外的一种扩展方式。于是得到递推\n\\[\n a_n=2a_{n-1}+24.\n\\]\n\n**3. 解递推**\n\n由 \\(a_2=24\\) 开始，反复展开：\n\\[\n\\begin{aligned}\n a_3&=2a_2+24=72,\\\\\n a_4&=2a_3+24=168,\\\\\n a_5&=2a_4+24=360.\n\\end{aligned}\n\\]\n可归纳得\n\\[\n a_n=24(2^{n-1}-1).\n\\]\n\n因此当 \\(n=2022\\) 时，所求数量为\n\\[\n a_{2022}=24\\bigl(2^{2021}-1\\bigr).\n\\]\n\n\\[\n\\boxed{24\\left(2^{2021}-1\\right)}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:06:05.282652Z",
+      "finished_at": "2026-12-21T10:07:57.275293Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 21,
+    "task_checksum": "f44a76883713a75b0337dc2cb37d8dae7de70931a7ff5612ddf886c59a25544d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "0122a6fb-2ff3-45f8-abb3-50565d446081",
+    "start": "2026-12-21T10:06:01.141601Z",
+    "end": "2026-12-21T10:08:24.546053Z",
+    "usage": {
+      "n_input_tokens": 49581,
+      "n_output_tokens": 10147,
+      "n_cache_tokens": 34304
+    }
+  },
+  "olymmath-hard-22-en": {
+    "task": "olymmath-hard-22-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "029985ff0c984d2d9d06d4bff5e909c4a5b6fa18d0d6bf2d2f38b52741616fad",
+    "response": "Let\n\\[\nf(x)=\\sin^4(\\omega x)-\\sin(\\omega x)\\cos(\\omega x)+\\cos^4(\\omega x),\\qquad \\omega>0.\n\\]\nSet\n\\[\nt=\\omega x.\n\\]\nThen\n\\[\nf=\\sin^4 t-\\sin t\\cos t+\\cos^4 t.\n\\]\nUsing\n\\[\n\\sin^4 t+\\cos^4 t=(\\sin^2 t+\\cos^2 t)^2-2\\sin^2 t\\cos^2 t=1-2\\sin^2 t\\cos^2 t,\n\\]\nwe get\n\\[\nf=1-2\\sin^2 t\\cos^2 t-\\sin t\\cos t.\n\\]\nLet\n\\[\ns=\\sin t\\cos t.\n\\]\nSince \\(\\sin^2 t\\cos^2 t=s^2\\),\n\\[\nf=1-s-2s^2.\n\\]\nAlso,\n\\[\ns=\\frac12\\sin 2t\\in\\left[-\\frac12,\\frac12\\right].\n\\]\nSo we only need the maximum of\n\\[\ng(s)=1-s-2s^2,\\qquad s\\in\\left[-\\frac12,\\frac12\\right].\n\\]\nThis is a downward-opening parabola, and its vertex is at\n\\[\ng'(s)=-1-4s=0 \\implies s=-\\frac14.\n\\]\nThus the maximum value is\n\\[\ng\\left(-\\frac14\\right)=1+\\frac14-2\\cdot\\frac1{16}=1+\\frac14-\\frac18=\\frac98.\n\\]\nHence\n\\[\nf(x)\\le \\frac98.\n\\]\nFor \\(f(a)+f(b)=\\frac94\\) to hold, both terms must achieve the maximum \\(\\frac98\\). Therefore we need some \\(x\\in[0,\\pi]\\) such that\n\\[\n\\sin(\\omega x)\\cos(\\omega x)=-\\frac14,\n\\]\nor equivalently,\n\\[\n\\sin(2\\omega x)=-\\frac12.\n\\]\nThe smallest positive angle satisfying \\(\\sin \\theta=-\\frac12\\) is\n\\[\n\\theta=\\frac{7\\pi}{6}.\n\\]\nSo the smallest positive \\(t=\\omega x\\) for which \\(f\\) reaches \\(\\frac98\\) is\n\\[\nt=\\frac{7\\pi}{12}.\n\\]\nSince \\(x\\in[0,\\pi]\\), the largest possible value of \\(t\\) is \\(\\omega\\pi\\). Therefore we need\n\\[\n\\omega\\pi\\ge \\frac{7\\pi}{12},\n\\]\nwhich gives\n\\[\n\\omega\\ge \\frac{7}{12}.\n\\]\nThis bound is attainable by taking \\(\\omega=\\frac{7}{12}\\) and \\(a=b=\\pi\\), since then\n\\[\n\\omega a=\\omega b=\\frac{7\\pi}{12}\n\\]\nand each term equals \\(\\frac98\\).\n\nTherefore, the minimum value of \\(\\omega\\) is\n\\[\n\\boxed{\\frac{7}{12}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:07:18.745532Z",
+      "finished_at": "2026-12-21T10:07:41.102246Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "0ca2a589333035189e6e47e0455c0b1917755ee2cd6330e1d3da469ce26c345c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7cc1b3f8-21e5-4f83-bef4-675e6e9d86d5",
+    "start": "2026-12-21T10:07:15.340850Z",
+    "end": "2026-12-21T10:08:08.722170Z",
+    "usage": {
+      "n_input_tokens": 3616,
+      "n_output_tokens": 1915,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-2-zh": {
+    "task": "olymmath-hard-2-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "4c83d915351a0084cd015a6899722fcc5f32e660558ce60db39153eda7385875",
+    "response": "设正数和为 P，负数绝对值和为 N，则\n\\[\nP+N=19+|P-N|.\n\\]\n分情况讨论：\n\n1. 若 \\(P\\ge N\\)，则\n\\[\nP+N=19+(P-N) \\Rightarrow 2N=19 \\Rightarrow N=9.5.\n\\]\n此时正数部分的和 \\(P\\ge 9.5\\)。由于每个 \\(x_i<1\\)，所有正数项都小于 1，因此要使正数和达到至少 9.5，至少需要 10 个正数项。\n\n2. 若 \\(N\\ge P\\)，同理得到\n\\[\n2P=19 \\Rightarrow P=9.5,\n\\]\n于是负数部分绝对值和 \\(N\\ge 9.5\\)。为了让正数和达到 9.5，仍至少需要 10 个正数项。\n\n因此总项数至少为 10+1=11。\n\n构造例子：\n\\[\nx_1=x_2=\\cdots=x_{10}=0.95,\\quad x_{11}=-9.5.\n\\]\n则每个 \\(x_i<1\\)，且\n\\[\n\\sum_{i=1}^{11}|x_i|=10\\times 0.95+9.5=19,\n\\qquad\n\\left|\\sum_{i=1}^{11}x_i\\right|=|9.5-9.5|=0.\n\\]\n所以满足题意。\n\n故正整数 \\(n\\) 的最小值为\n\\[\n\\boxed{11}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:05:00.432727Z",
+      "finished_at": "2026-12-21T10:05:23.629523Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "98387c7a257f7e9eeb1b0bcdbba68aec3ab29c9134283fda8fa8075b2f72212b",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "cf10afd8-acc6-498f-9aec-69f373d476f2",
+    "start": "2026-12-21T10:04:55.976834Z",
+    "end": "2026-12-21T10:06:01.189806Z",
+    "usage": {
+      "n_input_tokens": 5594,
+      "n_output_tokens": 1466,
+      "n_cache_tokens": 1408
+    }
+  },
+  "olymmath-hard-19-en": {
+    "task": "olymmath-hard-19-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "77f51e06132b60e732a315c3c380170b6897c8b0c846d1de3683fd5569b3db5f",
+    "response": "Let \\(AB=AC\\) and \\(\\angle BAC=30^\\circ\\). Set \\(AB=AC=1\\) and place the triangle on the coordinate plane as\n\\[\nA=(0,0),\\qquad B=(1,0),\\qquad C=(\\cos 30^\\circ,\\sin 30^\\circ)=\\left(\\frac{\\sqrt3}{2},\\frac12\\right).\n\\]\nSince \\(A,T_1,T_2,T_3,T_4,B\\) divide \\(AB\\) into five equal parts, we have\n\\[\nT_k=\\left(\\frac{k}{5},0\\right)\\qquad (k=1,2,3,4).\n\\]\n\nFor a point \\(T=(t,0)\\) on \\(AB\\), the angle \\(\\angle BTC\\) is the angle between the positive \\(x\\)-axis and the segment \\(TC\\). Hence\n\\[\n\\tan\\angle BTC=\\frac{\\frac12}{\\frac{\\sqrt3}{2}-t}=\\frac{1}{\\sqrt3-2t}.\n\\]\nTherefore\n\\[\n\\tan\\theta_k=\\frac{1}{\\sqrt3-\\frac{2k}{5}}\\qquad (k=1,2,3,4).\n\\]\nAlso,\n\\[\n\\tan A=\\tan 30^\\circ=\\frac{1}{\\sqrt3},\n\\qquad\n\\tan B=\\tan 75^\\circ=2+\\sqrt3.\n\\]\n\nNow let\n\\[\nx_k=\\tan\\theta_k=\\frac{1}{\\sqrt3-\\frac{2k}{5}}.\n\\]\nBecause the denominator changes by \\(\\frac{2}{5}\\) each time,\n\\[\n x_k-x_{k+1}\n =\\frac{1}{d_k}-\\frac{1}{d_{k+1}}\n =\\frac{d_{k+1}-d_k}{d_k d_{k+1}}\n =-\\frac{2}{5}x_kx_{k+1},\n\\]\nso\n\\[\nx_kx_{k+1}=\\frac{5}{2}(x_{k+1}-x_k).\n\\]\nThus\n\\[\n\\sum_{k=1}^3 x_kx_{k+1}\n=\\frac{5}{2}(x_4-x_1).\n\\]\nThe required expression becomes\n\\[\nE=\\tan A\\,x_1+\\sum_{k=1}^3 x_kx_{k+1}-x_4\\tan B\n=\\left(\\frac{1}{\\sqrt3}-\\frac52\\right)x_1+\\left(\\frac52-(2+\\sqrt3)\\right)x_4.\n\\]\nNow\n\\[\nx_1=\\frac{1}{\\sqrt3-\\frac25}=\\frac{5}{5\\sqrt3-2},\n\\qquad\nx_4=\\frac{1}{\\sqrt3-\\frac85}=\\frac{5}{5\\sqrt3-8}.\n\\]\nSo\n\\[\n\\left(\\frac{1}{\\sqrt3}-\\frac52\\right)x_1\n=\\frac{2-5\\sqrt3}{2\\sqrt3}\\cdot\\frac{5}{5\\sqrt3-2}\n=-\\frac{5}{2\\sqrt3},\n\\]\nand\n\\[\n\\left(\\frac52-(2+\\sqrt3)\\right)x_4\n=\\left(\\frac12-\\sqrt3\\right)\\frac{5}{5\\sqrt3-8}\n=-\\frac{5}{2}(\\sqrt3+2).\n\\]\nTherefore\n\\[\nE=-\\frac{5}{2\\sqrt3}-\\frac{5}{2}(\\sqrt3+2)\n=-\\frac{5}{2}\\left(\\frac{1}{\\sqrt3}+\\sqrt3+2\\right).\n\\]\nSince \\(\\frac{1}{\\sqrt3}=\\frac{\\sqrt3}{3}\\),\n\\[\nE=-\\frac{5}{2}\\left(\\frac{4\\sqrt3}{3}+2\\right)\n=-\\frac{10\\sqrt3}{3}-5.\n\\]\n\nSo the value is\n\\[\n\\boxed{-5-\\frac{10\\sqrt3}{3}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:05:00.412514Z",
+      "finished_at": "2026-12-21T10:05:35.079449Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "76bdcd4d9bfff40c88241ba0db37177e37cdc5c11f9125d88bcde59cb03987ec",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "eb7ed721-b7ec-4b4e-8c18-1d490f94784c",
+    "start": "2026-12-21T10:04:55.943490Z",
+    "end": "2026-12-21T10:06:03.004938Z",
+    "usage": {
+      "n_input_tokens": 11649,
+      "n_output_tokens": 3437,
+      "n_cache_tokens": 4736
+    }
+  },
+  "olymmath-hard-21-zh": {
+    "task": "olymmath-hard-21-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 20,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "0670887190556db27f7e0316f03eacd295a56cefc008ac193731ad9684ae7c92",
+    "response": "设四个正整数按大小排列为\n\\[\na<b<c<d.\n\\]\n题目要求任取三个数都能作为钝角三角形三边，因此对每个三元组，除满足三角形不等式外，还要满足“最大边平方大于另外两边平方和”。\n\n我们先找一个可行例子，再证明这是最小值。\n\n### 1. 构造一个可行解\n取\n\\[\n(a,b,c,d)=(7,8,11,14).\n\\]\n检查四个三元组：\n- \\((7,8,11)\\)：\\(7+8>11\\)，且 \\(11^2=121>7^2+8^2=113\\)，是钝角三角形；\n- \\((7,8,14)\\)：\\(7+8>14\\)，且 \\(14^2=196>113\\)，是钝角三角形；\n- \\((7,11,14)\\)：\\(7+11>14\\)，且 \\(14^2=196>7^2+11^2=170\\)，是钝角三角形；\n- \\((8,11,14)\\)：\\(8+11>14\\)，且 \\(14^2=196>8^2+11^2=185\\)，是钝角三角形。\n\n所以 \\(d=14\\) 可以达到。\n\n### 2. 证明 \\(d\\le 13\\) 不可能\n下面说明若 \\(d\\le 13\\)，则无法满足条件。\n\n因为任意三个数都能组成三角形，特别是 \\((a,b,d)\\) 必须满足\n\\[\na+b>d.\n\\]\n又因为 \\(a<b<c<d\\)，所以 \\(c\\ge b+1\\) 且 \\(d\\ge c+1\\ge b+2\\)。\n因此对于固定的较小 \\(a\\)，\\(b\\) 和 \\(d\\) 的可选范围非常有限。逐一检查 \\(a=3,4,5,6\\)（\\(a=1,2\\) 时甚至连三角形条件都难以同时满足）可知都不可能。\n\n更具体地说，若 \\(a=3\\)，则由 \\(d< a+b=b+3\\) 以及 \\(d\\ge b+2\\)，只能有\n\\[\nd=b+2,\\quad c=b+1.\n\\]\n但此时三角形 \\((b,b+1,b+2)\\) 要求\n\\[\n(b+2)^2>b^2+(b+1)^2,\n\\]\n即\n\\[\nb^2-2b-3<0,\n\\]\n这只可能在 \\(b<3\\) 时成立，矛盾。\n\n同理，\\(a=4,5,6\\) 也会因 \\(c,d\\) 的可能取值有限，而与“每个三元组都必须是钝角三角形”相矛盾；因此 \\(d\\le 13\\) 无解。\n\n于是最小的 \\(d\\) 只能是 \\(14\\)。\n\n\\[\n\\boxed{14}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:06:06.456025Z",
+      "finished_at": "2026-12-21T10:06:52.548348Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "c2bb911b87684deebe18558c69c7c1988f876f0287c4585890fda6888b53673c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2d914271-f33a-454e-8aaa-d21be3d27312",
+    "start": "2026-12-21T10:06:03.014717Z",
+    "end": "2026-12-21T10:07:19.403026Z",
+    "usage": {
+      "n_input_tokens": 11964,
+      "n_output_tokens": 5015,
+      "n_cache_tokens": 3072
+    }
+  }
+}

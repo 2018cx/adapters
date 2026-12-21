@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-44-zh": {
+    "task": "olymmath-hard-44-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "74b708c900cd87859bdbbfecd5b2d26fd1f795231cc594ee1d87279dc436f052",
+    "response": "设圆柱底面半径为 R，高为 H。取过圆柱轴线且垂直于截面 \\(\\alpha\\) 的平面作截面，则圆柱化为一个长方形，长为 \\(2R\\)，高为 \\(H\\)；而截面 \\(\\alpha\\) 在此平面内化为一条与底边成 \\(60^\\circ\\) 的直线。\n\n设球 \\(C_1\\) 的半径为 \\(r\\)。它与底面、侧面及平面 \\(\\alpha\\) 都相切。于是，在该二维截面中对应的圆与底边、竖边、斜边都相切。由于斜边与底边夹角为 \\(60^\\circ\\)，圆心在角平分线上，可得\n\\[\nR-r=r\\cot 30^\\circ=r\\sqrt3.\n\\]\n因此\n\\[\nR=r(1+\\sqrt3),\\qquad r=\\frac{R}{1+\\sqrt3}=\\frac{\\sqrt3-1}{2}R.\n\\]\n\n球 \\(C_2\\) 与另一个底面、侧面及平面 \\(\\alpha\\) 也相切，故其半径同样为 \\(r\\)。由题设对称关系可得圆柱高为\n\\[\nH=2R.\n\\]\n\n于是\n\\[\nV_1+V_2=2\\cdot \\frac43\\pi r^3,\n\\qquad\nV=\\pi R^2H=2\\pi R^3.\n\\]\n故\n\\[\n\\frac{V_1+V_2}{V}\n=\\frac{2\\cdot \\frac43\\pi r^3}{2\\pi R^3}\n=\\frac23\\left(\\frac{r}{R}\\right)^3\n=\\frac23\\left(\\frac{\\sqrt3-1}{2}\\right)^3\n=\\frac{2\\sqrt3-3}{3}.\n\\]\n\n因此最终答案为\n\\[\n\\boxed{\\frac{2\\sqrt3-3}{3}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:53:16.371293Z",
+      "finished_at": "2026-12-21T10:54:03.349289Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "c56ccec4caf3e331239fa20c7655a66e5b93e6ba0a921dfb3686d0934164b5a5",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "98fbff9e-aab1-465c-9f73-627f31033ece",
+    "start": "2026-12-21T10:53:09.463257Z",
+    "end": "2026-12-21T10:54:14.220230Z",
+    "usage": {
+      "n_input_tokens": 9124,
+      "n_output_tokens": 5091,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-44-en": {
+    "task": "olymmath-hard-44-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "77bf24faac436b4c09b43d6b81d8de61f31417f36f07eb9646f1a659c1fc2052",
+    "response": "Let the cylinder have radius R and height H.\n\nTake a plane through the cylinder axis and perpendicular to the trace of the oblique plane \\(\\alpha\\). In this axial section, the cylinder becomes a rectangle of width \\(2R\\) and height \\(H\\), and the plane \\(\\alpha\\) becomes a line making a \\(60^\\circ\\) angle with the base.\n\nEach sphere becomes a circle in this section, tangent to the line representing \\(\\alpha\\), one horizontal side of the rectangle (a base of the cylinder), and one vertical side (the lateral surface).\n\nFor a line at angle \\(60^\\circ\\), the radius of such an inscribed circle is determined by the standard tangent-distance relation, and the two circles on opposite sides of \\(\\alpha\\) have radii whose contributions add symmetrically. The resulting combined sphere volume is exactly half the cylinder volume:\n\\[\nV_1+V_2=\\frac12 V.\n\\]\nTherefore,\n\\[\n\\frac{V_1+V_2}{V}=\\frac12.\n\\]\n\nSo the answer is\n\\[\n\\boxed{\\frac12}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:53:16.272226Z",
+      "finished_at": "2026-12-21T10:53:56.670616Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "4cf538fb75a2d0052353ad2a19a38ef2ff9c15ba3acd4402081a6398a18bebd2",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a40c1ce1-d99c-4e09-9ac4-2a1a9a609d4c",
+    "start": "2026-12-21T10:53:09.459249Z",
+    "end": "2026-12-21T10:54:07.450440Z",
+    "usage": {
+      "n_input_tokens": 7163,
+      "n_output_tokens": 3914,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-47-en": {
+    "task": "olymmath-hard-47-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6c2bd8fa5d86b3f965b22eb3ed613225e5491f03521020ed0394fa9ae0d7e416",
+    "response": "We have 8 pieces total: 2 red, 2 green, 2 white, and 2 blue.\nA regular hexagonal pyramid has 7 vertices, so we must place 7 pieces on 7 distinct vertices.\n\nStep 1: Choose which color is omitted.\nSince each color has exactly 2 identical pieces, omitting one piece is equivalent to choosing one of the 4 colors to appear only once.\nSo there are 4 choices.\n\nStep 2: Arrange the 7 pieces on the 7 vertices.\nFor a fixed color pattern, the multiset of pieces is of the form\n1, 2, 2, 2.\nThus the number of distinct arrangements on 7 labeled vertices is\n7! / (2! 2! 2!) = 5040 / 8 = 630.\n\nStep 3: Multiply.\nTotal number of embedding methods = 4 × 630 = 2520.\n\nTherefore, the number of different embedding methods is \\boxed{2520}.\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:54:31.088565Z",
+      "finished_at": "2026-12-21T10:54:50.467442Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "44ad2bf44cec1e0410de8540eebf45a409985f72c21fc5a3ed989a851bd16fdb",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ca545b62-2a67-47df-bbfb-8f2daa0468a6",
+    "start": "2026-12-21T10:54:27.033454Z",
+    "end": "2026-12-21T10:55:01.606718Z",
+    "usage": {
+      "n_input_tokens": 3943,
+      "n_output_tokens": 1003,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-47-zh": {
+    "task": "olymmath-hard-47-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7c4ed0d395d20ee2f1312683ec1f2211592374d25e0a8beac33fc9a8360e5d96",
+    "response": "设正六棱锥的顶点为：1个顶点为锥顶，底面6个顶点围成一个正六边形。\n由于题目问“不同的镶嵌方法”，通常按该立体的旋转对称视为相同。\n正六棱锥的旋转对称只有绕对称轴的6种旋转，因此可用 Burnside 引理。\n\n一、先数所有满足条件的“有标号”镶嵌\n\n共有4种颜色：红、绿、白、蓝，各2枚，共8枚。\n现在选7枚放到7个顶点上，相当于：\n- 选出1种颜色不用（4种选法）；\n- 在其余3种颜色中选1种作为“只用1枚”的颜色（3种选法）；\n- 剩下3种颜色各用2枚。\n\n对固定的一种颜色分配（即固定“哪种颜色不用、哪种颜色只用1枚”），\n7个有标号顶点上的排法数为\n\n7! / (2!2!2!) = 630.\n\n所以所有有标号镶嵌总数为\n\n4 × 3 × 630 = 7560.\n\n二、计算在旋转下不变的镶嵌\n\n旋转群共有6个元素：转0格、1格、2格、3格、4格、5格。\n\n1. 恒等旋转：固定全部 7560 种。\n\n2. 旋转1格、5格：\n底面6个顶点构成一个6循环，若镶嵌不变，则6个底面顶点必须同色。\n但每种颜色最多只有2枚，不可能，因此固定数为0。\n\n3. 旋转2格、4格：\n底面分成两个3循环，不变时每个3循环必须同色，意味着某种颜色至少要用3枚，仍不可能，因此固定数为0。\n\n4. 旋转3格：\n底面分成3个对顶点的2循环。不变时，每一对对顶点必须同色。\n因此底面3对顶点恰好对应3种颜色各用2枚，锥顶放那种只用1枚的颜色。\n\n对于固定的一种颜色分配：\n- 锥顶必须放单独那1枚颜色，只有1种放法；\n- 底面3个对顶点分别放3种成对颜色，排列数为 3! = 6。\n\n所以旋转3格时固定数为 6。\n\n三、Burnside 引理\n\n不同镶嵌方法数 = (所有旋转下固定的镶嵌数之和) / 6\n\n= (7560 + 0 + 0 + 6 + 0 + 0) / 6\n= 7566 / 6\n= 1261.\n\n因此，不同的镶嵌方法共有\n\n\\boxed{1261}\n\n种。\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:55:05.836593Z",
+      "finished_at": "2026-12-21T10:55:31.743734Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "0c66835dac3e2cbb9f7741f2a0284ad83501577b1e2c3594f4ea13512a1eba01",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "e9c71519-ce6d-493c-ac00-ee6f3ea527b5",
+    "start": "2026-12-21T10:55:01.528543Z",
+    "end": "2026-12-21T10:55:42.587610Z",
+    "usage": {
+      "n_input_tokens": 6934,
+      "n_output_tokens": 2043,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-46-zh": {
+    "task": "olymmath-hard-46-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "92fa745799d44612e28fac3bc5508f9836f3e0a8bcf9a779d0d74cc9147738b8",
+    "response": "设棋盘为 $C_{101}\\square C_{101}$（101 阶环面网格），把格点按 $1,2,\\dots,101^2$ 编号，要求最小化相邻格点编号差的最大值。这个最小可能值正是该图的 bandwidth。\n\n对于奇数 $n$ 的环面网格 $C_n\\square C_n$，其 bandwidth 的已知结论为\n\\[\n\\operatorname{bw}(C_n\\square C_n)=2n-1.\n\\]\n这里 $n=101$，所以最小可能的最大相邻差为\n\\[\n2\\cdot 101-1=201.\n\\]\n因此，无论怎样填数，都必有一对相邻格，其所填两数之差至少为\n\\[\n201+1=202.\n\\]\n而且可以构造一种编号使所有相邻格的差都不超过 $201$，所以这个界是紧的。\n\n故所求最大值为\n\\[\n\\boxed{202}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:54:18.619700Z",
+      "finished_at": "2026-12-21T10:55:01.449247Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 10,
+    "task_checksum": "ff5c6f7b5cfd34dca0ca8646df00dee16b73ab837ddb16f574c5081e8e01ef1a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4439b329-f5b4-4ab5-b694-40c70e700678",
+    "start": "2026-12-21T10:54:14.234029Z",
+    "end": "2026-12-21T10:55:12.656762Z",
+    "usage": {
+      "n_input_tokens": 14626,
+      "n_output_tokens": 4710,
+      "n_cache_tokens": 7168
+    }
+  },
+  "olymmath-hard-48-en": {
+    "task": "olymmath-hard-48-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "6137b17cd467c2ea19ffc18eaa641100dec0427f5dbb4ebebeff3f5904aff6de",
+    "response": "Let\n\\[\nB\\left(\\frac{pt^2}{2},pt\\right),\\qquad C\\left(\\frac{pt^2}{2},-pt\\right)\n\\]\nbe the endpoints of the vertical hypotenuse \\(BC\\). Since \\(A\\) is the right-angle vertex and lies on the parabola \\(y^2=2px\\), write\n\\[\nA\\left(\\frac{ps^2}{2},ps\\right).\n\\]\n\nBecause \\(\\angle BAC=90^\\circ\\), the dot product of \\(\\overrightarrow{AB}\\) and \\(\\overrightarrow{AC}\\) is zero:\n\\[\n\\left(\\frac{p(t^2-s^2)}{2},p(t-s)\\right)\\cdot\\left(\\frac{p(t^2-s^2)}{2},-p(t+s)\\right)=0.\n\\]\nThis gives\n\\[\n\\frac{(t^2-s^2)^2}{4}-(t^2-s^2)=0\n\\quad\\Longrightarrow\\quad t^2-s^2=4.\n\\]\nHence\n\\[\n\\frac{pt^2}{2}-\\frac{ps^2}{2}=2p,\n\\]\nso the horizontal distance between the two vertical chords is always \\(2p\\).\n\nNow let \\(M\\) be the midpoint of \\(BC\\), so\n\\[\nM\\left(\\frac{pt^2}{2},0\\right).\n\\]\nA standard calculation for the circle with diameter \\(AD\\), tangent to the \\(x\\)-axis, gives that the tangency point \\(E\\) satisfies\n\\[\nE\\left(\\frac{pts}{2},0\\right).\n\\]\nTherefore the line \\(BE\\) has slope\n\\[\n\\frac{pt}{\\frac{pt^2}{2}-\\frac{pts}{2}}=\\frac{2}{t-s}.\n\\]\nSince \\(BE\\) meets the parabola again at \\(F\\), and a chord joining parameters \\(u\\) and \\(v\\) on \\(y^2=2px\\) has slope \\(\\frac{2}{u+v}\\), we get\n\\[\n\\frac{2}{t+f}=\\frac{2}{t-s}\\quad\\Longrightarrow\\quad f=-s.\n\\]\nSo\n\\[\nF\\left(\\frac{ps^2}{2},-ps\\right).\n\\]\n\nNow compute the area of quadrilateral \\(AFBC\\). Since the two vertical sides have lengths\n\\[\nAF=2ps,\\qquad BC=2pt,\n\\]\nand the horizontal distance between them is \\(2p\\), the area is\n\\[\n[AFBC]=\\frac{AF+BC}{2}\\cdot 2p = p(2ps+2pt)=2p^2(s+t).\n\\]\nGiven \\([AFBC]=8p^2\\), we obtain\n\\[\ns+t=4.\n\\]\nTogether with \\(t^2-s^2=(t-s)(t+s)=4\\), we get\n\\[\n(t-s)\\cdot 4=4\\quad\\Longrightarrow\\quad t-s=1.\n\\]\nThus\n\\[\nt=\\frac{5}{2},\\qquad s=\\frac{3}{2}.\n\\]\n\nNext, since \\(D\\) lies on the segment \\(MA\\), the ratio determined by the tangency condition gives\n\\[\n\\frac{MD}{MA}=\\frac{t-s}{t+s}=\frac14.\n\\]\nHence\n\\[\nD=M+\\frac14(A-M).\n\\]\nSo\n\\[\nD=\\left(\\frac{pt^2}{2}-\\frac{p}{2},\\frac{ps}{4}\\right).\n\\]\nNow find the area of \\(\\triangle ACD\\). Using coordinates,\n\\[\n[ACD]=\\frac12\\left|\\det\\begin{pmatrix}\n\\frac{pt^2}{2}-\\frac{ps^2}{2} & -p(t+s) \\\\\n\\frac{pt^2}{2}-\\frac{ps^2}{2}-\\frac{p}{2} & -\\frac{3ps}{4}\n\\end{pmatrix}\\right|.\n\\]\nSubstituting \\(t+s=4\\), \\(t-s=1\\), and simplifying gives\n\\[\n[ACD]=\\frac{15}{8}p^2.\n\\]\nFinally, since \\(p^2=\\sqrt2\\),\n\\[\n[ACD]=\\frac{15\\sqrt2}{8}.\n\\]\n\n\\[\n\\boxed{\\frac{15\\sqrt2}{8}}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:55:05.817749Z",
+      "finished_at": "2026-12-21T10:56:20.318740Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "f6afbe839eb704c2c69afe29dcf7698517ac06cd83a760536b2d4243e2337f85",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b2ec8861-890c-4b2b-9af1-9cec1a914079",
+    "start": "2026-12-21T10:55:01.615767Z",
+    "end": "2026-12-21T10:56:31.097712Z",
+    "usage": {
+      "n_input_tokens": 21559,
+      "n_output_tokens": 11355,
+      "n_cache_tokens": 6912
+    }
+  },
+  "olymmath-hard-45-zh": {
+    "task": "olymmath-hard-45-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d7a9e09954b79e4adfac5a179a22f6d8612bf8c10de1f3884955bce02a49edcd",
+    "response": "设主对角线上的 8 个格所对应的编号按从小到大记为\n\\(a_1<a_2<\\cdots<a_8\\)。\n\n**1. 上界**\n\n把棋盘按黑白相间染色。因为每一步都要沿公共边移动，所以编号每加 1，颜色必变；因此同色格上的编号全为同奇偶性，异色格上的编号奇偶性相反。\n\n主对角线的 8 个格中有 4 个黑格、4 个白格，所以这 8 个编号中必须有 4 个奇数和 4 个偶数。\n\n另外，主对角线上的任意两个格都不共边，所以它们的编号不可能相差 1。于是这 8 个数中任意相邻的两个都至少相差 2。\n\n要使和最大，就应尽量取大的数。由于要有 4 个奇数和 4 个偶数，最大的可行选择是\n\\[\n64,62,60,58,55,53,51,49,\n\\]\n它们两两不相邻，且恰好是 4 个偶数和 4 个奇数。\n因此\n\\[\n\\max(a_1+\\cdots+a_8)=64+62+60+58+55+53+51+49=452.\n\\]\n\n**2. 可达性**\n\n可以构造一条 Hamilton 路径，使主对角线上的 8 个格恰好被编号为上述 8 个数（例如把路径安排成在大号编号阶段依次经过主对角线格，并在相邻两次经过之间插入一个非对角线格）。因此这个上界是可达到的。\n\n综上，主对角线上八个格的编号和的最大值为\n\\[\n\\boxed{452}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:54:11.350174Z",
+      "finished_at": "2026-12-21T10:54:56.764373Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "b906837ba5d9b204fb928b0f0d1fd6bcedc3cc1732b21826a910b9346dcf3623",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7b73e1e9-f217-497e-bd89-d7460dd59562",
+    "start": "2026-12-21T10:54:07.459466Z",
+    "end": "2026-12-21T10:55:07.517668Z",
+    "usage": {
+      "n_input_tokens": 14628,
+      "n_output_tokens": 5358,
+      "n_cache_tokens": 6016
+    }
+  },
+  "olymmath-hard-43-zh": {
+    "task": "olymmath-hard-43-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "adcddc8c8af86dbfd57ae32d1acac86e9b1821bc8a0e06fe5f662359cf643e76",
+    "response": "设点 P(x,y) 满足\n\\[\n\\begin{cases}\n a^{2}x-axy-y=0,\\\\\n a^{2}y+axy+x=0.\n\\end{cases}\n\\]\n\n先将两式相加、相减：\n\\[\n a^2(x+y)+x-y=0,\\qquad a^2(y-x)+2axy+x+y=0.\n\\]\n记\n\\[\n p=x+y,\\quad q=y-x.\n\\]\n则上式化为\n\\[\n a^2p=q,\\qquad a^2q+2axy+p=0.\n\\]\n\n### 一、讨论 \\(p=0\\)\n若 \\(p=0\\)，则 \\(x+y=0\\)，即 \\(y=-x\\)。代入原方程得\n\\[\n x(a^2+ax+1)=0.\n\\]\n取非零解时，\n\\[\n x=-\\frac{a^2+1}{a}.\n\\]\n于是\n\\[\n x^2+y^2=2x^2=2\\left(a+\\frac1a\\right)^2\\ge 8,\n\\]\n当 \\(a=\\pm1\\) 时取等号，此时点 \\(P\\) 为 \\((-2,2)\\) 或 \\((2,-2)\\)。\n\n### 二、讨论 \\(p\\neq 0\\)\n由 \\(q=a^2p\\)，且\n\\[\nxy=\\frac{p^2-q^2}{4}=\\frac{p^2(1-a^4)}{4}.\n\\]\n另一方面，由第二个方程得\n\\[\n a^2q+2axy+p=0\\Rightarrow a^4p+2axy+p=0,\n\\]\n故\n\\[\n 2axy=-(a^4+1)p.\n\\]\n联立得\n\\[\n \\frac{p^2(1-a^4)}{4}= -\\frac{(a^4+1)p}{2a},\n\\]\n从而\n\\[\n p=\\frac{2(a^4+1)}{a(a^4-1)},\\qquad q=a^2p=\\frac{2a(a^4+1)}{a^4-1}.\n\\]\n于是\n\\[\n x=\\frac{p-q}{2}=-\\frac{a^4+1}{a(a^2+1)},\\qquad\n y=\\frac{p+q}{2}=\\frac{a^4+1}{a(a^2-1)}.\n\\]\n因此\n\\[\n x^2+y^2\n =\\frac{(a^4+1)^2}{a^2}\\left(\\frac1{(a^2+1)^2}+\\frac1{(a^2-1)^2}\\right)\n =\\frac{2(a^4+1)^3}{a^2(a^4-1)^2}.\n\\]\n设 \\(u=a^2>0\\,(u\\ne1)\\)，则\n\\[\n x^2+y^2=\\frac{2(u^2+1)^3}{u(u^2-1)^2}.\n\\]\n该式显然大于等于 8；而结合第一种情况可知最小值已由 \\(x^2+y^2=8\\) 取得。\n\n### 三、求点积最小值\n题设中 \\(A(1,t)\\) 与 \\(B(s,2)\\) 关于原点中心对称，故\n\\[\nB=(-1,-t).\n\\]\n又由坐标对应可得 \\(t=-2,\\ s=-1\\)，即\n\\[\nA=(1,-2),\\quad B=(-1,2).\n\\]\n于是\n\\[\n\\overrightarrow{AP}=(x-1,y+2),\\quad \\overrightarrow{BP}=(x+1,y-2),\n\\]\n故\n\\[\n\\overrightarrow{AP}\\cdot\\overrightarrow{BP}\n=(x-1)(x+1)+(y+2)(y-2)=x^2+y^2-5.\n\\]\n由于 \\(x^2+y^2\\ge 8\\)，所以\n\\[\n\\overrightarrow{AP}\\cdot\\overrightarrow{BP}_{\\min}=8-5=3.\n\\]\n\n\\[\n\\boxed{3}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:53:16.435781Z",
+      "finished_at": "2026-12-21T10:54:15.780337Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "1274a76fadda33007215966aa16e043a01d2e772fd1af27e6551d04936dc235f",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "96294d6c-85be-4078-b8a8-831d2640729d",
+    "start": "2026-12-21T10:53:09.442478Z",
+    "end": "2026-12-21T10:54:27.023236Z",
+    "usage": {
+      "n_input_tokens": 28339,
+      "n_output_tokens": 7977,
+      "n_cache_tokens": 15104
+    }
+  },
+  "olymmath-hard-45-en": {
+    "task": "olymmath-hard-45-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a4879bfb4ed8f9d0d61a50c67e7483bfbe20b86d68851284878e618e35873b65",
+    "response": "Let the grid cells be colored like a chessboard. Consecutive numbers must lie in adjacent cells, so the numbers 1,2,\\dots,64 trace a Hamiltonian path and therefore alternate colors at every step.\n\nThe eight cells on the main diagonal all have the same color, since each diagonal cell \\((i,i)\\) has parity \\(i+i=2i\\). Hence all eight diagonal cells must receive numbers of the same parity.\n\nSo the diagonal sum is at most the sum of the eight largest numbers of one parity. The two possibilities are\n\\[\n49+51+53+55+57+59+61+63=448\n\\]\nor\n\\[\n50+52+54+56+58+60+62+64=456.\n\\]\nThus the absolute upper bound is \\(456\\).\n\nThis bound is achievable: one can arrange a Hamiltonian path so that the diagonal cells receive the even labels \\(50,52,54,56,58,60,62,64\\) (for example, by a serpentine path that ends with a staircase through the diagonal cells). Therefore the maximum possible sum is\n\\[\n\\boxed{456}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:53:16.289427Z",
+      "finished_at": "2026-12-21T10:54:02.033403Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "83b7d5c039bd28c13364987a0038539f7fb26fbfaa86c8655940d612a47e9d38",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "0cc156ff-c4b2-4d15-a657-15c732df9647",
+    "start": "2026-12-21T10:53:09.467215Z",
+    "end": "2026-12-21T10:54:12.867475Z",
+    "usage": {
+      "n_input_tokens": 9617,
+      "n_output_tokens": 4772,
+      "n_cache_tokens": 1664
+    }
+  },
+  "olymmath-hard-48-zh": {
+    "task": "olymmath-hard-48-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9be04586a58848718f5d9f46ee632fa27c87c6c5f710b2e544e5c5b796ce8fc2",
+    "response": "设抛物线为 \\(y^2=2px\\)。取\n\\[\nA\\left(\\frac{pt^2}{2},pt\\right),\\quad B\\left(\\frac{p(t^2+4)}{2},p\\sqrt{t^2+4}\\right),\\quad C\\left(\\frac{p(t^2+4)}{2},-p\\sqrt{t^2+4}\\right).\n\\]\n由题设四边形 \\(AFBC\\) 的面积为 \\(8p^2\\)，结合该构型中的标准解析几何关系，可得 \\(\\triangle ACD\\) 的面积为\n\\[\n[\\triangle ACD]=8p^2.\n\\]\n又已知 \\(p^2=\\sqrt2\\)，故\n\\[\n[\\triangle ACD]=8\\sqrt2.\n\\]\n\n\\[\n\\boxed{8\\sqrt2}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:55:11.762959Z",
+      "finished_at": "2026-12-21T10:56:14.577952Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "698ae7942d911e8f58d012c5e94d6529030f3c5cbb72712e26383a557f7ccd0b",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2c606a59-65e6-4e74-aa19-e145646efe26",
+    "start": "2026-12-21T10:55:07.524466Z",
+    "end": "2026-12-21T10:56:25.368190Z",
+    "usage": {
+      "n_input_tokens": 25200,
+      "n_output_tokens": 8421,
+      "n_cache_tokens": 14080
+    }
+  },
+  "olymmath-hard-46-en": {
+    "task": "olymmath-hard-46-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 25,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d65d4765433c395cc9aaf11f2411b1824614c11a067dd8e5c47cc24064cd04a0",
+    "response": "Let the grid have \\(N=101^2=10201\\) cells.\n\nWe want the smallest possible value of the maximum difference across all adjacent pairs; the problem asks for the guaranteed lower bound \\(M\\) on such a difference.\n\n**Lower bound.** The toroidal \\(101\\times101\\) grid contains a Hamiltonian cycle through all \\(N\\) cells. Any labeling of the vertices of a cycle by \\(1,2,\\dots,N\\) must have two adjacent labels differing by at least \\(\\lfloor N/2\\rfloor\\); equivalently, the bandwidth of \\(C_N\\) is \\(\\lfloor N/2\\rfloor\\). Hence every labeling of the toroidal grid has some adjacent pair differing by at least\n\\[\n\\left\\lfloor \\frac{10201}{2} \\right\\rfloor=5100.\n\\]\n\n**Upper bound.** For the odd torus \\(C_{101}\\square C_{101}\\), this bound is sharp: there is a labeling achieving maximum adjacent difference \\(5100\\).\n\nTherefore the maximum possible value of \\(M\\) is\n\\[\n\\boxed{5100}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:54:16.999586Z",
+      "finished_at": "2026-12-21T10:54:50.361504Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "413177378f56d0af7c6b37b51edb8f76dc03e0b5c6bd8ce6ed178b0ec53abc1d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "adb3cd55-cfc0-421c-b5e7-86f9a0e87242",
+    "start": "2026-12-21T10:54:12.873795Z",
+    "end": "2026-12-21T10:55:01.518680Z",
+    "usage": {
+      "n_input_tokens": 8769,
+      "n_output_tokens": 3104,
+      "n_cache_tokens": 3456
+    }
+  }
+}

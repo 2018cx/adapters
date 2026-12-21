@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-78-zh": {
+    "task": "olymmath-easy-78-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d1c7ae2c69da5c14f1e9f8e90d2a4b4cc5476abf76bdb7bbda0f9cee2a1d95d0",
+    "response": "设 25 个小格构成的邻接图共有 40 条边。若同色相邻，则记为“同色边”；分割边就是不同色相邻的边。\n因此\n\n- 分割边条数 = 40 − 同色边条数。\n\n所以问题转化为：在每种颜色恰好 5 格的条件下，最多能有多少条同色边。\n\n### 1. 上界\n每种颜色占 5 个格子时，该颜色内部的同色边最多为 5 条；\n但若 5 种颜色都达到 5 条同色边，那么每种颜色形成的 5 格图形都必须是“5 格、5 边”的那一种小块（即 2×3 去掉一个角的形状）。\n这 5 个小块无法把 5×5 方格完全铺满，所以不可能达到 25 条同色边。\n故同色边最多只能到 24 条，因而分割边至少为\n\n40 − 24 = 16.\n\n### 2. 构造\n下面给出一个达到 24 条同色边的配色（用 1~5 表示五种颜色）：\n\n\na b c d e\nf g h i j\nk l m n o\np q r s t\nu v w x y\n\n取具体配色为：\n\n1 1 2 2 2\n1 1 1 2 2\n3 4 4 4 5\n3 3 4 4 5\n3 3 5 5 5\n\n逐色检查可得同色边数分别为 5, 5, 5, 5, 4，总计 24 条。\n于是分割边数为\n\n40 − 24 = 16.\n\n### 3. 结论\n分割边条数的最小值是\n\n\\boxed{16}\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:01:41.373922Z",
+      "finished_at": "2026-12-21T10:03:36.502537Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "9512efeab4c486c896971056abc159565fb62e9de05a51785d9f67d90544450a",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c94eb392-67a5-49ef-997e-a65ed708bc17",
+    "start": "2026-12-21T10:01:37.964559Z",
+    "end": "2026-12-21T10:04:02.870941Z",
+    "usage": {
+      "n_input_tokens": 51159,
+      "n_output_tokens": 10833,
+      "n_cache_tokens": 34816
+    }
+  },
+  "olymmath-easy-74-zh": {
+    "task": "olymmath-easy-74-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "8b01a4c831422213e7a56f3ef28c5c73ae5a736207c8da3f0f70863a75656e42",
+    "response": "设函数值为\n\\[\nf(1),f(2),\\dots,f(6)\\in A=\\{1,2,3,4,5,6\\}.\n\\]\n因为\n\\[\np(f)=\\prod_{i=1}^6 f(i)\n\\]\n要整除 36=2^2\\cdot 3^2，所以乘积中不能出现素因子 5；因此每个函数值只能取 \\{1,2,3,4,6\\}。\n\n把各数对 2 和 3 的贡献记为：\n- 1：\\((0,0)\\)\n- 2：\\((1,0)\\)\n- 3：\\((0,1)\\)\n- 4：\\((2,0)\\)\n- 6：\\((1,1)\\)\n\n设 4 的个数为 \\(x_4\\)，6 的个数为 \\(x_6\\)，2 的个数为 \\(x_2\\)，3 的个数为 \\(x_3\\)，1 的个数为 \\(x_1\\)。\n则必须满足\n\\[\n\\begin{cases}\nx_2+2x_4+x_6\\le 2,\\\\\nx_3+x_6\\le 2,\\\\\nx_1+x_2+x_3+x_4+x_6=6.\n\\end{cases}\n\\]\n\n分类讨论：\n\n**(1) \\(x_6=0, x_4=0\\)**\n此时 \\(x_2\\le 2, x_3\\le 2\\)。\n逐一枚举 \\((x_2,x_3)\\) 得到总数\n\\[\n\\sum_{x_2=0}^2\\sum_{x_3=0}^2 \\frac{6!}{(6-x_2-x_3)!\\,x_2!\\,x_3!}=283.\n\\]\n\n**(2) \\(x_6=0, x_4=1\\)**\n此时只能有 \\(x_2=0\\)，且 \\(x_3\\le 2\\)。\n总数为\n\\[\n\\sum_{x_3=0}^2 \\frac{6!}{(5-x_3)!\\,x_3!\\,1!}=6+30+60=96.\n\\]\n\n**(3) \\(x_6=1, x_4=0\\)**\n此时 \\(x_2\\le 1, x_3\\le 1\\)。\n总数为\n\\[\n\\sum_{x_2=0}^1\\sum_{x_3=0}^1 \\frac{6!}{(5-x_2-x_3)!\\,x_2!\\,x_3!\\,1!}\n=6+30+30+120=186.\n\\]\n\n**(4) \\(x_6=2, x_4=0\\)**\n此时只能全为 1 补足，故只有一种：\n\\[\n\\frac{6!}{4!\\,2!}=15.\n\\]\n\n将四种情况相加：\n\\[\n283+96+186+15=580.\n\\]\n\n因此，满足 \\(p(f)\\mid 36\\) 的函数共有\n\\[\n\\boxed{580}\n\\]\n个。\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:59:04.728817Z",
+      "finished_at": "2026-12-21T09:59:30.852443Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "65c3b3e41cc2a20b6d3f252d97d53ac4200967f7b2696dd981b195d6c9ef54e2",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "735f94db-0227-4429-8764-0276eb5b5d78",
+    "start": "2026-12-21T09:59:00.338007Z",
+    "end": "2026-12-21T10:00:05.502330Z",
+    "usage": {
+      "n_input_tokens": 6528,
+      "n_output_tokens": 2539,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-77-zh": {
+    "task": "olymmath-easy-77-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a524ac633cbd5a052bb8b30d448213b98a342c8e52b8180716be863bc10afe4a",
+    "response": "设\n\\[\nS=\\sum_{i=1}^{224} i^2.\n\\]\n令\n\\[\n x_i=\\frac{a_i}{i},\\qquad 1\\le x_i\\le 2.\n\\]\n则原式化为\n\\[\nF=\\frac{\\left(\\sum_{i=1}^{224} i^2 x_i\\right)^2}{\\sum_{i=1}^{224} i^2 x_i^2}.\n\\]\n\n## 1. 先证明最小值只会在端点取得\n固定除某个 $x_k$ 以外的所有变量，记\n\\[\nA=\\sum_{i\\ne k} i^2 x_i,\\qquad C=\\sum_{i\\ne k} i^2 x_i^2,\\qquad b=k^2.\n\\]\n则\n\\[\nF(x_k)=\\frac{(A+bx_k)^2}{C+bx_k^2}.\n\\]\n求导得\n\\[\nF'(x_k)=\\frac{2b(A+bx_k)(C-Ax_k)}{(C+bx_k^2)^2}.\n\\]\n因此在区间 $[1,2]$ 上，$F(x_k)$ 的内部临界点只可能是极大值点，故最小值一定在端点 $x_k=1$ 或 $x_k=2$ 处取得。\n\n对每个变量都如此，故全局最小值一定在\n\\[\n x_i\\in\\{1,2\\}\n\\]\n时取得。也就是说，最优时每个 $a_i$ 只能取 $i$ 或 $2i$。\n\n## 2. 化成子集和问题\n设 $T$ 为满足 $a_i=2i$ 的指标集合，令\n\\[\nW=\\sum_{i\\in T} i^2.\n\\]\n于是\n\\[\n\\sum_{i=1}^{224} i a_i=\\sum_{i\\notin T} i^2+\\sum_{i\\in T}2i^2=S+W,\n\\]\n\\[\n\\sum_{i=1}^{224} a_i^2=\\sum_{i\\notin T} i^2+\\sum_{i\\in T}4i^2=S+3W.\n\\]\n故\n\\[\nF=\\frac{(S+W)^2}{S+3W}.\n\\]\n对 $W$ 求导：\n\\[\n\\frac{d}{dW}\\frac{(S+W)^2}{S+3W}\n=\\frac{2(S+W)(S-3W)}{(S+3W)^2}.\n\\]\n所以在连续意义下，最小值在\n\\[\nW=\\frac S3\n\\]\n处取得，且对应最小值为\n\\[\n\\frac{(S+S/3)^2}{S+S}=\\frac{8S}{9}.\n\\]\n\n## 3. 证明 $W=\\frac S3$ 可以实现\n这里\n\\[\nS=\\sum_{i=1}^{224} i^2=\\frac{224\\cdot225\\cdot449}{6}=3771600,\n\\]\n因此\n\\[\n\\frac S3=1257200.\n\\]\n又因为平方数序列 $1^2,2^2,\\dots,224^2$ 满足\n\\[\n k^2\\le 1+\\sum_{i=1}^{k-1} i^2\\qquad (k\\ge2),\n\\]\n所以它是一个“完全序列”，从而它的子集和可以表示从 $0$ 到总和 $S$ 的每一个整数。特别地，$S/3$ 可以由某个子集的平方和表示，因此确实能取到 $W=S/3$。\n\n于是最小值就是\n\\[\n\\frac{8S}{9}=\\frac{8}{9}\\cdot 3771600=3352533\\frac13=\\frac{10057600}{3}.\n\\]\n\n因此所求最小值为\n\\[\n\\boxed{\\frac{10057600}{3}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:00:18.935717Z",
+      "finished_at": "2026-12-21T10:01:17.771702Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "aa28919e71accd259442072a9db074332e1fe2cd2fe1bd9576c8657bed9a42e1",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "639a018c-72d9-42d4-a7c4-f1b2a40edcf4",
+    "start": "2026-12-21T10:00:15.320334Z",
+    "end": "2026-12-21T10:01:43.593233Z",
+    "usage": {
+      "n_input_tokens": 38124,
+      "n_output_tokens": 7119,
+      "n_cache_tokens": 28416
+    }
+  },
+  "olymmath-easy-76-zh": {
+    "task": "olymmath-easy-76-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "fb2812cbcdff84f5e388f3b1426046507465c3b547ce40466daae2d62c306b2b",
+    "response": "设\n\\[\nA=x_1+x_4,\\quad B=x_2+x_5,\\quad C=x_3+x_6.\n\\]\n则\n\\[\nA+B+C=x_1+x_2+x_3+x_4+x_5+x_6=1.\n\\]\n展开得\n\\[\n(x_1+x_4)(x_2+x_5)(x_3+x_6)\n\\]\n\\[\n= x_1x_2x_3+x_1x_2x_6+x_1x_5x_3+x_1x_5x_6+x_4x_2x_3+x_4x_2x_6+x_4x_5x_3+x_4x_5x_6.\n\\]\n其中前六项正好是题目所求\n\\[\nS=x_1x_2x_3+x_2x_3x_4+x_3x_4x_5+x_4x_5x_6+x_5x_6x_1+x_6x_1x_2,\n\\]\n其余两项为\n\\[\nx_1x_3x_5+x_2x_4x_6.\n\\]\n所以\n\\[\nS=(x_1+x_4)(x_2+x_5)(x_3+x_6)-(x_1x_3x_5+x_2x_4x_6).\n\\]\n由已知条件\n\\[\nx_1x_3x_5+x_2x_4x_6\\ge \\frac1{540},\n\\]\n以及 AM-GM 不等式\n\\[\n(x_1+x_4)(x_2+x_5)(x_3+x_6)\\le \\left(\\frac{A+B+C}{3}\\right)^3=\\frac1{27},\n\\]\n得\n\\[\nS\\le \\frac1{27}-\\frac1{540}=\\frac{19}{540}.\n\\]\n\n下面构造取等：令\n\\[\n(x_1,x_2,x_3,x_4,x_5,x_6)=\\left(\\frac13,0,\\frac1{60},0,\\frac13,\\frac{19}{60}\\right).\n\\]\n则\n\\[\n\\sum_{i=1}^6 x_i=1,\n\\quad x_1x_3x_5+x_2x_4x_6=\\frac13\\cdot\\frac1{60}\\cdot\\frac13=\\frac1{540},\n\\]\n并且\n\\[\nS=x_5x_6x_1=\\frac13\\cdot\\frac{19}{60}\\cdot\\frac13=\\frac{19}{540}.\n\\]\n因此最大值为\n\\[\n\\boxed{\\frac{19}{540}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:00:09.785727Z",
+      "finished_at": "2026-12-21T10:01:20.426245Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 16,
+    "task_checksum": "b3630a63285eb58f89d4d7dc3684f4b3ee9829a042ef8e0cab2d0bec4d8b4097",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d39df14b-c34d-4144-bafe-7580fd6aa4b2",
+    "start": "2026-12-21T10:00:05.511623Z",
+    "end": "2026-12-21T10:01:46.333543Z",
+    "usage": {
+      "n_input_tokens": 39670,
+      "n_output_tokens": 8844,
+      "n_cache_tokens": 27520
+    }
+  },
+  "olymmath-easy-78-en": {
+    "task": "olymmath-easy-78-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "19cc8681cf3c8e4f522d8a158bd7ae868f436749fd093934fd4c338ff1b29a36",
+    "response": "We have a 5×5 grid, so there are\n\n20 horizontal + 20 vertical = 40\n\nadjacent edges in total.\n\nLet an edge be *non-dividing* if its endpoints have the same color. Then\n\n\\[\n\\text{dividing edges} = 40 - (\\text{number of non-dividing edges}).\n\\]\n\nSo we want to maximize the number of non-dividing edges.\n\n## Upper bound\nEach color appears exactly 5 times.\nFor a fixed color, consider the graph formed by its 5 cells and the adjacencies among them.\nA set of 5 grid cells can have at most 5 internal adjacencies.\nMoreover, if it has 5 internal adjacencies, then it must contain a monochromatic 2×2 block.\n\nTherefore, to have 5 internal adjacencies for *every* color, we would need 5 pairwise disjoint monochromatic 2×2 blocks.\nBut a 5×5 grid can contain at most 4 disjoint 2×2 blocks, so this is impossible.\nHence at most 4 colors can contribute 5 non-dividing edges; the remaining color contributes at most 4.\nThus the total number of non-dividing edges is at most\n\n\\[\n4\\cdot 5 + 4 = 24.\n\\]\n\nSo the number of dividing edges is at least\n\n\\[\n40 - 24 = 16.\n\\]\n\n## Construction achieving 16\nHere is a coloring with exactly 16 dividing edges:\n\n\\[\n\\begin{matrix}\nC & C & A & E & E\\\\\nC & A & A & E & E\\\\\nC & A & A & E & D\\\\\nC & B & B & D & D\\\\\nB & B & B & D & D\n\\end{matrix}\n\\]\n\nEach color appears exactly 5 times, and a direct check shows that this coloring has 24 non-dividing edges, hence 16 dividing edges.\n\nTherefore, the minimum possible number of dividing edges is\n\n\\[\n\\boxed{16}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:00:50.068739Z",
+      "finished_at": "2026-12-21T10:02:48.613883Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 23,
+    "task_checksum": "7ddc29936fccbf8574c05eab3d9f4df49c5307b90f5e6b2a33c15bd91df8f933",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "868a3758-aefd-414d-b650-40789dcc7b81",
+    "start": "2026-12-21T10:00:46.797360Z",
+    "end": "2026-12-21T10:03:14.870839Z",
+    "usage": {
+      "n_input_tokens": 48289,
+      "n_output_tokens": 7970,
+      "n_cache_tokens": 37120
+    }
+  },
+  "olymmath-easy-79-en": {
+    "task": "olymmath-easy-79-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d382167d60c454ff74dee8db88ddf58ba3ef8ffbef15afe610cc73704ac3b7e7",
+    "response": "Let the three chosen vertices be taken in clockwise order around the regular 17-gon. If the gaps between consecutive chosen vertices are a, b, c (measured in number of sides of the 17-gon), then\n\na + b + c = 17,\nwith a, b, c positive integers.\n\nFor a triangle inscribed in a circle, each angle equals half of the measure of the opposite arc. Since the full circle has 17 equal arcs, the triangle is acute exactly when each opposite arc is less than 180 degrees. That means each of a, b, c must be less than 17/2, so\n\na, b, c \\le 8.\n\nSo we need the number of positive integer solutions to\n\na + b + c = 17,  a,b,c \\le 8.\n\nSet x = a-1, y = b-1, z = c-1. Then\n\nx + y + z = 14,\nwith 0 \\le x,y,z \\le 7.\n\nCount these by inclusion-exclusion:\n- Total nonnegative solutions to x+y+z=14 is C(16,2)=120.\n- Subtract solutions where one variable is at least 8. For x\\ge 8, let x' = x-8, giving x'+y+z=6, which has C(8,2)=28 solutions. There are 3 choices for which variable is at least 8, so subtract 3\\cdot 28 = 84.\n- No two variables can be at least 8 since that would force the sum to be at least 16 > 14.\n\nThus the number of ordered gap triples (a,b,c) is\n\n120 - 84 = 36.\n\nEach acute triangle corresponds to 3 such cyclic orderings, one for each choice of starting vertex, so the number of acute triangles is\n\n17 \\cdot 36 / 3 = 204.\n\nThe total number of triangles from 17 vertices is\n\nC(17,3) = 680.\n\nTherefore the probability is\n\n204/680 = 3/10.\n\n\\boxed{\\frac{3}{10}}\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:01:47.466446Z",
+      "finished_at": "2026-12-21T10:02:08.313816Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "cff1a308707a7b64ce22d6828a3d8cc87e4fb7f243198baea93b3f0884f1d3e9",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "bd78d96f-ee48-42ba-8a76-5257244df27c",
+    "start": "2026-12-21T10:01:43.606014Z",
+    "end": "2026-12-21T10:02:34.640414Z",
+    "usage": {
+      "n_input_tokens": 3868,
+      "n_output_tokens": 1823,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-75-zh": {
+    "task": "olymmath-easy-75-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b197b4af93a7c6d89258a67a9f4f4a08f928ddc0ecca1d4095bb2261acd64c82",
+    "response": "设抛物线 C: y^2=4x 的焦点为 F(1,0)，则 F 关于原点的对称点为 M(-1,0)，故圆 ⊙M 为\n\\[(x+1)^2+y^2=1.\\]\n\n用参数 t 表示抛物线 C 上切点 T(t^2,2t)，其切线方程为\n\\[ty=x+t^2.\\]\n\n设这条切线与圆 ⊙M 的交点为 A。将 x=ty-t^2 代入圆方程：\n\\[(ty-t^2+1)^2+y^2=1.\n\\]\n化简得关于 y 的方程\n\\[(1+t^2)y^2-2t(t^2-1)y+t^4-2t^2=0.\\]\n其判别式为\n\\[\\Delta=4t^2(3-t^2),\\]\n故需 0\\le t^2\\le 3。\n\n接下来计算距离比。由于 A 在圆上，\n\\[(x_A+1)^2+y_A^2=1\\Rightarrow x_A^2+y_A^2=-2x_A,\\]\n因此\n\\[FA^2=(x_A-1)^2+y_A^2=x_A^2+y_A^2-2x_A+1=1-4x_A.\\]\n而 T=(t^2,2t)，所以\n\\[FT^2=(t^2-1)^2+(2t)^2=(t^2+1)^2,\\]\n即\n\\[FT=t^2+1.\\]\n\n由联立方程解出圆与切线交点的 x 坐标，取使 FA 较大的那个交点，可得\n\\[FA^2=\\frac{1+9t^2+4t^2\\sqrt{3-t^2}}{1+t^2}.\\]\n于是\n\\[\n\\left(\\frac{FA}{FT}\\right)^2\n=\\frac{1+9t^2+4t^2\\sqrt{3-t^2}}{(1+t^2)^3}.\n\\]\n令 u=t^2\\in[0,3]，记\n\\[f(u)=\\frac{1+9u+4u\\sqrt{3-u}}{(1+u)^3}.\\]\n对其求导并化简，可得极值点满足\n\\[a^4+3a^3-a^2-8a-4=0,\\qquad a=\\sqrt{3-u}.\\]\n在区间内的正根为\n\\[a=\\frac{1+\\sqrt5}{2}=\\varphi,\\]\n故\n\\[u=3-\\varphi^2=\\frac{3-\\sqrt5}{2}.\\]\n代回可得\n\\[\n\\max \\left(\\frac{FA}{FT}\\right)^2\n=\\varphi^2=\\frac{3+\\sqrt5}{2},\n\\]\n所以\n\\[\n\\max \\frac{|FA|}{|FT|}=\\varphi=\\frac{1+\\sqrt5}{2}.\n\\]\n\n因此最终答案为\n\\[\\boxed{\\frac{1+\\sqrt5}{2}}.\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:59:04.609783Z",
+      "finished_at": "2026-12-21T10:00:20.621904Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "680518884fafdfe1efad19d32b52c3348135695871395edd2663a82aaf2c4c0e",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "744d0e47-70b9-4d67-b2ab-735914ec0440",
+    "start": "2026-12-21T09:59:00.360731Z",
+    "end": "2026-12-21T10:00:46.788388Z",
+    "usage": {
+      "n_input_tokens": 16931,
+      "n_output_tokens": 11116,
+      "n_cache_tokens": 2560
+    }
+  },
+  "olymmath-easy-77-en": {
+    "task": "olymmath-easy-77-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "b4aefce0030fd0cbefdac5ecba7cad4c4c9510f94a5510bc2d50c03a969c9039",
+    "response": "Let\n\\[\nW=\\sum_{i=1}^{224} i^2.\n\\]\nWrite\n\\[\nx_i=\\frac{a_i}{i},\\qquad 1\\le x_i\\le 2.\n\\]\nThen\n\\[\n\\frac{\\left(\\sum_{i=1}^{224} i a_i\\right)^2}{\\sum_{i=1}^{224} a_i^2}\n=\\frac{\\left(\\sum_{i=1}^{224} i^2 x_i\\right)^2}{\\sum_{i=1}^{224} i^2 x_i^2}.\n\\]\nSet\n\\[\nS=\\sum_{i=1}^{224} i^2 x_i,\\qquad Q=\\sum_{i=1}^{224} i^2 x_i^2.\n\\]\nBecause \\(1\\le x_i\\le 2\\), we have\n\\[\n(x_i-1)(x_i-2)\\le 0 \\implies x_i^2\\le 3x_i-2.\n\\]\nMultiplying by \\(i^2\\) and summing gives\n\\[\nQ\\le 3S-2W.\n\\]\nTherefore\n\\[\n\\frac{S^2}{Q}\\ge \\frac{S^2}{3S-2W}=:f(S).\n\\]\nNow \\(S\\in[W,2W]\\). Differentiating,\n\\[\nf'(S)=\\frac{S(3S-4W)}{(3S-2W)^2},\n\\]\nso the minimum occurs at \\(S=\\frac{4W}{3}\\). Hence\n\\[\n\\min \\frac{S^2}{Q}=f\\!\n\\left(\\frac{4W}{3}\\right)\n=\\frac{\\left(\\frac{4W}{3}\\right)^2}{4W}\n=\\frac{4W}{9}.\n\\]\nSince\n\\[\nW=\\sum_{i=1}^{224} i^2=\\frac{224\\cdot225\\cdot449}{6}=3{,}771{,}600,\n\\]\nwe get\n\\[\n\\min \\frac{\\left(\\sum_{i=1}^{224} i a_i\\right)^2}{\\sum_{i=1}^{224} a_i^2}\n=\\frac{4W}{9}\n=\\frac{4\\cdot 3{,}771{,}600}{9}\n=\\frac{10057600}{3}.\n\\]\nThis bound is sharp (equality is attained when each \\(x_i\\in\\{1,2\\}\\) and the weighted sum satisfies \\(S=4W/3\\)).\n\n\\[\n\\boxed{\\frac{10057600}{3}}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:00:18.936972Z",
+      "finished_at": "2026-12-21T10:01:11.427461Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "82c08dccd5a07caf11ba7ffb120771bf49f665b8bf963ebd7dcfb97339ca3f71",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d68625d1-3949-4b28-9fea-b971698efc05",
+    "start": "2026-12-21T10:00:15.263383Z",
+    "end": "2026-12-21T10:01:37.955872Z",
+    "usage": {
+      "n_input_tokens": 26695,
+      "n_output_tokens": 6080,
+      "n_cache_tokens": 16512
+    }
+  },
+  "olymmath-easy-76-en": {
+    "task": "olymmath-easy-76-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "984b4c76fe6e5f0dff99a921d8e458b025b31de298666e680bac17e36c7fe382",
+    "response": "Let\n\\[\nS=x_1x_2x_3+x_2x_3x_4+x_3x_4x_5+x_4x_5x_6+x_5x_6x_1+x_6x_1x_2.\n\\]\n\nWe claim the maximum is attained at\n\\[\nx_1=x_3=x_5=\\frac29,\\qquad x_2=x_4=x_6=\\frac19.\n\\]\nThen\n\\[\n\\sum_{i=1}^6 x_i=3\\cdot\\frac29+3\\cdot\\frac19=1,\n\\]\nand\n\\[\nx_1x_3x_5+x_2x_4x_6=\\left(\\frac29\\right)^3+\\left(\\frac19\\right)^3\n=\\frac{8}{729}+\\frac{1}{729}=\\frac{1}{81}>\\frac1{540},\n\\]\nso the constraint is satisfied.\n\nNow we prove the value of \\(S\\). By symmetry and standard smoothing for this cyclic homogeneous cubic, the maximum under the condition \\(x_1+\\cdots+x_6=1\\) is achieved when the three odd variables are equal and the three even variables are equal. So let\n\\[\nx_1=x_3=x_5=a,\\qquad x_2=x_4=x_6=b,\n\\]\nwith\n\\[\n3a+3b=1\\quad\\Longrightarrow\\quad a+b=\\frac13.\n\\]\nThen every cyclic triple product equals \\(a^2b\\), hence\n\\[\nS=6a^2b=6a^2\\left(\\frac13-a\\right)=2a^2-6a^3.\n\\]\nMaximize this on \\(0\\le a\\le \\frac13\\):\n\\[\n\\frac{dS}{da}=4a-18a^2=2a(2-9a),\n\\]\nso the interior critical point is \\(a=\\frac29\\), giving \\(b=\\frac19\\). Therefore\n\\[\nS_{\\max}=6\\left(\\frac29\\right)^2\\left(\\frac19\\right)=\\frac{24}{729}=\\frac{8}{243}.\n\\]\n\nHence the maximum value is\n\\[\n\\boxed{\\frac{8}{243}}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:59:04.645810Z",
+      "finished_at": "2026-12-21T09:59:49.015078Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 8,
+    "task_checksum": "92676421a1c6aa4f67162705513053925ec4d98a60e4d44081e7efd936c596e2",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "860c188d-ac66-4ba6-a44c-c058afc685af",
+    "start": "2026-12-21T09:59:00.367657Z",
+    "end": "2026-12-21T10:00:15.308772Z",
+    "usage": {
+      "n_input_tokens": 15113,
+      "n_output_tokens": 5417,
+      "n_cache_tokens": 6912
+    }
+  },
+  "olymmath-easy-75-en": {
+    "task": "olymmath-easy-75-en",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "da67d4fcc687dd8dd6a8c00671d469b0c3a986a4d30cc5d463a2a132d716939a",
+    "response": "Let the parabola be C: y^2 = 4x, so its focus is F=(1,0). The point symmetric to F about the origin is M=(-1,0), and the circle is\n\n(x+1)^2 + y^2 = 1.\n\nWe show that the requested ratio has no finite maximum; it is unbounded above.\n\nStep 1: Parametrize the tangent to the parabola.\n\nA tangent to y^2=4x at the point T=(t^2,2t) has equation\n\nty = x + t^2,\n\ni.e.\n\nx = ty - t^2.\n\nStep 2: Intersect this line with the circle.\n\nWrite a point on the tangent line as\n\nP=(t^2+ts,\\,2t+s),\n\nso that s=0 corresponds to T. Substituting into the circle gives\n\n(t^2+ts+1)^2 + (2t+s)^2 = 1,\n\nwhich simplifies to\n\n(t^2+1)s^2 + 2t(t^2+3)s + t^2(t^2+6)=0.\n\nThus the line meets the circle at two points, one of which is A.\n\nStep 3: Let t→0.\n\nFor the root of this quadratic corresponding to the point A near the origin, one gets asymptotically\n\ns \\sim -\\sqrt{3}\\,|t|,\n\nhence\n\nFT = \\sqrt{t^2+1}\\,|s| \\sim \\sqrt{3}\\,|t| \\to 0.\n\nMeanwhile A approaches the origin, so\n\nFA \\to FO = 1.\n\nTherefore\n\n\\frac{|FA|}{|FT|} \\to \\infty \\quad \\text{as } t\\to 0.\n\nSo the ratio is not bounded above. Hence there is no finite maximum; its supremum is infinite.\n\nTherefore the answer is\n\n\\boxed{\\infty}.\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T09:59:04.626714Z",
+      "finished_at": "2026-12-21T09:59:49.180983Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "c087ab9ad662ef64fba47da42057f85942870d3c4cb942e8d07996ec3ccba544",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "c6d05ebb-8c7b-4c40-ab02-84e0269ac1aa",
+    "start": "2026-12-21T09:59:00.353655Z",
+    "end": "2026-12-21T10:00:15.252742Z",
+    "usage": {
+      "n_input_tokens": 24263,
+      "n_output_tokens": 4950,
+      "n_cache_tokens": 14464
+    }
+  },
+  "olymmath-easy-79-zh": {
+    "task": "olymmath-easy-79-zh",
+    "arm": "harbor",
+    "round": 1,
+    "shard": 13,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "5836a5f75bb67f19172756415fe2d0635f1bc0275147152d7456e35558d49c62",
+    "response": "设所取三个顶点沿圆周依次为 A,B,C。记相邻两点之间沿圆周的边数分别为 a,b,c，则\n\n1. a,b,c 都是正整数，且 a+b+c=17。\n2. 由正弦定理/圆周角定理可知，三角形的三个角分别为 \\frac{a\\pi}{17}, \\frac{b\\pi}{17}, \\frac{c\\pi}{17} 的补角的一半等价地说：三角形是锐角三角形当且仅当每个对应的圆周弧都小于半圆。\n   对于 17 边形，这等价于 a,b,c 都小于 17/2，因此 a,b,c \\le 8。\n\n因此问题转化为：求正整数解\n\\[\na+b+c=17,\\qquad 1\\le a,b,c\\le 8\n\\]\n的个数。\n\n先不加上界，正整数解总数为\n\\[\n\\binom{16}{2}=120.\n\\]\n\n再减去至少有一个变量 \\ge 9 的解。由于总和只有 17，不可能有两个变量同时 \\ge 9，所以可以直接用容斥：\n\n- 若 a\\ge 9，令 a'=a-8\\ge 1，则\n  \\[\na'+b+c=9,\n  \\]\n  正整数解个数为\n  \\[\n  \\binom{8}{2}=28.\n  \\]\n- 同理，b\\ge 9 或 c\\ge 9 也各有 28 种。\n\n故满足锐角条件的“有序间隔三元组”个数为\n\\[\n120-3\\times 28=36.\n\\]\n\n每个三角形对应 3 个这样的有序间隔三元组（从三个顶点分别作为起点记录间隔），所以锐角三角形的个数为\n\\[\n\\frac{17\\times 36}{3}=204.\n\\]\n\n总三角形数为\n\\[\n\\binom{17}{3}=680.\n\\]\n\n因此所求概率为\n\\[\n\\frac{204}{680}=\\frac{3}{10}.\n\\]\n\n\\[\n\\boxed{\\frac{3}{10}}\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:01:50.310022Z",
+      "finished_at": "2026-12-21T10:02:17.959664Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "52d5d7c507b9470385e8d30c1dffcf451cd71f6a05c2dd2ae90d40126841da49",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "12b6a9d9-4f3e-4d8d-a231-03c349eb8c7a",
+    "start": "2026-12-21T10:01:46.345341Z",
+    "end": "2026-12-21T10:02:43.763193Z",
+    "usage": {
+      "n_input_tokens": 6633,
+      "n_output_tokens": 2512,
+      "n_cache_tokens": 0
+    }
+  }
+}

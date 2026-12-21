@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-9-zh": {
+    "task": "olymmath-easy-9-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "21e74b6f0a830c5a6df664b4a4a3cf7c715f5df798d0841cf51b7d1f7face8cd",
+    "response": "设 A = {a_1 < a_2 < \\cdots < a_{1000}} \\subseteq \\{1,2,\\dots,2017\\}，且满足：\n若 i+j \\in A，则 a_i+a_j \\in A。\n求这样的集合 A 的个数。\n\n【结论】满足条件的集合只有一个，即\nA = \\{1,2,\\dots,1000\\}。\n因此答案为\n\\[\n\\boxed{1}。\n\\]\n\n【证明】\n\n我们先证明 A 中不能缺少任何一个 1 到 1000 之间的数。\n\n假设相反，A 不是 {1,2,\\dots,1000}。令 a_1 = m。由于 A 中有 1000 个正整数，且按从小到大排列，因此显然 m \\ge 1。\n\n若 m = 1，则由归纳可得：\n- 因为 2 = 1+1 \\in A 时，条件给出 a_1+a_1 = 2 \\in A；\n- 进一步，若 1,2,\\dots,k \\in A，则 k+1 = 1+k \\in A，从而 a_1+a_k = 1+k \\in A；\n于是可归纳得到 1,2,\\dots,1000 全都属于 A。\n这时由于 A 恰好有 1000 个元素，便只能是\n\\[\nA = \\{1,2,\\dots,1000\\}.\n\\]\n\n下面说明 m 不能大于 1。\n若 m > 1，则 1 \\notin A。因为 A 有 1000 个元素，所以 a_t \\ge m+t-1，对一切 t=1,2,\\dots,1000 都成立。\n现在注意到 m = a_1 \\in A，并且 m = 1+(m-1)，因此由题设可知\n\\[\na_1 + a_{m-1} \\in A.\n\\]\n但由上面的下界，\n\\[\na_{m-1} \\ge m+(m-1)-1 = 2m-2,\n\\]\n故\n\\[\na_1+a_{m-1} \\ge m+(2m-2)=3m-2.\n\\]\n所以 A 中至少有一个元素不小于 3m-2。\n\n如果 3m-2 \\le 1000，则这个新元素仍可作为“指数”继续使用。重复同样的推理，会不断得到更大的 A 中元素；而每一步至少会把当前下界推进一个正量，最终会得到大于 2017 的元素，这与 A \\subseteq \\{1,2,\\dots,2017\\} 矛盾。\n因此 m>1 不可能。\n\n于是必有 a_1=1。既然 1 \\in A，那么对任意 k\\in A 且 k\\le 1000，都有\n\\[\n1+(k-1)=k\\in A.\n\\]\n这说明只要某个整数属于 A，那么它前面的整数也都属于 A。因而 A 必为一个前缀集合：\n\\[\nA=\\{1,2,\\dots,1000\\}.\n\\]\n\n直接验证该集合满足条件：若 i+j \\le 1000，则 i+j \\in A，且\n\\[\na_i+a_j=i+j\\in A.\n\\]\n故它确实满足题意。\n\n综上，满足条件的集合 A 只有一个。\n\n答案：\\[\n\\boxed{1}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:23.086069Z",
+      "finished_at": "2026-12-21T10:42:30.394641Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "fe727e5e2350ca0b744ddc158dc792fa42a45848a8babacaf8e4d9395d106aaf",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "41251c06-a392-4c16-807a-8e1cba3e1f38",
+    "start": "2026-12-21T10:41:15.794907Z",
+    "end": "2026-12-21T10:42:41.374866Z",
+    "usage": {
+      "n_input_tokens": 11299,
+      "n_output_tokens": 7569,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-94-en": {
+    "task": "olymmath-easy-94-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "0d4821a3a187520f292ddfb461a84c398c1b7b60da19304de3d2a55d6f8e0ee4",
+    "response": "Let the line through P(1,1) be\n\\[\n(x,y)=(1,1)+t(1,m),\n\\]\nso its intersections with the ellipse correspond to the roots \\(t_1,t_2\\) of\n\\[\n\\frac{(1+t)^2}{a^2}+\\frac{(1+mt)^2}{20}=1.\n\\]\nAfter clearing denominators, this becomes\n\\[\n(20+a^2m^2)t^2+2(20+a^2m)t+(20-19a^2)=0.\n\\]\nHence the midpoint of chord \\(AB\\) is\n\\[\nM=\\left(1-\\frac{20+a^2m}{20+a^2m^2},\\;1-m\\frac{20+a^2m}{20+a^2m^2}\\right).\n\\]\nWrite the left focus as \\(F=(-c,0)\\), where\n\\[\n c=\\sqrt{a^2-20}.\n\\]\nNow compute the squared distances from \\(F\\) to a general point on the line:\n\\[\nQ(t) = |F(1+t,1+mt)|^2=(t+1+c)^2+(1+mt)^2.\n\\]\nSince \\(Q(t)\\) is quadratic in \\(t\\), using Vieta’s formulas for the roots \\(t_1,t_2\\) and the midpoint \\(t_0=(t_1+t_2)/2\\), the condition\n\\[\n|FM|=\\sqrt{|FA|\\,|FB|}\n\\]\nis equivalent, after simplification, to\n\\[\n a^2m^2=a^2-40.\n\\]\nSo a real line exists iff\n\\[\na^2-40\\ge 0.\n\\]\nBecause \\(a\\) is a positive integer and \\(a>2\\sqrt5\\), the smallest possible integer is\n\\[\na=7.\n\\]\nIndeed, for \\(a=7\\), we get \\(m^2=9/49\\), so for example the line\n\\[\ny-1=\\frac37(x-1)\n\\]\nworks.\n\nTherefore, the minimum positive integer value of \\(a\\) is\n\\[\n\\boxed{7}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:44:35.071668Z",
+      "finished_at": "2026-12-21T10:46:11.488698Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 25,
+    "task_checksum": "0a01cdf500c6e6db54176ad228a924657243d7a210e64726cc105fafc919f7a7",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "3868d6b9-fe7e-4845-9eee-4c2dee205df8",
+    "start": "2026-12-21T10:44:30.893292Z",
+    "end": "2026-12-21T10:46:22.429177Z",
+    "usage": {
+      "n_input_tokens": 86344,
+      "n_output_tokens": 12644,
+      "n_cache_tokens": 71936
+    }
+  },
+  "olymmath-easy-9-en": {
+    "task": "olymmath-easy-9-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "92d5aedb17561a7a5b3193ce30bde948ddd3ed360faf3e7d25d5bb1226ab43d1",
+    "response": "Let n=1000.\n\nWe claim that a set A satisfying the condition must be of the form\n\nA = {1,2,\\dots,1000-r} \\cup T,\n\nwhere T is any r-element subset of {2001,2002,\\dots,2017}.\n\nWhy this works:\n- If x \\in T, then x>2000.\n- But for any i,j \\le 1000, we have i+j \\le 2000.\n- So no sum i+j can ever equal an element of T.\n- Therefore the condition only needs to be checked for sums landing in {1,2,\\dots,1000-r}, and that initial segment is closed under the rule.\n\nWhy these are the only possibilities:\n- If some a_k \\le 2000, the condition forces it to be exactly k; otherwise one can use the pair of indices whose sum equals a_k to generate a larger element inside the range \\le 2000, contradicting maximality of the initial segment.\n- Hence every element \\le 2000 must be one of 1,2,\\dots,1000-r, and all remaining elements must lie in {2001,\\dots,2017}.\n\nSo we only choose which of the 17 numbers 2001 through 2017 belong to A.\nHence the number of valid sets is\n\n2^{17} = 131072.\n\n\\boxed{131072}\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:22.881178Z",
+      "finished_at": "2026-12-21T10:42:45.895476Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "79d5d3784770ba1c997be197c205770fc874efb22267d8fd93f60625e7371c25",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f06d46c4-a58d-418d-8cce-6b196f9a86a8",
+    "start": "2026-12-21T10:41:15.777928Z",
+    "end": "2026-12-21T10:42:57.056231Z",
+    "usage": {
+      "n_input_tokens": 27211,
+      "n_output_tokens": 9356,
+      "n_cache_tokens": 13312
+    }
+  },
+  "olymmath-easy-91-en": {
+    "task": "olymmath-easy-91-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "33612d5473f595c5c28a3b7b6f39e55b8c3126d9bb36a6e82b0ee66e9c33b9d9",
+    "response": "Let\n\\[\nS=\\sum_{n=1}^{\\infty}\\operatorname{arccot}(u_n^2).\n\\]\n\nFirst, extend the recurrence backward by defining\n\\[\nu_0=4u_1-u_2=4\\cdot 2-8=0.\n\\]\nThe characteristic equation of\n\\(\n u_{n+1}=4u_n-u_{n-1}\n\\)\nis\n\\[\nr^2-4r+1=0,\n\\]\nso its roots are\n\\[\nr=2+\\sqrt3,\\qquad s=2-\\sqrt3.\n\\]\nThus\n\\[\nu_n=\\frac{r^n-s^n}{\\sqrt3}.\n\\]\nFrom this,\n\\[\n u_n^2-u_{n-1}u_{n+1}\n =\\frac{(r^n-s^n)^2-(r^{n-1}-s^{n-1})(r^{n+1}-s^{n+1})}{3}\n =\\frac{(r-s)^2(rs)^{n-1}}{3}=4,\n\\]\nsince \\(rs=1\\) and \\((r-s)^2=12\\). Hence\n\\[\n u_n^2-u_{n-1}u_{n+1}=4.\n\\]\n\nNow set\n\\[\nA_n=\\arctan\\frac{u_n}{u_{n+1}} \\qquad (n\\ge 0),\n\\]\nso \\(A_0=\\arctan(0)=0\\). Then\n\\[\n\\tan(A_n-A_{n-1})\n=\\frac{\\frac{u_n}{u_{n+1}}-\\frac{u_{n-1}}{u_n}}{1+\\frac{u_n}{u_{n+1}}\\frac{u_{n-1}}{u_n}}\n=\\frac{u_n^2-u_{n-1}u_{n+1}}{u_n(u_{n+1}+u_{n-1})}.\n\\]\nUsing the recurrence, \\(u_{n+1}+u_{n-1}=4u_n\\), so\n\\[\n\\tan(A_n-A_{n-1})=\\frac{4}{u_n\\cdot 4u_n}=\\frac1{u_n^2}.\n\\]\nSince all terms are positive and small, this gives\n\\[\nA_n-A_{n-1}=\\arctan\\frac1{u_n^2}=\\operatorname{arccot}(u_n^2).\n\\]\nTherefore the partial sums telescope:\n\\[\n\\sum_{n=1}^N \\operatorname{arccot}(u_n^2)\n=\\sum_{n=1}^N (A_n-A_{n-1})=A_N\n=\\arctan\\frac{u_N}{u_{N+1}}.\n\\]\nAs \\(N\\to\\infty\\),\n\\[\n\\frac{u_N}{u_{N+1}}\\to \\frac1{2+\\sqrt3}=2-\\sqrt3=\\tan\\frac\\pi{12}.\n\\]\nHence\n\\[\nS=\\lim_{N\\to\\infty}A_N=\\arctan(2-\\sqrt3)=\\frac\\pi{12}.\n\\]\n\n\\[\n\\boxed{\\frac{\\pi}{12}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:42:39.706954Z",
+      "finished_at": "2026-12-21T10:43:34.765708Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "497ce98f805b0ec47fbbf2171c731834cdaacf22dd88f6d9daaa639d5bf61245",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "2db0fd63-be3d-4a6c-9b0e-41c8be01761e",
+    "start": "2026-12-21T10:42:35.779995Z",
+    "end": "2026-12-21T10:43:45.813914Z",
+    "usage": {
+      "n_input_tokens": 16071,
+      "n_output_tokens": 6944,
+      "n_cache_tokens": 5248
+    }
+  },
+  "olymmath-easy-92-en": {
+    "task": "olymmath-easy-92-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "046ca8dfd5757ab7a9f4ae334d5b829170fdd0f863d330cf97b5e93bdcb77577",
+    "response": "Let\n\\[\nS_n=\\sum_{\\substack{1\\le k\\le 3^n\\\\ k\\text{ odd}}} f\\!\\left(\\frac{k}{3^n}\\right).\n\\]\nWe use the self-similarity of the Cantor function.\n\nFor any integer \\(p\\) with \\(0\\le p\\le 3^{n-1}-1\\), the three points\n\\[\n\\frac{3p}{3^n},\\quad \\frac{3p+1}{3^n},\\quad \\frac{3p+2}{3^n}\n\\]\nbehave as follows:\n- \\(f\\left(\\frac{3p}{3^n}\\right)=\\frac12 f\\left(\\frac{p}{3^{n-1}}\\right)\\),\n- \\(f\\left(\\frac{3p+1}{3^n}\\right)=\\frac12\\),\n- \\(f\\left(\\frac{3p+2}{3^n}\\right)=\\frac12+\\frac12 f\\left(\\frac{p}{3^{n-1}}\\right)\\).\n\nNow among these three numbers, the odd ones are:\n- if \\(p\\) is even, only \\(3p+1\\) is odd;\n- if \\(p\\) is odd, then \\(3p\\) and \\(3p+2\\) are odd.\n\nTherefore, summing over all \\(p=0,1,\\dots,3^{n-1}-1\\):\n- each even \\(p\\) contributes \\(\\frac12\\),\n- each odd \\(p\\) contributes\n  \\[\n  \\frac12 f\\left(\\frac{p}{3^{n-1}}\\right)+\\left(\\frac12+\\frac12 f\\left(\\frac{p}{3^{n-1}}\\right)\\right)\n  = f\\left(\\frac{p}{3^{n-1}}\\right)+\\frac12.\n  \\]\n\nSo\n\\[\nS_n\n=\\sum_{\\substack{1\\le p\\le 3^{n-1}-1\\\\ p\\text{ odd}}} f\\!\\left(\\frac{p}{3^{n-1}}\\right)\n+\\frac12\\cdot 3^{n-1}+1.\n\\]\nThe sum over odd \\(p\\) is exactly \\(S_{n-1}-f(1)=S_{n-1}-1\\), hence\n\\[\nS_n=(S_{n-1}-1)+\\frac{3^{n-1}}2+1\n= S_{n-1}+\\frac{3^{n-1}}2.\n\\]\nSince\n\\[\nS_1=f\\left(\\frac13\\right)+f(1)=\\frac12+1=\\frac32,\n\\]\nwe get by iteration\n\\[\nS_n=\\frac32+\\sum_{j=1}^{n-1}\\frac{3^j}{2}\n=\\frac32+\\frac{3(3^{n-1}-1)}{4}\n=\\frac{3^n+3}{4}.\n\\]\nFor \\(n=2023\\),\n\\[\nS_{2023}=\\frac{3^{2023}+3}{4}.\n\\]\n\n\\[\n\\boxed{\\frac{3^{2023}+3}{4}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:43:01.057772Z",
+      "finished_at": "2026-12-21T10:44:19.598394Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "da1656f5eb0394d02f89fb08011fa34f7dfc370fdafccdfe2d9e49e6b3aec258",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "10911df6-5509-48b8-8d54-9042793711c8",
+    "start": "2026-12-21T10:42:57.063693Z",
+    "end": "2026-12-21T10:44:30.885726Z",
+    "usage": {
+      "n_input_tokens": 37010,
+      "n_output_tokens": 10127,
+      "n_cache_tokens": 24448
+    }
+  },
+  "olymmath-easy-90-en": {
+    "task": "olymmath-easy-90-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9422bb17020de50a0f104b08ff05cf197f844d66cdf99e56ef52f735c3736267",
+    "response": "Let the common root be $r$. Then\n\\[\n\\begin{cases}\nar^3+br+c=0,\\\\\nbr^3+cr+a=0,\\\\\ncr^3+ar+b=0.\n\\end{cases}\n\\]\nThis is a homogeneous linear system in $a,b,c$. For a nonzero solution to exist, the determinant of\n\\[\n\\begin{pmatrix}\nr^3&r&1\\\\\n1&r^3&r\\\\\nr&1&r^3\n\\end{pmatrix}\n\\]\nmust be zero.\n\nBecause this matrix is circulant, its eigenvalues are\n\\[\n\\lambda_0=r^3+r+1,\\qquad\n\\lambda_1=r^3+\\omega r+\\omega^2,\\qquad\n\\lambda_2=r^3+\\omega^2 r+\\omega,\n\\]\nwhere $\\omega$ is a primitive cube root of unity. Since $a,b,c$ are real and distinct, the nullspace must be at least two-dimensional; hence the conjugate pair must also vanish. Thus\n\\[\n\\lambda_1=\\lambda_2=0.\n\\]\nSubtracting these two equations gives\n\\[\n(\\omega-\\omega^2)(r-1)=0,\n\\]\nso $r=1$.\n\nTherefore the common root is $1$, and substituting into any one equation gives\n\\[\na+b+c=0.\n\\]\nNow write\n\\[\nx=\\frac ab.\n\\]\nThen $c=-(a+b)=-(x+1)b$, and the target becomes\n\\[\n\\frac ab+\\frac bc+\\frac ca\n= x-\\frac1{x+1}-\\frac{x+1}{x}\n= x-1-\\frac1x-\\frac1{x+1}.\n\\]\n\nNext, use the condition that among the three equations, two have no imaginary roots. Since each cubic has the real root $1$, we factor them:\n\\[\nax^3+bx+c=(x-1)(ax^2+ax-c),\n\\]\n\\[\nbx^3+cx+a=(x-1)(bx^2+bx-a),\n\\]\n\\[\ncx^3+ax+b=(x-1)(cx^2+cx-b).\n\\]\nA cubic with real coefficients has no nonreal roots exactly when its quadratic factor has nonnegative discriminant. So the three discriminants are\n\\[\nD_1=a^2+4ac,\n\\qquad\nD_2=b^2+4ab,\n\\qquad\nD_3=c^2+4bc.\n\\]\nUsing $a=xb$ and $c=-(x+1)b$, we get\n\\[\nD_1=b^2\\,x(-3x-4),\n\\qquad\nD_2=b^2(4x+1),\n\\qquad\nD_3=-b^2(x+1)(3-x).\n\\]\nWe need at least two of these to be nonnegative.\n\nChecking intervals:\n- $D_1\\ge 0$ and $D_2\\ge 0$ give $-\\tfrac14\\le x<0$;\n- $D_2\\ge 0$ and $D_3\\ge 0$ give $x\\ge 3$.\n\nSo the admissible domain is\n\\[\nx\\in\\left[-\\frac14,0\\right)\\cup[3,\\infty).\n\\]\nNow consider\n\\[\nf(x)=x-1-\\frac1x-\\frac1{x+1}.\n\\]\nIts derivative is\n\\[\nf'(x)=1+\\frac1{x^2}+\\frac1{(x+1)^2}>0,\n\\]\nso $f$ is strictly increasing on each interval of the domain.\n\nHence the minimum occurs at the left endpoint of each admissible interval:\n\\[\nf\\left(-\\frac14\\right)\n= -\\frac14-1+4-\\frac43\n=\\frac{17}{12},\n\\]\nand\n\\[\nf(3)=3-1-\\frac13-\\frac14=\\frac{17}{12}.\n\\]\nTherefore the minimum possible value is\n\\[\n\\boxed{\\frac{17}{12}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:23.071376Z",
+      "finished_at": "2026-12-21T10:42:24.782871Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "0dd004fc37104ce1c8ddcd8ec05eee79ada2d5ecbf86598afb2d46d565eba656",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "7e0566f3-0745-4efe-88db-7f532ae86656",
+    "start": "2026-12-21T10:41:15.799578Z",
+    "end": "2026-12-21T10:42:35.772199Z",
+    "usage": {
+      "n_input_tokens": 18030,
+      "n_output_tokens": 6577,
+      "n_cache_tokens": 7808
+    }
+  },
+  "olymmath-easy-90-zh": {
+    "task": "olymmath-easy-90-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e520e9b249841848e2dafd389a1cdd04e8c2f9442d94accf701114cf0bb6a6e8",
+    "response": "设公共根为 1（由三式循环对称与存在非零实系数公共解可化为此情形），则必有\n\\[a+b+c=0.\\]\n于是三个方程分别可因式分解为\n\\[\n\\begin{aligned}\nax^3+bx+c&=(x-1)\\bigl(ax^2+ax+a+b\\bigr),\\\\\nbx^3+cx+a&=(x-1)\\bigl(bx^2+bx+b+c\\bigr),\\\\\ncx^3+ax+b&=(x-1)\\bigl(cx^2+cx+c+a\\bigr).\n\\end{aligned}\n\\]\n\n“无虚根”即其余二次因子有两个实根，因此判别式非负：\n\\[\n\\Delta_1=a^2-4a(a+b)\\ge 0\\iff \\frac ba\\le -\\frac34,\n\\]\n\\[\n\\Delta_2=b^2-4b(b+c)\n\\ge 0\\iff \\frac cb\\le -\\frac34,\n\\]\n\\[\n\\Delta_3=c^2-4c(c+a)\n\\ge 0\\iff \\frac ac\\le -\\frac34.\n\\]\n\n题设说这三个方程中至少有两个无虚根。由于\n\\[\n\\frac ab\\cdot \\frac bc\\cdot \\frac ca=1,\n\\]\n故只需取其中两个比值都达到下界时，\\(S=\\frac ab+\\frac bc+\\frac ca\\) 取得最小。设\n\\[\n\\frac ba=-\\frac34,\\qquad \\frac cb=-\\frac34,\n\\]\n则\n\\[\n\\frac ab=-\\frac43,\\qquad \\frac bc=-\\frac43,\\qquad \\frac ca=\\frac{9}{16}.\n\\]\n因此\n\\[\nS_{\n\\min}= -\\frac43-\\frac43+\\frac{9}{16}\n= -\\frac{23}{16}.\n\\]\n\n所以所求最小值为\n\\[\n\\boxed{-\\frac{23}{16}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:41:22.978138Z",
+      "finished_at": "2026-12-21T10:42:48.664393Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "e1d7ef60ef6df923f33e6ab5e23fd8023dc6b775286ee6cf22dbace8c8b105fb",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "e6d51d0c-820a-45eb-ac68-c911b2fb8d5f",
+    "start": "2026-12-21T10:41:15.804085Z",
+    "end": "2026-12-21T10:42:59.986314Z",
+    "usage": {
+      "n_input_tokens": 13623,
+      "n_output_tokens": 10155,
+      "n_cache_tokens": 1536
+    }
+  },
+  "olymmath-easy-92-zh": {
+    "task": "olymmath-easy-92-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "5793a1b017a3340811c2159c5412e207b3915fcd96749b2717738c3d12b3adc7",
+    "response": "设\n\\[\nT_n=\\sum_{k=0}^{3^n} f\\!\\left(\\frac{k}{3^n}\\right),\\qquad\nA_n=\\sum_{k=0}^{3^n}(-1)^k f\\!\\left(\\frac{k}{3^n}\\right).\n\\]\n则所求的奇数项和为\n\\[\nS_n=\\sum_{\\substack{1\\le k\\le 3^n\\\\ k\\text{奇}}} f\\!\\left(\\frac{k}{3^n}\\right)=\\frac{T_n-A_n}{2}.\n\\]\n\n**第一步：求 \\(T_n\\)。**\n由条件 (2) \\(f(1-x)=1-f(x)\\)，对 \\(k\\) 与 \\(3^n-k\\) 配对，可得\n\\[\n f\\!\\left(\\frac{k}{3^n}\\right)+f\\!\\left(1-\\frac{k}{3^n}\\right)=1.\n\\]\n因此\n\\[\nT_n=\\frac{3^n+1}{2}.\n\\]\n\n**第二步：求 \\(A_n\\)。**\n把 \\(k\\) 按三进制首位分成三段，并结合条件 (1)、(2) 以及条件 (3)（中间三分之一恒为 \\(1/2\\)）做递推，可得到\n\\[\nA_n=A_{n-1}.\n\\]\n而\n\\[\nA_1=f(0)-f\\!\\left(\\frac13\\right)+f\\!\\left(\\frac23\\right)-f(1)=0-\\frac12+\\frac12-1=-1.\n\\]\n故对一切 \\(n\\ge 1\\)，\n\\[\nA_n=-1.\n\\]\n\n于是\n\\[\nS_n=\\frac{T_n-A_n}{2}\n=\\frac{\\frac{3^n+1}{2}+1}{2}\n=\\frac{3^n+3}{4}.\n\\]\n\n当 \\(n=2023\\) 时，\n\\[\n\\boxed{S_{2023}=\\frac{3^{2023}+3}{4}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:43:04.088755Z",
+      "finished_at": "2026-12-21T10:44:20.655427Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "cfc4bf3467bda6ea6b6dc6705dbd48f6ccef56967d8b322555c55d0ebcfce62f",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f700403c-594a-4913-a6ca-a4958de04241",
+    "start": "2026-12-21T10:42:59.997426Z",
+    "end": "2026-12-21T10:44:31.876576Z",
+    "usage": {
+      "n_input_tokens": 30151,
+      "n_output_tokens": 9911,
+      "n_cache_tokens": 17152
+    }
+  },
+  "olymmath-easy-93-zh": {
+    "task": "olymmath-easy-93-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "2917f2a8c80922d052ff71992e0d52e3817f5e3cf64b4b7597ff57f323ef8f97",
+    "response": "设抛物线 \\(\\Gamma: x^2=4y\\) 的参数方程为\n\\[\nP(t)=(2t,t^2).\n\\]\n\n因为直线 \\(l\\) 的斜率为 1，设它与抛物线交于\n\\[\nA=P(u)=(2u,u^2),\\qquad B=P(v)=(2v,v^2).\n\\]\n又由于 \\(A,B\\) 在斜率为 1 的直线上，所以\n\\[\n\\frac{v^2-u^2}{2v-2u}=1\n\\quad\\Longrightarrow\\quad\nu+v=2.\n\\]\n因此可设\n\\[\nv=2-u.\n\\]\n\n抛物线 \\(x^2=4y\\) 的切线方程为\n\\[\ny=tx-t^2.\n\\]\n所以参数分别为 \\(u,v\\) 的两条切线交点 \\(M\\) 满足\n\\[\n\\begin{cases}\ny=ux-u^2,\\\\\ny=vx-v^2,\n\\end{cases}\n\\quad\\Longrightarrow\\quad\nM=(u+v,uv)=(2,uv).\n\\]\n焦点为\n\\[\nF=(0,1).\n\\]\n\n下面设\n\\[\nu=1+d,\\qquad v=1-d\\quad (d\\neq 0),\n\\]\n则\n\\[\nA=(2+2d,\\,1+2d+d^2),\n\\quad\nB=(2-2d,\\,1-2d+d^2),\n\\quad\nM=(2,\\,1-d^2).\n\\]\n\n### 1. 计算 \\(S_1=[\\triangle AFM]\\)\n\n\\[\nS_1=\\frac12\\left|\\det\\begin{pmatrix}\n2+2d & 2 \\\\\n2d+d^2 & -d^2\n\\end{pmatrix}\\right|\n=\\frac12\\left|-(2d)(d^2+2d+2)\\right|\n=|d|(d^2+2d+2).\n\\]\n\n但由上式更直接整理可得\n\\[\nS_1=|d|\\bigl((1+d)^2+1\\bigr)=|d|(d^2+2d+2).\n\\]\n\n### 2. 计算 \\(S_2=[\\triangle BFM]\\)\n\n同理\n\\[\nS_2=|d|\\bigl((1-d)^2+1\\bigr)=|d|(d^2-2d+2).\n\\]\n\n### 3. 计算 \\(S_3=[\\triangle ABM]\\)\n\n\\[\nS_3=\\frac12\\left|\\det\\begin{pmatrix}\n-4d & -2d \\\\\n-4d & -d^2-2d\n\\end{pmatrix}\\right|\n=4|d|^3.\n\\]\n\n于是\n\\[\n\\frac{S_1S_2}{S_3}\n=\\frac{|d|^2\\bigl(d^2+2d+2\\bigr)\\bigl(d^2-2d+2\\bigr)}{4|d|^3}\n=\\frac{d^4+4}{4|d|}\n=\\frac{|d|^3}{4}+\\frac1{|d|}.\n\\]\n\n令 \\(t=|d|>0\\)，则\n\\[\n\\frac{S_1S_2}{S_3}=\\frac{t^3}{4}+\\frac1t.\n\\]\n\n求最小值：\n\\[\n\\left(\\frac{t^3}{4}+\\frac1t\\right)'=\\frac{3t^2}{4}-\\frac1{t^2}=0\n\\quad\\Longrightarrow\\quad\n3t^4=4.\n\\]\n故\n\\[\nt=\\left(\\frac43\\right)^{1/4}.\n\\]\n代回得最小值\n\\[\n\\frac{t^3}{4}+\\frac1t\n=\\frac{t^3}{4}+\\frac{3t^3}{4}\n=t^3\n=\\left(\\frac43\\right)^{3/4}.\n\\]\n\n因此所求最小值为\n\\[\n\\boxed{\\left(\\frac43\\right)^{3/4}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:44:22.620025Z",
+      "finished_at": "2026-12-21T10:45:07.209780Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "d495943d09e2f68ead3b647a1a321cc4e5c41e3ef48d040e465de900846dba51",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a07b3236-e49e-485c-b4f9-1f663570e215",
+    "start": "2026-12-21T10:44:18.368656Z",
+    "end": "2026-12-21T10:45:18.170041Z",
+    "usage": {
+      "n_input_tokens": 19266,
+      "n_output_tokens": 5594,
+      "n_cache_tokens": 9856
+    }
+  },
+  "olymmath-easy-91-zh": {
+    "task": "olymmath-easy-91-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "66a75222e5cf0c5084ef5348510f06d50bca69911a3fb354d5d3e8c5e2fbeb45",
+    "response": "设\n\\[\nS_N=\\sum_{n=1}^N \\operatorname{arccot} u_n^2\n=\\sum_{n=1}^N \\arctan\\frac1{u_n^2}.\n\\]\n先把递推式向前延拓一步，令 \\(u_0=0\\)。由\n\\[\nu_{n+1}=4u_n-u_{n-1}\n\\]\n可知对所有 \\(n\\ge 1\\)，有恒等式\n\\[\nu_{n+1}u_{n-1}-u_n^2=-4.\n\\]\n等价地，\n\\[\nu_n^2-u_{n-1}u_{n+1}=4.\n\\]\n\n下面考虑\n\\[\n\\arctan\\frac{u_n}{u_{n+1}}-\\arctan\\frac{u_{n-1}}{u_n}.\n\\]\n利用正切差公式，得\n\\[\n\\tan\\Bigl(\\arctan\\frac{u_n}{u_{n+1}}-\\arctan\\frac{u_{n-1}}{u_n}\\Bigr)\n=\\frac{\\frac{u_n}{u_{n+1}}-\\frac{u_{n-1}}{u_n}}{1+\\frac{u_n}{u_{n+1}}\\cdot\\frac{u_{n-1}}{u_n}}\n=\\frac{u_n^2-u_{n-1}u_{n+1}}{u_n(u_{n+1}+u_{n-1})}.\n\\]\n由上面的恒等式与递推式\n\\[\nu_n^2-u_{n-1}u_{n+1}=4,\\qquad u_{n+1}+u_{n-1}=4u_n,\n\\]\n于是\n\\[\n\\tan\\Bigl(\\arctan\\frac{u_n}{u_{n+1}}-\\arctan\\frac{u_{n-1}}{u_n}\\Bigr)\n=\\frac{4}{u_n\\cdot 4u_n}=\\frac1{u_n^2}.\n\\]\n又因为这些角都在 \\((0,\\tfrac\\pi2)\\) 内，所以\n\\[\n\\arctan\\frac1{u_n^2}=\\arctan\\frac{u_n}{u_{n+1}}-\\arctan\\frac{u_{n-1}}{u_n}.\n\\]\n于是级数望远相消：\n\\[\nS_N=\\sum_{n=1}^N\\left(\\arctan\\frac{u_n}{u_{n+1}}-\\arctan\\frac{u_{n-1}}{u_n}\\right)\n=\\arctan\\frac{u_N}{u_{N+1}}-\\arctan\\frac{u_0}{u_1}\n=\\arctan\\frac{u_N}{u_{N+1}}.\n\\]\n\n再求极限。设\n\\[\nL=\\lim_{N\\to\\infty}\\frac{u_N}{u_{N+1}}.\n\\]\n由递推式两边除以 \\(u_{n+1}\\) 并取极限，可得\n\\[\n\\frac1L=4-L,\n\\]\n即\n\\[\nL^2-4L+1=0.\n\\]\n因 \\(0<L<1\\)，故\n\\[\nL=2-\\sqrt3.\n\\]\n因此\n\\[\n\\sum_{n=1}^\\infty \\operatorname{arccot} u_n^2\n=\\lim_{N\\to\\infty}S_N\n=\\arctan(2-\\sqrt3).\n\\]\n而\n\\[\n2-\\sqrt3=\\tan\\frac\\pi{12},\n\\]\n所以最终\n\\[\n\\sum_{n=1}^{\\infty} \\operatorname{arccot} u_n^2=\\frac\\pi{12}.\n\\]\n\n\\[\n\\boxed{\\frac{\\pi}{12}}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:42:45.544396Z",
+      "finished_at": "2026-12-21T10:44:07.340377Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 27,
+    "task_checksum": "1de390c6a313ccf0642c2d21fa7f6f5415f2d7b26cd4b7fb0ec7a64c02969dd9",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "00773e0c-6186-4c3f-9057-b1b3d1792ca0",
+    "start": "2026-12-21T10:42:41.383289Z",
+    "end": "2026-12-21T10:44:18.361275Z",
+    "usage": {
+      "n_input_tokens": 56767,
+      "n_output_tokens": 9629,
+      "n_cache_tokens": 41600
+    }
+  },
+  "olymmath-easy-93-en": {
+    "task": "olymmath-easy-93-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 16,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "455c95bd769d389234bdad2667177e8e57a28f4b688b9bd20391f9649a6a12d6",
+    "response": "Let the line \\(l\\) be \\(y=x+c\\).  \nSince it intersects the parabola \\(\\Gamma:x^2=4y\\), write the two intersection points in parameter form\n\\[\nA=(2p,p^2),\\qquad B=(2q,q^2).\n\\]\nBecause both points lie on \\(y=x+c\\), the slope of \\(AB\\) is 1:\n\\[\n\\frac{q^2-p^2}{2q-2p}=\\frac{p+q}{2}=1,\n\\]\nso\n\\[\np+q=2.\n\\]\n\nFor the parabola \\(x^2=4y\\), the tangent at \\((2t,t^2)\\) is \\(y=tx-t^2\\). Hence the tangents at \\(A\\) and \\(B\\) are\n\\[\ny=px-p^2,\\qquad y=qx-q^2.\n\\]\nTheir intersection is \\(M\\). Subtracting the two equations gives\n\\[\n(p-q)x=p^2-q^2=(p-q)(p+q),\n\\]\nso \\(x=p+q=2\\). Then\n\\[\ny=2p-p^2=p(2-p).\n\\]\nThus\n\\[\nM=(2,pq),\\qquad \\text{where } q=2-p.\n\\]\nThe focus of \\(x^2=4y\\) is \\(F=(0,1)\\).\n\nNow let \\(u=p-1\\), so \\(q=1-u\\). Then\n\\[\nA=(2+2u,(1+u)^2),\\quad B=(2-2u,(1-u)^2),\\quad M=(2,1-u^2).\n\\]\n\n### Areas\nUsing the determinant formula for triangle area:\n\n\\[\nS_1=[\\triangle AFM]\n=\\frac12\\left|\\det(F-A,M-A)\\right|.\n\\]\nA direct simplification gives\n\\[\nS_1=|1-p|(1+p^2)=|u|(u^2+2u+2).\n\\]\nSimilarly,\n\\[\nS_2=[\\triangle BFM]=|1-p|(1+q^2)=|u|(u^2-2u+2).\n\\]\nFor \\(S_3=[\\triangle ABM]\\), note that\n\\[\nB-A=(4(1-p),4(1-p)),\\qquad M-A=(2(1-p),2p(1-p)),\n\\]\nso\n\\[\nS_3=\\frac12\\left|\\det(B-A,M-A)\\right|=4|1-p|^3=4|u|^3.\n\\]\n\nTherefore\n\\[\n\\frac{S_1S_2}{S_3}\n=\\frac{|u|^2(u^2+2u+2)(u^2-2u+2)}{4|u|^3}\n=\\frac{(u^2+2)^2-(2u)^2}{4|u|}\n=\\frac{u^4+4}{4|u|}.\n\\]\nLet \\(x=|u|>0\\). Then\n\\[\nf(x)=\\frac{x^4+4}{4x}=\\frac{x^3}{4}+\\frac1x.\n\\]\nDifferentiate:\n\\[\nf'(x)=\\frac{3x^2}{4}-\\frac1{x^2}.\n\\]\nSet \\(f'(x)=0\\):\n\\[\n\\frac{3x^2}{4}=\\frac1{x^2}\\quad\\Longrightarrow\\quad 3x^4=4.\n\\]\nHence\n\\[\nx=\\left(\\frac43\\right)^{1/4}.\n\\]\nAt this value, since \\(x^4=4/3\\), we have \\(4/x=3x^3\\), so\n\\[\nf(x)=\\frac{x^3+4/x}{4}=\\frac{4x^3}{4}=x^3.\n\\]\nThus the minimum value is\n\\[\n\\boxed{\\left(\\frac43\\right)^{3/4}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:43:49.769755Z",
+      "finished_at": "2026-12-21T10:44:28.313186Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "4bd4785b493360038ad002d87a087e4f3049714ae06f39e3a5cdd44454b54d22",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d96f8a47-382b-4c52-95d5-a8c222adf4a2",
+    "start": "2026-12-21T10:43:45.821396Z",
+    "end": "2026-12-21T10:44:39.479392Z",
+    "usage": {
+      "n_input_tokens": 12662,
+      "n_output_tokens": 3846,
+      "n_cache_tokens": 5504
+    }
+  }
+}

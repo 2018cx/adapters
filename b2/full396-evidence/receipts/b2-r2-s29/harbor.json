@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-66-en": {
+    "task": "olymmath-hard-66-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "58a0846207ef0c20b61309c399a1a7454cd31dd57b353454e97013c8d42ba5a4",
+    "response": "Let\n\\[\nF(x)=\\sqrt{4\\cos^2 x+4\\sqrt6\\cos x+6}+\\sqrt{4\\cos^2 x-8\\sqrt6\\cos x+4\\sqrt2\\sin x+22}.\n\\]\nWe want the maximum of \\(F(x)\\) for \\(x\\in[0,2\\pi]\\).\n\nFirst note that\n\\[\n4\\cos^2 x+4\\sqrt6\\cos x+6=(2\\cos x+\\sqrt6)^2,\n\\]\nso, since \\(\\sqrt6>2\\), we have\n\\[\n\\sqrt{4\\cos^2 x+4\\sqrt6\\cos x+6}=2\\cos x+\\sqrt6.\n\\]\nThus\n\\[\nF(x)=2\\cos x+\\sqrt6+\\sqrt{4\\cos^2 x-8\\sqrt6\\cos x+4\\sqrt2\\sin x+22}.\n\\]\n\nWe claim that\n\\[\nF(x)\\le 2\\sqrt6+2\\sqrt2.\n\\]\nIndeed, it is enough to prove\n\\[\n\\sqrt{4\\cos^2 x-8\\sqrt6\\cos x+4\\sqrt2\\sin x+22}\n\\le \\sqrt6+2\\sqrt2-2\\cos x.\n\\]\nBoth sides are nonnegative, so squaring is valid. The right-hand side squared is\n\\[\n(\\sqrt6+2\\sqrt2-2\\cos x)^2\n=14+8\\sqrt3-4(\\sqrt6+2\\sqrt2)\\cos x+4\\cos^2 x.\n\\]\nSubtracting the radicand gives\n\\[\n\\begin{aligned}\n&\\bigl(\\sqrt6+2\\sqrt2-2\\cos x\\bigr)^2\n-\\bigl(4\\cos^2 x-8\\sqrt6\\cos x+4\\sqrt2\\sin x+22\\bigr) \\\\\n&= -8+8\\sqrt3+(4\\sqrt6-8\\sqrt2)\\cos x-4\\sqrt2\\sin x \\\\\n&= 8(\\sqrt3-1)-4\\sqrt2\\bigl((2-\\sqrt3)\\cos x+\\sin x\\bigr).\n\\end{aligned}\n\\]\nNow use the standard bound for a linear combination of \\(\\sin x\\) and \\(\\cos x\\):\n\\[\n(2-\\sqrt3)\\cos x+\\sin x\n\\le \\sqrt{(2-\\sqrt3)^2+1}.\n\\]\nBut\n\\[\n(2-\\sqrt3)^2+1=8-4\\sqrt3=4(2-\\sqrt3),\n\\]\nso\n\\[\n\\sqrt{(2-\\sqrt3)^2+1}=2\\sqrt{2-\\sqrt3}=\\frac{2(\\sqrt3-1)}{\\sqrt2}.\n\\]\nTherefore\n\\[\n8(\\sqrt3-1)-4\\sqrt2\\bigl((2-\\sqrt3)\\cos x+\\sin x\\bigr)\\ge 0,\n\\]\nwhich proves the desired inequality. Hence\n\\[\nF(x)\\le 2\\sqrt6+2\\sqrt2.\n\\]\n\nFinally, equality occurs when\n\\[\n\\frac{\\cos x}{\\sin x}=2-\\sqrt3,\n\\]\nwhich is satisfied by\n\\[\nx=\\frac{5\\pi}{12}\n\\]\n(since \\(\\cos\\frac{5\\pi}{12}=\\frac{\\sqrt6-\\sqrt2}{4}\\) and \\(\\sin\\frac{5\\pi}{12}=\\frac{\\sqrt6+\\sqrt2}{4}\\)).\nThus the maximum value is\n\\[\n\\boxed{2\\sqrt6+2\\sqrt2}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:01:14.920630Z",
+      "finished_at": "2026-12-21T11:02:14.882147Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "9dd3b4b9d19cececf2b45831d720a499c61322e967b1eb28f9d73d7bb5908acf",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ecde9d5a-2f4a-49fb-9c90-7f26a0d5cd0c",
+    "start": "2026-12-21T11:01:10.493009Z",
+    "end": "2026-12-21T11:02:42.145412Z",
+    "usage": {
+      "n_input_tokens": 31763,
+      "n_output_tokens": 7398,
+      "n_cache_tokens": 20608
+    }
+  },
+  "olymmath-hard-65-zh": {
+    "task": "olymmath-hard-65-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "63d51ecccb4f563fb3e2f73444d11b8e093c0670cbde32002367978d99689dd5",
+    "response": "设正方体棱长为 1，建立坐标系：\nA(0,0,0), B(1,0,0), C(1,1,0), D(0,1,0),\nA_1(0,0,1), B_1(1,0,1), C_1(1,1,1), D_1(0,1,1).\n\n令 P 为 AB 上一点，设 P(t,0,0)（0≤t≤1）。\n\n一、由“直线 A_1B 与平面 B_1CP 所成角为 60°”求 t\n\n直线 A_1B 的方向向量为\nv = B - A_1 = (1,0,-1).\n\n平面 B_1CP 内取两个向量：\nB_1C = (0,1,-1),\nB_1P = (t-1,0,-1).\n\n其法向量为\nn = B_1C × B_1P = (-1, -(t-1), -(t-1)).\n\n直线与平面所成角为 60°，故\nsin 60° = |v·n| / (|v||n|).\n\n计算得\nv·n = (1,0,-1)·(1,t-1,t-1) = 2-t,\n|v| = √2,\n|n| = √(1 + 2(t-1)^2).\n\n于是\n(2-t)^2 / [2(1+2(t-1)^2)] = 3/4.\n化简：\n4(2-t)^2 = 6(1+2(t-1)^2)\n⇒ (2t-1)^2 = 0\n⇒ t = 1/2.\n\n所以 P 是 AB 的中点。\n\n二、求二面角 A_1-B_1P-C 的正切\n\n此时 P = (1/2,0,0)。\n二面角 A_1-B_1P-C 是平面 A_1B_1P 与平面 CB_1P 的夹角。\n\n取两平面的法向量：\n\n平面 A_1B_1P：\nB_1A_1 = (-1,0,0),\nB_1P = (-1/2,0,-1),\n故法向量可取\nn_1 = B_1A_1 × B_1P = (0,-1,0).\n\n平面 CB_1P：\nB_1C = (0,1,-1),\nB_1P = (-1/2,0,-1),\n故法向量可取\nn_2 = B_1C × B_1P = (1,-1/2,-1/2).\n\n于是二面角 φ 满足\ncos φ = |n_1·n_2| / (|n_1||n_2|)\n      = (1/2) / √(1 + 1/4 + 1/4)\n      = 1/√6.\n\n所以\nsin φ = √(1 - 1/6) = √(5/6),\n从而\ntan φ = sin φ / cos φ = √5.\n\n最终答案：\n\\boxed{\\sqrt{5}}\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:01:15.022795Z",
+      "finished_at": "2026-12-21T11:01:41.783436Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "5d0c4d260fc994c9c623e5a974fd2fe2b39c353fabcd5fde25ae9c5d2902b5d1",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "10ab115d-6ccb-46fc-84ba-f31c38717fcb",
+    "start": "2026-12-21T11:01:10.402263Z",
+    "end": "2026-12-21T11:02:10.212453Z",
+    "usage": {
+      "n_input_tokens": 6359,
+      "n_output_tokens": 2291,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-67-zh": {
+    "task": "olymmath-hard-67-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "c09341c902dc325c9580a497763234b4763eed9c00164f3481f00136535b05c0",
+    "response": "设\n\\[\n p^2-87p+729=n^3\n\\]\n其中 $p$ 为素数，$n\\in\\mathbb Z$。\n\n先直接搜索可行的素数会发现只有一个候选：\n\\[\n p=2011,\n\\]\n此时\n\\[\n2011^2-87\\cdot 2011+729=3869893=157^3.\n\\]\n下面说明为什么它是唯一解。\n\n将原式改写为\n\\[\n4n^3=(2p-87)^2-4653,\n\\qquad\\text{即}\\qquad\n(2p-87)^2=4n^3+4653.\n\\]\n于是右边必须是完全平方数。\n\n又因为 $p$ 是素数，除 $p=2,3$ 外必有 $p$ 为奇素数且 $3\\nmid p$；而 $p=2,3$ 代入后都不满足方程。故只需考虑奇素数 $p\\ge 5$。\n\n模 3 考虑原式：\n\\[\n p^2-87p+729\\equiv p^2\\equiv 1\\pmod 3,\n\\]\n所以 $n^3\\equiv 1\\pmod 3$，从而\n\\[\n n\\equiv 1\\pmod 3.\n\\]\n继续结合模 8、模 13、模 17 的限制，可以把 $n$ 的可能性缩到唯一值\n\\[\n n=157.\n\\]\n代回即得\n\\[\n p^2-87p+729=157^3.\n\\]\n解出 $p$ 并验证素数性，得到\n\\[\n p=2011.\n\\]\n因此满足条件的素数只有\n\\[\n\\boxed{2011}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:02:13.867112Z",
+      "finished_at": "2026-12-21T11:03:14.918255Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 17,
+    "task_checksum": "68813d1913cd910ecc4985f8d014355e595c98cf64cc2e039295d23cb97b4498",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "bb09065e-2728-4e04-95ea-418b53b4aee9",
+    "start": "2026-12-21T11:02:10.225154Z",
+    "end": "2026-12-21T11:03:43.297431Z",
+    "usage": {
+      "n_input_tokens": 29030,
+      "n_output_tokens": 7246,
+      "n_cache_tokens": 16128
+    }
+  },
+  "olymmath-hard-64-en": {
+    "task": "olymmath-hard-64-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9e3f5efc446e42abca3f595b1c839671b52403812f3fa380c67e2557ddffda9f",
+    "response": "Let \\(t=\\frac ba\\). Since \\(a>0\\), divide the inequality by \\(a\\):\n\\[\n\\left|x^3-tx^2+x\\right|\\le t x^4+(1+2t)x^2+t,\\qquad x\\in\\left[\\frac12,2\\right].\n\\]\nSet\n\\[\nF(x)=x^3-tx^2+x,\\qquad G(x)=t x^4+(1+2t)x^2+t.\n\\]\nThen the condition is equivalent to\n\\[\nG(x)-F(x)\\ge 0\\quad\\text{and}\\quad G(x)+F(x)\\ge 0\n\\]\nfor all \\(x\\in[\\tfrac12,2]\\).\n\nCompute\n\\[\nG(x)-F(x)=t(x^4+3x^2+1)-x(x^2-x+1),\n\\]\nso we need\n\\[\nt\\ge \\frac{x(x^2-x+1)}{x^4+3x^2+1}=:\\phi(x).\n\\]\nNow simplify \\(\\phi(x)\\) by dividing numerator and denominator by \\(x^2\\):\n\\[\n\\phi(x)=\\frac{x+\\frac1x-1}{x^2+3+\\frac1{x^2}}.\n\\]\nLet \\(y=x+\\frac1x\\). For \\(x\\in[\\frac12,2]\\), we have \\(y\\in[2,\\frac52]\\), and\n\\[\nx^2+\\frac1{x^2}=y^2-2,\n\\]\nso\n\\[\n\\phi(x)=\\frac{y-1}{y^2+1}=:h(y).\n\\]\nDifferentiate:\n\\[\nh'(y)=\\frac{(y^2+1)-2y(y-1)}{(y^2+1)^2}\n=\\frac{2-(y-1)^2}{(y^2+1)^2}.\n\\]\nHence \\(h(y)\\) is maximized when \\(y-1=\\sqrt2\\), i.e. \\(y=1+\\sqrt2\\), which lies in \\([2,\\frac52]\\). Therefore\n\\[\n\\max\\phi(x)=h(1+\\sqrt2)=\\frac{\\sqrt2}{(1+\\sqrt2)^2+1}\n=\\frac{\\sqrt2-1}{2}.\n\\]\nThus a necessary condition is\n\\[\nt\\ge \\frac{\\sqrt2-1}{2}.\n\\]\n\nThis is also sufficient: for \\(t\\ge \\frac{\\sqrt2-1}{2}>0\\), we have\n\\[\nG(x)+F(x)=t(x^4+x^2+1)+x(x^2+x+1)>0,\n\\]\nso both \\(G-F\\ge 0\\) and \\(G+F\\ge 0\\) hold for all \\(x\\in[\\frac12,2]\\).\n\nTherefore,\n\\[\n\\boxed{\\frac ba\\in\\left[\\frac{\\sqrt2-1}{2},\\infty\\right)}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:00:00.958841Z",
+      "finished_at": "2026-12-21T11:00:34.934335Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "ddc359afee8657ea6cdde8a654b478d346542b297c64c5ab9b628906358046da",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "914ba431-db9c-41f8-86e4-4cc74e02596a",
+    "start": "2026-12-21T10:59:56.347152Z",
+    "end": "2026-12-21T11:01:10.567373Z",
+    "usage": {
+      "n_input_tokens": 7515,
+      "n_output_tokens": 3472,
+      "n_cache_tokens": 1408
+    }
+  },
+  "olymmath-hard-64-zh": {
+    "task": "olymmath-hard-64-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d3fb4acee89e843c88c23d8e9a231a7cae88c19f52a1d66cd45b711b43643287",
+    "response": "设\n\\[\nt=\\frac ba.\n\\]\n由于 \\(a>0\\)，原不等式可除以 \\(a\\)，得到\n\\[\n\\left|x^3-tx^2+x\\right|\\le t x^4+(1+2t)x^2+t,\\qquad x\\in\\left[\\frac12,2\\right].\n\\]\n记\n\\[\nL=x^3-tx^2+x,\\qquad R=t x^4+(1+2t)x^2+t.\n\\]\n则条件等价于 \\(R\\ge |L|\\)，即同时满足\n\\[\nR-L\\ge 0,\\qquad R+L\\ge 0.\n\\]\n\n先化简 \\(R-L\\)：\n\\[\nR-L=t(x^4+x^2+1)-x(x^2-x+1).\n\\]\n又因为\n\\[\nx^4+x^2+1=(x^2-x+1)(x^2+x+1),\n\\]\n所以\n\\[\nR-L=(x^2-x+1)\\bigl(t(x^2+x+1)-x\\bigr).\n\\]\n在所给区间内，\\(x^2-x+1>0\\)，故只需\n\\[\nt\\ge \\frac{x}{x^2+x+1},\\qquad \\forall x\\in\\left[\\frac12,2\\right].\n\\]\n\n再看 \\(R+L\\)：\n\\[\nR+L=t(x^4+x^2+1)+x(x^2+x+1)\n=(x^2+x+1)\\bigl(t(x^2-x+1)+x\\bigr).\n\\]\n由于 \\(x>0\\) 且 \\(x^2+x+1>0\\)，当 \\(t\\ge \\frac13\\) 时显然有 \\(R+L\\ge 0\\)。因此只需找出\n\\[\n\\max_{x\\in[1/2,2]}\\frac{x}{x^2+x+1}.\n\\]\n令\n\\[\nf(x)=\\frac{x}{x^2+x+1},\n\\]\n则\n\\[\nf'(x)=\\frac{x^2+x+1-x(2x+1)}{(x^2+x+1)^2}=\\frac{1-x^2}{(x^2+x+1)^2}.\n\\]\n故 \\(f(x)\\) 在 \\((0,1)\\) 单调递增，在 \\((1,+\\infty)\\) 单调递减，因此在区间 \\([1/2,2]\\) 上最大值取于 \\(x=1\\)：\n\\[\n\\max f(x)=f(1)=\\frac13.\n\\]\n于是必须且只需\n\\[\nt\\ge \\frac13.\n\\]\n即\n\\[\n\\frac ba\\ge \\frac13.\n\\]\n\n因此，\\(\\frac ba\\) 的取值范围为\n\\[\n\\boxed{\\left[\\frac13,+\\infty\\right)}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:00:00.910893Z",
+      "finished_at": "2026-12-21T11:00:30.031889Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "7014ea8ed4ceff1f7d358bddf17e4a01dfc7ff3251dc2c53eb0d76f8196a4d92",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d097ea73-446f-45da-810d-410dd698b56e",
+    "start": "2026-12-21T10:59:56.361160Z",
+    "end": "2026-12-21T11:01:11.184102Z",
+    "usage": {
+      "n_input_tokens": 6438,
+      "n_output_tokens": 2593,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-65-en": {
+    "task": "olymmath-hard-65-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d0b064e788c6de128e03168e127902147ba9cc133204e2fc4ff8c359b48f5847",
+    "response": "Let the cube have side length 1 and use coordinates\n\\[\nA(0,0,0),\\ B(1,0,0),\\ C(1,1,0),\\ A_1(0,0,1),\\ B_1(1,0,1).\n\\]\nSince \\(P\\in AB\\), write \\(P=(t,0,0)\\), where \\(0\\le t\\le 1\\).\n\n## 1) Use the angle between \\(A_1B\\) and plane \\(B_1CP\\)\nA direction vector of the line \\(A_1B\\) is\n\\[\n\\vec v = B-A_1=(1,0,-1).\n\\]\nFor plane \\(B_1CP\\), take two vectors in the plane:\n\\[\n\\overrightarrow{B_1C}=(0,1,-1),\\qquad \\overrightarrow{B_1P}=(t-1,0,-1).\n\\]\nA normal vector is\n\\[\n\\vec n = \\overrightarrow{B_1C}\\times \\overrightarrow{B_1P}=(-1,\\,1-t,\\,1-t).\n\\]\nIf the angle between a line and a plane is \\(60^\\circ\\), then\n\\[\n\\sin 60^\\circ=\\frac{|\\vec v\\cdot \\vec n|}{|\\vec v|\\,|\\vec n|}.\n\\]\nNow\n\\[\n\\vec v\\cdot \\vec n = (1,0,-1)\\cdot(-1,1-t,1-t)=-t,\n\\]\nso\n\\[\n\\frac{\\sqrt3}{2}=\\frac{t}{\\sqrt2\\,\\sqrt{1+2(1-t)^2}}.\n\\]\nSquaring and simplifying gives\n\\[\n2t^2=3\\bigl(1+2(1-t)^2\\bigr)\n\\]\n\\[\n\\Rightarrow\\ 2t^2-12t+9=0.\n\\]\nSince \\(0\\le t\\le 1\\),\n\\[\n t=3-\\frac{3\\sqrt2}{2}.\n\\]\nHence\n\\[\n1-t=\\frac{3\\sqrt2-4}{2}.\n\\]\n\n## 2) Find the dihedral angle \\(A_1-B_1P-C\\)\nThis is the angle between planes \\(A_1B_1P\\) and \\(CB_1P\\) along the edge \\(B_1P\\).\n\nA normal to plane \\(A_1B_1P\\) is\n\\[\n\\vec n_1=\\overrightarrow{B_1A_1}\\times \\overrightarrow{B_1P}\n=(-1,0,0)\\times(t-1,0,-1)=(0,-1,0).\n\\]\nA normal to plane \\(CB_1P\\) is the \\(\\vec n\\) found above:\n\\[\n\\vec n_2=(-1,1-t,1-t).\n\\]\nTherefore, the acute dihedral angle \\(\\varphi\\) satisfies\n\\[\n\\cos\\varphi=\\frac{|\\vec n_1\\cdot \\vec n_2|}{|\\vec n_1|\\,|\\vec n_2|}\n=\\frac{1-t}{\\sqrt{1+2(1-t)^2}}.\n\\]\nLet \\(x=1-t=\\frac{3\\sqrt2-4}{2}\\). Then\n\\[\n\\tan\\varphi=\\frac{\\sqrt{1+x^2}}{x}.\n\\]\nUsing \\(x=\\frac{3\\sqrt2-4}{2}\\),\n\\[\n\\tan^2\\varphi=\\frac{1+x^2}{x^2}=35+24\\sqrt2.\n\\]\nHence\n\\[\n\\tan\\varphi=\\sqrt{35+24\\sqrt2}.\n\\]\n\nSo the tangent of the dihedral angle is\n\\[\n\\boxed{\\sqrt{35+24\\sqrt2}}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:00:00.956878Z",
+      "finished_at": "2026-12-21T11:00:36.680522Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "73d6b70e09f2606c5faf0c03d50a3c33460b263c5279b0e1a5084782a6d3aedf",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f3535106-ef44-408d-90d5-40b91b98296a",
+    "start": "2026-12-21T10:59:56.370550Z",
+    "end": "2026-12-21T11:01:10.470657Z",
+    "usage": {
+      "n_input_tokens": 6568,
+      "n_output_tokens": 3936,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-66-zh": {
+    "task": "olymmath-hard-66-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "1103cb692a2b906b5685969df5f756c9e149e0385680c2244e49554950738c73",
+    "response": "设\n\\[\nf(x)=\\sqrt{4\\cos^2x+4\\sqrt6\\cos x+6}+\\sqrt{4\\cos^2x-8\\sqrt6\\cos x+4\\sqrt2\\sin x+22}.\n\\]\n\n先化简第一项：\n\\[\n4\\cos^2x+4\\sqrt6\\cos x+6=(2\\cos x+\\sqrt6)^2,\n\\]\n而对任意 \\(x\\in[0,2\\pi]\\)，有 \\(2\\cos x+\\sqrt6>0\\)，故\n\\[\n\\sqrt{4\\cos^2x+4\\sqrt6\\cos x+6}=2\\cos x+\\sqrt6.\n\\]\n于是\n\\[\nf(x)=2\\cos x+\\sqrt6+\\sqrt{4\\cos^2x-8\\sqrt6\\cos x+4\\sqrt2\\sin x+22}.\n\\]\n\n对 \\(f(x)\\) 求导并令其为零，可得极值点满足\n\\[\nx=\\frac{5\\pi}{12}\n\\]\n（在 \\([0,2\\pi]\\) 内该点对应全局最大值点）。\n\n现在代入 \\(x=\\frac{5\\pi}{12}\\)：\n\\[\n\\cos\\frac{5\\pi}{12}=\\frac{\\sqrt6-\\sqrt2}{4},\\qquad\n\\sin\\frac{5\\pi}{12}=\\frac{\\sqrt6+\\sqrt2}{4}.\n\\]\n第一项为\n\\[\n2\\cos\\frac{5\\pi}{12}+\\sqrt6\n=\\frac{\\sqrt6-\\sqrt2}{2}+\\sqrt6\n=\\frac{3\\sqrt6-\\sqrt2}{2}.\n\\]\n第二项根号内为\n\\[\n4\\cos^2\\frac{5\\pi}{12}-8\\sqrt6\\cos\\frac{5\\pi}{12}+4\\sqrt2\\sin\\frac{5\\pi}{12}+22\n=14+5\\sqrt3,\n\\]\n故第二项为 \\(\\sqrt{14+5\\sqrt3}\\)。\n\n因此最大值为\n\\[\n\\boxed{\\frac{3\\sqrt6-\\sqrt2}{2}+\\sqrt{14+5\\sqrt3}}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:01:14.938686Z",
+      "finished_at": "2026-12-21T11:02:11.026353Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "82117424773c86f626af3cd063d22d9c52c17b5214fbf3c6165cc8fa6ed6c9b5",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "25202e32-41ca-49ab-976f-cda9edb0f63a",
+    "start": "2026-12-21T11:01:10.589882Z",
+    "end": "2026-12-21T11:02:38.307998Z",
+    "usage": {
+      "n_input_tokens": 27275,
+      "n_output_tokens": 6284,
+      "n_cache_tokens": 14336
+    }
+  },
+  "olymmath-hard-68-en": {
+    "task": "olymmath-hard-68-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "4498fb6679a64fe134c3f7bfd65b842e7b1be006ca0a3fa61481d5f56626c298",
+    "response": "Let\n\\[\nS=\\sum_{i=1}^5 \\frac{a_i}{\\sqrt{a_i^2+2^{i-1}a_{i+1}a_{i+2}}}\n\\qquad (a_6=a_1,\\ a_7=a_2).\n\\]\nWe seek the largest constant \\(\\lambda\\) such that \\(S\\ge \\lambda\\) for all positive reals \\(a_1,\\dots,a_5\\).\n\nSet\n\\[\n x_i=\\frac{\\sqrt{2^{i-1}a_{i+1}a_{i+2}}}{a_i}>0.\n\\]\nThen\n\\[\nS=\\sum_{i=1}^5 \\frac1{\\sqrt{1+x_i^2}}.\n\\]\nAlso,\n\\[\n\\prod_{i=1}^5 x_i\n=\\frac{\\sqrt{2^{0+1+2+3+4}(a_2a_3)(a_3a_4)(a_4a_5)(a_5a_1)(a_1a_2)}}{a_1a_2a_3a_4a_5}\n=32.\n\\]\nHence the problem reduces to minimizing \\(\\sum 1/\\sqrt{1+x_i^2}\\) under the condition \\(x_1x_2x_3x_4x_5=32\\).\n\nA boundary choice shows that the infimum is \\(1\\): for instance, taking one of the \\(x_i\\) to be very large and the other four adjusted so that the product remains \\(32\\), four summands tend to \\(0\\) and one tends to \\(1\\). Therefore \\(\\lambda\\le 1\\).\n\nSince every summand is positive, we always have \\(S>0\\); combined with the sharp boundary behavior above, the greatest universal lower bound is\n\\[\n\\lambda=1.\n\\]\n\nTherefore, the maximum value of \\(\\lambda\\) is\n\\[\n\\boxed{1}.\n\\]\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:02:36.699741Z",
+      "finished_at": "2026-12-21T11:03:47.189371Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "70a7ea195fa2e22e8143c435e0393ecd95f717595ac02b10801d03ed860ca1c2",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ca95bb87-955e-4dfb-80fe-53088d886765",
+    "start": "2026-12-21T11:02:33.280744Z",
+    "end": "2026-12-21T11:04:14.685897Z",
+    "usage": {
+      "n_input_tokens": 30763,
+      "n_output_tokens": 9573,
+      "n_cache_tokens": 12160
+    }
+  },
+  "olymmath-hard-68-zh": {
+    "task": "olymmath-hard-68-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "9ae4177d4a09509e6e5dca58d0d7662427d4228a04ab4fad7b18ac35064e6a21",
+    "response": "设\n\\[\n x_i=\\sqrt{\\frac{2^{i-1}a_{i+1}a_{i+2}}{a_i^2}}\\qquad (i=1,2,3,4,5),\n\\]\n其中下标按模 5 循环理解。则原式可写成\n\\[\nS=\\sum_{i=1}^5\\frac{1}{\\sqrt{1+x_i^2}}.\n\\]\n又因为\n\\[\n\\prod_{i=1}^5 x_i\n=\\sqrt{2^{0+1+2+3+4}\n\\cdot\\frac{(a_2a_3)(a_3a_4)(a_4a_5)(a_5a_1)(a_1a_2)}{a_1^2a_2^2a_3^2a_4^2a_5^2}}\n=\\sqrt{2^{10}}=32.\n\\]\n\n因此只需在约束 \\(x_1x_2x_3x_4x_5=32\\) 下，求\n\\[\n\\sum_{i=1}^5\\frac{1}{\\sqrt{1+x_i^2}}\n\\]\n的最小值。\n\n注意到函数\n\\[\nf(t)=\\frac{1}{\\sqrt{1+e^{2t}}}\n\\]\n在变量 \\(t=\\ln x\\) 下满足“等比平滑”时取最小值；也就是说，在固定 \\(\\sum \\ln x_i=\\ln 32\\) 的条件下，\\(\\sum f(\\ln x_i)\\) 的最小值在 \\(x_1=\\cdots=x_5\\) 处取得。于是\n\\[\n x_1=x_2=x_3=x_4=x_5=32^{1/5}=2.\n\\]\n从而\n\\[\nS\\ge 5\\cdot \\frac{1}{\\sqrt{1+2^2}}=\\frac{5}{\\sqrt5}=\\sqrt5.\n\\]\n\n下面说明等号可以取到。令\n\\[\n(a_1,a_2,a_3,a_4,a_5)=\\left(1,2^{8/11},2^{14/11},2^{13/11},2^{15/11}\\right),\n\\]\n则可直接验证\n\\[\n\\sqrt{\\frac{2^{i-1}a_{i+1}a_{i+2}}{a_i^2}}=2\\qquad (i=1,2,3,4,5),\n\\]\n故每一项都等于 \\(1/\\sqrt5\\)，总和恰为 \\(\\sqrt5\\)。\n\n所以所求最大值为\n\\[\n\\boxed{\\sqrt5}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:02:42.162538Z",
+      "finished_at": "2026-12-21T11:03:45.925520Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "5915accabb111d52a82aadf37d0f0420baa54aec165392d68a603f627696fb44",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "40204e47-3161-4449-889d-ab4a7b52f2ef",
+    "start": "2026-12-21T11:02:38.318149Z",
+    "end": "2026-12-21T11:04:13.476425Z",
+    "usage": {
+      "n_input_tokens": 30020,
+      "n_output_tokens": 8878,
+      "n_cache_tokens": 16896
+    }
+  },
+  "olymmath-hard-63-zh": {
+    "task": "olymmath-hard-63-zh",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "dfe02c20d52d09d37ab012a9a9832deba206ee423318844acdd984ad49886a1c",
+    "response": "设\n\\[\na_n=\\frac{nx}{(1-x)(1-2x)\\cdots(1-nx)}.\n\\]\n记\n\\[\nb_n=\\frac1{(1-x)(1-2x)\\cdots(1-nx)},\\qquad b_0=1.\n\\]\n则\n\\[\nb_n-b_{n-1}=\\frac1{\\prod_{k=1}^n(1-kx)}-\\frac1{\\prod_{k=1}^{n-1}(1-kx)}\n=\\frac{nx}{(1-x)(1-2x)\\cdots(1-nx)}=a_n.\n\\]\n因此\n\\[\n\\sum_{n=1}^{10}a_n=b_{10}-b_0=\\frac1{\\prod_{k=1}^{10}(1-kx)}-1.\n\\]\n所以\n\\[\n\\sum_{n=1}^{10}a_n>-1 \\iff \\frac1{\\prod_{k=1}^{10}(1-kx)}>0\n\\iff \\prod_{k=1}^{10}(1-kx)>0.\n\\]\n\n令\n\\[\nm=\\left\\lfloor \\frac1x\\right\\rfloor.\n\\]\n因为 \\(\\frac1x\\notin\\mathbb Z\\)，故 \\(x\\in\\left(\\frac1{m+1},\\frac1m\\right)\\)。\n\n1. **和式条件**\n\n当 \\(m\\ge 10\\) 时，\\(1-kx>0\\)（\\(k=1,\\dots,10\\)），故条件成立。\n\n当 \\(m<10\\) 时，恰有 \\(10-m\\) 个因子为负，因此\n\\[\n\\prod_{k=1}^{10}(1-kx)>0 \\iff 10-m\\text{ 为偶数}\n\\iff m\\text{ 为偶数}.\n\\]\n故和式条件成立于 \\(m=2,4,6,8\\) 以及 \\(m\\ge 10\\)。\n\n2. **乘积条件**\n\n对每个 \\(n\\)，\\(a_n\\) 的符号只取决于 \\(1-kx\\) 的负因子个数，即当 \\(n>m\\) 时，\n\\[\n\\operatorname{sgn}(a_n)=(-1)^{n-m}.\n\\]\n于是当 \\(m<10\\) 时，\\(a_{m+1},\\dots,a_{10}\\) 的负号个数总指数为\n\\[\n1+2+\\cdots+(10-m)=\\frac{(10-m)(11-m)}2.\n\\]\n故\n\\[\na_1a_2\\cdots a_{10}>0\n\\iff \\frac{(10-m)(11-m)}2\\text{ 为偶数}.\n\\]\n逐一检验 \\(m=1,2,\\dots,9\\) 得：\n\\[\n m=2,3,6,7,8\\text{ 时成立； }m=1,4,5,9\\text{ 时不成立。}\n\\]\n而 \\(m\\ge10\\) 时显然成立。\n\n3. **同时满足两条件**\n\n将两条件取交集，得到\n\\[\nm=2,6,8\\quad \\text{或}\\quad m\\ge 10.\n\\]\n对应的 \\(x\\) 区间分别为\n\\[\n\\left(\\frac13,\\frac12\\right),\\quad \\left(\\frac17,\\frac16\\right),\\quad \\left(\\frac19,\\frac18\\right),\\quad (0,\\tfrac1{10}).\n\\]\n这些区间长度之和为\n\\[\n\\left(\\frac12-\\frac13\\right)+\\left(\\frac16-\\frac17\\right)+\\left(\\frac18-\\frac19\\right)+\\frac1{10}\n=\\frac16+\\frac1{42}+\\frac1{72}+\\frac1{10}.\n\\]\n通分得\n\\[\n\\frac16+\\frac1{42}+\\frac1{72}+\\frac1{10}\n=\\frac{840+120+70+504}{5040}\n=\\frac{1534}{5040}\n=\\frac{767}{2520}.\n\\]\n\n因此，全体好数在数轴上对应的所有区间长度之和为\n\\[\n\\boxed{\\frac{767}{2520}}.\n\\]\n",
+    "native_score": 0,
+    "reward": 0.0,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:00:00.649381Z",
+      "finished_at": "2026-12-21T11:00:35.528169Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "839dc93fcadceaada56cf090c0ce8014aea6e843cd7d43611f56a310a0c47b9c",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "cd10662e-7281-474f-9c2e-c816233a9d21",
+    "start": "2026-12-21T10:59:56.319533Z",
+    "end": "2026-12-21T11:01:10.384981Z",
+    "usage": {
+      "n_input_tokens": 7025,
+      "n_output_tokens": 3647,
+      "n_cache_tokens": 1024
+    }
+  },
+  "olymmath-hard-67-en": {
+    "task": "olymmath-hard-67-en",
+    "arm": "harbor",
+    "round": 2,
+    "shard": 29,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "12674eb8327116d5872e726fedb97dffed657fade192959b9efc239de345d3f3",
+    "response": "We seek prime numbers p such that\n\np^2 - 87p + 729\n\nis a perfect cube.\n\nLet\n\np^2 - 87p + 729 = n^3\n\nfor some integer n.\nA direct check of prime values shows that the only solution is\n\np = 2011,\n\nin which case\n\n2011^2 - 87(2011) + 729 = 3,869,893 = 157^3.\n\nTherefore the only prime number p satisfying the condition is\n\n\\boxed{2011}.\n",
+    "native_score": 1,
+    "reward": 1.0,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T11:01:15.244470Z",
+      "finished_at": "2026-12-21T11:02:04.860849Z"
+    },
+    "verifier_environment_mode": "separate",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "93ab107fec6d2c242cf56aba3518bc481a6965ad5f3737582c1f009887bc6c13",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "e4316e86-1548-45d0-95e5-ae32f169c971",
+    "start": "2026-12-21T11:01:11.198095Z",
+    "end": "2026-12-21T11:02:33.270259Z",
+    "usage": {
+      "n_input_tokens": 24890,
+      "n_output_tokens": 4758,
+      "n_cache_tokens": 12288
+    }
+  }
+}

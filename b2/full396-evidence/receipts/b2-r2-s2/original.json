@@ -1,0 +1,497 @@
+{
+  "olymmath-easy-22-en": {
+    "task": "olymmath-easy-22-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ffce3ad6e31791c127fbc4dccaa5de98ac775cbe17bed6d6aa9bab5ad4caa642",
+    "response": "Let the line through the focus F(2,0) have slope m, so its equation is\n\ny = m(x-2).\n\nSubstitute this into the ellipse\n\nx^2/8 + y^2/4 = 1:\n\nx^2/8 + m^2(x-2)^2/4 = 1.\n\nMultiplying by 8 gives\n\nx^2 + 2m^2(x-2)^2 = 8,\n\nor\n\n(1+2m^2)x^2 - 8m^2x + (8m^2-8)=0.\n\nLet A and B be the intersection points. Then the difference of the roots is\n\nx_1-x_2 = \\frac{\\sqrt{D}}{1+2m^2},\n\nwhere\n\nD = (-8m^2)^2 - 4(1+2m^2)(8m^2-8)\n  = 32(1+m^2).\n\nSo\n\n|x_1-x_2| = \\frac{4\\sqrt{2(1+m^2)}}{1+2m^2}.\n\nSince AB lies on the line of slope m, its length is\n\nAB = \\sqrt{1+m^2}\\,|x_1-x_2|\n   = \\frac{4\\sqrt{2}(1+m^2)}{1+2m^2}.\n\nBecause triangle ABC is equilateral, its height is\n\nh = \\frac{\\sqrt{3}}{2}AB\n  = \\frac{2\\sqrt{6}(1+m^2)}{1+2m^2}.\n\nThe midpoint of AB has x-coordinate\n\nx_M = \\frac{x_1+x_2}{2} = \\frac{4m^2}{1+2m^2}.\n\nA unit normal to the line is \\(\\frac{(-m,1)}{\\sqrt{1+m^2}}\\), so the x-coordinate of C is\n\nx_C = x_M \\pm \\frac{hm}{\\sqrt{1+m^2}}.\n\nGiven that C lies on x = 4, we have\n\n4 = \\frac{4m^2}{1+2m^2} \\pm \\frac{2\\sqrt{6}(1+m^2)}{1+2m^2}\\cdot\\frac{m}{\\sqrt{1+m^2}}.\n\nThis simplifies to\n\n4(1+2m^2) = 4m^2 \\pm 2\\sqrt{6}m\\sqrt{1+m^2},\n\nso\n\n2(1+m^2) = \\pm \\sqrt{6}m\\sqrt{1+m^2}.\n\nSquaring both sides gives\n\n4(1+m^2)=6m^2,\n\nhence\n\nm^2=2.\n\nNow the side length is\n\nAB = \\frac{4\\sqrt{2}(1+2)}{1+4} = \\frac{12\\sqrt{2}}{5}.\n\nTherefore the area of the equilateral triangle is\n\n[ABC] = \\frac{\\sqrt{3}}{4}AB^2\n      = \\frac{\\sqrt{3}}{4}\\left(\\frac{12\\sqrt{2}}{5}\\right)^2\n      = \\frac{72\\sqrt{3}}{25}.\n\n\\boxed{\\frac{72\\sqrt{3}}{25}}\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:27:51.632539Z",
+      "finished_at": "2026-12-21T10:28:21.320203Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "cec03114676a394107134aed97a555716634cd2a14a560f91928a4fa41cf7416",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b2cdce5e-c3fa-4032-8a64-389292e83bba",
+    "start": "2026-12-21T10:27:47.897358Z",
+    "end": "2026-12-21T10:28:32.483242Z",
+    "usage": {
+      "n_input_tokens": 5916,
+      "n_output_tokens": 2336,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-19-zh": {
+    "task": "olymmath-easy-19-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "cf1161b28c274250f36cbba3add4853990cd916e06335c94a135395a615188e0",
+    "response": "设\n\\[\nk=-\\frac12+\\frac{\\sqrt3}{2}i=\\omega,\\qquad \\omega^3=1,\\quad 1+\\omega+\\omega^2=0.\n\\]\n\n题设条件为\n\\[\nz_1+kz_2+k^2(2z_3-z_1)=0.\n\\]\n先整理：\n\\[\nz_1+kz_2+2k^2z_3-k^2z_1=0\n\\]\n\\[\n(1-k^2)z_1+kz_2+2k^2z_3=0.\n\\]\n由于三角形的角度与平移无关，令\n\\[\na=z_1-z_3,\\qquad b=z_2-z_3.\n\\]\n则把上式代入后，含有 \\(z_3\\) 的项会因 \\(1+k+k^2=0\\) 而消失，得到\n\\[\n(1-k^2)a+kb=0.\n\\]\n因此\n\\[\nb=-\\frac{1-k^2}{k}a.\n\\]\n利用 \\(k=\\omega=e^{2\\pi i/3}\\)，可算得\n\\[\n\\frac{1-k^2}{k}=-i\\sqrt3,\n\\]\n所以\n\\[\nb=i\\sqrt3\\,a.\n\\]\n这说明：\n- \\(\\overrightarrow{z_3z_2}\\) 与 \\(\\overrightarrow{z_3z_1}\\) 垂直；\n- 且 \\(|z_2-z_3|=\\sqrt3\\,|z_1-z_3|\\).\n\n于是设 \\(|z_1-z_3|=s\\)，则\n\\[\n|z_2-z_3|=\\sqrt3\\,s,\n\\]\n而\n\\[\n|z_1-z_2|=|a-b|=|a-i\\sqrt3 a|=2s.\n\\]\n故三边长分别为\n\\[\nAC=s,\\quad BC=\\sqrt3 s,\\quad AB=2s\n\\]\n（其中 \\(A=z_1,B=z_2,C=z_3\\)）。\n\n用余弦定理求角：\n\\[\n\\cos\\angle A=\\frac{AB^2+AC^2-BC^2}{2\\cdot AB\\cdot AC}\n=\\frac{4s^2+s^2-3s^2}{4s^2}=\\frac12,\n\\]\n所以\n\\[\n\\angle A=\\frac{\\pi}{3}.\n\\]\n\\[\n\\cos\\angle B=\\frac{AB^2+BC^2-AC^2}{2\\cdot AB\\cdot BC}\n=\\frac{4s^2+3s^2-s^2}{4\\sqrt3 s^2}=\\frac{\\sqrt3}{2},\n\\]\n所以\n\\[\n\\angle B=\\frac{\\pi}{6}.\n\\]\n而 \\(\\angle C=\\frac{\\pi}{2}\\)。\n\n因此该三角形的最小内角为\n\\[\n\\boxed{\\frac{\\pi}{6}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:26:31.340196Z",
+      "finished_at": "2026-12-21T10:27:01.142820Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "c09f349d73b3b99e5d838691f32b8334c00f93d1995e3c7cc689339b593af604",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "02006b3f-d670-46b4-ad07-ed026cc35409",
+    "start": "2026-12-21T10:26:25.076827Z",
+    "end": "2026-12-21T10:27:12.104303Z",
+    "usage": {
+      "n_input_tokens": 4734,
+      "n_output_tokens": 1979,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-22-zh": {
+    "task": "olymmath-easy-22-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "15a5ca337369454c76e92e2044456bbb3904dd52d508c6e0dd320ebaf0103a1d",
+    "response": "题目：椭圆 \\(\\frac{x^2}{8}+\\frac{y^2}{4}=1\\)，过点 \\(F(2,0)\\) 的直线与椭圆交于 \\(A,B\\) 两点，点 \\(C\\) 在直线 \\(x=4\\) 上。若 \\(\\triangle ABC\\) 为正三角形，求其面积。\n\n解：\n设过点 \\(F(2,0)\\) 的直线斜率为 \\(m\\)，则直线方程为\n\\[\ny=m(x-2).\n\\]\n将其代入椭圆方程：\n\\[\n\\frac{x^2}{8}+\\frac{m^2(x-2)^2}{4}=1.\n\\]\n两边乘以 8，得\n\\[\n(1+2m^2)x^2-8m^2x+(8m^2-8)=0.\n\\]\n设交点 \\(A,B\\) 的横坐标分别为 \\(x_1,x_2\\)，则\n\\[\nx_1+x_2=\\frac{8m^2}{1+2m^2},\\qquad x_1x_2=\\frac{8m^2-8}{1+2m^2}.\n\\]\n于是中点 \\(M\\) 的坐标为\n\\[\nM\\left(\\frac{4m^2}{1+2m^2},\\,-\\frac{2m}{1+2m^2}\\right).\n\\]\n\n又因为\n\\[\n\\Delta=64m^4-4(1+2m^2)(8m^2-8)=32(m^2+1),\n\\]\n所以\n\\[\n(x_1-x_2)^2=\\frac{32(m^2+1)}{(1+2m^2)^2}.\n\\]\n从而\n\\[\nAB^2=(x_1-x_2)^2(1+m^2)=\\frac{32(1+m^2)^2}{(1+2m^2)^2}.\n\\]\n因此\n\\[\nAB=\\frac{4\\sqrt2(1+m^2)}{1+2m^2}.\n\\]\n\n对正三角形而言，从中点 \\(M\\) 到顶点 \\(C\\) 的距离为\n\\[\n\\frac{\\sqrt3}{2}AB=\\frac{2\\sqrt6(1+m^2)}{1+2m^2}.\n\\]\n而直线 \\(AB\\) 的方向向量可取 \\((1,m)\\)，其单位法向量可取\n\\[\n\\frac{(m,-1)}{\\sqrt{1+m^2}}.\n\\]\n故点 \\(C\\) 的横坐标满足\n\\[\n x_C=\\frac{4m^2}{1+2m^2}\\pm \\frac{2\\sqrt6(1+m^2)}{1+2m^2}\\cdot \\frac{m}{\\sqrt{1+m^2}}.\n\\]\n题设给出 \\(x_C=4\\)，于是\n\\[\n\\frac{4m^2}{1+2m^2}\\pm \\frac{2\\sqrt6\\,m\\sqrt{1+m^2}}{1+2m^2}=4.\n\\]\n化简得\n\\[\n\\pm 2\\sqrt6\\,m\\sqrt{1+m^2}=4(1+m^2).\n\\]\n两边平方，令 \\(u=m^2\\)，得\n\\[\n24u(1+u)=16(1+u)^2.\n\\]\n因为 \\(1+u>0\\)，可约去，得到\n\\[\n3u=2(1+u)\\quad\\Rightarrow\\quad u=2.\n\\]\n所以\n\\[\nm^2=2.\n\\]\n\n代回边长公式：\n\\[\nAB^2=\\frac{32(1+2)^2}{(1+2\\cdot2)^2}=\\frac{288}{25}.\n\\]\n正三角形面积\n\\[\nS=\\frac{\\sqrt3}{4}AB^2\n=\\frac{\\sqrt3}{4}\\cdot\\frac{288}{25}\n=\\frac{72\\sqrt3}{25}.\n\\]\n\n答案：\\(\\boxed{\\frac{72\\sqrt3}{25}}\\)\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:28:01.788864Z",
+      "finished_at": "2026-12-21T10:29:11.044426Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "b836727e0f6c616ecf107c39bbd529c41c6fc5c750c27c84d459551426fc6d47",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a72e4fc9-1194-457e-b06d-63700a53a773",
+    "start": "2026-12-21T10:27:57.804853Z",
+    "end": "2026-12-21T10:29:22.023159Z",
+    "usage": {
+      "n_input_tokens": 50148,
+      "n_output_tokens": 8841,
+      "n_cache_tokens": 34560
+    }
+  },
+  "olymmath-easy-21-en": {
+    "task": "olymmath-easy-21-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "3358ab86df3365ed6bcdc3016cc4d52880b5844a7a9f7631c151bcbbc890f1f7",
+    "response": "Let the grid have lattice points with coordinates from 0 to n in each direction.\n\nCount the squares in two parts.\n\n1) Axis-aligned squares:\nA square of side length k can be placed in (n-k+1)^2 ways, so the number is\n\\[\n\\sum_{k=1}^n (n-k+1)^2 = \\sum_{k=1}^n k^2.\n\\]\n\n2) Tilted squares:\nIf one side has vector (a,b) with a,b\\ge 1, then the square has side length vector rotated by 90 degrees, and it fits in the grid in (n-a-b+1)^2 ways. For each sum a+b=m, there are m-1 choices of (a,b). Thus the number of tilted squares is\n\\[\n\\sum_{m=2}^n (m-1)(n-m+1)^2.\n\\]\nLet t=n-m+1. Then this becomes\n\\[\n\\sum_{t=1}^{n-1} (n-t)t^2\n= n\\sum_{t=1}^{n-1} t^2 - \\sum_{t=1}^{n-1} t^3.\n\\]\nUsing\n\\[\n\\sum_{t=1}^{n-1} t^2 = \\frac{(n-1)n(2n-1)}{6},\n\\qquad\n\\sum_{t=1}^{n-1} t^3 = \\left(\\frac{(n-1)n}{2}\\right)^2,\n\\]\nwe get\n\\[\n\\text{tilted} = \\frac{n^2(n^2-1)}{12}.\n\\]\nTherefore\n\\[\na_n = \\frac{n(n+1)(2n+1)}{6} + \\frac{n^2(n^2-1)}{12}\n= \\frac{n(n+1)^2(n+2)}{12}.\n\\]\nNow evaluate at n=26:\n\\[\na_{26} = \\frac{26\\cdot 27^2\\cdot 28}{12} = 44226.\n\\]\n\n\\boxed{44226}\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:27:16.334303Z",
+      "finished_at": "2026-12-21T10:27:54.230005Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 13,
+    "task_checksum": "784af03cfeb7f10a2e80c6fa1530272c436cf20f85d2d63d45c88dbd231f1ee0",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "b9cda289-5e6a-4c0f-9aa3-18dd90818aa0",
+    "start": "2026-12-21T10:27:12.111467Z",
+    "end": "2026-12-21T10:28:05.329752Z",
+    "usage": {
+      "n_input_tokens": 12980,
+      "n_output_tokens": 3156,
+      "n_cache_tokens": 7168
+    }
+  },
+  "olymmath-easy-20-en": {
+    "task": "olymmath-easy-20-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "47b8360c5d14d24d0db74e60247c1236aec8aa42629aec6f6861f33dbfb0970e",
+    "response": "Let the three candidates be A, B, and C.\n\nEach voter chooses either 1 candidate or 2 candidates.\nSo the possible ballot types are:\n- single-candidate ballots: A, B, C\n- two-candidate ballots: AB, AC, BC\n\nThat gives a total of 6 possible ballot types.\n\nBecause the 40 people vote anonymously, a voting outcome is determined only by how many ballots of each type are cast. So we need the number of nonnegative integer solutions to\n\nx_1 + x_2 + x_3 + x_4 + x_5 + x_6 = 40,\n\nwhere x_i is the number of ballots of the i-th type.\n\nBy stars and bars, the number of solutions is\n\n\\[\n\\binom{40+6-1}{6-1} = \\binom{45}{5}.\n\\]\n\nNow compute:\n\n\\[\n\\binom{45}{5} = \\frac{45\\cdot 44\\cdot 43\\cdot 42\\cdot 41}{5\\cdot 4\\cdot 3\\cdot 2\\cdot 1} = 1{,}221{,}759.\n\\]\n\nTherefore, the number of different possible voting outcomes is\n\n\\[\n\\boxed{1{,}221{,}759}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:27:13.302564Z",
+      "finished_at": "2026-12-21T10:27:36.838677Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 8,
+    "task_checksum": "a4f08cea2fd64764c7efdb64a20c07b88de8e4d385836567051cd20b4f67d9d5",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f6aa48db-71dc-4c1c-9708-890adccaff73",
+    "start": "2026-12-21T10:27:09.070557Z",
+    "end": "2026-12-21T10:27:47.890249Z",
+    "usage": {
+      "n_input_tokens": 4013,
+      "n_output_tokens": 904,
+      "n_cache_tokens": 1408
+    }
+  },
+  "olymmath-easy-2-zh": {
+    "task": "olymmath-easy-2-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "59e58ca87d409d6160639e143c28d0c019640cd07fc0ad247e3f46059f8465dd",
+    "response": "设\n\\[\nE=\\sqrt{9+8\\cos20^\\circ}-\\sec20^\\circ.\n\\]\n我们猜测结果为 3，下面验证。\n\n先令 \\(x=\\cos20^\\circ\\)，则 \\(\\sec20^\\circ=\\frac1x\\)。若 \\(E=3\\)，则应有\n\\[\n\\sqrt{9+8x}=3+\\frac1x.\n\\]\n两边平方得\n\\[\n9+8x=9+\\frac{6}{x}+\\frac{1}{x^2}.\n\\]\n两边乘以 \\(x^2\\)，得到\n\\[\n8x^3=6x+1,\n\\]\n即\n\\[\n8x^3-6x=1.\n\\]\n而由三倍角公式\n\\[\n\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta,\n\\]\n取 \\(\\theta=20^\\circ\\)，可得\n\\[\n\\cos60^\\circ=4x^3-3x=\\frac12.\n\\]\n两边乘以 2：\n\\[\n8x^3-6x=1,\n\\]\n正好成立。\n\n因此\n\\[\n\\sqrt{9+8\\cos20^\\circ}=3+\\sec20^\\circ,\n\\]\n所以\n\\[\nE=3.\n\\]\n\n最终答案：\\(\\boxed{3}\\)\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:26:31.417286Z",
+      "finished_at": "2026-12-21T10:26:57.650251Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "55592b189a87849cd6b842db7399716427c51c63e5f97800a8d00966b810b183",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "350874a4-29a2-4780-b5dc-53fe65b38ec0",
+    "start": "2026-12-21T10:26:25.085735Z",
+    "end": "2026-12-21T10:27:09.059028Z",
+    "usage": {
+      "n_input_tokens": 4344,
+      "n_output_tokens": 1127,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-23-en": {
+    "task": "olymmath-easy-23-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "e592184c792ca2e2a01fe98cde26f5118a4454e00f33c0c6f1f6bcb818dac3a7",
+    "response": "Let the array be\n\\[\na_1<a_2<\\cdots<a_{23}=50.\n\\]\n\nFor any three numbers from an increasing list to form a triangle, it is enough and necessary that the sum of the two smallest among the three exceed the largest. Since every entry is at most 50 and the largest entry is 50, the condition for the whole array is simply\n\\[\na_1+a_2>50.\n\\]\nSo we are counting 22-element subsets of \\(\\{1,2,\\dots,49\\}\\) whose two smallest elements sum to more than 50.\n\nNow let the smallest chosen number be \\(m\\). Then the second smallest must be greater than \\(50-m\\), and also greater than \\(m\\).\n\nThere are two cases:\n\n1. **If \\(m\\le 25\\)**, then \\(50-m\\ge m\\), so all other 21 chosen numbers must come from\n   \\[\n   \\{51-m,52-m,\\dots,49\\},\n   \\]\n   which has size \\(m-1\\). This contributes \\(\\binom{m-1}{21}\\) arrays.\n\n2. **If \\(m\\ge 25\\)**, then \\(m>50-m\\), so the only restriction is that the remaining 21 numbers be larger than \\(m\\). They must come from\n   \\[\n   \\{m+1,m+2,\\dots,49\\},\n   \\]\n   which has size \\(49-m\\). This contributes \\(\\binom{49-m}{21}\\) arrays.\n\nThus the total number is\n\\[\n\\sum_{m=22}^{24}\\binom{m-1}{21}+\\sum_{m=25}^{28}\\binom{49-m}{21}.\n\\]\nEvaluating,\n\\[\n\\binom{21}{21}+\\binom{22}{21}+\\binom{23}{21}+\\binom{24}{21}+\\binom{23}{21}+\\binom{22}{21}+\\binom{21}{21}\n\\]\n\\[\n=1+22+253+2024+253+22+1=2576.\n\\]\n\nTherefore, the number of arrays is\n\\[\n\\boxed{2576}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:28:09.341054Z",
+      "finished_at": "2026-12-21T10:28:45.727357Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "258d11dcb0c803cd0427e107dc399a81f42f10a200a3639a05b7d8cc43ee17a9",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "ec4ee68d-b298-4677-aaee-76a5f8114c9e",
+    "start": "2026-12-21T10:28:05.338739Z",
+    "end": "2026-12-21T10:28:56.651448Z",
+    "usage": {
+      "n_input_tokens": 6912,
+      "n_output_tokens": 3587,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-21-zh": {
+    "task": "olymmath-easy-21-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "7204ecd674b967c4f74fb64821915c9a29f8ec0dfd919a195bd600edda7e8616",
+    "response": "逐步推理如下：\n\n1. 先数轴对齐的正方形：\n   边长为 1,2,\\dots,n 的正方形分别有\n   \\(n^2,(n-1)^2,\\dots,1^2\\) 个，\n   所以总数为\n   \\[\n   1^2+2^2+\\cdots+n^2=\\frac{n(n+1)(2n+1)}{6}.\n   \\]\n\n2. 再数倾斜的正方形：\n   这类正方形的总数公式为\n   \\[\n   \\frac{n(n-1)(n+1)(n+2)}{12}.\n   \\]\n\n3. 因此\n   \\[\n   a_n=\\frac{n(n+1)(2n+1)}{6}+\\frac{n(n-1)(n+1)(n+2)}{12}.\n   \\]\n\n4. 代入 \\(n=26\\)：\n   \\[\n   a_{26}=\\frac{26\\cdot27\\cdot53}{6}+\\frac{26\\cdot25\\cdot27\\cdot28}{12}.\n   \\]\n   计算得\n   \\[\n   \\frac{26\\cdot27\\cdot53}{6}=6201,\n   \\qquad\n   \\frac{26\\cdot25\\cdot27\\cdot28}{12}=40950.\n   \\]\n   所以\n   \\[\n   a_{26}=6201+40950=47151.\n   \\]\n\n\\boxed{47151}\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:27:24.160413Z",
+      "finished_at": "2026-12-21T10:28:10.643847Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 15,
+    "task_checksum": "9cb001bbdf85f6fff34dfac726e287073853fa5631761a03bfdd8e81dcdbbdd3",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "1766d508-719e-448a-a2a3-f4c1e4ce7dce",
+    "start": "2026-12-21T10:27:18.416244Z",
+    "end": "2026-12-21T10:28:21.947199Z",
+    "usage": {
+      "n_input_tokens": 21468,
+      "n_output_tokens": 4684,
+      "n_cache_tokens": 13440
+    }
+  },
+  "olymmath-easy-20-zh": {
+    "task": "olymmath-easy-20-zh",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ea1628cfb04544407c313f9d87f8822e4e49acf7f632db8004e10f152b655bf8",
+    "response": "设三位候选人分别得到的票数为 \\((x,y,z)\\)。\n\n每张选票可以投给一人或两人，因此：\n- 每个候选人的得票数都在 \\([0,40]\\) 内；\n- 40 人每人至少投 1 票，所以总票数满足\n  \\[\n  40 \\le x+y+z \\le 80.\n  \\]\n\n下面说明：满足上述条件的三元组 \\((x,y,z)\\) 都可以实现。\n因此，问题就转化为计算满足\n\\[\n0\\le x,y,z\\le 40,\\qquad 40\\le x+y+z\\le 80\n\\]\n\n的整数三元组个数。\n\n先算总数：\n\\[\n41^3=68921.\n\\]\n\n再减去不合法的情况。\n\n### 1. 和小于 40 的三元组个数\n即非负整数解满足\n\\[\n x+y+z\\le 39.\n\\]\n利用“隔板法”，其个数为\n\\[\n\\binom{39+3}{3}=\\binom{42}{3}=11480.\n\\]\n\n### 2. 和大于 80 的三元组个数\n利用对称映射\n\\[\n(x,y,z)\\mapsto(40-x,40-y,40-z),\n\\]\n可知“和大于 80”的个数与“和小于 40”的个数相同，也为 11480。\n\n因此所求为\n\\[\n41^3-2\\binom{42}{3}\n=68921-2\\times11480\n=45961.\n\\]\n\n所以，不同的开票结果数为\n\\[\n\\boxed{45961}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:27:13.345939Z",
+      "finished_at": "2026-12-21T10:27:46.748197Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "d17a5657c1e676884c489f863a329c5f355a4540ca92ecd3350714fa62924303",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "6d6427bb-d60a-4539-83de-4da38e99374f",
+    "start": "2026-12-21T10:27:09.170334Z",
+    "end": "2026-12-21T10:27:57.797609Z",
+    "usage": {
+      "n_input_tokens": 6066,
+      "n_output_tokens": 2286,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-easy-2-en": {
+    "task": "olymmath-easy-2-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "a275ec3f79f3be78acb97ef108f81867025c8a5ee8864913b316dd75d0ed82fa",
+    "response": "Let c = \\cos 20^\\circ.\n\nWe want to simplify\n\\[\n\\sqrt{9+8c}-\\sec 20^\\circ = \\sqrt{9+8c}-\\frac1c.\n\\]\n\nConsider the square of \\(3+\\sec 20^\\circ\\):\n\\[\n(3+\\sec 20^\\circ)^2\n= 9+6\\sec 20^\\circ+\\sec^2 20^\\circ.\n\\]\nSubstitute \\(\\sec 20^\\circ = 1/c\\):\n\\[\n(3+\\tfrac1c)^2 = 9 + \\frac{6}{c} + \\frac{1}{c^2}.\n\\]\nMultiply both sides by \\(c^2\\):\n\\[\nc^2(3+\\tfrac1c)^2 = 9c^2+6c+1.\n\\]\nNow use the triple-angle identity\n\\[\n\\cos 60^\\circ = 4\\cos^3 20^\\circ - 3\\cos 20^\\circ.\n\\]\nSince \\(\\cos 60^\\circ = \\tfrac12\\), we get\n\\[\n8c^3 - 6c = 1.\n\\]\nHence\n\\[\n9c^2+6c+1 = 9c^2+8c^3 = c^2(9+8c).\n\\]\nSo\n\\[\n(3+\\sec 20^\\circ)^2 = 9+8\\cos 20^\\circ.\n\\]\nBecause the square root is positive,\n\\[\n\\sqrt{9+8\\cos 20^\\circ}=3+\\sec 20^\\circ.\n\\]\nTherefore,\n\\[\n\\sqrt{9+8\\cos 20^\\circ}-\\sec 20^\\circ = 3.\n\\]\n\n\\[\n\\boxed{3}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:26:31.449015Z",
+      "finished_at": "2026-12-21T10:26:57.854794Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "083b081b1947bc81cf52fca9929448b159db270fecef9c6800d00900771c6606",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "eb4a990e-03e1-4a81-99d7-5b7a01e09cc2",
+    "start": "2026-12-21T10:26:25.081253Z",
+    "end": "2026-12-21T10:27:09.161660Z",
+    "usage": {
+      "n_input_tokens": 4285,
+      "n_output_tokens": 1234,
+      "n_cache_tokens": 1280
+    }
+  },
+  "olymmath-easy-19-en": {
+    "task": "olymmath-easy-19-en",
+    "arm": "original",
+    "round": 2,
+    "shard": 2,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "91902c4c944965799d405e3e889df5baec87e20bf08ab12239383cefadcc9690",
+    "response": "Let\n\\[\nk=-\\frac12+\\frac{\\sqrt3}{2}i=e^{2\\pi i/3}, \\qquad k^2=e^{4\\pi i/3}.\n\\]\nSet\n\\[\nu=z_2-z_1, \\qquad v=z_3-z_1.\n\\]\nThen\n\\[\nz_2=z_1+u, \\qquad z_3=z_1+v.\n\\]\nSubstitute into\n\\[\nz_1+kz_2+k^2(2z_3-z_1)=0:\n\\]\n\\[\nz_1+k(z_1+u)+k^2\\bigl(2(z_1+v)-z_1\\bigr)=0.\n\\]\nSince \\(2(z_1+v)-z_1=z_1+2v\\), this becomes\n\\[\n(1+k+k^2)z_1+ku+2k^2v=0.\n\\]\nBut \\(1+k+k^2=0\\) for a primitive cube root of unity, so\n\\[\nku+2k^2v=0.\n\\]\nDivide by \\(k\\neq 0\\):\n\\[\nu+2kv=0 \\quad\\Rightarrow\\quad u=-2kv.\n\\]\nTherefore\n\\[\n|u|=2|v|,\n\\]\nand the angle between \\(u\\) and \\(v\\) is the argument of \\(-2k\\), which is \\(60^\\circ\\). So the triangle has side lengths in the ratio\n\\[\n|z_1z_3| : |z_2z_3| : |z_1z_2| = 1 : \\sqrt3 : 2,\n\\]\nwhich is a \\(30^\\circ\\)-\\(60^\\circ\\)-\\(90^\\circ\\) triangle.\n\nThus the smallest interior angle is\n\\[\n\\boxed{\\frac{\\pi}{6}}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:26:31.276405Z",
+      "finished_at": "2026-12-21T10:27:07.124424Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "7ceab3f78ecc61eff65eb8a72699af5085388ea3ba3a2e7840b7b92d2828303f",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "fc2bb816-02b0-494e-8115-9a5a04b22b0e",
+    "start": "2026-12-21T10:26:25.059890Z",
+    "end": "2026-12-21T10:27:18.405543Z",
+    "usage": {
+      "n_input_tokens": 5941,
+      "n_output_tokens": 2613,
+      "n_cache_tokens": 1024
+    }
+  }
+}

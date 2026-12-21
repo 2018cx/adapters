@@ -1,0 +1,497 @@
+{
+  "olymmath-hard-7-zh": {
+    "task": "olymmath-hard-7-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "fda09a5a7ae6dbb88ac5892cbcf78579500d98aab3183c6f6bfc4a946c128ba0",
+    "response": "设折成的四面体的三个从同一顶点出发的棱长分别为原三角形的三边长 $10,12,14$。这类由三角形沿三条中位线折成的四面体，其外接球直径 $D$ 满足\n\\[\nD^2=\\frac{10^2+12^2+14^2}{2}.\n\\]\n于是\n\\[\nD^2=\\frac{100+144+196}{2}=\\frac{440}{2}=220,\n\\]\n故\n\\[\nD=\\sqrt{220}=2\\sqrt{55}.\n\\]\n\n因此，四面体的外接球直径为\n\\[\n\\boxed{2\\sqrt{55}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:15:31.726373Z",
+      "finished_at": "2026-12-21T10:16:04.551872Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "2ebf6e1bfbf2b4eb032db7b60bfbedbd4cbbeb4c44ec7acf81588f1c980035a1",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "11157c72-62bd-429b-ab88-9938d8a6b9ed",
+    "start": "2026-12-21T10:15:24.002699Z",
+    "end": "2026-12-21T10:16:16.264480Z",
+    "usage": {
+      "n_input_tokens": 4970,
+      "n_output_tokens": 3003,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-71-en": {
+    "task": "olymmath-hard-71-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "d92b91a0bf012de5fb8bee213634d283484b5899aab49aafe3a7da2d1642b320",
+    "response": "Let\n\\[\n\\alpha=\\frac A2,\\qquad \\beta=\\frac B2,\\qquad \\gamma=\\frac C2.\n\\]\nThen\n\\[\n\\beta+\\gamma=\\frac{\\pi-A}{2}=\\frac\\pi2-\\alpha.\n\\]\n\nThe tangent lengths from vertex \\(A\\) to the incircle are equal, so\n\\[\nAE=AF=s-a,\n\\]\nwhere \\(s\\) is the semiperimeter. Hence the condition\n\\[\nAE+AF=AD\n\\]\nbecomes\n\\[\n2(s-a)=AD.\n\\]\n\nNow use standard triangle formulas:\n\\[\ns-a=r\\cot\\frac A2=r\\cot\\alpha,\n\\]\nand since \\(AD\\) is the altitude from \\(A\\),\n\\[\nAD=\\frac{2\\Delta}{a}.\n\\]\nAlso \\(\\Delta=rs\\), but it is cleaner to use the law of sines. Since\n\\[\na=2R\\sin A,\\quad b=2R\\sin B,\\quad c=2R\\sin C,\n\\]\nwe get\n\\[\nAD=\\frac{bc\\sin A}{a}=2R\\sin B\\sin C.\n\\]\nOn the other hand,\n\\[\n2(s-a)=2r\\cot\\alpha.\n\\]\nUsing\n\\[\nr=4R\\sin\\alpha\\sin\\beta\\sin\\gamma,\n\\]\nwe obtain\n\\[\n2r\\cot\\alpha=8R\\cos\\alpha\\sin\\beta\\sin\\gamma.\n\\]\nSo the given condition becomes\n\\[\n8R\\cos\\alpha\\sin\\beta\\sin\\gamma=8R\\sin\\beta\\cos\\beta\\sin\\gamma\\cos\\gamma.\n\\]\nCanceling the positive factor \\(8R\\sin\\beta\\sin\\gamma\\),\n\\[\n\\cos\\alpha=\\cos\\beta\\cos\\gamma.\n\\]\n\nNow use\n\\[\n\\cos\\beta\\cos\\gamma=\\frac{\\cos(\\beta+\\gamma)+\\cos(\\beta-\\gamma)}2.\n\\]\nSince \\(\\beta+\\gamma=\\frac\\pi2-\\alpha\\), this gives\n\\[\n\\cos\\alpha=\\frac{\\sin\\alpha+\\cos(\\beta-\\gamma)}2,\n\\]\nso\n\\[\n\\cos(\\beta-\\gamma)=2\\cos\\alpha-\\sin\\alpha.\n\\]\nBecause \\(|\\beta-\\gamma|\\le \\beta+\\gamma=\\frac\\pi2-\\alpha\\), we have\n\\[\n\\cos(\\beta-\\gamma)\\in[\\cos(\\beta+\\gamma),1]=[\\sin\\alpha,1].\n\\]\nTherefore we need\n\\[\n\\sin\\alpha\\le 2\\cos\\alpha-\\sin\\alpha\\le 1.\n\\]\nThe left inequality gives\n\\[\n2\\cos\\alpha\\ge 2\\sin\\alpha \\iff \\cos\\alpha\\ge\\sin\\alpha \\iff \\alpha\\le\\frac\\pi4.\n\\]\nThe right inequality gives\n\\[\n2\\cos\\alpha-\\sin\\alpha\\le 1.\n\\]\nAt equality,\n\\[\n2\\cos\\alpha-\\sin\\alpha=1.\n\\]\nSolving with \\(\\sin^2\\alpha+\\cos^2\\alpha=1\\): let \\(s=\\sin\\alpha\\), \\(c=\\cos\\alpha\\), so \\(s=2c-1\\). Then\n\\[\nc^2+(2c-1)^2=1\n\\implies 5c^2-4c=0\n\\implies c=\\frac45,\n\\]\nso\n\\[\ns=\\frac35.\n\\]\nThus the lower endpoint is\n\\[\n\\sin\\frac A2=\\sin\\alpha=\\frac35.\n\\]\nThe upper endpoint comes from \\(\\alpha\\le\\pi/4\\), giving\n\\[\n\\sin\\alpha\\le \\sin\\frac\\pi4=\\frac{\\sqrt2}{2}.\n\\]\nHence the possible range is\n\\[\n\\boxed{\\frac35\\le \\sin\\frac A2\\le \\frac{\\sqrt2}{2}}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:16:20.917812Z",
+      "finished_at": "2026-12-21T10:16:51.610656Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "b2ede83398c27c1de6bae6d07492b1302d807d3347b8bf5488f40ec61e819533",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "3a30fdd4-6fee-4068-8d96-bb7757744789",
+    "start": "2026-12-21T10:16:16.272300Z",
+    "end": "2026-12-21T10:17:02.998559Z",
+    "usage": {
+      "n_input_tokens": 8328,
+      "n_output_tokens": 3029,
+      "n_cache_tokens": 1152
+    }
+  },
+  "olymmath-hard-72-zh": {
+    "task": "olymmath-hard-72-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "75dfdbcaf2348eb8e5b18c34c0f06705562f71ca07e9bb8cc197db5b7847afef",
+    "response": "设\n\\[f(x)=a(|\\sin x|+|\\cos x|)-3\\sin 2x-7.\\]\n由于\n\\[|\\sin x|+|\\cos x|,\\ \\sin 2x\\]\n都具有周期 \\(\\pi\\)，故 \\(f(x)\\) 也具有周期 \\(\\pi\\)。因此只需先统计区间 \\((0,\\pi)\\) 内零点个数，再乘以 \\(n\\)。\n\n## 1. 在 \\((0,\\pi/2)\\) 上\n此时 \\(\\sin x>0,\\cos x>0\\)，故\n\\[\n|\\sin x|+|\\cos x|=\\sin x+\\cos x.\n\\]\n记 \\(u=\\sin x+\\cos x\\in(1,\\sqrt2]\\)，且\n\\[\n\\sin 2x=(\\sin x+\\cos x)^2-1=u^2-1.\n\\]\n于是\n\\[\nf(x)=a u-3(u^2-1)-7=-3u^2+au-4.\n\\]\n零点对应\n\\[\n3u^2-au+4=0.\n\\]\n其在 \\(u\\in(1,\\sqrt2]\\) 内的根数决定这一段的零点数：\n- \\(a\\in(4\\sqrt3,7)\\) 时有两个根都落在 \\((1,\\sqrt2)\\)，对应 4 个零点；\n- \\(a=7\\) 时有一个根为 \\(u=1\\)（端点不取），另一个根在区间内，对应 2 个零点；\n- \\(a=5\\sqrt2\\) 时有一个根为 \\(u=\\sqrt2\\)，对应 1 个零点；\n- 其余情况该段无零点。\n\n## 2. 在 \\((\\pi/2,\\pi)\\) 上\n此时 \\(\\sin x>0,\\cos x<0\\)，故\n\\[\n|\\sin x|+|\\cos x|=\\sin x-\\cos x.\n\\]\n记 \\(v=\\sin x-\\cos x\\in(1,\\sqrt2]\\)，且\n\\[\n\\sin 2x=1-v^2.\n\\]\n于是\n\\[\nf(x)=av-3(1-v^2)-7=3v^2+av-10.\n\\]\n零点对应\n\\[\n3v^2+av-10=0.\n\\]\n其在 \\(v\\in(1,\\sqrt2]\\) 内的根数为：\n- \\(a\\in[2\\sqrt2,7)\\) 时对应 2 个零点；\n- \\(a=2\\sqrt2\\) 时对应 1 个零点；\n- 其余情况该段无零点。\n\n## 3. 合并统计\n因此在一个周期 \\((0,\\pi)\\) 内零点总数只能是\n\\[\n0,1,2,6.\n\\]\n要使 \\((0,n\\pi)\\) 内恰有 2019 个零点，只能有\n\\[\n2019=n\\cdot Z,\n\\]\n其中 \\(Z\\in\\{0,1,2,6\\}\\)。由于 2019 为奇数，且只有 \\(Z=1\\) 才能整除 2019，故必须\n\\[\nZ=1,\\quad n=2019.\n\\]\n而 \\(Z=1\\) 只发生在\n\\[\na=5\\sqrt2.\n\\]\n所以集合 \\(S\\) 只有一个数对：\n\\[\n(a_0,n_0)=(5\\sqrt2,2019).\n\\]\n故所求为\n\\[\na_0^2+n_0=(5\\sqrt2)^2+2019=50+2019=2069.\n\\]\n\n最终答案：\\[\n\\boxed{2069}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:17:11.914939Z",
+      "finished_at": "2026-12-21T10:17:55.737885Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "288a8fdc7efc69a9281ee2f254a2bb08e9d0746339b98856b888c34c78d32f3d",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "5568191a-cb40-4681-95bc-008dd14953e5",
+    "start": "2026-12-21T10:17:07.932577Z",
+    "end": "2026-12-21T10:18:06.980149Z",
+    "usage": {
+      "n_input_tokens": 9443,
+      "n_output_tokens": 5967,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-70-en": {
+    "task": "olymmath-hard-70-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ab17073e4718d6dc9a0bddb2917c34a8cf8e89d7706b4919cff0f02060da0135",
+    "response": "Let\n\\[\na=\\arctan\\frac1m,\\quad b=\\arctan\\frac1n,\\quad c=\\arctan\\frac1p.\n\\]\nSince \\(a+b+c=\\pi/4\\), we have \\(\\tan(a+b+c)=1\\). Using\n\\[\n\\tan(a+b+c)=\\frac{x+y+z-xyz}{1-xy-yz-zx}\n\\]\nwith \\(x=\\frac1m, y=\\frac1n, z=\\frac1p\\), we get\n\\[\n\\frac{\\frac1m+\\frac1n+\\frac1p-\\frac1{mnp}}{1-\\frac1{mn}-\\frac1{np}-\\frac1{pm}}=1.\n\\]\nCross-multiplying and simplifying gives\n\\[\nmnp=mn+mp+np+m+n+p-1.\n\\]\nNow set\n\\[\nm=x+1,\\quad n=y+1,\\quad p=z+1,\n\\]\nwhere \\(x,y,z\\) are positive integers. Substituting and simplifying yields\n\\[\nxyz=2(x+y+z+2).\n\\]\nWe may assume \\(x\\le y\\le z\\).\n\n## Case 1: \\(x=1\\)\nThen\n\\[\nyz=2(y+z+3),\n\\]\nso\n\\[\n(y-2)(z-2)=10.\n\\]\nThe positive factor pairs of 10 are \\((1,10)\\) and \\((2,5)\\), giving\n\\[\n(y,z)=(3,12)\\quad\\text{or}\\quad (4,7).\n\\]\nThus\n\\[\n(m,n,p)=(2,4,13)\\quad\\text{or}\\quad (2,5,8).\n\\]\n\n## Case 2: \\(x=2\\)\nThen\n\\[\n2yz=2(y+z+4),\\quad\\text{so}\\quad yz=y+z+4,\n\\]\nwhich becomes\n\\[\n(y-1)(z-1)=5.\n\\]\nHence \\((y,z)=(2,6)\\), giving\n\\[\n(m,n,p)=(3,3,7).\n\\]\n\n## Case 3: \\(x\\ge 3\\)\nSince \\(y,z\\ge x\\), we have\n\\[\nxyz\\ge x^3,\n\\]\nwhile\n\\[\n2(x+y+z+2)\\le 2(3z+2).\n\\]\nFor \\(x\\ge 3\\), the equation \\(xyz=2(x+y+z+2)\\) has no solution.\n\nTherefore the only solution sets are\n\\[\n\\{2,4,13\\},\\quad \\{2,5,8\\},\\quad \\{3,3,7\\}.\n\\]\nSo the number of sets of positive integer solutions is\n\\[\n\\boxed{3}.\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:16:08.265768Z",
+      "finished_at": "2026-12-21T10:16:56.884236Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "f705e9bec289fb4f5b7deb5ecab82b3c5e0372e6811fd6ea0afd8a2408d469da",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "1031a654-f200-4275-95a7-cce0b0aba8ea",
+    "start": "2026-12-21T10:16:03.116918Z",
+    "end": "2026-12-21T10:17:07.925958Z",
+    "usage": {
+      "n_input_tokens": 10050,
+      "n_output_tokens": 6633,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-73-en": {
+    "task": "olymmath-hard-73-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "f2eab0aed79a687c2e58a036027e5f5a9494102e54505cee925ee214d6d1c32f",
+    "response": "Let the regular tetrahedron have convenient coordinates\n\\[\nA=(1,1,1),\\quad B=(1,-1,-1),\\quad C=(-1,1,-1),\\quad D=(-1,-1,1).\n\\]\nThese form a regular tetrahedron because all edges have the same length.\n\nNow compute the required points.\n\n- \\(M\\), the midpoint of \\(AB\\), is\n\\[\nM=\\left(1,0,0\\right).\n\\]\n- \\(N\\), the midpoint of \\(AC\\), is\n\\[\nN=\\left(0,1,0\\right).\n\\]\n- \\(P\\), the centroid of face \\(ACD\\), is\n\\[\nP=\\frac{A+C+D}{3}\n=\\left(-\\frac13,\\frac13,\\frac13\\right).\n\\]\n- \\(Q\\), the centroid of face \\(ABD\\), is\n\\[\nQ=\\frac{A+B+D}{3}\n=\\left(\\frac13,-\\frac13,\\frac13\\right).\n\\]\n\nDirection vectors:\n\\[\n\\overrightarrow{MP}=P-M=\\left(-\\frac43,\\frac13,\\frac13\\right),\n\\qquad\n\\overrightarrow{NQ}=Q-N=\\left(\\frac13,-\\frac43,\\frac13\\right).\n\\]\n\nTheir dot product is\n\\[\n\\overrightarrow{MP}\\cdot\\overrightarrow{NQ}\n=\\left(-\\frac43\\right)\\left(\\frac13\\right)+\\left(\\frac13\\right)\\left(-\\frac43\\right)+\\left(\\frac13\\right)\\left(\\frac13\\right)\n= -\\frac79.\n\\]\n\nTheir magnitudes are\n\\[\n|\\overrightarrow{MP}|=|\\overrightarrow{NQ}|\n=\\sqrt{\\frac{16+1+1}{9}}=\\sqrt2.\n\\]\n\nSo the cosine of the angle \\(\\theta\\) between the two lines is\n\\[\n\\cos\\theta=\\frac{|\\overrightarrow{MP}\\cdot\\overrightarrow{NQ}|}{|\\overrightarrow{MP}|\\,|\\overrightarrow{NQ}|}\n=\\frac{7/9}{2}=\\frac{7}{18}.\n\\]\nHence\n\\[\n\\theta=\\cos^{-1}\\left(\\frac{7}{18}\\right).\n\\]\n\nTherefore, the angle between \\(MP\\) and \\(NQ\\) is\n\\[\n\\boxed{\\cos^{-1}\\left(\\frac{7}{18}\\right)}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:17:20.306648Z",
+      "finished_at": "2026-12-21T10:17:39.600169Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 9,
+    "task_checksum": "72844a1942a50f8ff2b0ef0b12da914b0bb9a5f356d017228d6ea6b43e427000",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "a86e1a5a-99be-4b66-bc73-fa1cc9b2ab00",
+    "start": "2026-12-21T10:17:16.408412Z",
+    "end": "2026-12-21T10:17:50.619435Z",
+    "usage": {
+      "n_input_tokens": 4807,
+      "n_output_tokens": 1402,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-69-zh": {
+    "task": "olymmath-hard-69-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "073bfda7ea9e448b271c6b1ef2bc39e0422f2196108a00cc663623fa1377365d",
+    "response": "设\n\\[\nE=\\frac1{x^2}-\\frac{y}{x}.\n\\]\n由条件\n\\[\n x^2-y^2=4\n\\]\n可知 $x\\neq 0$。令\n\\[\nt=\\frac{y}{x},\n\\]\n则 $y=tx$，代入条件得\n\\[\nx^2-t^2x^2=4\\quad\\Rightarrow\\quad x^2(1-t^2)=4.\n\\]\n因为 $x^2>0$，所以必须有\n\\[\n1-t^2>0\\quad\\Rightarrow\\quad -1<t<1.\n\\]\n同时\n\\[\nx^2=\\frac{4}{1-t^2},\n\\]\n于是\n\\[\n\\frac1{x^2}=\\frac{1-t^2}{4}.\n\\]\n故\n\\[\nE=\\frac{1-t^2}{4}-t\n=\\frac{1-t^2-4t}{4}\n=\\frac{5-(t+2)^2}{4}.\n\\]\n由于 $-1<t<1$，所以\n\\[\n1<t+2<3 \\quad\\Rightarrow\\quad 1<(t+2)^2<9.\n\\]\n因此\n\\[\n\\frac{5-9}{4}<E<\\frac{5-1}{4},\n\\]\n即\n\\[\n-1<E<1.\n\\]\n\n所以所求取值范围为\n\\[\n\\boxed{(-1,1)}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:15:31.674118Z",
+      "finished_at": "2026-12-21T10:15:51.896609Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "5fe05f7b57141930a985d05fd37b27fbdff636863dc6b5c604e0f82c62d504cb",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "f202e604-fea8-4c26-b95b-169aa6ee278e",
+    "start": "2026-12-21T10:15:23.994495Z",
+    "end": "2026-12-21T10:16:03.109300Z",
+    "usage": {
+      "n_input_tokens": 3080,
+      "n_output_tokens": 960,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-7-en": {
+    "task": "olymmath-hard-7-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "ba766200a87df75cf00c178dfd00d06bcd46104a67d39392967cfa34ff045414",
+    "response": "Let the tetrahedron have vertices at the three vertices of the original triangle and at the centroid, after folding along the three medians.\n\nLabel the triangle sides opposite vertices \\(A,B,C\\) by\n\\[\na=10,\\quad b=12,\\quad c=14.\n\\]\nThe three medians are the distances from the centroid to the vertices:\n\\[\nAG=m_a,\\quad BG=m_b,\\quad CG=m_c,\n\\]\nwhere\n\\[\nm_a^2=\\frac{2b^2+2c^2-a^2}{4},\\quad\nm_b^2=\\frac{2a^2+2c^2-b^2}{4},\\quad\nm_c^2=\\frac{2a^2+2b^2-c^2}{4}.\n\\]\nSo\n\\[\nm_a^2=\\frac{2(12^2)+2(14^2)-10^2}{4}=145,\n\\]\n\\[\nm_b^2=\\frac{2(10^2)+2(14^2)-12^2}{4}=112,\n\\]\n\\[\nm_c^2=\\frac{2(10^2)+2(12^2)-14^2}{4}=73.\n\\]\n\nNow place the centroid at the origin and let the position vectors of the three triangle vertices be \\(u,v,w\\), with\n\\[\n|u|^2=145,\\quad |v|^2=112,\\quad |w|^2=73.\n\\]\nSince the side lengths of the triangle are 10, 12, 14,\n\\[\n|u-v|^2=100,\\quad |u-w|^2=144,\\quad |v-w|^2=196.\n\\]\nHence the dot products are\n\\[\nu\\cdot v=\\frac{145+112-100}{2}=\\frac{157}{2},\n\\]\n\\[\nu\\cdot w=\\frac{145+73-144}{2}=37,\n\\]\n\\[\nv\\cdot w=\\frac{112+73-196}{2}=-\\frac{11}{2}.\n\\]\n\nLet the circumcenter be \\(O\\). Since it is equidistant from the four vertices, we have\n\\[\n|O|^2=|O-u|^2=|O-v|^2=|O-w|^2.\n\\]\nThis gives the linear system\n\\[\nO\\cdot u=\\frac{145}{2},\\qquad O\\cdot v=56,\\qquad O\\cdot w=\\frac{73}{2}.\n\\]\nSolving yields\n\\[\nR^2=|O|^2=\\frac{774336}{15167}.\n\\]\nTherefore the radius is\n\\[\nR=\\sqrt{\\frac{774336}{15167}},\n\\]\nso the diameter of the circumscribed sphere is\n\\[\n2R=2\\sqrt{\\frac{774336}{15167}}.\n\\]\n\n\\[\n\\boxed{2\\sqrt{\\frac{774336}{15167}}}\n\\]\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:15:31.672477Z",
+      "finished_at": "2026-12-21T10:16:28.633797Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 19,
+    "task_checksum": "4ed5170e933bb03df9e493258f64595fbea80b19044a8a725f00fa23d64b1807",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "af28176d-3ca6-4b0d-a919-00d3f48e8ec4",
+    "start": "2026-12-21T10:15:23.998724Z",
+    "end": "2026-12-21T10:16:40.076194Z",
+    "usage": {
+      "n_input_tokens": 33816,
+      "n_output_tokens": 6485,
+      "n_cache_tokens": 22912
+    }
+  },
+  "olymmath-hard-71-zh": {
+    "task": "olymmath-hard-71-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "56f563d596112c3716ac81417626d94c2686b91f31b0a7441261bf8a1377205d",
+    "response": "设\n\\[\nx=\\frac A2,\\quad y=\\frac B2,\\quad z=\\frac C2,\n\\]\n则\n\\[\nx+y+z=\\frac\\pi2.\n\\]\n记三角形的内切圆半径为 \\(r\\)。由切线段公式可得\n\\[\nAE=AF=s-a=r\\cot x.\n\\]\n题设给出\n\\[\nAE+AF=AD,\n\\]\n而 \\(AD\\) 是 \\(A\\) 顶点到底边 \\(BC\\) 的高，记为 \\(h_a\\)。于是\n\\[\n2r\\cot x=h_a.\n\\]\n另一方面，面积\n\\[\n\\Delta=rs=\\frac12 ah_a.\n\\]\n又由半角公式\n\\[\n a=r(\\cot y+\\cot z),\\qquad s=r(\\cot x+\\cot y+\\cot z).\n\\]\n因此\n\\[\nh_a=\\frac{2rs}{a}=2r\\cdot\\frac{\\cot x+\\cot y+\\cot z}{\\cot y+\\cot z}.\n\\]\n代入 \\(2r\\cot x=h_a\\)，得\n\\[\n\\cot x\\,(\\cot y+\\cot z)=\\cot x+\\cot y+\\cot z.\\tag{1}\n\\]\n\n接着利用 \\(x+y+z=\\frac\\pi2\\) 的恒等式\n\\[\n\\cot x\\cot y\\cot z=\\cot x+\\cot y+\\cot z.\\tag{2}\n\\]\n设\n\\[\np=\\cot x,\\quad q=\\cot y,\\quad r=\\cot z,\n\\]\n则 (1)(2) 化为\n\\[\np(q+r)=p+q+r,\\qquad pqr=p+q+r.\n\\]\n两式相减可得\n\\[\np(q+r)=pqr\\quad\\Longrightarrow\\quad q+r=qr.\n\\]\n于是\n\\[\n\\frac1q+\\frac1r=1.\n\\]\n令\n\\[\nu=\\frac1q=\\tan y,\\quad v=\\frac1r=\\tan z,\n\\]\n则\n\\[\nu+v=1.\n\\]\n再由\n\\[\n\\tan(x)=\\cot(y+z)=\\frac{1-\\tan y\\tan z}{\\tan y+\\tan z}\n\\]\n以及 \\(\\tan y+\\tan z=1\\)，得到\n\\[\n\\tan x=1-\\tan y\\tan z.\n\\]\n因为 \\(\\nu+v=1\\)，所以 \\(\\nu v\\le \\frac14\\)（当且仅当 \\(\\nu=v=\\tfrac12\\) 取等号），故\n\\[\n\\tan x=1-\\nu v\\in\\left[\\frac34,1\\right).\n\\]\n从而\n\\[\n\\sin x=\\frac{\\tan x}{\\sqrt{1+\\tan^2 x}}.\n\\]\n该函数在 \\(x\\in(0,\\frac\\pi2)\\) 上随 \\(\\tan x\\) 单调递增，因此\n\\[\n\\sin\\frac A2=\\sin x\\in\\left[\\frac{\\frac34}{\\sqrt{1+(\\frac34)^2}},\\ \\frac{1}{\\sqrt2}\\right)\n=\\left[\\frac35,\\ \\frac1{\\sqrt2}\\right).\n\\]\n\n所以 \\(\\sin\\frac A2\\) 的取值范围为\n\\[\n\\boxed{\\left[\\frac35,\\ \\frac1{\\sqrt2}\\right)}.\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:16:43.801707Z",
+      "finished_at": "2026-12-21T10:17:19.493772Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "b0855ccbcfc2f2bd947c8768425cfe3b2f24ecd135899c9172f38e368e665242",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "4b24f1d2-572d-4ff0-85d8-fc32fce7de2d",
+    "start": "2026-12-21T10:16:40.082900Z",
+    "end": "2026-12-21T10:17:30.792156Z",
+    "usage": {
+      "n_input_tokens": 7500,
+      "n_output_tokens": 4617,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-72-en": {
+    "task": "olymmath-hard-72-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "10007bdac2517800cc600d9c093f0a711e836b2ea2594d764dea58c7ee7bb4fc",
+    "response": "\\boxed{2750}\n",
+    "native_score": 0,
+    "reward": null,
+    "score": 0,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:17:06.792286Z",
+      "finished_at": "2026-12-21T10:17:48.946284Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 7,
+    "task_checksum": "09d7568e96429ac366e56dcb29ff43c28fb4f67cbceae60a6d18b76655a024d3",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "cfba5789-eaae-4c40-a87b-f6c54340e499",
+    "start": "2026-12-21T10:17:03.004422Z",
+    "end": "2026-12-21T10:18:00.119650Z",
+    "usage": {
+      "n_input_tokens": 7541,
+      "n_output_tokens": 5774,
+      "n_cache_tokens": 0
+    }
+  },
+  "olymmath-hard-70-zh": {
+    "task": "olymmath-hard-70-zh",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "23b7dfef963f9a93aae1eaa056cba58387464c335e49dd03d8cedac02edc7286",
+    "response": "设\nA=\\arctan\\frac1m,\\quad B=\\arctan\\frac1n,\\quad C=\\arctan\\frac1p.\n由于题设有\nA+B+C=\\frac\\pi4,\n所以\n\\tan(A+B+C)=1.\n\n利用正切和角公式：\n\\[\n\\tan(A+B+C)=\\frac{\\frac1m+\\frac1n+\\frac1p-\\frac1{mnp}}{1-\\frac1{mn}-\\frac1{np}-\\frac1{mp}}=1.\n\\]\n交叉相乘得\n\\[\n\\frac1m+\\frac1n+\\frac1p-\\frac1{mnp}=1-\\frac1{mn}-\\frac1{np}-\\frac1{mp}.\n\\]\n两边同乘以 \\(mnp\\)，化简为\n\\[\nmn+mp+np-1=mnp-m-n-p.\n\\]\n即\n\\[\nmnp-mn-mp-np-m-n-p+1=0.\n\\]\n\n不妨设 \\(m\\le n\\le p\\)。令\n\\[\na=m-1,\\ b=n-1,\\ c=p-1,\n\\]\n则 \\(a\\le b\\le c\\)，且原式化为\n\\[\nabc=2(a+b+c+2).\n\\]\n\n因为 \\(a\\le b\\le c\\)，所以\n\\[\nabc\\ge a^2c,\n\\qquad\n2(a+b+c+2)\\le 2(3c+2).\n\\]\n于是\n\\[\na^2c\\le 6c+4.\n\\]\n从而 \\(a^2<10\\)，即 \\(a\\le 3\\)。因此只需分三种情况讨论。\n\n1. \\(a=1\\)（即 \\(m=2\\)）\n\\[\nbc=2(b+c+3)\n\\iff (b-2)(c-2)=10.\n\\]\n由 \\(b\\le c\\) 得\n\\[(b,c)=(3,12),(4,7),\\]\n对应\n\\[(m,n,p)=(2,4,13),(2,5,8).\n\\]\n\n2. \\(a=2\\)（即 \\(m=3\\)）\n\\[\n2bc=2(b+c+4)\n\\iff bc=b+c+4\n\\iff (b-1)(c-1)=5.\n\\]\n由 \\(b\\le c\\) 得\n\\[(b,c)=(2,6),\\]\n对应\n\\[(m,n,p)=(3,3,7).\n\\]\n\n3. \\(a=3\\)（即 \\(m=4\\)）\n\\[\n3bc=2(b+c+5).\n\\]\n若 \\(b\\ge 3\\)，则左边增长更快，直接检验可得无整数解；也可由\n\\[\nc=\\frac{2b+10}{3b-2}\n\\]\n知当 \\(b\\ge 3\\) 时右边不可能为正整数。\n\n因此全部正整数解（按有序三元组计）为：\n\\[\n(2,4,13),(2,13,4),(4,2,13),(4,13,2),(13,2,4),(13,4,2),\n\\]\n\\[\n(2,5,8),(2,8,5),(5,2,8),(5,8,2),(8,2,5),(8,5,2),\n\\]\n\\[\n(3,3,7),(3,7,3),(7,3,3).\n\\]\n共 \\(6+6+3=15\\) 组。\n\n因此最终答案为\n\\[\n\\boxed{15}.\n\\]\n（若只把不计顺序的三元组视为一组，则共有 \\(3\\) 组。）\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:16:11.109227Z",
+      "finished_at": "2026-12-21T10:17:05.042944Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 11,
+    "task_checksum": "b1ec636ac8ba15f75126d2bd9153d66a8ddc4b678f351f951113ff2be9123e90",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "027d40c8-3dd3-4cd8-a197-ff5d5f522124",
+    "start": "2026-12-21T10:16:05.845173Z",
+    "end": "2026-12-21T10:17:16.401629Z",
+    "usage": {
+      "n_input_tokens": 17344,
+      "n_output_tokens": 7336,
+      "n_cache_tokens": 7296
+    }
+  },
+  "olymmath-hard-69-en": {
+    "task": "olymmath-hard-69-en",
+    "arm": "original",
+    "round": 1,
+    "shard": 30,
+    "agent": {
+      "name": "mini-swe-agent",
+      "version": "2.4.7",
+      "model_info": {
+        "name": "gpt-5.4-mini-2026-03-17",
+        "provider": "openai"
+      }
+    },
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "version": "2.4.7",
+    "effort": "low",
+    "prompt_sha256": "3d214f0460d5f9437cb252f14859a50ac846f0d0fbca6c43506cc34dec234703",
+    "response": "Let\n\\[\nE=\\frac{1}{x^2}-\\frac{y}{x}.\n\\]\nSince \\(x^2-y^2=4\\), we have \\(x\\neq 0\\), so we may set\n\\[\nt=\\frac{y}{x}.\n\\]\nThen \\(y=tx\\), and the condition becomes\n\\[\nx^2-(tx)^2=x^2(1-t^2)=4.\n\\]\nHence\n\\[\nx^2=\\frac{4}{1-t^2},\n\\]\nso we must have \\(|t|<1\\).\n\nNow compute \\(E\\):\n\\[\nE=\\frac{1}{x^2}-\\frac{y}{x}=\\frac{1-t^2}{4}-t.\n\\]\nSo\n\\[\nE=\\frac{1-t^2-4t}{4}=\frac{5-(t+2)^2}{4}.\n\\]\nBecause \\(t\\in(-1,1)\\), this is a decreasing quadratic in \\(t\\). Therefore its largest value occurs as \\(t\\to -1^+\\), and its smallest value occurs as \\(t\\to 1^-\\):\n\\[\nE\\to \\frac{1-1+4}{4}=1 \\quad \\text{as } t\\to -1^+,\n\\]\n\\[\nE\\to \\frac{1-1-4}{4}=-1 \\quad \\text{as } t\\to 1^-.\n\\]\nNeither endpoint is attained because \\(|t|<1\\). Thus the range is\n\\[\n(-1,1).\n\\]\n\n\\[\n\\boxed{(-1,1)}\n\\]\n",
+    "native_score": 1,
+    "reward": null,
+    "score": 1,
+    "artifact_status": [
+      "ok"
+    ],
+    "agent_execution": {
+      "started_at": "2026-12-21T10:15:31.738805Z",
+      "finished_at": "2026-12-21T10:15:53.743723Z"
+    },
+    "verifier_environment_mode": "shared",
+    "answer_path": "artifacts/logs/artifacts/answer.txt",
+    "delivered": true,
+    "exit_status": "Submitted",
+    "steps": 8,
+    "task_checksum": "c7a903efe1ad560ab69879556eebcbc211610b414630c1835d9c9167ef257285",
+    "adapter": "f3026c9ca924d23cb93d8329187154a9526f6d62",
+    "workflow_commit": "636867d2aaf7bc74ef6c50873fed8db715fc97fb",
+    "trial_id": "d6ab58ff-a4fb-4383-ab71-ee4a4b360b08",
+    "start": "2026-12-21T10:15:23.978380Z",
+    "end": "2026-12-21T10:16:05.838534Z",
+    "usage": {
+      "n_input_tokens": 5426,
+      "n_output_tokens": 929,
+      "n_cache_tokens": 2176
+    }
+  }
+}
