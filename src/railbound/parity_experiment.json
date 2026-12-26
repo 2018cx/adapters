@@ -1,0 +1,36 @@
+[
+  {
+    "adapter_name": "railbound",
+    "agent": "railbound@0.1.0",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "date": "2026-12-26",
+    "adapted_benchmark_size": 200,
+    "parity_benchmark_size": 20,
+    "number_of_runs": 3,
+    "notes": "Fixed systematic 10% subset (EH-0001, step 10). One image_rules attempt, low effort. All six runs at floor. All 120 scored answers independently replayed.",
+    "original_parity_repo": "https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459",
+    "adapter_pr": null,
+    "dataset_pr": [
+      "https://github.com/harbor-framework/harbor-datasets/pull/413"
+    ],
+    "parity_pr": null,
+    "metrics": [
+      {
+        "benchmark_name": "Railbound-Bench Hard200",
+        "metric": "S@1",
+        "original": "0.00 ± 0.00",
+        "harbor": "0.00 ± 0.00",
+        "original_runs": [
+          0,
+          0,
+          0
+        ],
+        "harbor_runs": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+]

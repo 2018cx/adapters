@@ -1,0 +1,156 @@
+# Railbound Hard200
+
+## Overview
+
+This adapter evaluates first-attempt planning on Railbound-Bench Hard200.
+[Li et al.](https://arxiv.org/html/2611.28726) report **19.5% first-attempt success
+(S@1, 39/200) for GPT-6 Astra** on the full Hard200 split. This published baseline
+uses a different model and sample size from the adapter parity study.
+
+[Reproduction fork](https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459) · [Harbor dataset PR #413](https://github.com/harbor-framework/harbor-datasets/pull/413) · [Oracle terminal output](https://raw.githubusercontent.com/2018cx/adapters/ee292d427d8e3aedc69dca571d9e05c59412d499/railbound-evidence/oracle-terminal.png).
+
+## What is Railbound-Bench?
+
+Single-turn multimodal planning (S@1), not the five-attempt repair metric.
+Source: https://github.com/liaoyanqing666/Railbound_Bench at fc24a7a51d4ca2647fd8df70bb7400988f44061c.
+Paper: https://arxiv.org/abs/2611.28726. Upstream code and puzzles: Apache-2.0.
+
+Hard200: 200 tasks. Extended1000 and Controlled180 are separate datasets.
+The parity set samples every tenth ID starting at EH-0001 (20 tasks),
+before observing model scores. This is a development subset, not an estimate
+of the entire leaderboard. Use full for definitive comparisons.
+
+## Adapter Features
+
+The custom host agent sends only the upstream image_rules prompt and rendered PNG,
+in that order. No tools, feedback or extraction. The verifier runs the original
+validator on the raw response. The solution copies the upstream additions JSON.
+The reference and validator are outside the Docker build context.
+
+## Generated Task Structure
+
+Each task contains instruction.md, task.toml, environment/board.png, a Dockerfile,
+solution/solve.sh with answer.json, and tests/test.sh with the validator and input level.
+
+## Run Evaluation / Harness
+
+After registry publication: `harbor run -d railbound/railbound -a oracle`
+or `harbor run -t railbound/eh-0001 -a oracle` for a single board.
+
+For local evaluation, generate `full` as below, then run
+`uv run --with harbor==0.25.0 harbor run -c run_railbound.yaml`.
+The release passed 200/200 on Linux with zero exceptions and zero retries.
+For model runs use the dedicated agent with a matching model config, as shown below.
+
+## Usage: Create Task Directories
+
+From this directory, with Python 3.12, uv, Docker and Compose v2:
+```bash
+uv sync --frozen --python 3.12
+git clone https://github.com/liaoyanqing666/Railbound_Bench
+git -C Railbound_Bench checkout fc24a7a51d4ca2647fd8df70bb7400988f44061c
+uv run railbound --output-dir full
+uv run railbound --split parity --output-dir parity
+uv run python -B check.py full 200
+uv run --with harbor==0.25.0 harbor run -p full -a oracle -n 6
+```
+Additional flags: --limit 2, --task-ids eh-0001 eh-0011, --overwrite.
+
+## Comparison with Original Benchmark (Parity)
+
+| Agent | Model | Metric | Number of Runs | Dataset Size | Original Performance | Harbor Performance |
+|---|---|---|---|---|---|---|
+| railbound 0.1.0 | gpt-5.4-mini-2026-03-17 | S@1 | 3 per arm | 20/200 | 0.00 ± 0.00% | 0.00 ± 0.00% |
+
+Each arm scored 0/20 in each run. The raw scores match at the floor.
+The stronger parity check here is input and scoring agreement: 120 distinct
+completion IDs, one identical request digest per puzzle across all six calls,
+and 120/120 labels reproduced by the original simulator. Both sides used low
+reasoning effort, 16,384 maximum completion tokens, high image detail and no tools.
+Each response ended with `stop`. No incomplete responses entered the scores.
+
+| Failure | Original | Harbor |
+|---|---:|---:|
+| Derailment | 41 | 39 |
+| Illegal edit | 16 | 18 |
+| Invalid schema | 2 | 3 |
+| Track budget | 1 | 0 |
+
+[Paired run](https://github.com/2018cx/adapters/actions/runs/51970694832) ·
+[Dataset build](https://github.com/2018cx/adapters/actions/runs/51971630225).
+The first pair (EH-0001) was a preflight included in round one regardless
+of score. Round one then used the other 19 IDs. Rounds two and three each used
+all 20. The workflow fails closed on a repeated request within a trial.
+The unit of replication for SEM is one complete round.
+
+To reproduce, start in this adapter directory after generating the tasks above.
+Set OPENAI_API_KEY in your shell. Use a clean working directory per experiment.
+
+```bash
+set -euo pipefail
+export PYTHONPATH="$PWD/Railbound_Bench:$PWD/src"
+export RAILBOUND_CONFIG="$PWD/checks/mini.json"
+ln -s Railbound_Bench upstream
+mkdir -p tasks/pilot
+cp -r parity tasks/all
+cp -r parity tasks/rest
+mv tasks/rest/eh-0001 tasks/pilot/
+for label in r1pilot r1rest r2 r3; do
+  export RUN_LABEL=$label
+  case $label in r1pilot) batch=pilot;; r1rest) batch=rest;; *) batch=all;; esac
+  uv run python checks/paired.py native "$batch"
+  uv run --with harbor==0.25.0 harbor run -p "$PWD/tasks/$batch" \
+    --agent-import-path railbound.agent:RailboundAgent -m openai/gpt-5.4-mini-2026-03-17 \
+    -e docker -n 5 --jobs-dir "$PWD/results/$label/jobs" --max-retries 0
+  uv run python checks/paired.py verify "$batch"
+done
+uv run python checks/replay.py results upstream/levels/extended-hard/hard parity
+```
+
+For offline verification, use the published parity boards, the same PYTHONPATH
+and an extracted copy of the HF `adapters/railbound` directory as EVIDENCE.
+The checker rebuilds each request and verifies hashes, IDs, model snapshot,
+finish reasons, original labels and Harbor rewards. No model calls are made.
+
+```bash
+uv run python checks/unpack.py "$EVIDENCE" mini replay-mini
+uv run python checks/replay.py replay-mini upstream/levels/extended-hard/hard parity
+```
+
+## Notes & Caveats
+
+Use the dedicated agent. A shell agent would change the available tools.
+S@1 measures the initial plan; the five-round feedback experiment is a separate
+protocol. Zero successes give little information about performance differences
+on easier inputs or with stronger models. The upstream solutions supply positive
+controls. Aborted DeepSeek endpoint tests were excluded before the paired study.
+The verifier writes reward 0 for an incorrect submission; exceptions signal a
+broken grader or level. The original prompt, solution and validator are unmodified.
+The first GPT-5.4 medium-effort preflight exhausted 16,384 tokens, producing no
+answer. It is archived separately and contributes no score.
+
+## Installation / Prerequisites
+
+Python 3.12, uv, Git and Docker with Compose v2 are required. Use Linux for rendering.
+
+## Troubleshooting
+
+If a generation ends with a length error, classify the attempt as incomplete.
+Use the same renderer, fonts, Pillow and upstream commit on both arms.
+
+## Citation
+
+```bibtex
+@misc{li2026seeing,
+  title={Seeing Is Not Planning: Spatiotemporal Planning and Plan Repair in Multimodal LLMs},
+  author={Li, Siyuan and Lin, Ethan and Li, Xiang and Liu, Tianming},
+  year={2026}, eprint={2611.28726}, archivePrefix={arXiv}
+}
+```
+Siyuan Li, Ethan Lin, Xiang Li and Tianming Liu. Seeing Is Not Planning:
+Spatiotemporal Planning and Plan Repair in Multimodal LLMs, 2026.
+
+## Authors & Contributions
+
+Xiao Cui (2018cx): Harbor adaptation, verification and evaluation.
+The original authors developed the puzzles, prompts, model interface and validator.

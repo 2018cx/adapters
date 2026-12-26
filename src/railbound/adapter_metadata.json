@@ -1,0 +1,40 @@
+[
+  {
+    "adapter_name": "railbound",
+    "adapter_builders": [
+      "Xiao Cui (cuixiao2001@mail.ustc.edu.cn)"
+    ],
+    "original_benchmark": [
+      {
+        "split": "Hard200",
+        "size": 200,
+        "harness": "llm",
+        "supported_agents": [
+          "None"
+        ],
+        "adaptable": true,
+        "notes": "Hard200, image_rules, one scored attempt."
+      }
+    ],
+    "harbor_adapter": [
+      {
+        "split": "Hard200",
+        "adapted_benchmark_size": 200,
+        "parity_benchmark_size": 20,
+        "parity_sampling_rate": 0.1,
+        "registry_benchmark_size": 0,
+        "added_agents": [
+          "railbound@0.1.0"
+        ],
+        "parity_matching_agents": [
+          "railbound@0.1.0+gpt-5.4-mini-2026-03-17"
+        ],
+        "parity_unmatching_agents": [
+          "None"
+        ],
+        "parity_costs": "$1.95",
+        "notes": "Three matched rounds on 20 fixed IDs. Floor scores; compare input hashes and replay labels. Cost estimate at list rates including cached input. Registry publication pending."
+      }
+    ]
+  }
+]
