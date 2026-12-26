@@ -9,7 +9,9 @@
     "number_of_runs": 3,
     "notes": "Systematic sample (EH-0001, step 10). Matched image_rules calls, low effort, 16384 output cap. 120 unique completed answers replayed. Ranges overlap.",
     "original_parity_repo": "https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459",
-    "adapter_pr": null,
+    "adapter_pr": [
+      "https://github.com/harbor-index/adapters/pull/158"
+    ],
     "dataset_pr": [
       "https://github.com/harbor-framework/harbor-datasets/pull/413"
     ],
@@ -45,7 +47,9 @@
     "number_of_runs": 2,
     "notes": "Systematic sample (EH-0001, step 10). Matched image_rules calls, low effort, 49152 output cap. 80 unique completed answers replayed. Ranges overlap.",
     "original_parity_repo": "https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459",
-    "adapter_pr": null,
+    "adapter_pr": [
+      "https://github.com/harbor-index/adapters/pull/158"
+    ],
     "dataset_pr": [
       "https://github.com/harbor-framework/harbor-datasets/pull/413"
     ],

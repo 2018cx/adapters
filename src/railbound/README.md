@@ -7,7 +7,7 @@ This adapter evaluates first-attempt planning on Railbound-Bench Hard200.
 (S@1, 39/200) for GPT-6 Astra** on the full Hard200 split. This published baseline
 uses a different model and sample size from the adapter parity study.
 
-[HF parity PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/407) · [Evidence mirror](https://github.com/2018cx/adapters/tree/6333e3c650a0f6ac06712f0a6fe29dad9b76c33b/railbound-evidence/adapters/railbound) · [Reproduction fork](https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459) · [Harbor dataset PR #413](https://github.com/harbor-framework/harbor-datasets/pull/413) · [Oracle terminal output](https://raw.githubusercontent.com/2018cx/adapters/ee292d427d8e3aedc69dca571d9e05c59412d499/railbound-evidence/oracle-terminal.png).
+[Adapter PR](https://github.com/harbor-index/adapters/pull/158) · [HF parity PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/407) · [Evidence mirror](https://github.com/2018cx/adapters/tree/6333e3c650a0f6ac06712f0a6fe29dad9b76c33b/railbound-evidence/adapters/railbound) · [Reproduction fork](https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459) · [Harbor dataset PR #413](https://github.com/harbor-framework/harbor-datasets/pull/413) · [Oracle terminal output](https://raw.githubusercontent.com/2018cx/adapters/ee292d427d8e3aedc69dca571d9e05c59412d499/railbound-evidence/oracle-terminal.png).
 
 ## What is Railbound-Bench?
 
