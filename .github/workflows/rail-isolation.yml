@@ -1,0 +1,65 @@
+name: Railbound isolated verifier
+on:
+  push:
+    branches: [experiment/railbound-isolation]
+    paths: [.github/workflows/rail-isolation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      PYTHONPATH: ${{ github.workspace }}/upstream:${{ github.workspace }}/src/railbound/src
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: src/railbound
+      - uses: actions/checkout@v4
+        with:
+          repository: liaoyanqing666/Railbound_Bench
+          ref: fc24a7a51d4ca2647fd8df70bb7400988f44061c
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            validator
+            models
+            make_images
+            levels/extended-hard
+            solutions/extended-hard
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and validate
+        run: |
+          python -m pip install -q harbor==0.25.0 Pillow==11.3.0 python-dotenv
+          python -m railbound.main --source upstream --output-dir full
+          python src/railbound/check.py full 200
+          docker pull python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+          docker pull gogost/gost@sha256:afc0137758ab4ce399d47a299f9abbacbf522b52a17e59cbb4b4e7a1a66e9196
+      - name: Separate verifier pilot
+        run: |
+          harbor run -p full/eh-0001 -a oracle -e docker --job-name pilot --max-retries 0
+          python -c 'import pathlib; (p,)=pathlib.Path("jobs/pilot").glob("eh-*/verifier/reward.txt");assert p.read_text().strip()=="1"'
+      - name: Full YAML isolated run
+        run: |
+          harbor run -c src/railbound/run_railbound.yaml --job-name offline --max-retries 0
+          python -c 'import pathlib; paths=list(pathlib.Path("jobs/offline").glob("eh-*/verifier/reward.txt"));assert len(paths)==200 and all(p.read_text().strip()=="1" for p in paths)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: railbound-isolated
+          retention-days: 30
+          path: |
+            full-checks.json
+            jobs/*/result.json
+            jobs/*/*/exception.txt
+            jobs/*/*/verifier/verdict.json
+            jobs/*/*/verifier/reward.txt
+            jobs/*/*/artifacts/app/answer.txt
+            jobs/*/*/trial.log

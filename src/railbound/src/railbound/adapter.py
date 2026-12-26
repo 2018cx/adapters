@@ -68,3 +68,4 @@ def generate(src, out, slug):
     shutil.copyfile(src / "LICENSE", tests / "LICENSE")
     shutil.copytree(src / "validator", tests / "validator", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     write(tests / "test.sh", (TEMPLATE / "tests" / "test.sh").read_text())
+    write(tests / "Dockerfile", (TEMPLATE / "tests" / "Dockerfile").read_text())
