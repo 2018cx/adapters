@@ -1,0 +1,70 @@
+name: BrailleBench isolated request check and oracle audit
+on:
+  push:
+    branches: [experiment/braillebench-g2-54-smoke]
+    paths: [.github/workflows/braille-inspect.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  blind-input:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src/braillebench/src:${{ github.workspace }}
+      PROBE_PHOTO: ${{ github.workspace }}/tasks/grade-2-5/environment/image.png
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check a native Harbor request with offline transport and an intentionally wrong answer
+        run: |
+          python -m pip install -q harbor==0.29.0
+          python -m braillebench.main --task-ids grade-2-5 --output-dir "$PWD/tasks"
+          harbor run -p "$PWD/tasks/grade-2-5" --agent-import-path braille_probe:OfflineProbe -m openai/gpt-5.4-2026-03-05 -e docker --jobs-dir "$PWD/jobs" --max-retries 0
+          python - <<'PY'
+          import json,pathlib
+          p,=pathlib.Path("jobs").glob("*/*/result.json")
+          r=json.loads(p.read_bytes())
+          assert r["exception_info"] is None, r["exception_info"]
+          assert r["verifier_environment_mode"]=="separate"
+          assert r["verifier_result"]["rewards"]["reward"]==0
+          assert (p.parent/"artifacts/logs/artifacts/answer.txt").read_bytes()==b"OFFLINE NEGATIVE CONTROL"
+          print((p.parent/"agent/probe.json").read_text())
+          PY
+  screenshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Wait for the original full oracle run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run watch 51968753228 -R 2018cx/adapters --exit-status --interval 15
+          gh run download 51968753228 -R 2018cx/adapters -n braille-oracle-44 -D evidence
+      - name: Capture a terminal screenshot of the measured results
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qy xterm xvfb xauth imagemagick fonts-dejavu-core
+          python - <<'PY'
+          import json, pathlib
+          rows=json.loads(pathlib.Path("evidence/oracle.json").read_bytes())
+          j=json.loads(pathlib.Path("evidence/jobs/grade2/result.json").read_bytes())
+          s=j["stats"]
+          assert s["n_completed_trials"]==len(rows)==44 and s["n_errored_trials"]==0
+          assert len(set(r["task"] for r in rows))==44 and all(r["reward"]==1 for r in rows)
+          PY
+          xvfb-run -a -s '-screen 0 1400x840x24' bash -c '
+            xterm -title Harbor -geometry 110x28 -fa "DejaVu Sans Mono" -fs 13 -bg black -fg white -hold -e bash -c "echo BrailleBench Grade-2 / Harbor 0.29.0 / Oracle; echo GitHub Actions run 51968753228; echo; jq .stats evidence/jobs/grade2/result.json | head -22" &
+            sleep 3
+            import -window root screenshot.png
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oracle-terminal
+          path: screenshot.png
