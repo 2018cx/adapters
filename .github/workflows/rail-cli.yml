@@ -37,7 +37,7 @@ jobs:
           python-version: '3.12'
       - name: Build and validate
         run: |
-          python -m pip install -q harbor==0.31.0 Pillow==11.3.0 python-dotenv
+          python -m pip install -q harbor==0.25.0 Pillow==11.3.0 python-dotenv
           python -m railbound.main --source upstream --output-dir cli --cli --split parity --limit 5
           python src/railbound/check.py cli 5
           docker pull python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
@@ -86,10 +86,19 @@ jobs:
         run: |
           set -eu
           test -n "$OPENAI_API_KEY"
+          python - <<'PY'
+          import json,os,urllib.request
+          model="gpt-5.4-mini-2026-03-17"
+          req=urllib.request.Request("https://api.openai.com/v1/models/"+model,
+                                     headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"]})
+          with urllib.request.urlopen(req,timeout=20) as r:
+              assert json.load(r)["id"]==model
+          print("Snapshot available:",model)
+          PY
           mkdir rest
           mv cli/eh-00{11,21,31,41} rest/
           for batch in cli rest; do
-            harbor run -p "$batch" -a codex -m openai/gpt-5.4-mini-2026-03-17 --agent-kwarg version=0.180.0 --agent-kwarg reasoning_effort=medium --agent-kwarg web_search=disabled -e docker -n 3 --job-name "$batch" --max-retries 0
+            harbor run -p "$batch" -a codex -m openai/gpt-5.4-mini-2026-03-17 --agent-kwarg version=0.118.0 --agent-kwarg reasoning_effort=medium --agent-kwarg web_search=disabled -e docker -n 3 --job-name "$batch" --max-retries 0
             python - "$batch" <<'PY'
           import json,sys,pathlib,re,hashlib
           root=pathlib.Path('jobs',sys.argv[1])
@@ -103,6 +112,7 @@ jobs:
                   for p in trial.glob('agent/codex.txt'):
                       for line in p.read_text(errors='replace').splitlines()[-8:]:
                           if 'error' in line.lower():
+                              print('fields:',re.findall(r'(?i)\b(?:does|not|available|supported|support|parameter|value|input|text|image|too|large|tokens?|use|with|reasoning|verbosity|effort|summary|tools?|tool_choice|invalid_request_error|instructions|missing_required_parameter|unsupported_parameter|client|version|bad request|scope|organization|content|allowed|shell|execution|responses|messages|model_not_found|web_search|streaming)\b',line)[:35])
                               print('error:',re.findall(r'(?i)\b(?:[45]\d\d|unrecognized|unexpected|missing|quota|timed? out|stream|unsupported|model|invalid|request|sandbox|proxy|network|denied|not found|permission|refused|reset|websocket|connect|rate limit|bad gateway|unauthorized|authentication|disconnect\w*|tls|certificate|reconnecting|dns|failed|forbidden|unknown|error|model_not_found)\b',line))
                   failed.append(trial.name)
                   continue

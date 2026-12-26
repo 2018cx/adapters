@@ -118,7 +118,7 @@ def generate(src, out, slug, config, cli):
     if cli:
         dockerfile = dockerfile.replace(
             "WORKDIR /app",
-            """RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates nodejs npm git ripgrep curl && npm install -g @openai/codex@0.180.0 && codex --version
+            """RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates nodejs npm git ripgrep curl && npm install -g @openai/codex@0.118.0 && codex --version
 WORKDIR /app""",
         )
     write(env / "Dockerfile", dockerfile)
