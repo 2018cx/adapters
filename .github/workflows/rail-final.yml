@@ -1,0 +1,64 @@
+name: Railbound final release checks
+on:
+  push:
+    branches: [experiment/railbound-release-v2]
+    paths: [.github/workflows/rail-final.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      PYTHONPATH: ${{ github.workspace }}/upstream:${{ github.workspace }}/src/railbound/src
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: src/railbound
+      - uses: actions/checkout@v4
+        with:
+          repository: liaoyanqing666/Railbound_Bench
+          ref: fc24a7a51d4ca2647fd8df70bb7400988f44061c
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            validator
+            models
+            make_images
+            levels/extended-hard
+            solutions/extended-hard
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and validate
+        run: |
+          python -m pip install -q harbor==0.25.0 Pillow==11.3.0 python-dotenv
+          python -m railbound.main --source upstream --output-dir full
+          python src/railbound/check.py full 200
+          docker pull python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+          docker pull gogost/gost@sha256:afc0137758ab4ce399d47a299f9abbacbf522b52a17e59cbb4b4e7a1a66e9196
+          mkdir datasets
+          mv full datasets/railbound
+          python src/railbound/checks/release.py
+      - name: Final single-board offline Oracle and no-op checks
+        run: |
+          for agent in oracle nop; do
+            harbor run -p datasets/railbound/eh-0001 -a "$agent" -e docker --job-name "$agent" --max-retries 0
+          done
+          python -c 'from pathlib import Path; a,b=[list(Path("jobs",s).glob("eh-*/verifier/reward.txt")) for s in ["oracle","nop"]]; assert len(a)==len(b)==1 and a[0].read_text().strip()=="1" and b[0].read_text().strip()=="0"'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checked-release
+          path: |
+            full-checks.json
+            datasets/*/dataset.toml
+            datasets/railbound/eh-*/instruction.md
+            datasets/railbound/eh-*/tests/grade.py
+            jobs/*/*/verifier/reward.txt
+            jobs/*/*/verifier/verdict.json
