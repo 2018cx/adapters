@@ -47,6 +47,7 @@ The [isolated Linux Oracle run](https://github.com/2018cx/adapters/actions/runs/
 all 200 solutions, empty, malformed, non-UTF-8 and oversized inputs, plus
 directory, symlink and FIFO cases on the first board. Docker returned 1 for
 Oracle and 0 for nop on EH-0001.
+[Permanent per-board results and trace digests](https://github.com/2018cx/adapters/tree/be15d9b3ebc6d14ae5d9a193843a448f775f4659/railbound-evidence/review) include the two validation runs above.
 For paired model runs use the dedicated agent with a matching model config, as shown below.
 
 ### Separate standard CLI experiment
@@ -73,8 +74,13 @@ git -C Railbound_Bench checkout fc24a7a51d4ca2647fd8df70bb7400988f44061c
 uv run railbound --output-dir full
 uv run railbound --split parity --output-dir parity
 uv run python -B check.py full 200
+PYTHONPATH="$PWD/Railbound_Bench:$PWD/src" uv run --with harbor==0.25.0 python checks/transport.py full/eh-0001
 uv run --with harbor==0.25.0 harbor run -p full -a oracle -n 6
 ```
+The offline transport test stubs the completion with a reference and an invalid
+answer. It checks the prompt, exact output bytes, 1/0 rewards, usage reporting
+and four configuration failures before inference. It makes no model calls.
+
 Additional flags: --limit 2, --task-ids eh-0001 eh-0011, --overwrite.
 
 ## Comparison with Original Benchmark (Parity)
@@ -103,6 +109,8 @@ cost an estimated $10.59 at list prices, including cached prompts.
 [GPT-5.4](https://github.com/2018cx/adapters/actions/runs/51973830828) ·
 [Mini](https://github.com/2018cx/adapters/actions/runs/51970694832) ·
 [Dataset build](https://github.com/2018cx/adapters/actions/runs/51971630225).
+The saved fork revision reproduces the historical protocol. The refreshed
+adapter here adds separate verification, preflight checks and file I/O notes.
 The first pair (EH-0001) was a preflight included in round one regardless
 of score. Round one then used the other 19 IDs. All later rounds used all 20. The workflow fails closed on a repeated request within a trial.
 The unit of replication for SEM is one complete round.
