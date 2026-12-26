@@ -24,7 +24,7 @@ def load(path):
 
 def audit(tasks, bundle, experiment):
     entry, = load(experiment)
-    metric, = entry["metrics"]
+    metric, = (m for m in entry["metrics"] if m["metric"] == "exact_match")
     n = entry["number_of_runs"]
     assert n >= 2 and entry["model"] == MODEL
     expected = {"grade-2-" + k for k in PIN["images"]}

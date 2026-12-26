@@ -63,7 +63,12 @@ For offline generation add `--upstream-dir /absolute/path/to/BrailleBench` point
 the pinned checkout. Existing tasks are skipped unless `--overwrite` is specified.
 Use an empty directory when switching subsets. The upstream repo has no explicit
 dataset redistribution license at this revision. The adapter retrieves source
-files on demand. Registry publication is pending.
+files on demand. The [dataset PR](https://github.com/harbor-framework/harbor-datasets/pull/414)
+uses checksum-pinned build inputs instead of redistributing images and labels.
+For the registry version, run `python3 prepare_oracle.py` in the dataset directory
+before using the oracle. The [Docker regression run](https://github.com/2018cx/adapters/actions/runs/51978473796)
+passed 44/44 for both the local and registry layouts. With a stale reward of 1
+and no submitted answer, the verifier wrote 0.
 
 ## Comparison with Original Benchmark (Parity)
 
@@ -75,13 +80,35 @@ Five pilot pairs are separate from the runs below.
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 | --- | --- | --- | --- | --- | --- | --- |
 | braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | exact_match | 2 | 44 (100%) | 0.022727 ± 0.000000 | 0.011364 ± 0.011364 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_edit_similarity | 2 | 44 (100%) | 0.208120 ± 0.003148 | 0.198767 ± 0.010457 |
 
 Original: 1/44 and 1/44. Harbor: 0/44 and 1/44.
 
 The ranges meet at 1/44. Paired MSE: 0.00025826. All three exact matches
 came from the same image, so this comparison has little power to detect a small gap.
 
+To measure partial transcriptions, we rescored all 176 saved outputs with the
+upstream OCR script. Normalized edit similarity averages one score per image:
+one minus the edit distance divided by the longer string length after normalization.
+The run ranges overlap for this metric (original 0.211268, 0.204972; Harbor
+0.188310, 0.209223). Exact match remains the only task reward.
+
+The corpus-level error rates weight long transcriptions more heavily. Both
+were higher on the independent Harbor generations, with disjoint run ranges:
+
+| Diagnostic (lower is better) | Original (mean ± SEM) | Harbor (mean ± SEM) |
+| --- | --- | --- |
+| Normalized character error rate | 0.861719 ± 0.006343 | 0.925468 ± 0.005709 |
+| Character error rate | 0.874722 ± 0.006343 | 0.941960 ± 0.007295 |
+
+Holding predictions fixed and switching between upstream and verifier references
+gave identical scores on all four measures. The two runs per side leave the
+cause of the generation gap open. [Per-run scores](checks/ocr_results.json).
+
 [Adapter PR](https://github.com/harbor-index/adapters/pull/157) |
+[Hugging Face results](https://huggingface.co/datasets/harbor-index/parity-experiments-1/discussions/12) |
+[Tracking PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/408) |
+[Pinned archive and metrics](https://huggingface.co/datasets/harbor-index/parity-experiments-1/tree/c9f88a299d6f00bbebd99053f26530fb34704dd9/adapters/braillebench) |
 [Paired workflow](https://github.com/2018cx/adapters/actions/runs/51971348347) |
 [Runner](https://github.com/2018cx/adapters/blob/fb4ef00/braille_full.py) |
 [Download the run records](https://github.com/2018cx/adapters/blob/537d6207fd4496c7c762dba6dbc8e0e86c7ebb16/BrailleBench-Grade2-parity.zip?raw=true)
@@ -90,6 +117,13 @@ To check the records offline, unzip the bundle and pass the extracted adapter di
 
 ```bash
 uv run --frozen python checks/verify_runs.py datasets/braillebench /path/to/adapters/braillebench
+```
+
+To reproduce the continuous metrics offline, point `upstream` at the pinned
+checkout below. Install the scorer dependency once before working offline.
+
+```bash
+uv run --no-project --with sacrebleu python checks/ocr_metrics.py /path/to/adapters/braillebench datasets/braillebench upstream
 ```
 
 To repeat the calls, check out the pinned source, set OPENAI_API_KEY on the host,

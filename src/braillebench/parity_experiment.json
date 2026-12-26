@@ -11,24 +11,43 @@
     "adapter_pr": [
       "https://github.com/harbor-index/adapters/pull/157"
     ],
-    "dataset_pr": null,
-    "parity_pr": null,
+    "dataset_pr": [
+      "https://github.com/harbor-framework/harbor-datasets/pull/414"
+    ],
+    "parity_pr": [
+      "https://huggingface.co/datasets/harborframework/parity-experiments/discussions/408",
+      "https://huggingface.co/datasets/harbor-index/parity-experiments-1/discussions/12"
+    ],
     "metrics": [
       {
         "benchmark_name": "BrailleBench Grade-2",
         "metric": "exact_match",
         "original": "0.022727 ± 0.000000",
-        "harbor": "0.011364 ± 0.011364",
         "original_runs": [
           0.022727272727272728,
           0.022727272727272728
         ],
+        "harbor": "0.011364 ± 0.011364",
         "harbor_runs": [
-          0.0,
+          0,
           0.022727272727272728
+        ]
+      },
+      {
+        "benchmark_name": "BrailleBench Grade-2",
+        "metric": "normalized_edit_similarity",
+        "original": "0.208120 ± 0.003148",
+        "original_runs": [
+          0.21126770063780131,
+          0.20497165594312294
+        ],
+        "harbor": "0.198767 ± 0.010457",
+        "harbor_runs": [
+          0.18831007395457708,
+          0.20922343247198388
         ]
       }
     ],
-    "notes": "Grade-2 only. Harbor 0.29.0 on Linux/Docker. Each side sent one independent Responses API call per image using the same client, high detail, medium reasoning, no tools, default temperature and output limit, and 600 s HTTP timeout. The direct path uses the original photographs; Harbor reads the input from the task sandbox. The entire stripped response is scored by exact match. Five pilot pairs excluded. Paired MSE: 0.00025826. Ranges overlap. Run bundle: https://github.com/2018cx/adapters/blob/537d6207fd4496c7c762dba6dbc8e0e86c7ebb16/BrailleBench-Grade2-parity.zip"
+    "notes": "Grade-2 only. Harbor 0.29.0 on Linux/Docker. Each side sent one independent Responses API call per image using the same client, high detail, medium reasoning, no tools, default temperature and output limit, and 600 s HTTP timeout. The direct path uses the original photographs; Harbor reads the input from the task sandbox. The entire stripped response is scored by exact match. Five pilot pairs excluded. Paired MSE: 0.00025826. Exact match and post-hoc normalized edit similarity have overlapping run ranges. Corpus diagnostics (original vs Harbor, mean ± SEM): normalized CER 0.861719 ± 0.006343 vs 0.925468 ± 0.005709; CER 0.874722 ± 0.006343 vs 0.941960 ± 0.007295. Both CER ranges are disjoint. See checks/ocr_results.json for all runs. #408 tracks the mirror due to the repository file limit. #12 contains the files: https://huggingface.co/datasets/harbor-index/parity-experiments-1/tree/c9f88a299d6f00bbebd99053f26530fb34704dd9/adapters/braillebench"
   }
 ]

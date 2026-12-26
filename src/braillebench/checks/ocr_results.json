@@ -1,0 +1,58 @@
+[
+  {
+    "benchmark_name": "BrailleBench Grade-2",
+    "metric": "exact_match",
+    "original": "0.022727 ± 0.000000",
+    "original_runs": [
+      0.022727272727272728,
+      0.022727272727272728
+    ],
+    "harbor": "0.011364 ± 0.011364",
+    "harbor_runs": [
+      0,
+      0.022727272727272728
+    ]
+  },
+  {
+    "benchmark_name": "BrailleBench Grade-2",
+    "metric": "normalized_edit_similarity",
+    "original": "0.208120 ± 0.003148",
+    "original_runs": [
+      0.21126770063780131,
+      0.20497165594312294
+    ],
+    "harbor": "0.198767 ± 0.010457",
+    "harbor_runs": [
+      0.18831007395457708,
+      0.20922343247198388
+    ]
+  },
+  {
+    "benchmark_name": "BrailleBench Grade-2",
+    "metric": "normalized_cer",
+    "original": "0.861719 ± 0.006343",
+    "original_runs": [
+      0.8680621630193467,
+      0.8553758325404377
+    ],
+    "harbor": "0.925468 ± 0.005709",
+    "harbor_runs": [
+      0.9197589597209007,
+      0.9311766571519188
+    ]
+  },
+  {
+    "benchmark_name": "BrailleBench Grade-2",
+    "metric": "cer",
+    "original": "0.874722 ± 0.006343",
+    "original_runs": [
+      0.8810656517602283,
+      0.8683793212813193
+    ],
+    "harbor": "0.941960 ± 0.007295",
+    "harbor_runs": [
+      0.9346653980336188,
+      0.9492546780843641
+    ]
+  }
+]

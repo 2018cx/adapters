@@ -24,7 +24,8 @@ def export(output, source):
     ]
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        assert BraillebenchAdapter(root, source).run() == (44, 0)
+        if BraillebenchAdapter(root, source).run() != (44, 0):
+            raise RuntimeError("Expected 44 fresh tasks")
         for name, row in items.items():
             task = output / name
             shutil.copytree(root / name, task, ignore=shutil.ignore_patterns(
