@@ -7,7 +7,7 @@
     "adapted_benchmark_size": 200,
     "parity_benchmark_size": 20,
     "number_of_runs": 3,
-    "notes": "Systematic sample (EH-0001, step 10). Matched image_rules calls, low effort, 16384 output cap. 120 unique completed answers replayed. Ranges overlap.",
+    "notes": "Systematic sample (EH-0001, step 10). Matched image_rules calls, low effort, 16384 output cap. 120 unique completed answers replayed. Ranges overlap. Harbor 0.25.0; stored round one used 1+19 (5+15 for new runs only). Paid pairs predate separate verification and the model/stop checks. The revised agent path was tested offline with a stub, not with fresh paired model calls.",
     "original_parity_repo": "https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459",
     "adapter_pr": [
       "https://github.com/harbor-index/adapters/pull/158"
@@ -46,7 +46,7 @@
     "adapted_benchmark_size": 200,
     "parity_benchmark_size": 20,
     "number_of_runs": 2,
-    "notes": "Systematic sample (EH-0001, step 10). Matched image_rules calls, low effort, 49152 output cap. 80 unique completed answers replayed. Ranges overlap.",
+    "notes": "Systematic sample (EH-0001, step 10). Matched image_rules calls, low effort, 49152 output cap. 80 unique completed answers replayed. Ranges overlap. Harbor 0.25.0; stored round one used 1+19 (5+15 for new runs only). Paid pairs predate separate verification and the model/stop checks. The revised agent path was tested offline with a stub, not with fresh paired model calls.",
     "original_parity_repo": "https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459",
     "adapter_pr": [
       "https://github.com/harbor-index/adapters/pull/158"

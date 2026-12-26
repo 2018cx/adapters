@@ -8,8 +8,9 @@ from pathlib import Path
 
 from benchmark import RunOptions, run_level
 from models import ModelConfig, create_provider
-from railbound.receipt import save_receipt
 from validator import validate
+
+from railbound.receipt import save_receipt
 
 
 def read(p):

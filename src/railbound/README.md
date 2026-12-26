@@ -42,6 +42,9 @@ or `harbor run -t railbound/eh-0001 -a oracle` for a single board.
 
 For local evaluation, generate `full` as below, then run
 `uv run --with harbor==0.25.0 harbor run -c run_railbound.yaml`.
+Both historical paired experiments, the isolated Oracle run and the final
+packaging checks used **Harbor 0.25.0**. This version reads the answer artifact
+and supports a separate verifier with networking disabled.
 The [isolated Linux Oracle run](https://github.com/2018cx/adapters/actions/runs/51981775086) passed 200/200 with zero exceptions and zero retries.
 [Final packaging checks](https://github.com/2018cx/adapters/actions/runs/51984715214) tested
 all 200 solutions, empty, malformed, non-UTF-8 and oversized inputs, plus
@@ -60,8 +63,9 @@ This experiment is outside the paired S@1 table.
 
 ```bash
 uv run railbound --cli --split parity --limit 5 --output-dir cli
-uv run --with harbor==0.31.0 harbor run -p cli -a codex -m openai/gpt-5.4-mini-2026-03-17 \
-  --agent-kwarg version=0.180.0 --agent-kwarg reasoning_effort=medium -e docker -n 3 --max-retries 0
+uv run --with harbor==0.25.0 harbor run -p cli -a codex -m openai/gpt-5.4-mini-2026-03-17 \
+  --agent-kwarg version=0.118.0 --agent-kwarg reasoning_effort=medium \
+  --agent-kwarg web_search=disabled -e docker -n 3 --max-retries 0
 ```
 
 ## Usage: Create Task Directories
@@ -111,8 +115,9 @@ cost an estimated $10.59 at list prices, including cached prompts.
 [Dataset build](https://github.com/2018cx/adapters/actions/runs/51971630225).
 The saved fork revision reproduces the historical protocol. The refreshed
 adapter here adds separate verification, preflight checks and file I/O notes.
-The first pair (EH-0001) was a preflight included in round one regardless
-of score. Round one then used the other 19 IDs. All later rounds used all 20. The workflow fails closed on a repeated request within a trial.
+Both stored experiments used **1+19** in round one. The preflight pair
+(EH-0001) counted regardless of score. The **5+15** split below is for new
+runs only. All later rounds used all 20 boards. The workflow fails closed on a repeated request within a trial.
 The unit of replication for SEM is one complete round.
 
 To reproduce, start in this adapter directory after generating the tasks above.
