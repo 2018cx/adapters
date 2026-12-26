@@ -1,0 +1,24 @@
+name: Check dated vision model availability
+on:
+  push:
+    branches: [experiment/braillebench-g2-54-smoke]
+    paths: [.github/workflows/braille-snapshots.yml]
+permissions: {}
+jobs:
+  snapshots:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: List public dated GPT model IDs only
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          python - <<'PY'
+          from urllib.request import Request,urlopen
+          import re,json,os
+          req=Request('https://api.openai.com/v1/models',headers={'Authorization':'Bearer '+os.environ['OPENAI_API_KEY']})
+          with urlopen(req,timeout=45) as f:
+              ids=sorted(v['id'] for v in json.load(f)['data'] if re.fullmatch(r'gpt-(?:5\.[4-9]|6(?:\.\d+)?)(?:-astra|-sol)?-2026-\d\d-\d\d',v['id']))
+          print('Dated IDs:',ids)
+          PY
