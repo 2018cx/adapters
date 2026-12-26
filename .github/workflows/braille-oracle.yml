@@ -1,0 +1,67 @@
+name: BrailleBench Grade-2 full oracle
+on:
+  push:
+    branches: [experiment/braillebench-g2-54-smoke]
+    paths: [.github/workflows/braille-oracle.yml]
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src/braillebench/src
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Render and validate all real Grade-2 photos
+        run: |
+          python -m pip install -q harbor==0.29.0
+          python -m braillebench.main --output-dir "$PWD/tasks"
+          python src/braillebench/checks/check.py tasks
+      - name: Run the 44 reference solutions with isolated grading
+        run: harbor run -p "$PWD/tasks" -a oracle -e docker --jobs-dir "$PWD/jobs" --job-name grade2 -n 4 --max-retries 0
+      - name: Audit every delivered file and verifier receipt
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          root=pathlib.Path("jobs/grade2")
+          rows=[]
+          for p in sorted(root.glob("*/result.json")):
+              t=json.loads(p.read_bytes())
+              name=t["task_name"].split("/")[-1]
+              a=p.parent/"artifacts/logs/artifacts/answer.txt"
+              key=pathlib.Path("tasks")/name/"tests/target.txt"
+              assert a.read_bytes()==key.read_bytes()
+              assert t['verifier_environment_mode']=='separate' and t.get('exception_info') is None
+              assert t["agent_info"]["name"]=="oracle"
+              reward=t["verifier_result"]["rewards"]["reward"]
+              assert float((p.parent/"verifier/reward.txt").read_text())==reward
+              rows.append(dict(task=name,checksum=t["task_checksum"],reward=reward))
+          assert len(rows)==len({x["task"] for x in rows})==44
+          passed=sum(x['reward']==1 for x in rows)
+          result=f"BrailleBench Grade-2 | Harbor 0.29.0 | Oracle: {passed}/44 | Mean reward: {passed/44:.4f}"
+          print(result)
+          pathlib.Path("oracle.json").write_text(json.dumps(rows,indent=2))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              print("## "+result,file=f)
+              print("44 distinct task IDs. Separate verifier. All answer-file hashes matched the references.",file=f)
+          assert passed==44
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: braille-oracle-44
+          path: |
+            oracle.json
+            jobs/grade2/result.json
+            jobs/grade2/*/result.json
+            jobs/grade2/*/verifier/reward.txt
+          if-no-files-found: error
