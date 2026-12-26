@@ -1,0 +1,46 @@
+name: Build Railbound datasets without model calls
+on:
+  push:
+    branches: [experiment/railbound-data]
+    paths: [.github/workflows/railbound-release.yml]
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: ${{ github.workspace }}/upstream:${{ github.workspace }}/src/railbound/src
+      RAILBOUND_CONFIG: ${{ github.workspace }}/src/railbound/checks/mini.json
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: src/railbound
+      - uses: actions/checkout@v4
+        with:
+          repository: liaoyanqing666/Railbound_Bench
+          ref: fc24a7a51d4ca2647fd8df70bb7400988f44061c
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            validator
+            models
+            make_images
+            levels/extended-hard
+            solutions/extended-hard
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -q harbor==0.25.0 Pillow==11.3.0 python-dotenv
+          python -m railbound.main --source upstream --output-dir datasets/railbound
+          python src/railbound/check.py datasets/railbound 200
+          python src/railbound/checks/release.py
+          tar czf release.tgz datasets/railbound datasets/railbound-parity
+      - uses: actions/upload-artifact@v4
+        with:
+          name: railbound-release
+          path: release.tgz
