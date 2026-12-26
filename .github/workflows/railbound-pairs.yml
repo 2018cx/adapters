@@ -1,0 +1,72 @@
+name: Railbound Hard200 paired S@1
+on:
+  push:
+    branches: [experiment/railbound-mini-pairs]
+    paths: [.github/workflows/railbound-pairs.yml]
+permissions:
+  contents: read
+jobs:
+  pairs:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      PYTHONPATH: ${{ github.workspace }}/upstream:${{ github.workspace }}/src/railbound/src
+      RAILBOUND_CONFIG: ${{ github.workspace }}/src/railbound/checks/mini.json
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: src/railbound
+      - uses: actions/checkout@v4
+        with:
+          repository: liaoyanqing666/Railbound_Bench
+          ref: fc24a7a51d4ca2647fd8df70bb7400988f44061c
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            validator
+            models
+            make_images
+            levels/extended-hard
+            solutions/extended-hard
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build pinned inputs
+        run: |
+          python -m pip install -q harbor==0.25.0 Pillow==11.3.0 python-dotenv
+          python -m railbound.main --source upstream --output-dir tasks/all --split parity
+          python src/railbound/check.py tasks/all 20
+          mkdir tasks/pilot
+          cp -r tasks/all tasks/rest
+          mv tasks/rest/eh-0001 tasks/pilot/
+          docker pull python:3.12-slim
+      - name: Paired pilot followed by matched runs
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          set -euo pipefail
+          test -n "$OPENAI_API_KEY"
+          for label in r1pilot r1rest r2 r3; do
+            export RUN_LABEL=$label
+            case $label in r1pilot) batch=pilot;; r1rest) batch=rest;; *) batch=all;; esac
+            echo "$label: upstream"
+            python src/railbound/checks/paired.py native "$batch"
+            echo "$label: Harbor"
+            harbor run -p "$PWD/tasks/$batch" --agent-import-path railbound.agent:RailboundAgent -m openai/gpt-5.4-mini-2026-03-17 -e docker -n 5 --jobs-dir "$PWD/results/$label/jobs" --max-retries 0
+            python src/railbound/checks/paired.py verify "$batch"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: railbound-receipts
+          path: |
+            results/*/native/*/*.json
+            results/*/jobs/*/*/agent/receipt.json
+            results/*/jobs/*/*/verifier/verdict.json
+            results/*/jobs/*/*/verifier/reward.txt
+            results/*/verified.json
+          retention-days: 14
