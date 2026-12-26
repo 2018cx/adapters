@@ -1,4 +1,5 @@
 """Independent container regression; not an agent parity experiment."""
+
 import json
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -18,7 +19,8 @@ def check(task):
     test "$(cat /logs/verifier/reward.txt)" = 1
     cat /logs/verifier/verdict.json
     """
-    result = subprocess.check_output(cmd + ["python:3.12-slim", "sh", "-c", script], timeout=60)
+    base = (task / "tests/Dockerfile").read_text().splitlines()[0].split()[1]
+    result = subprocess.check_output(cmd + [base, "sh", "-c", script], timeout=60)
     return {"id": task.name, "oracle": json.loads(result), "missing_answer_reward": 0}
 
 

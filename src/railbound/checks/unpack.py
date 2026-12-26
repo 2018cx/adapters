@@ -1,4 +1,5 @@
 """Extract one model's UTF-8 artifacts from the published parity bundles."""
+
 import argparse
 import hashlib
 import json

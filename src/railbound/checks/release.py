@@ -1,4 +1,5 @@
 """Build both Harbor dataset manifests from the same Linux task tree."""
+
 import tomllib
 from pathlib import Path
 from shutil import copytree
@@ -7,28 +8,39 @@ from harbor.publisher.packager import Packager
 from harbor.models.dataset.manifest import DatasetManifest
 
 
-def build(directory, version):
+def build(directory):
     tasks = sorted(directory.glob("eh-*"))
     count = len(tasks)
-    lines = ['[dataset]', 'name = "railbound/railbound"', f'version = "{version}"',
-             'description = "Railbound-Bench Hard200, first-attempt visual planning. '
-             f'{count} puzzles. Adapter by Xiao Cui. Upstream: Li et al., arXiv:2611.28726."',
-             'keywords = ["planning", "multimodal"]']
+    lines = [
+        "[dataset]",
+        'name = "railbound/railbound"',
+        'description = "Railbound-Bench Hard200, first-attempt visual planning. '
+        f'{count} puzzles. Paired S@1: GPT-5.4 Mini (3 runs) and GPT-5.4 (2 runs) each solved 0/20 per run on both arms. Adapter by Xiao Cui. Upstream: Li et al., arXiv:2611.28726."',
+        'keywords = ["planning", "multimodal"]',
+    ]
     for author in ["Siyuan Li", "Ethan Lin", "Xiang Li", "Tianming Liu"]:
         lines.extend(["[[dataset.authors]]", f'name = "{author}"'])
     for task in tasks:
         sha, _ = Packager.compute_content_hash(task)
-        lines.extend(["[[tasks]]", f'name = "railbound/{task.name}"', f'digest = "sha256:{sha}"'])
+        lines.extend(
+            ["[[tasks]]", f'name = "railbound/{task.name}"', f'digest = "sha256:{sha}"']
+        )
     data = "\n".join(lines) + "\n"
     assert len(DatasetManifest.model_validate(tomllib.loads(data)).tasks) == count
     (directory / "dataset.toml").write_text(data)
 
 
-full = Path("datasets/railbound")
-subset = Path("datasets/railbound-parity")
-assert len(list(full.glob("eh-*"))) == 200
-for i in range(1,201,10):
-    slug = f"eh-{i:04d}"
-    copytree(full/slug, subset/slug)
-build(full, "1.0.0")
-build(subset, "1.0.0-parity")
+def main():
+    full = Path("datasets/railbound")
+    subset = Path("datasets/railbound-parity")
+    if len(list(full.glob("eh-*"))) != 200:
+        raise ValueError("Expected 200 tasks")
+    for i in range(1, 201, 10):
+        slug = f"eh-{i:04d}"
+        copytree(full / slug, subset / slug)
+    build(full)
+    build(subset)
+
+
+if __name__ == "__main__":
+    main()

@@ -25,12 +25,15 @@ of the entire leaderboard. Use full for definitive comparisons.
 The custom host agent sends only the upstream image_rules prompt and rendered PNG,
 in that order. No tools, feedback or extraction. The verifier runs the original
 validator on the raw response. The solution copies the upstream additions JSON.
-The reference and validator are outside the Docker build context.
+Only the board is copied into the agent image. A separate verifier image
+bundles the tests. Both containers use the same digest-pinned Python base
+and have no network access. Harbor transfers the declared /app/answer.txt
+artifact. The model API runs on the host.
 
 ## Generated Task Structure
 
 Each task contains instruction.md, task.toml, environment/board.png, a Dockerfile,
-solution/solve.sh with answer.json, and tests/test.sh with the validator and input level.
+solution/solve.sh with answer.json, and tests/Dockerfile and tests/test.sh with the validator and input level.
 
 ## Run Evaluation / Harness
 
@@ -124,6 +127,32 @@ uv run python checks/unpack.py "$EVIDENCE" mini replay-mini
 uv run python checks/replay.py replay-mini upstream/levels/extended-hard/hard parity
 uv run python checks/unpack.py "$EVIDENCE" strong replay-strong
 uv run python checks/replay.py replay-strong upstream/levels/extended-hard/hard parity --config checks/strong.json --rounds 2
+```
+
+### Simulator progress on the same frozen completions
+
+The two paid runs per side for GPT-5.4 and three for Mini predate container
+isolation. The prompt, PNG, completion bytes, validator and S@1 rule are
+unchanged. The table below is a post-hoc diagnostic, not an extra reward or
+an additional set of model calls. Entries are counts per round out of 20.
+
+| Model | Arm | Entered simulation | Completed first tick | Delivered a car | Solved |
+|---|---|---|---|---|---|
+| Mini | Original | 14, 15, 12 | 1, 1, 0 | 0, 0, 0 | 0, 0, 0 |
+| Mini | Harbor | 17, 10, 12 | 0, 1, 1 | 0, 0, 0 | 0, 0, 0 |
+| GPT-5.4 | Original | 13, 14 | 8, 5 | 0, 1 | 0, 0 |
+| GPT-5.4 | Harbor | 14, 13 | 7, 4 | 0, 0 | 0, 0 |
+
+The upstream validator returns a nonempty trace for a layout that passes
+static checks. A completed first tick requires a tick-1 snapshot without
+conflicts. A delivery requires a nonempty delivered list in any snapshot.
+The two arms use independent answers. For each individual answer we also
+compared the upstream trace against the packaged simulator in separate
+Python processes. All 200 matched, including the failure category, full
+trace hash, delivery flags and S@1. To reproduce from the same evidence:
+
+```bash
+uv run python checks/progress.py "$EVIDENCE" Railbound_Bench parity
 ```
 
 ## Notes & Caveats

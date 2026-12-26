@@ -1,0 +1,61 @@
+name: Railbound standard Codex CLI
+on:
+  push:
+    branches: [experiment/railbound-cli-check]
+    paths: [.github/workflows/rail-cli.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      PYTHONPATH: ${{ github.workspace }}/upstream:${{ github.workspace }}/src/railbound/src
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: src/railbound
+      - uses: actions/checkout@v4
+        with:
+          repository: liaoyanqing666/Railbound_Bench
+          ref: fc24a7a51d4ca2647fd8df70bb7400988f44061c
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            validator
+            models
+            make_images
+            levels/extended-hard
+            solutions/extended-hard
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and validate
+        run: |
+          python -m pip install -q harbor==0.31.0 Pillow==11.3.0 python-dotenv
+          python -m railbound.main --source upstream --output-dir cli --cli --split parity --limit 5
+          python src/railbound/check.py cli 5
+          docker pull python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+          docker pull gogost/gost@sha256:afc0137758ab4ce399d47a299f9abbacbf522b52a17e59cbb4b4e7a1a66e9196
+      - name: Run five standard Codex agents on the fixed CLI subset
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          set -eu
+          test -n "$OPENAI_API_KEY"
+          harbor run -p cli -a codex -m openai/gpt-5.4-mini-2026-03-17 --agent-kwarg version=0.180.0 --agent-kwarg reasoning_effort=medium -e docker -n 3 --job-name smoke --max-retries 0
+          python -c 'import pathlib; p=list(pathlib.Path("jobs/smoke").glob("eh-*/verifier/reward.txt")); print([i.read_text() for i in p]); assert len(p)==5'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cli-smoke
+          retention-days: 30
+          path: |
+            cli-checks.json
+            jobs/smoke/*/verifier/verdict.json
+            jobs/smoke/*/verifier/reward.txt
