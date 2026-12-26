@@ -7,7 +7,7 @@ This adapter evaluates first-attempt planning on Railbound-Bench Hard200.
 (S@1, 39/200) for GPT-6 Astra** on the full Hard200 split. This published baseline
 uses a different model and sample size from the adapter parity study.
 
-[Adapter PR](https://github.com/harbor-index/adapters/pull/158) · [HF parity PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/407) · [Evidence mirror](https://github.com/2018cx/adapters/tree/6333e3c650a0f6ac06712f0a6fe29dad9b76c33b/railbound-evidence/adapters/railbound) · [Reproduction fork](https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459) · [Harbor dataset PR #413](https://github.com/harbor-framework/harbor-datasets/pull/413) · [Oracle terminal output](https://raw.githubusercontent.com/2018cx/adapters/ee292d427d8e3aedc69dca571d9e05c59412d499/railbound-evidence/oracle-terminal.png).
+[Adapter PR](https://github.com/harbor-index/adapters/pull/158) · [HF files #13](https://huggingface.co/datasets/harbor-index/parity-experiments-1/discussions/13) · [Original HF PR #407](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/407) · [Evidence mirror](https://github.com/2018cx/adapters/tree/6333e3c650a0f6ac06712f0a6fe29dad9b76c33b/railbound-evidence/adapters/railbound) · [Reproduction fork](https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459) · [Harbor dataset PR #413](https://github.com/harbor-framework/harbor-datasets/pull/413) · [Oracle terminal output](https://raw.githubusercontent.com/2018cx/adapters/ee292d427d8e3aedc69dca571d9e05c59412d499/railbound-evidence/oracle-terminal.png).
 
 ## What is Railbound-Bench?
 
@@ -23,14 +23,17 @@ of the entire leaderboard. Use full for definitive comparisons.
 ## Adapter Features
 
 The custom host agent sends only the upstream image_rules prompt and rendered PNG,
-in that order. No tools, feedback or extraction. The verifier runs the original
+in that order. It strips the file-transport header from instruction.md before sending. No tools, feedback or extraction. The verifier runs the original
 validator on the raw response. The solution copies the upstream additions JSON.
-The reference and validator are outside the Docker build context.
+Only the board is copied into the agent image. A separate verifier image
+bundles the tests. Both default containers use the same digest-pinned Python base
+and have no network access. Harbor transfers the declared /app/answer.txt
+artifact. The model API runs on the host.
 
 ## Generated Task Structure
 
 Each task contains instruction.md, task.toml, environment/board.png, a Dockerfile,
-solution/solve.sh with answer.json, and tests/test.sh with the validator and input level.
+solution/solve.sh with answer.json, and tests/Dockerfile and tests/test.sh with the validator and input level.
 
 ## Run Evaluation / Harness
 
@@ -39,8 +42,26 @@ or `harbor run -t railbound/eh-0001 -a oracle` for a single board.
 
 For local evaluation, generate `full` as below, then run
 `uv run --with harbor==0.25.0 harbor run -c run_railbound.yaml`.
-The release passed 200/200 on Linux with zero exceptions and zero retries.
-For model runs use the dedicated agent with a matching model config, as shown below.
+The [isolated Linux Oracle run](https://github.com/2018cx/adapters/actions/runs/51981775086) passed 200/200 with zero exceptions and zero retries.
+[Final packaging checks](https://github.com/2018cx/adapters/actions/runs/51984715214) tested
+all 200 solutions, empty, malformed, non-UTF-8 and oversized inputs, plus
+directory, symlink and FIFO cases on the first board. Docker returned 1 for
+Oracle and 0 for nop on EH-0001.
+For paired model runs use the dedicated agent with a matching model config, as shown below.
+
+### Separate standard CLI experiment
+
+The optional CLI variant gives Codex the file locations instead of the
+tool-free first paragraph. The board, puzzle rules, answer schema and
+offline verifier stay the same. Only the CLI agent image adds Codex
+and allows API traffic to api.openai.com. Use a separate output directory.
+This experiment is outside the paired S@1 table.
+
+```bash
+uv run railbound --cli --split parity --limit 5 --output-dir cli
+uv run --with harbor==0.31.0 harbor run -p cli -a codex -m openai/gpt-5.4-mini-2026-03-17 \
+  --agent-kwarg version=0.180.0 --agent-kwarg reasoning_effort=medium -e docker -n 3 --max-retries 0
+```
 
 ## Usage: Create Task Directories
 
@@ -60,8 +81,8 @@ Additional flags: --limit 2, --task-ids eh-0001 eh-0011, --overwrite.
 
 | Agent | Model | Metric | Number of Runs | Dataset Size | Original Performance | Harbor Performance |
 |---|---|---|---|---|---|---|
-| railbound 0.1.0 | gpt-5.4-mini-2026-03-17 | S@1 | 3 per arm | 20/200 | 0.00 ± 0.00% | 0.00 ± 0.00% |
-| railbound 0.1.0 | gpt-5.4-2026-03-05 | S@1 | 2 per arm | 20/200 | 0.00 ± 0.00% | 0.00 ± 0.00% |
+| railbound 0.1.0 | gpt-5.4-mini-2026-03-17 | S@1 | 3 per arm | 20/200 | 0.00 ± 0.00 | 0.00 ± 0.00 |
+| railbound 0.1.0 | gpt-5.4-2026-03-05 | S@1 | 2 per arm | 20/200 | 0.00 ± 0.00 | 0.00 ± 0.00 |
 
 Both models scored 0/20 on each complete round. All 200 answers had distinct
 completion IDs and ended with `stop`. Rebuilding each request gave an identical
@@ -97,11 +118,12 @@ export RAILBOUND_CONFIG="$PWD/checks/${MODEL:-mini}.json"
 snap=$(uv run python -c 'import json,sys;print(json.load(open(sys.argv[1]))["api_model"])' "$RAILBOUND_CONFIG")
 rounds=3
 if [ "${MODEL:-mini}" = strong ]; then rounds=2; fi
-ln -s Railbound_Bench upstream
+ln -sfn Railbound_Bench upstream
 mkdir -p tasks/pilot
 cp -r parity tasks/all
 cp -r parity tasks/rest
-mv tasks/rest/eh-0001 tasks/pilot/
+# Five-board sanity stage for new runs. Use only eh-0001 for the historical 1+19 layout.
+mv tasks/rest/eh-{0001,0011,0021,0031,0041} tasks/pilot/
 for label in r1pilot r1rest $(seq -f 'r%g' 2 "$rounds"); do
   export RUN_LABEL=$label
   case $label in r1pilot) batch=pilot;; r1rest) batch=rest;; *) batch=all;; esac
@@ -120,15 +142,45 @@ The checker rebuilds each request and verifies hashes, IDs, model snapshot,
 finish reasons, original labels and Harbor rewards. No model calls are made.
 
 ```bash
+git clone --no-checkout https://github.com/2018cx/adapters evidence-repo
+git -C evidence-repo checkout 6333e3c650a0f6ac06712f0a6fe29dad9b76c33b -- railbound-evidence/adapters/railbound
+export EVIDENCE="$PWD/evidence-repo/railbound-evidence/adapters/railbound"
 uv run python checks/unpack.py "$EVIDENCE" mini replay-mini
 uv run python checks/replay.py replay-mini upstream/levels/extended-hard/hard parity
 uv run python checks/unpack.py "$EVIDENCE" strong replay-strong
 uv run python checks/replay.py replay-strong upstream/levels/extended-hard/hard parity --config checks/strong.json --rounds 2
 ```
 
+### Simulator progress on the same frozen completions
+
+The two paid runs per side for GPT-5.4 and three for Mini predate container
+isolation. The prompt, PNG, completion bytes, validator and S@1 rule are
+unchanged. The table below is a post-hoc diagnostic, not an extra reward or
+an additional set of model calls. Entries are counts per round out of 20.
+
+| Model | Arm | Entered simulation | Completed first tick | Delivered a car | Solved |
+|---|---|---|---|---|---|
+| Mini | Original | 14, 15, 12 | 1, 1, 0 | 0, 0, 0 | 0, 0, 0 |
+| Mini | Harbor | 17, 10, 12 | 0, 1, 1 | 0, 0, 0 | 0, 0, 0 |
+| GPT-5.4 | Original | 13, 14 | 8, 5 | 0, 1 | 0, 0 |
+| GPT-5.4 | Harbor | 14, 13 | 7, 4 | 0, 0 | 0, 0 |
+
+The upstream validator returns a nonempty trace for a layout that passes
+static checks. A completed first tick requires a tick-1 snapshot without
+conflicts. A delivery requires a nonempty delivered list in any snapshot.
+The two arms use independent answers. For each individual answer we also
+compared the upstream trace against the packaged simulator in separate
+Python processes. All 200 matched, including the failure category, full
+trace hash, delivery flags and S@1. To reproduce from the same evidence:
+
+```bash
+uv run python checks/progress.py "$EVIDENCE" Railbound_Bench parity
+```
+
 ## Notes & Caveats
 
-Use the dedicated agent. A shell agent would change the available tools.
+Use the dedicated agent for S@1. The optional CLI experiment permits file and shell tools.
+The scored file must be regular UTF-8, at most 1 MiB. Invalid submissions score zero.
 S@1 measures the initial plan; the five-round feedback experiment is a separate
 protocol. Zero successes give little information about performance differences
 on easier inputs or with stronger models. All 200 upstream solutions passed. Rotating the answers by one ID
