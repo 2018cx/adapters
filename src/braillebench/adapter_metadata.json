@@ -10,8 +10,7 @@
         "size": 44,
         "harness": "llm",
         "supported_agents": [
-          "Codex",
-          "Claude Code"
+          "None"
         ],
         "adaptable": true,
         "notes": "All real Grade-2 photos; primary endpoint is standalone vision transcription."
@@ -21,8 +20,7 @@
         "size": 215,
         "harness": "llm",
         "supported_agents": [
-          "Codex",
-          "Claude Code"
+          "None"
         ],
         "adaptable": false,
         "notes": "Excluded by scope, not a technical limitation."
@@ -38,10 +36,14 @@
         "added_agents": [
           "braillebench-vision@0.1.0"
         ],
-        "parity_matching_agents": [],
-        "parity_unmatching_agents": [],
-        "parity_costs": "Pending plan approval; no parity requests sent.",
-        "notes": "Proposed full-split parity. No parity outcomes recorded."
+        "parity_matching_agents": [
+          "braillebench-vision@0.1.0+gpt-5.4-2026-03-05"
+        ],
+        "parity_unmatching_agents": [
+          "None"
+        ],
+        "parity_costs": "$21.95",
+        "notes": "2 runs per side, all 44 photographs each time. Cost from token counts for completed parity requests. Registry publication pending."
       }
     ]
   }
