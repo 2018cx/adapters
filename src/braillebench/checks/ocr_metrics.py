@@ -1,4 +1,4 @@
-"""Recompute upstream OCR metrics on saved predictions, without model calls."""
+"""Recompute upstream OCR metrics and capped per-image diagnostics on saved predictions, without model calls."""
 
 import argparse
 import csv
@@ -54,6 +54,8 @@ def score(bundle, tasks, source, n, breakdown=None):
     }
     assert len(refs) == 44 and n >= 2
     runs = {name: {side: [] for side in SIDES} for name in METRICS}
+    for key in ("capped_macro_cer", "normalized_capped_macro_cer"):
+        runs[key] = {side: [] for side in SIDES}
     for side in SIDES:
         for i in range(1, n + 1):
             trial = bundle / f"{side}_parity/trial{i}"
@@ -93,6 +95,14 @@ def score(bundle, tasks, source, n, breakdown=None):
                 edits = sum(row[prefix + "edits"] for row in group)
                 chars = sum(row[prefix + "ref_chars"] for row in group)
                 assert edits / chars == a[key]
+                # Equal image weights; even an arbitrarily long output costs at most 1/N.
+                rates = [
+                    min(1.0, row[prefix + "edits"] / row[prefix + "ref_chars"])
+                    for row in group
+                ]
+                runs[key.replace("cer", "capped_macro_cer")][side].append(
+                    statistics.mean(rates)
+                )
     if breakdown:
         with breakdown.open("w", encoding="utf8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=list(records[0]), lineterminator="\n")

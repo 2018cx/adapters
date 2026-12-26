@@ -93,6 +93,8 @@ Five pilot pairs are separate from the runs below.
 | braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_edit_similarity | 2 | 44 (100%) | 0.208120 ± 0.003148 | 0.198767 ± 0.010457 |
 | braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_cer | 2 | 44 (100%) | 0.861719 ± 0.006343 | 0.925468 ± 0.005709 |
 | braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | cer | 2 | 44 (100%) | 0.874722 ± 0.006343 | 0.941960 ± 0.007295 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | capped_macro_cer | 2 | 44 (100%) | 0.828568 ± 0.006455 | 0.845455 ± 0.014919 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_capped_macro_cer | 2 | 44 (100%) | 0.815751 ± 0.005043 | 0.824906 ± 0.008261 |
 
 Original: 1/44 and 1/44. Harbor: 0/44 and 1/44.
 
@@ -111,6 +113,15 @@ the reference can contribute more than one error per character. The
 [per-image CSV](checks/per_image.csv) covers all 88 pairs, including the only
 exact-match disagreement (grade-2-221, run 1, direct only). [Per-run scores](checks/ocr_results.json).
 
+We mark the agent **unmatching overall** because of the two corpus results.
+As a post-hoc sensitivity check, the last two rows average
+`min(1, edits / reference characters)` over the 44 images, once on raw
+strings and once after upstream normalization. Each image contributes at
+most 1/44 per run. Lower is better. The raw run ranges overlap (original
+0.822113–0.835024; Harbor 0.830536–0.860374), as do the normalized ranges
+(0.810707–0.820794 vs 0.816645–0.833168). These extra rows use the same
+predictions; they do not replace the upstream metrics.
+
 | Across two runs | Original | Harbor |
 | --- | ---: | ---: |
 | Output characters | 5,431 | 5,798 |
@@ -123,8 +134,9 @@ The [prefix rules](checks/ocr_metrics.py) flag abstentions and preambles,
 not API refusal codes. They never remove text. Across the 56 pairs with
 neither output flagged, Harbor had 32 fewer raw edits and 41 fewer normalized
 edits. In the other 32 pairs it had 456 and 443 more. On image 182 alone,
-two 223-character Harbor abstentions against a 42-character reference added
-318 raw edits relative to the direct outputs. Image 180 moved the other way
+Harbor abstained in 2/2 runs (223 characters each) and the direct model in
+0/2 (32 and 28 characters). Against a 42-character reference, this added
+318 of the net 424 raw edits. Image 180 moved the other way
 (242 fewer). These are descriptive differences in independent generations.
 Two runs do not establish why the model chose those responses.
 
@@ -141,6 +153,15 @@ metrics. Neither check requires a new model call.
 [Paired workflow](https://github.com/2018cx/adapters/actions/runs/51971348347) |
 [Runner](https://github.com/2018cx/adapters/blob/fb4ef00/braille_full.py) |
 [Download the run records](https://github.com/2018cx/adapters/blob/537d6207fd4496c7c762dba6dbc8e0e86c7ebb16/BrailleBench-Grade2-parity.zip?raw=true)
+
+The [workflow runner](https://github.com/2018cx/adapters/blob/fb4ef00/braille_full.py#L69-L128)
+split each round into eight shards and ran the two paths concurrently.
+The [local direct runner](src/braillebench/original.py) processes the same
+44 pinned PNGs serially. Both pass the original bytes to
+[`vision.transcribe`](src/braillebench/vision.py) and compare the stripped
+text to the unchanged ground truth. The manifest and the Python syntax trees
+of `vision.py`, `original.py` and `agent.py` match the workflow revision
+`fb4ef00`. The scheduling and receipt formats differ.
 
 To check the records offline, unzip the bundle and pass the extracted adapter directory:
 
@@ -177,8 +198,11 @@ done
 
 The direct path reads the PNG from the original dataset. The Harbor path downloads
 the same bytes from the task environment. The agent uses the first line of the
-instruction as its prompt; the remaining lines specify file handling. Both paths
-strip surrounding whitespace and keep any additional prose in the model response.
+instruction as its prompt. Neither parity path sends the remaining lines about
+file handling, spelling, punctuation or the ban on explanations. Both strip
+surrounding whitespace and score all other prose, including preambles and
+abstentions. A model given the full instruction may respond differently.
+The client makes a single HTTP request with a 600 s timeout and no retry.
 An API failure produces no score. The retained records include the response-ID hash,
 input hash, prediction, usage and score for every completed call.
 
@@ -191,7 +215,7 @@ Replaying the raw final messages against the verifier reproduced 12/44.
 The screening script also removed trailing notes from ten messages. This left
 strict accuracy unchanged; normalized match on extracted text was 15/44.
 
-This screen used the host's model connection outside Harbor. It provides no
+This informational screen used the host's model connection outside Harbor. It provides no
 in-container CLI score. An installed CLI would require a separate setup with
 access to its inference service; the provided YAML runs the offline oracle.
 

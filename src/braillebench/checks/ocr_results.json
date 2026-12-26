@@ -54,5 +54,33 @@
       0.9346653980336188,
       0.9492546780843641
     ]
+  },
+  {
+    "benchmark_name": "BrailleBench Grade-2",
+    "metric": "capped_macro_cer",
+    "original": "0.828568 ± 0.006455",
+    "original_runs": [
+      0.822112591614116,
+      0.8350235134346837
+    ],
+    "harbor": "0.845455 ± 0.014919",
+    "harbor_runs": [
+      0.860374025318613,
+      0.8305361660612786
+    ]
+  },
+  {
+    "benchmark_name": "BrailleBench Grade-2",
+    "metric": "normalized_capped_macro_cer",
+    "original": "0.815751 ± 0.005043",
+    "original_runs": [
+      0.8107072431356147,
+      0.8207942080045554
+    ],
+    "harbor": "0.824906 ± 0.008261",
+    "harbor_runs": [
+      0.8331675749382325,
+      0.8166450477769781
+    ]
   }
 ]

@@ -74,8 +74,36 @@
           0.9346653980336188,
           0.9492546780843641
         ]
+      },
+      {
+        "benchmark_name": "BrailleBench Grade-2",
+        "metric": "capped_macro_cer",
+        "original": "0.828568 ± 0.006455",
+        "original_runs": [
+          0.822112591614116,
+          0.8350235134346837
+        ],
+        "harbor": "0.845455 ± 0.014919",
+        "harbor_runs": [
+          0.860374025318613,
+          0.8305361660612786
+        ]
+      },
+      {
+        "benchmark_name": "BrailleBench Grade-2",
+        "metric": "normalized_capped_macro_cer",
+        "original": "0.815751 ± 0.005043",
+        "original_runs": [
+          0.8107072431356147,
+          0.8207942080045554
+        ],
+        "harbor": "0.824906 ± 0.008261",
+        "harbor_runs": [
+          0.8331675749382325,
+          0.8166450477769781
+        ]
       }
     ],
-    "notes": "Grade-2 only. Harbor 0.29.0 on Linux/Docker. Each side sent one independent Responses API call per image using the same client, high detail, medium reasoning, no tools, default temperature and output limit, and 600 s HTTP timeout. The direct runner reimplements inference on upstream photographs. Both paths use the adapter prompt and API output defaults rather than upstream's local prompt and 1024-token cap; Harbor reads the input from the task sandbox. The entire stripped response is scored by exact match. Five pilot pairs excluded. Paired MSE: 0.00025826. Exact match and post-hoc normalized edit similarity have overlapping run ranges. Corpus diagnostics (original vs Harbor, mean ± SEM): normalized CER 0.861719 ± 0.006343 vs 0.925468 ± 0.005709; CER 0.874722 ± 0.006343 vs 0.941960 ± 0.007295. Both CER ranges are disjoint. All 88 pairs are retained; see checks/per_image.csv for exact counts, lengths, abstention and preamble flags and edit distances. See checks/ocr_results.json for all runs. #408 tracks the mirror due to the repository file limit. #12 contains the files: https://huggingface.co/datasets/harbor-index/parity-experiments-1/tree/c9f88a299d6f00bbebd99053f26530fb34704dd9/adapters/braillebench"
+    "notes": "Grade-2 only. Harbor 0.29.0 on Linux/Docker. Each side sent one independent Responses API call per image using the same client, high detail, medium reasoning, no tools, default temperature and output limit, and 600 s HTTP timeout. The direct runner reimplements inference on upstream photographs. Both paths use the adapter prompt and API output defaults rather than upstream's local prompt and 1024-token cap; Harbor reads the input from the task sandbox. The entire stripped response is scored by exact match. Five pilot pairs excluded. Paired MSE: 0.00025826. Exact match and post-hoc normalized edit similarity have overlapping run ranges. Corpus diagnostics (original vs Harbor, mean ± SEM): normalized CER 0.861719 ± 0.006343 vs 0.925468 ± 0.005709; CER 0.874722 ± 0.006343 vs 0.941960 ± 0.007295. Both corpus CER ranges are disjoint, so the agent is marked unmatching overall. The two post-hoc capped macro variants average min(1, edits/reference length) over images before averaging runs. Both have overlapping ranges. These sensitivity checks use the same saved outputs; they do not replace corpus CER. The linked sharded runner and the serial original.py use the same transcription client and exact-match rule. All 88 pairs are retained; see checks/per_image.csv for exact counts, lengths, abstention and preamble flags and edit distances. See checks/ocr_results.json for all runs. #408 tracks the mirror due to the repository file limit. #12 contains the files: https://huggingface.co/datasets/harbor-index/parity-experiments-1/tree/c9f88a299d6f00bbebd99053f26530fb34704dd9/adapters/braillebench"
   }
 ]
