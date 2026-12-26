@@ -1,0 +1,222 @@
+[
+  {
+    "task": "grade-2-102",
+    "checksum": "142b7d6369705ba831de93c94ba37cdfbac4eb05f0bedff5d8abe6821438cda7",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-122",
+    "checksum": "356116f989decc1d3fe93a71b925c9bd5dc8da6153af34cc160102566ddd8371",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-1321",
+    "checksum": "ca0a4501b648506fc591445a082f9abc09ff9ab2b1d3ca8aba29cf271a72f098",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-1322",
+    "checksum": "4c69725bbf4044b835e070dc3e045915b0424da9f2ecc34277901c90c6a3b1d5",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-175",
+    "checksum": "89199b980a1193233c40607ef7861cffc7edfd91c516e7930f5171f082845cb3",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-176",
+    "checksum": "448fd5a35cc06e180f149fb64bd718a98fd72c7d3540323fca255cc3d2307417",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-177",
+    "checksum": "1bfc3725df68036d02a19ffdb3cfcaefa10177274c27a72e44b1edebfd481e39",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-178",
+    "checksum": "0e3acb494a4247b77b0c633e54e1584050e6ba40474aa06e3d37b21e91f1bcf7",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-179",
+    "checksum": "59f080c608fd239130df2c325f20e7a58b4c734c9d67246e683e63a34f17ffe2",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-180",
+    "checksum": "38e655c29cf4c8726b7e706fc24745992b04d203c183c029799f7618317cad7b",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-181",
+    "checksum": "ed33b274946e26076024caaa9f34935dd192ebb431195db9ff4348bdf092a008",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-182",
+    "checksum": "9e912fa909f6e496d385235c4d8f27058e548c16a5a8e158899596b7f471e03b",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-183",
+    "checksum": "483e11e5a8da117b72eeb72f32c493c4b979ae802359cbf9a13a5f1347fc8e56",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-184",
+    "checksum": "c2e7dcde62271c4f8445fe12c2cf1f6c8cb0eeffe59fda6d048dca907147a458",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-185",
+    "checksum": "35cf83d7e1d2d2951dab7711cc2fcef5ac406cd11b675e6b2b2ad87041c381bc",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-188",
+    "checksum": "d73c26d390910643aedf59ad8d4530f79e1005175065f99a2ba3aa45e5e56445",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-189",
+    "checksum": "086348444ec25edc6d86c4cb81bfdaa4c7a1a20413a309f35194f1645e8cfe4c",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-221",
+    "checksum": "5e62758176d8bc6cadf5a29943e7938fd97d0e932fac890a2f049c123316b9e5",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-222",
+    "checksum": "f78bcc37ce1ca2cbce33bdf14d62e921abfb913d298b0e42cbdca5e0169bab48",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-224",
+    "checksum": "7f1a833b1a7b57d54b331fe3605975611dd6d1e033e97eded38eb0735f24161d",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-225",
+    "checksum": "08d4000352bdfe4c839c49c8649772565e8d25f2eab7f8328edea48b2c492e01",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-226",
+    "checksum": "4a8b86f6a815fc904d22979eafdb12bd22be3a28162c6aae528259c2d9ecbc1b",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-227",
+    "checksum": "b47d12bb7c8f4b7dc2509fdc84fc42a18f7740ac21964f7e0a1473807b762d77",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-249",
+    "checksum": "70decc71214f0523f8746aea918244b9d1ea86ef9797677546cf1c649b171fad",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-250",
+    "checksum": "8ea085ef0f2f78c8b36a0fc60777627630d5fdcac39a1d8c2228e82ad72309e5",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-251",
+    "checksum": "c5e66a01f470813fabc2c288b79fb7a54949429592cd2db7a6f430c1399a9dcc",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-253",
+    "checksum": "37c38e0d66a4f710f25096821a57424720d28779a412ff5c1a92f77a346c0d18",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-275",
+    "checksum": "415994df21250da992a1e318aa9c68a74ec15f37f8c9ac2b57395054ab87cd0f",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-276",
+    "checksum": "5ae22fc99b00a55d34f7f58fe4ac9103b2f1e8065d16d40da0f38844589e98f4",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-291",
+    "checksum": "c13a75eaeb6ccb0959c247f47da4668747c32f789847344d66ff436e9b110d75",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-292",
+    "checksum": "f3a3c59641a47ffa2a3edac567e0e59912427949714c08da6cc9f3d4d600daa3",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-293",
+    "checksum": "9492475cd41f9c594d6c3aa15b20e65cc8ef75c4ea3f23f93c2a25a42385fa87",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-297",
+    "checksum": "a336bfba22c59929b8de1f4394b788906e0ee051345542e5273cf13672fad555",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-298",
+    "checksum": "80ecd7e14718cbd535aa2343b9f61456fa53df26551811fc59c83c04aa57611f",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-300",
+    "checksum": "61a9203db676aec39675f77dc4d0897328481b91ea2d76d4d172c732029531cf",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-5",
+    "checksum": "b390dc9e3476e1de5d82e69ee4dcc79adada09a10b5814ac30d31255999ea40c",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-60",
+    "checksum": "bfcb6b2d913aaf49cac8824ae80506c5a38cd8bec0efaf8446a19745f70996a9",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-76",
+    "checksum": "44673179c5ec0bcc5638aa8ebd1d2cc383a7a232b5098e6ac578aa73b01b7c60",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-77",
+    "checksum": "95ea239fcaebffbbc50948eaadf6d3384c4cef460d70b5bb26c6b379b5d82250",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-78",
+    "checksum": "06631e23fe87b482b462864e20021c160bb318a9b7ada5bc50965ab123453bd2",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-92",
+    "checksum": "dbb7328e35ced5c5b1adfde8f1e87bba89f21b40d8f8a335012b20bab9a25df4",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-93",
+    "checksum": "b7ec7d5d509ff459a830ec62ff2f483161313cea668400838a01510ae475b852",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-94",
+    "checksum": "fc91ac3435f5dca97bf78dfd4cab4dc76032b1f2f95850f3583975c105330ef5",
+    "reward": 1.0
+  },
+  {
+    "task": "grade-2-9",
+    "checksum": "f7f95177b498d06dd3a76dd008188e301762c24dba9e4bd271f665c4c47ce624",
+    "reward": 1.0
+  }
+]
