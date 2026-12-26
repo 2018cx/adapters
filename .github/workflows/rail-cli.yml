@@ -42,21 +42,60 @@ jobs:
           python src/railbound/check.py cli 5
           docker pull python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
           docker pull gogost/gost@sha256:afc0137758ab4ce399d47a299f9abbacbf522b52a17e59cbb4b4e7a1a66e9196
+      - name: Check TLS inside the same allowlisted agent environment without credentials
+        run: |
+          set -eu
+          mkdir probe
+          cp -R cli/eh-0001 probe/
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("probe/eh-0001/solution/solve.sh")
+          p.write_text('''#!/bin/sh
+          set -eu
+          python - <<'EOF'
+          import json,socket,ssl,urllib.request,urllib.error
+          from pathlib import Path
+          info={}
+          host="api.openai.com"
+          try:
+              info["dns"]=len(socket.getaddrinfo(host,443))
+              with urllib.request.urlopen("https://api.openai.com/v1/models",timeout=12) as r:
+                  info["status"]=r.status
+          except urllib.error.HTTPError as e:
+              info["status"]=e.code
+          except Exception as e:
+              info["failure"]=type(getattr(e,"reason",e)).__name__
+              info["errno"]=getattr(getattr(e,"reason",e),"errno",None)
+          Path("/app/answer.txt").write_text(json.dumps(info))
+          EOF
+          ''')
+          PY
+          harbor run -p probe -a oracle -e docker --job-name network-check --max-retries 0
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          f,=Path("jobs/network-check").glob("eh-*/artifacts/app/answer.txt")
+          d=json.loads(f.read_bytes())
+          print("Connectivity:",d)
+          assert d.get("status")==401, "Expected an unauthenticated response; abort before inference"
+          PY
       - name: Run five standard Codex agents on the fixed CLI subset
         env:
           OPENAI_API_KEY: ${{ secrets.TEST }}
+          OPENAI_BASE_URL: https://api.openai.com/v1
         run: |
           set -eu
           test -n "$OPENAI_API_KEY"
           mkdir rest
           mv cli/eh-00{11,21,31,41} rest/
           for batch in cli rest; do
-            harbor run -p "$batch" -a codex -m openai/gpt-5.4-mini-2026-03-17 --agent-kwarg version=0.180.0 --agent-kwarg reasoning_effort=medium -e docker -n 3 --job-name "$batch" --max-retries 0
+            harbor run -p "$batch" -a codex -m openai/gpt-5.4-mini-2026-03-17 --agent-kwarg version=0.180.0 --agent-kwarg reasoning_effort=medium --agent-kwarg web_search=disabled -e docker -n 3 --job-name "$batch" --max-retries 0
             python - "$batch" <<'PY'
-          import json,sys,pathlib,re
+          import json,sys,pathlib,re,hashlib
           root=pathlib.Path('jobs',sys.argv[1])
           trials=list(root.glob('eh-*'))
           assert len(trials)==(1 if sys.argv[1]=='cli' else 4)
+          failed=[]
           for trial in trials:
               res=json.loads((trial/'result.json').read_bytes())
               if res.get('exception_info'):
@@ -65,11 +104,17 @@ jobs:
                       for line in p.read_text(errors='replace').splitlines()[-8:]:
                           if 'error' in line.lower():
                               print('error:',re.findall(r'(?i)\b(?:[45]\d\d|unrecognized|unexpected|missing|quota|timed? out|stream|unsupported|model|invalid|request|sandbox|proxy|network|denied|not found|permission|refused|reset|websocket|connect|rate limit|bad gateway|unauthorized|authentication|disconnect\w*|tls|certificate|reconnecting|dns|failed|forbidden|unknown|error|model_not_found)\b',line))
-                  raise RuntimeError('Agent failure')
+                  failed.append(trial.name)
+                  continue
               score=(trial/'verifier/reward.txt').read_text().strip()
               ctx=res['agent_result']
               print(trial.name,score,ctx.get('n_input_tokens'),ctx.get('n_output_tokens'))
-              assert score in ('0','1') and ctx['n_output_tokens']>0
+              out=trial/'artifacts/app/answer.txt'
+              size=out.stat().st_size if out.is_file() else 0
+              report={'task':trial.name.split('__')[0],'exception':None,'input_tokens':ctx['n_input_tokens'],'output_tokens':ctx['n_output_tokens'],'bytes':size,'answer_sha256':hashlib.sha256(out.read_bytes()).hexdigest() if size else None,'reward':score}
+              (trial/'checked.json').write_text(json.dumps(report))
+              assert score in ('0','1') and ctx['n_output_tokens']>0 and ctx['n_input_tokens']>0 and size>0
+          assert not failed,failed
           PY
           done
       - uses: actions/upload-artifact@v4
@@ -79,5 +124,9 @@ jobs:
           retention-days: 30
           path: |
             cli-checks.json
-            jobs/*/*/verifier/verdict.json
-            jobs/*/*/verifier/reward.txt
+            jobs/cli/*/verifier/verdict.json
+            jobs/cli/*/verifier/reward.txt
+            jobs/cli/*/checked.json
+            jobs/rest/*/verifier/verdict.json
+            jobs/rest/*/verifier/reward.txt
+            jobs/rest/*/checked.json
