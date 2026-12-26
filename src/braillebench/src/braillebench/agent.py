@@ -1,9 +1,11 @@
 """Single-call parity agent. Run from a host with Harbor installed."""
+
 import asyncio
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from harbor.agents.base import BaseAgent
+
 from braillebench.vision import MODEL, PROMPT, transcribe
 
 
@@ -27,4 +29,6 @@ class BrailleAgent(BaseAgent):
             await environment.download_file("/workspace/image.png", path)
             log = Path(self.logs_dir) / "vision"
             await asyncio.to_thread(transcribe, path.read_bytes(), log)
-            await environment.upload_file(log / "answer.txt", "/logs/artifacts/answer.txt")
+            await environment.upload_file(
+                log / "answer.txt", "/logs/artifacts/answer.txt"
+            )

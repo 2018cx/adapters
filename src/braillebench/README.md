@@ -1,7 +1,5 @@
 # BrailleBench: Grade-2 transcription
 
-> Generated technical record for review. The contributor's own narrative is pending.
-
 ## Overview
 
 This adapter covers the 44 Grade-2 images in [BrailleBench](https://arxiv.org/abs/2610.36195).
@@ -20,8 +18,15 @@ whose meaning depends on context. Each image has an English reference in the ups
   The generator checks SHA-256 for the label file and each image before use.
 - Stable task names of the form `braillebench/grade-2-<id>`.
 - Separate verifier. The agent image contains one photograph with a neutral filename.
-- The optional vision agent sends exactly one photograph with the paper's zero-shot
-  prompt. A general terminal agent may use image manipulation, which is a different condition.
+- The original side is a direct runner over upstream images, not an execution
+  of the upstream local model harness. [original.py](src/braillebench/original.py)
+  and the Harbor host agent use the same [Responses client](src/braillebench/vision.py).
+  Only the host contacts the model API. The sandbox has an empty host allowlist.
+- Both paths use the adapter prompt: "Decode the Braille text shown in the image
+  and output the transcription." The [upstream defaults](https://github.com/Kartik0806/BrailleBench/blob/04a075a3cea8a72d635e5ea9dbe142c0673ebb1f/run-evals/eval_common.py#L14-L63)
+  are "Identify the Braille cells and translate them into plain text." and
+  1,024 new tokens. We kept the screening prompt and left the API output limit
+  unset on both sides. These runs compare delivery paths under one configuration.
 
 ## Generated Task Structure
 
@@ -45,6 +50,8 @@ The oracle copies the public reference, so its reward tests the artifact path
 and scoring contract. It measures no recognition ability. The verifier compares
 UTF-8 bytes, allowing one optional terminal LF or CRLF. Any other change to
 letter case, punctuation or spacing scores zero. Missing answers score zero.
+This is stricter than the partial-credit metrics in the [upstream OCR scorer](https://github.com/Kartik0806/BrailleBench/blob/04a075a3cea8a72d635e5ea9dbe142c0673ebb1f/run-evals/ocr_eval.py).
+A run can earn zero exact matches while decoding some characters correctly.
 
 The [oracle run](https://github.com/2018cx/adapters/actions/runs/51968753228)
 scored 44/44 with zero exceptions. A separate [negative control](https://github.com/2018cx/adapters/actions/runs/51969258882)
@@ -60,13 +67,16 @@ uv run --frozen python checks/check.py datasets/braillebench
 ```
 
 For offline generation add `--upstream-dir /absolute/path/to/BrailleBench` pointing at
-the pinned checkout. Existing tasks are skipped unless `--overwrite` is specified.
+the pinned checkout. `--split parity` is an alias for `--split grade-2`: parity
+uses all 44 images. Existing task files must match the current template, image
+hash and labels before reuse. Inspect a mismatch before using `--overwrite`.
 Use an empty directory when switching subsets. The upstream repo has no explicit
 dataset redistribution license at this revision. The adapter retrieves source
 files on demand. The [dataset PR](https://github.com/harbor-framework/harbor-datasets/pull/414)
 uses checksum-pinned build inputs instead of redistributing images and labels.
-For the registry version, run `python3 prepare_oracle.py` in the dataset directory
-before using the oracle. The [Docker regression run](https://github.com/2018cx/adapters/actions/runs/51978473796)
+[checks/export_registry.py](checks/export_registry.py) writes `prepare_oracle.py`
+beside the registry's `dataset.toml`. Run `python3 prepare_oracle.py` there before
+using the registry oracle. Locally generated tasks already include oracle files. The [Docker regression run](https://github.com/2018cx/adapters/actions/runs/51978473796)
 passed 44/44 for both the local and registry layouts. With a stale reward of 1
 and no submitted answer, the verifier wrote 0.
 
@@ -81,6 +91,8 @@ Five pilot pairs are separate from the runs below.
 | --- | --- | --- | --- | --- | --- | --- |
 | braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | exact_match | 2 | 44 (100%) | 0.022727 ± 0.000000 | 0.011364 ± 0.011364 |
 | braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_edit_similarity | 2 | 44 (100%) | 0.208120 ± 0.003148 | 0.198767 ± 0.010457 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_cer | 2 | 44 (100%) | 0.861719 ± 0.006343 | 0.925468 ± 0.005709 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | cer | 2 | 44 (100%) | 0.874722 ± 0.006343 | 0.941960 ± 0.007295 |
 
 Original: 1/44 and 1/44. Harbor: 0/44 and 1/44.
 
@@ -93,17 +105,34 @@ one minus the edit distance divided by the longer string length after normalizat
 The run ranges overlap for this metric (original 0.211268, 0.204972; Harbor
 0.188310, 0.209223). Exact match remains the only task reward.
 
-The corpus-level error rates weight long transcriptions more heavily. Both
-were higher on the independent Harbor generations, with disjoint run ranges:
+**Both corpus CER measures fail the range-overlap criterion.** They sum edits
+before dividing by reference characters, so an explanation much longer than
+the reference can contribute more than one error per character. The
+[per-image CSV](checks/per_image.csv) covers all 88 pairs, including the only
+exact-match disagreement (grade-2-221, run 1, direct only). [Per-run scores](checks/ocr_results.json).
 
-| Diagnostic (lower is better) | Original (mean ± SEM) | Harbor (mean ± SEM) |
-| --- | --- | --- |
-| Normalized character error rate | 0.861719 ± 0.006343 | 0.925468 ± 0.005709 |
-| Character error rate | 0.874722 ± 0.006343 | 0.941960 ± 0.007295 |
+| Across two runs | Original | Harbor |
+| --- | ---: | ---: |
+| Output characters | 5,431 | 5,798 |
+| Explicit inability to transcribe | 15 | 16 |
+| Introductions to a proposed reading | 5 | 6 |
+| Raw edits / reference characters | 5,516 / 6,306 | 5,940 / 6,306 |
+| Normalized edits / reference characters | 5,434 / 6,306 | 5,836 / 6,306 |
 
-Holding predictions fixed and switching between upstream and verifier references
-gave identical scores on all four measures. The two runs per side leave the
-cause of the generation gap open. [Per-run scores](checks/ocr_results.json).
+The [prefix rules](checks/ocr_metrics.py) flag abstentions and preambles,
+not API refusal codes. They never remove text. Across the 56 pairs with
+neither output flagged, Harbor had 32 fewer raw edits and 41 fewer normalized
+edits. In the other 32 pairs it had 456 and 443 more. On image 182 alone,
+two 223-character Harbor abstentions against a 42-character reference added
+318 raw edits relative to the direct outputs. Image 180 moved the other way
+(242 fewer). These are descriptive differences in independent generations.
+Two runs do not establish why the model chose those responses.
+
+The request hashes match within all 88 pairs. Both paths use the same
+`strip()` before scoring. Replaying each saved prediction through both clients
+with a mocked API and padded whitespace gave identical answer bytes in all
+176 cases. Switching the source of reference text also preserved all four
+metrics. Neither check requires a new model call.
 
 [Adapter PR](https://github.com/harbor-index/adapters/pull/157) |
 [Hugging Face results](https://huggingface.co/datasets/harbor-index/parity-experiments-1/discussions/12) |
@@ -123,7 +152,9 @@ To reproduce the continuous metrics offline, point `upstream` at the pinned
 checkout below. Install the scorer dependency once before working offline.
 
 ```bash
-uv run --no-project --with sacrebleu python checks/ocr_metrics.py /path/to/adapters/braillebench datasets/braillebench upstream
+uv run --no-project --with sacrebleu python checks/ocr_metrics.py /path/to/adapters/braillebench datasets/braillebench upstream --breakdown /tmp/per_image.csv
+diff checks/per_image.csv /tmp/per_image.csv
+uv run --no-project --with harbor==0.29.0 python checks/test_transport.py datasets/braillebench /path/to/adapters/braillebench
 ```
 
 To repeat the calls, check out the pinned source, set OPENAI_API_KEY on the host,
@@ -151,9 +182,18 @@ strip surrounding whitespace and keep any additional prose in the model response
 An API failure produces no score. The retained records include the response-ID hash,
 input hash, prediction, usage and score for every completed call.
 
-Separately, **GPT-6.3 Astra Medium achieved 27.27% exact match (12/44)** in a
-tool-free Codex CLI screening run. The [upstream scorer](https://github.com/Kartik0806/BrailleBench/blob/04a075a3cea8a72d635e5ea9dbe142c0673ebb1f/run-evals/ocr_eval.py)
-gave 15/44 after normalization. Only strict matches count toward the primary score.
+**GPT-6.3 Astra Medium achieved 27.27% exact match (12/44)** in a separate
+host-side Codex CLI difficulty screen. Each `codex exec` ran in a new temporary
+directory with only `image.png`, the adapter prompt and an instruction to use
+only the attachment. We disabled shell tools, web search, memory reads and
+subagents. Each accepted session had one completed turn and no tool events.
+Replaying the raw final messages against the verifier reproduced 12/44.
+The screening script also removed trailing notes from ten messages. This left
+strict accuracy unchanged; normalized match on extracted text was 15/44.
+
+This screen used the host's model connection outside Harbor. It provides no
+in-container CLI score. An installed CLI would require a separate setup with
+access to its inference service; the provided YAML runs the offline oracle.
 
 ## Installation / Prerequisites
 
@@ -186,4 +226,4 @@ The verifier script delegates the reward write to grade.py at /logs/verifier/rew
 ## Authors & Contributions
 
 Kartik Jangra, Atharva Gawane, Siddharth Pulipaka, Hemachandran Karah and Raj Dabre
-created the original benchmark. Xiao Cui developed the Harbor adapter.
+created the original benchmark. Xiao Cui developed the Harbor adapter with AI assistance.

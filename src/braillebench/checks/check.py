@@ -1,4 +1,5 @@
 """Offline checks with an optional saved screening run (no model calls)."""
+
 import argparse
 import hashlib
 import json
@@ -10,8 +11,12 @@ from pathlib import Path
 
 def check(tasks, scores):
     replay = {r["id"]: r for r in json.loads(scores.read_bytes())} if scores else {}
-    pin = json.loads((Path(__file__).parents[1] / "src/braillebench/manifest.json").read_bytes())
-    assert {d.name for d in tasks.iterdir() if d.is_dir()} == {"grade-2-" + i for i in pin["images"]}
+    pin = json.loads(
+        (Path(__file__).parents[1] / "src/braillebench/manifest.json").read_bytes()
+    )
+    assert {d.name for d in tasks.iterdir() if d.is_dir()} == {
+        "grade-2-" + i for i in pin["images"]
+    }
     matched = raw = 0
     with tempfile.TemporaryDirectory() as wd:
         ans = Path(wd) / "answer.txt"
@@ -20,8 +25,16 @@ def check(tasks, scores):
             cfg = tomllib.loads((task / "task.toml").read_text())
             assert cfg["task"]["name"] == "braillebench/" + task.name
             assert cfg["verifier"]["environment_mode"] == "separate"
-            assert {f.name for f in (task / "environment").iterdir()} == {"Dockerfile", "image.png"}
-            assert hashlib.sha256((task / "environment/image.png").read_bytes()).hexdigest() == digest
+            assert {f.name for f in (task / "environment").iterdir()} == {
+                "Dockerfile",
+                "image.png",
+            }
+            assert (
+                hashlib.sha256(
+                    (task / "environment/image.png").read_bytes()
+                ).hexdigest()
+                == digest
+            )
             grade = runpy.run_path(str(task / "tests/grade.py"))["grade"]
             key = task / "tests/target.txt"
             ref = (task / "solution/oracle.txt").read_bytes()
@@ -45,7 +58,9 @@ def check(tasks, scores):
                 assert grade(ans, key) == r["raw_exact"]
     print("44 tasks; 132 valid and 308 invalid file checks passed.")
     if scores:
-        print(f"Replayed: extracted {matched}/44, original {raw}/44, 0 per-item mismatches.")
+        print(
+            f"Replayed: extracted {matched}/44, original {raw}/44, 0 per-item mismatches."
+        )
 
 
 if __name__ == "__main__":

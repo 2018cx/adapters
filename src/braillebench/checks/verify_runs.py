@@ -1,4 +1,5 @@
 """Audit an extracted Grade-2 results bundle against generated tasks, offline."""
+
 import argparse
 import hashlib
 import json
@@ -23,8 +24,8 @@ def load(path):
 
 
 def audit(tasks, bundle, experiment):
-    entry, = load(experiment)
-    metric, = (m for m in entry["metrics"] if m["metric"] == "exact_match")
+    (entry,) = load(experiment)
+    (metric,) = (m for m in entry["metrics"] if m["metric"] == "exact_match")
     n = entry["number_of_runs"]
     assert n >= 2 and entry["model"] == MODEL
     expected = {"grade-2-" + k for k in PIN["images"]}
@@ -43,12 +44,20 @@ def audit(tasks, bundle, experiment):
                 for name in sorted(expected):
                     r = load(path / f"{name}.json")
                     assert (r["task"], r["side"], r["round"]) == (name, side, i)
-                    assert r["model"] == MODEL and r["effort"] == "medium" and not r["tools"]
+                    assert (
+                        r["model"] == MODEL
+                        and r["effort"] == "medium"
+                        and not r["tools"]
+                    )
                     assert r["response_id_hash"] not in seen
                     seen.add(r["response_id_hash"])
                     task = tasks / name
                     image = (task / "environment/image.png").read_bytes()
-                    assert digest(image) == r["image_sha"] == PIN["images"][name.split("-")[-1]]
+                    assert (
+                        digest(image)
+                        == r["image_sha"]
+                        == PIN["images"][name.split("-")[-1]]
+                    )
                     assert digest(json.dumps(payload(image)).encode()) == r["input_sha"]
                     answer.write_bytes(r["transcription"].encode())
                     assert digest(answer.read_bytes()) == r["output_sha"]
@@ -63,7 +72,9 @@ def audit(tasks, bundle, experiment):
                         assert native["task_checksum"] == oracle[name]["checksum"]
                         assert native["verifier_result"]["rewards"]["reward"] == score
                     scores[name] = score
-                result = load(bundle / f"results_collection/result_{side}_trial{i}.json")
+                result = load(
+                    bundle / f"results_collection/result_{side}_trial{i}.json"
+                )
                 assert scores == result["scores"]
                 runs[side].append(sum(scores.values()) / len(scores))
                 print(side, i, sum(scores.values()), "/", len(scores))
@@ -73,7 +84,7 @@ def audit(tasks, bundle, experiment):
             assert metric[side] == f"{mean:.6f} \u00b1 {sem:.6f}"
     a, b = runs.values()
     print("Range overlap:", max(min(a), min(b)) <= min(max(a), max(b)))
-    print("Paired MSE:", statistics.mean((x-y)**2 for x,y in zip(a,b)))
+    print("Paired MSE:", statistics.mean((x - y) ** 2 for x, y in zip(a, b)))
 
 
 if __name__ == "__main__":
@@ -82,7 +93,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tasks", type=Path)
     parser.add_argument("bundle", type=Path)
-    parser.add_argument("--experiment", type=Path,
-                        default=Path(__file__).resolve().parents[1] / "parity_experiment.json")
+    parser.add_argument(
+        "--experiment",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "parity_experiment.json",
+    )
     args = parser.parse_args()
     audit(args.tasks, args.bundle, args.experiment)
