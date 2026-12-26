@@ -1,0 +1,4815 @@
+{
+  "boards": [
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "66ca7d01269e9375a35829b41b8775645996e3e116bbd3623bdd483126071830",
+      "task": "eh-0001"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "171c9f6f7f79eecccd115378e6eaddbf6714e13c47b51309d80417ac524360d8",
+      "task": "eh-0002"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "8e5664192a4bde2598272e44630374c5d0ce7de8962d0406f118bb92564862bf",
+      "task": "eh-0003"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "aa178e58b52630cdf0c9cc08c5e6c9250d6fd1caeb008ce3526e867eb9cc890b",
+      "task": "eh-0004"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "f1da14bf5c6f82674b639e362dd72bea7abb20700a14ba7c0b939b54cf27d559",
+      "task": "eh-0005"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "42d3c2547485bbe17bc7f15ae1751484701b8121b9b27c281c1e8007d5d45cc4",
+      "task": "eh-0006"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "09be9aa81c54f99ffa903ec28832278d4699c03aba23df0ffb60315d6b1c235d",
+      "task": "eh-0007"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "980b1be3d2fdc39315cb163d6cd156db6c4737478b383fe5b2809e32b960e022",
+      "task": "eh-0008"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "71e7e2020a8be48181be5cc5a5c7b97825aa3d5bad296aedb7003052e1cadf12",
+      "task": "eh-0009"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "4f0a34244040ad19e37c107f9656ebf4b054b4a317a191fb84400d097f9095b5",
+      "task": "eh-0010"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "d8f981fbd8e29fda6393c3b01f0d13dd9b8b298249fcc814008bc4d41554fb83",
+      "task": "eh-0011"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "76095fc0095d5b005891d67b7168eca256a84e35f888ca15113b66813159b3fa",
+      "task": "eh-0012"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "e69437727d617ba56cfae8fa9658dfb630f2e9b94d3ad99436435394c71b5be0",
+      "task": "eh-0013"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "d205fc55c62851552e83bf093b38e1238011ed4b64db3b7b9d63d5a968ef5969",
+      "task": "eh-0014"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "238b065c116206faebe98b70280ccc500cab5a31eb53cc1a795c6ae25f220ab9",
+      "task": "eh-0015"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "a75a33ac0434a872455b2642eff2d4608780a21f6105d3bf53d15276498c8d89",
+      "task": "eh-0016"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "b5cace194e0f8e0438210ef9006d02bd5bc9c28f162b03fea775c40d948197be",
+      "task": "eh-0017"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "5a0fe8ced8cadc03413c23f96a77a6b10ae0951269100b748a8dc7b2625269d1",
+      "task": "eh-0018"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "2f2ce9790c3d7e79c0357f92578dce562c961ee070cec2eef43e3f915fc45d03",
+      "task": "eh-0019"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "a8d9f033fe0197b2da15f7abd0d1e9c0663a690c1d9a90e4f3c6737b2f05c7ef",
+      "task": "eh-0020"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "9b03f664fe3e163887cc0b24fa8b34a2071d97f2a9fa9c9fcfdd4de7dc4805aa",
+      "task": "eh-0021"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "2f2d6535b1ab05bb5e2c6cca6cd5a4a28e55e7e97ad95b5a3bdf1be9bf3afb5e",
+      "task": "eh-0022"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "49ec88c6f40a72a83d3507ebb3a23b270a2a4439cf62d3083f8a1c3b4bbd966d",
+      "task": "eh-0023"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "ffb219c94cffb02d37666ec09520f038c487f91e2c69990dd8a9d62a1c676120",
+      "task": "eh-0024"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "e07ad032cb6d99030e7fe211a41dd2615407bc5b5c0b3cd6a1007807a41e1158",
+      "task": "eh-0025"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "faa8260c1ef6a2fb8732414b69d80aee8f2fbdb1d28015a6a4bdd1b55db0445e",
+      "task": "eh-0026"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "54e67b0c6f8688cb204075050328daf438a0f69dafa032e7ac8f6701515888a6",
+      "task": "eh-0027"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "5d21ad0c7fb19b9a9a048fd924640321885a54af6e24fdc9ddfeed83b595b4a9",
+      "task": "eh-0028"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "5aa8bbfbe317b89caf37674a596e2ba05546b4263f0ff9fc25501e0b41e32a7b",
+      "task": "eh-0029"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "43b19615a9ea6a929afdb01bc76d1b9eab8daabacd5131a89a60cc7732dbf4b5",
+      "task": "eh-0030"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "dfebc2d26a81745d4d1dbc2ee85520fd53fd9699be0b9a6aaf3f511b92a0cdfc",
+      "task": "eh-0031"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "b79048274e8405d60d853e94b64e0e2c0844bee952edf552155ee6c133a9cafd",
+      "task": "eh-0032"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "ff2d6c6a1ef0170fecffba861d9324a718eb737d4c179ab80c69c562756ec677",
+      "task": "eh-0033"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "935c1a89f305c4635bfbae34c871b2929e6efae851c72f40708be333a31c44d2",
+      "task": "eh-0034"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "f40391106c6c132ffdedd03c531af7cce24edfe71e6210080650d4f4d0d78c5f",
+      "task": "eh-0035"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "56ac4df48578e52efe6bc694036a784c2860c76aae93150623745588abb90c74",
+      "task": "eh-0036"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "dc2fba994bf0bd73eb3cfb73fd40ad31044bf7535e87fb6b1227a23f201071d1",
+      "task": "eh-0037"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "a0a5f42acf2a31726b3584daddc979cc66d95e95bac6ccbf2bb73c3f87bcda5c",
+      "task": "eh-0038"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "7af0bf1a3451b4ea260e989355a47c893882c069a6b98172e446e67b90f73fb9",
+      "task": "eh-0039"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "8e78adfd0c671932c73eb244810f92979e4976b844e21f7f0283383ba9677833",
+      "task": "eh-0040"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "ccb13c86ac3dc717e0f0594940fcb6c8770635da004408e1c694c377d28b4617",
+      "task": "eh-0041"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "512413f85a0413bc775b8987e53c17afd11a54bb363f901fd93dae3418274753",
+      "task": "eh-0042"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "c8ab6d3a0618f4fd6f4376b3ce8419bf22920312345733e907d3dd38ddb73cd8",
+      "task": "eh-0043"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "cb20f134e4e6c463a7d364e8cf836b8177e1bb9be4e847aad0d936f5bb57407e",
+      "task": "eh-0044"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "f25e9b9b239bb37b7a03bf1fe65c5605907fd4c098dcda1fe6e1e00e827b5206",
+      "task": "eh-0045"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "f9544a56c69918269f9d728b00cc2c974774cf6892163506e934a02825269c1f",
+      "task": "eh-0046"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "14eba432951b02f5480e6cee84c7a80ebc9ed17ec65904e7a26e86c71cddcc7b",
+      "task": "eh-0047"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "035ab95b0be1a1d394b82f83989105834c24da70d23d81c3ffaff2e38523b0c2",
+      "task": "eh-0048"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "41455770281d9e8e8cbdc723963b2667b04bc0252e025641af17bcdf4eebd162",
+      "task": "eh-0049"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "3c530f57c4e24f5510343aab8276fd4aa852b783e408033cd44d075bd8d8b821",
+      "task": "eh-0050"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "f1dc2913a466aa8cd3cd408943911511865e8bc27730b5f8817a6e43386a352e",
+      "task": "eh-0051"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "96d2c2d8b9d6f06a1c0b93a1ff5399208baee4c25620b17bdf503cd6dd8a291e",
+      "task": "eh-0052"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "01ec3734deac96e24b51c0f9cbfe83524de7074161d3e2f7bf03933e65abf0c5",
+      "task": "eh-0053"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "7a631de5645878050fa6fbd31b4003ed6f6c842c2c1e0a2b945d412a69ab209d",
+      "task": "eh-0054"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "b5929bade97278ba9aae710f4a446cbb789c3cb836d700bb213207e2d0c29f92",
+      "task": "eh-0055"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "5a51400c77b53d87946cb1dda84f7cff032ac9cf03709b125aadf7390b87d500",
+      "task": "eh-0056"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "e4b8662c7ca91fc6fbc157346ddf38268a2c6231c32d5c202663b112e05c23ef",
+      "task": "eh-0057"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "f849197911d82ff614c227c6eece2fadc827ee6d07c4ad347be54824e0dc09bf",
+      "task": "eh-0058"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "112f2a5f20cd17f4dd4d7c0777de5a63c5f333dc1f324f4cad0951a7619dff70",
+      "task": "eh-0059"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "fa81b291319bd78be02db4863eef60885e26515cc536a87a4bd98a661d18e535",
+      "task": "eh-0060"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "8063714306384af01a20ac108e12ff6283db38e79a211b5219cf3a9d554dc0bb",
+      "task": "eh-0061"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "c39dcadbf5ed7dff8814ecab67a416d499740c6d504a0358061bfea683df8102",
+      "task": "eh-0062"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "40c760784e16792ef80ed39a0db71c6d7bd1f174b6252a98720952be8987f508",
+      "task": "eh-0063"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "38d70cc374072dda70d559628c54e1b7a0fb52bbb7f8b7ee9a494158ab21ec9b",
+      "task": "eh-0064"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "6b17bdeac9f304228a2d2c3d119505bf49fe7b729954130f6f65ef2d47fbf756",
+      "task": "eh-0065"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "347126a3652c5272cbe03051fcecb77f47ca4f45b197949f64e64c835a38dd36",
+      "task": "eh-0066"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "2c7a6270d08cb4592ffae385017b096aaff9be721de9b7fab07b3f750be6a8bc",
+      "task": "eh-0067"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "549d72dc31e839f5d5669117badea18e152a2e31005b8798a90724cf407fe857",
+      "task": "eh-0068"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "7df47d4e78a514fb47609b90581159f2c4d71ab1655cecb423ca0af950eaea75",
+      "task": "eh-0069"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "5aeea91d645602d4d169fa70af498d0543be83434b33e34b8c513556706fcbb2",
+      "task": "eh-0070"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "6315c308bf4f47cfc9b643d3f937108863037fbf5b75b435a2ff562ee9446b60",
+      "task": "eh-0071"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "2da02ce397d1c979e60d362dd44d5480e84cd8f782ed6d25cb9f3fa2d5eead95",
+      "task": "eh-0072"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "960c94ea032932056b050dd1647592c056601962bbde4c5b0dd240efb8e2eada",
+      "task": "eh-0073"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "0bd5886eb832f971f05f24ca1b374893b079f3214d026d0dc4dbbb62b8bba99a",
+      "task": "eh-0074"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "78adbea60248142fb8453f86064af6f2a543e58512e8f55c5bce1ea7b5c88900",
+      "task": "eh-0075"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "36e2531063ab45e15a91d2b23cd52fe4f874501ea397ba7a2c65adba9a93d789",
+      "task": "eh-0076"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "a052a2c137ea99b11f046cb4d5576e56a3f1371c5cab81f929553469703530f5",
+      "task": "eh-0077"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "75d5591986ee7b1f0068874a6af91172f465fdc888a639583100fa394cfd11ba",
+      "task": "eh-0078"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "0d4e58b06248110ce61e860a9b9fe942a794de827ea3c32f209e93da7c7e35cd",
+      "task": "eh-0079"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "ed2c132ecbf3a1ac37f5fbe8a0f816061c42f0beb71c2125179f5d3e55e584ea",
+      "task": "eh-0080"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "68aea0ebacc9e4dbd8bb9d3b487d3fb76d6a25128b5d7051e2cca6cc42684dd9",
+      "task": "eh-0081"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "eef0e52282fef8f1222ae82454e7dfcee910a981c2973fd8652760cc29328a37",
+      "task": "eh-0082"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "7839587ea4bd282d22cf9e7d7114e376989670be5b74ca1b4847efcdb749bf73",
+      "task": "eh-0083"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "85712be8145620c8c49893c6a7e747b282e9a254efb2785a1fc58c721a08043a",
+      "task": "eh-0084"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "81f84ca6870cd37547e7cc8f65976cd74a5411e44a935fe82ceebe7e46dbe4d1",
+      "task": "eh-0085"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "f2f4df379b3201a44acbe02d16b9984d4ee716f24401b505595199bb7504a6a4",
+      "task": "eh-0086"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "757f86f92bb0f2dfdf1eaeae052694eb8e29e8d2d4f0a74000429b85c611fd23",
+      "task": "eh-0087"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "b702e7dd28967df180a8652330ca6adf7bd2637d5c22fe99ce88b4ecdc9c9390",
+      "task": "eh-0088"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "9e0736640f3f093359e8eb7821d74776de6751c74ba56d04f320df2b959c021b",
+      "task": "eh-0089"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "93678f03fb879adcbd452d05bf64cc7cfd425e582561974b706b902ac64788bb",
+      "task": "eh-0090"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "bb0ec516ce77bc20ac5b0e4b2b358a3f70e0c0f105b2949126ed9a448022b94e",
+      "task": "eh-0091"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "2eae24211de6d74f76eafb2781a18f06e66e38640180055447bdaf8a79c778a4",
+      "task": "eh-0092"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "9267e04417a578dac0bbc60156bf61307bc5beb85932d81be4eae9e86d9b2a4b",
+      "task": "eh-0093"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "296f245d7eff6747254a29ba68969e488ffe5724b0396c04ceff50adb3abe624",
+      "task": "eh-0094"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "3812a7fe8b8af4d4753a5cc1b28f58103fc5c45b6f14bbc3a62a0a225c486284",
+      "task": "eh-0095"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "b0c4d57b95fb32b0c8602e341ece92f57045e1411a035b8b03a5b3c11d2f08fa",
+      "task": "eh-0096"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "01e4cf21d1ff604ce99506bde145df433bc368086842a1e0845a94723075a701",
+      "task": "eh-0097"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "8d624a8e8f765e05d684ef047826445fdc36e714b81e2537ada3804e8d6f4842",
+      "task": "eh-0098"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "aaa5b831ee053d43aaf48ca62b69e8964c58ce6b8516a15789587a3518984182",
+      "task": "eh-0099"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "3fe0aed3ea21c23f9726a8de104fdda69fc5936f25420822bc48aff5fccc3ad6",
+      "task": "eh-0100"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "797f6bbe2e0e58e66e965fb9976d039713e6cbbd7a501ddfd571e3711790a69d",
+      "task": "eh-0101"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "1431867e1c1935a2cc8e8cbae994f3b1d6f82698f85b20f010cb1be09acef934",
+      "task": "eh-0102"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "965b8494ff715e1cb0971cc1e7153611d146046b521eb6a00e55020b29a9298e",
+      "task": "eh-0103"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "9b13635c140d693a1ed39a06d8800dd1ffa38a3bf30c3bed2c6c991284e33985",
+      "task": "eh-0104"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "e7f087b14f1ab73e170cf1c68004c66b3f2115a3fe241b88382b25831322372c",
+      "task": "eh-0105"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "d60277345510da9e751a233f706f1de3d3ba5d83befabe8859cf542902d41a72",
+      "task": "eh-0106"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "dac9709081681e2c3f2f170884ffa586347e1ae523f922eae428e2ef2ab51184",
+      "task": "eh-0107"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "3ce2852e4ac176e2b19f4aadd1adcb3deb5da5df49de9eb5e5c8825f26b4b4fa",
+      "task": "eh-0108"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "1bd6fca74982976c4d5bbdb14e08bf813919409ecb590b7ce952935acada299b",
+      "task": "eh-0109"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "953823860feb228f24525007721c663ed321a4c575f0460cfb711c25ecebc2df",
+      "task": "eh-0110"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "ce9c513da1d16e02d4d85d2455fb543782207d0b026d3a686d22ccbb8d7b89f9",
+      "task": "eh-0111"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "dbed760849aef884eb2cb6ec1b4fb6b64da19f9f5e5456fcdaa25aebd6a3ee6c",
+      "task": "eh-0112"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "35ebcea8d3f4060d78037b88ab9bb5c0c51d77d6df4d8bb66736a66e022b7993",
+      "task": "eh-0113"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "d6830abaa81cd171bd053e2aca0928e5ae77497ab1bc12f65f7850217986534a",
+      "task": "eh-0114"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "d87c0ce44dcce1cf4f272edc7c45574a6d50db8f853c5abb7fa0a916a81d2d0f",
+      "task": "eh-0115"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "94a0d8517c3d2df43a681b4f8d2584c5a975c4ed0e4bed45dac792dba0df8b18",
+      "task": "eh-0116"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "2cd6d9d95ad502a6c87465adf297a3967646f0c87a376595b896f961bef2b4eb",
+      "task": "eh-0117"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "31bbd2c0f7f2d44edf465bc7a433adb78d1d9b2b8859098d8cddff6ca1e240f8",
+      "task": "eh-0118"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "8fcc7532403689a5e67b5e107604ed01105201c31e66a7cbe4c873580d293e01",
+      "task": "eh-0119"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "d3a56d43ffe96ad1d007dfcf2d5c41ef45f47c5d20873a14cc03d579237160e2",
+      "task": "eh-0120"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "b739c8072cd1b28c02bfd9c0edeb86662f83bb215dc16a8a95a5653b4012b1eb",
+      "task": "eh-0121"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "eae5a08523b1f0b0ff4989ee9d86100f9d5fe0c56983bc106b275fcfe6623a56",
+      "task": "eh-0122"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "2c8638d90fd10e733ce70adb61199d0579d83c8c50c489c80aa6631c505c079e",
+      "task": "eh-0123"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "7886fc6fd757daa91167106c10d21b5af47445228945d2a781cc33984c46e309",
+      "task": "eh-0124"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "ea4ddc2cd4a2e96abe4dfaea77f033c163d3c1030da9418915e911aa8383f874",
+      "task": "eh-0125"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "a661c94a2aee16d02efd84c8a67963b10e56421d24e77251d8be50b474be5930",
+      "task": "eh-0126"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "13d6c19f1a9879d7804a30debb2eb7126effaa8d9e6248526852fa85715bd262",
+      "task": "eh-0127"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "ce93301e993549cb51959b909782d4878d0b4a5b75feeef5a839373432fb0fb2",
+      "task": "eh-0128"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "e275f351f8ee51f8ff20989bf7d181005761c66660acdc7c2f2012bdcbcf52be",
+      "task": "eh-0129"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "de56346bc60b71245fffc4ef3da514cc04af8b343259c0156488fc205df4dbe6",
+      "task": "eh-0130"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "53c8ac79398d5ac0a569277d5a4692b75eca9dabc3f6a06667c34a08454a4508",
+      "task": "eh-0131"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "4a1c10b9b16d1661a258d7a6c5187102e1cbcc825c26e5c3f1e1ef903f8a2e7c",
+      "task": "eh-0132"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "1115ad4852a1878c2eddcb3c8df637913d056dd155558f0e10d28b9536151e6a",
+      "task": "eh-0133"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "06c19241563acdf4a5e21f0e6240aea38187f4fa141103258c5cb568f4fb730f",
+      "task": "eh-0134"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "c6c537ec4a75f4a77a5fc5e67d9dc31bde1fe71dcbc9722ee009f84a1e4fcef2",
+      "task": "eh-0135"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "250b04023c37663e73cfc84a36c691e1ccab9d23600fd05a72552b3f33ed3c99",
+      "task": "eh-0136"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "a4e9508b07e178972258c845ed1516636db2908b7518f99a7bdf5655ba6a07e3",
+      "task": "eh-0137"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "4dc5622a4ab8dd8ad1ed8cd9cb09b3f6d5095776dae84b049dcbd1881d6c665e",
+      "task": "eh-0138"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "7270838f9c00302a5150ef5bec129a0f95c9414b9022b1df5b6b0089b3812293",
+      "task": "eh-0139"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "9bd0d25d64c364670391414dbaf99c9f0116ff01c1b8c2daf45336ef0a73a3bf",
+      "task": "eh-0140"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "cad71a1b5a0488c61dfe3c51ae6ddb0074d9deab99eca562560fc371e583db37",
+      "task": "eh-0141"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "0227ae2e2b740b2e4410394604d85a92866d2f3f6b5c458d3d2547dd6ac608db",
+      "task": "eh-0142"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "44f0b1aea99099093596bbdabd6203f40e0216971287acd8b81d21debd02f94e",
+      "task": "eh-0143"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "523c08cb243da530c52a557215f6be4fabaefb1c00358b93c197491d714118aa",
+      "task": "eh-0144"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "18c592cc5189cffbbbcf8fc2707d3709dd75e701bee096a9953eecb8c8191c7c",
+      "task": "eh-0145"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "e043ee19ef44ca29f5ce862b9d2d687651f2439f8cbbc0403787b9fcc1a20b00",
+      "task": "eh-0146"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "dceef6b2b85821c051600854e9a24c57a72940826862368ee3b985af31fdf159",
+      "task": "eh-0147"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "38a97356dbaceaf05bc5cc97248bd7a4b0acaf31dfcb4650231365f6979fba70",
+      "task": "eh-0148"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "1e21240088f9969b06a62b528988e9254cbd4603b262109e140e531088273a3b",
+      "task": "eh-0149"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "17ac89230b0cb5d426f6abde7f71bdab2be54cdcea4db03f03747679b859088e",
+      "task": "eh-0150"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "27cd71976a3626f8920ec259e1b4960bddef960440201215cc11e72d8fd1e748",
+      "task": "eh-0151"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "b508ec82d46639d40f7f309e00310999f63008aabd5781e6019205a98e03ba52",
+      "task": "eh-0152"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "1c496086e7755c3d341670b09515f2205556174803e07f618e1eda9c02084fca",
+      "task": "eh-0153"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "ac9a4ca24357fb47d3886ab52550d4bf421dab282a2960ed180e193509a85b5a",
+      "task": "eh-0154"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "beed2c3c9c1c9683b4d490e18dd58cbe8c9715eba08e9ec1bdce53059adc5bd0",
+      "task": "eh-0155"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "a447a9d60dca3189e2286028d72faa3899a72a6684e1fd2055fd1774fdb3e882",
+      "task": "eh-0156"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "c7e39fdcf07570495c2b0c7e8ebda2fd5d66e62aa04666cab43ddf41278f2e58",
+      "task": "eh-0157"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "aad116e8fd34b2a4b8b4983b69b8dbdcbeb0fb43be366b69128ab1bdb888d579",
+      "task": "eh-0158"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "e61d139321f5680a8ca1786cd315e02e41c2faffdad6e2b5908f7cbb44f08293",
+      "task": "eh-0159"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "a5cada698d81834e8a0eddca65915f0f4287f2f488422b3a27278071de3075cd",
+      "task": "eh-0160"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "d64f58cb6f677dea1df2e48f9791bdd8928aaf87137a3bcb65796eb86010f057",
+      "task": "eh-0161"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "db2d4b2f16e6ca745c039bf96affc955b017ae58aa9a0f902dc86c387358f0e5",
+      "task": "eh-0162"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "0110ac583c21bfb037ad94d7cba48e192ff6581dc9a8ed5b94f7cf19ac0fb96a",
+      "task": "eh-0163"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "5597198c5953c4d2c1f9d12cecf2bb0df2422dddfd0d0072d85caf35d993e9a5",
+      "task": "eh-0164"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "f8ec600cfe770eb0ab8dc87770bbaa4bd4162f5424cccb09411343caa61e1d33",
+      "task": "eh-0165"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "cb9249594287b909250c9cd46c365a8227ee4ba7f0d884f9168b856b75507eb3",
+      "task": "eh-0166"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "0a07503d0725445094fba627c3f874aa1c36232b1e33b24e67b21047ee5100e9",
+      "task": "eh-0167"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "d8d08dbf9ccbc2ccbc2d267a76a6bdb9880e6b566204da6fa80e239382663176",
+      "task": "eh-0168"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "2548f18b2a8b4a71861b70549127230fb31f7e9a2d5b27b544b07f455c4e412d",
+      "task": "eh-0169"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "b95cdac1aca03bd57140da1e774ac8363ad5f1e9fcf4078d3f144babd57cac7c",
+      "task": "eh-0170"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "4255c8d277ca40d9b4a824707a8572aee135c30126f4d254ccd3d7e1044289bb",
+      "task": "eh-0171"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "8790a85ce409603997d0a89ae61431610e0d2fd0c5bcf8dc9009f985a1c17ace",
+      "task": "eh-0172"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "77bf7890114f6f1afe4bae1d25cb389f03ea1659d63035ffaa3e4d3e7e5fb52c",
+      "task": "eh-0173"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "ce032233ee6afae9e6120bceab8beaa5d7cf30c8fa31b2bc233bcb37ba22d804",
+      "task": "eh-0174"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "e95acb567bdb8138b2170c69a968a9b4cb2d3921b2cf0bd9c5d41006789997d4",
+      "task": "eh-0175"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "2fd763c5a23ae934220ae95b63726526606c1c61777269746490e0b3228990c0",
+      "task": "eh-0176"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "e2587f88eac8855a5a0d5c34312ee76b71a473293b110ef0fbbbb50a8b3baed9",
+      "task": "eh-0177"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "f529734699abb1c12ef8e42588dbd91e170b3dfd3fdab5f2958907cf42f5219c",
+      "task": "eh-0178"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "a3ed871acb58f621f0a03d0f296ecb86d33748eafd174b52b734a2758db3c6ac",
+      "task": "eh-0179"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "62b9935ed33439d8a63e08c541e0c61336bf1b1fe0f0f5fd3869085b52ce5b71",
+      "task": "eh-0180"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "aa22c18bf0efd7480919276d8266ef93cb53d13cdd98e2f56bea38fec63c863f",
+      "task": "eh-0181"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "00e22a325c248788b40f52f2e380cfbc83e397be75777507f6dd71e21002c220",
+      "task": "eh-0182"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "febd1f5e167fd1f9ad96f67f0e147361ebb7826b1bb0b3a8f85f1cf56c88fc25",
+      "task": "eh-0183"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "64956c46ed94799850b14fb37ce4ec7c6cec00333e5731a187cc6d58a6eee548",
+      "task": "eh-0184"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "d33d3cdfb9926e6a6642c37df81fe77102d0fe5ea4d8a397ca5da850a850f97a",
+      "task": "eh-0185"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "c42427016e50d5ac48a7822d9dd530ae3da2b1663df89c7dc4330d332d165094",
+      "task": "eh-0186"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "180c151790626eecfcf4356cd1ca0e865c5d49715491a8d25d1a6adeff8d14c6",
+      "task": "eh-0187"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "b1014c3ff1005c053a309dde81ddcbbb4d89da3f19e4afaedbec0d1919341a4c",
+      "task": "eh-0188"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "4517764673194afa75f8df3531c45a7a3141bbec33726c41ae4c98dcb3a457ec",
+      "task": "eh-0189"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "87ed98ec1c8a1dd2b5f026b17d7c81a3a2711c8f86bcb2ef6679248f41f149b6",
+      "task": "eh-0190"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "1be6c8d0a3f1e627036c8f71b757e27c50834efacc381f8947bce7bb3ea45f6f",
+      "task": "eh-0191"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "e75c53e19a5cf00861a816a7b1e7e756fe4cd8fac4229d5159b7f07eb1dd605a",
+      "task": "eh-0192"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "9cb717f9577457d76cfa129c515dd67b9299824f7895ebe86a39b13e72d991ae",
+      "task": "eh-0193"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "2c21a3c3658ea6d184cdd80595f92a20e74040d2645a8a773d880adb7ecee763",
+      "task": "eh-0194"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "239c7e69958464798f423e188d0116ef53e9311563c40a1a91bbb90efb1ccaab",
+      "task": "eh-0195"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "1af20a2163aad2e1ee1336eb2c23e91b5ac7c53ebbb86509ba0cf8ef4d1d7f0f",
+      "task": "eh-0196"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "44782c061e4078ac1bdaf85af87d0eaba355b3d7c2201d4504ca3799759fe5a3",
+      "task": "eh-0197"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "6d69b6349cf23c95133260af1a9af0853fb2daccdd6953ea6ebb727e312eff43",
+      "task": "eh-0198"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "6ec51b3331c8489b158bd4ea5982c67bca142476bae254c3651a2d2d8c0139c1",
+      "task": "eh-0199"
+    },
+    {
+      "bad": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "binary": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "empty": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "oracle": {
+        "error_type": null,
+        "success": true
+      },
+      "oversize": {
+        "error_type": "invalid_json",
+        "success": false
+      },
+      "prompt_sha256": "5955bd263f5a471fabe63f3220c6256142faaee01e70bca2d6b5f2c78b777d4e",
+      "task": "eh-0200"
+    }
+  ],
+  "docker": {
+    "jobs/nop/eh-0001__RamgAX3/verifier/verdict.json": {
+      "error_type": "invalid_json",
+      "success": false
+    },
+    "jobs/oracle/eh-0001__svRMUky/verifier/verdict.json": {
+      "error_type": null,
+      "success": true
+    }
+  },
+  "run": 51984715214
+}
