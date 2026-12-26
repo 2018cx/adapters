@@ -20,9 +20,16 @@ OUT = ROOT / "receipts"
 JOBS = ROOT / "jobs"
 DIRECT = ROOT / "direct"
 ALL = [f"grade-2-{i}" for i in sorted(PIN["images"], key=int)]
-assert len(ALL) == 44 and ROUND in (0, 1, 2) and SHARD in range(8)
+assert len(ALL) == 44 and ROUND in (0, 1, 2, 3) and SHARD in range(8)
 NAMES = ALL[SHARD::8] if ROUND else [ALL[i] for i in (1, 11, 21, 31)]
 assert ROUND or SHARD == 0
+PLAN = ROOT / "supplement.json"
+WANTED = json.loads(PLAN.read_bytes())[f"{ROUND}-{SHARD}"] if PLAN.exists() else {
+    side: NAMES for side in ("original", "harbor")
+}
+assert all(set(w) <= set(NAMES) for w in WANTED.values())
+NAMES = sorted(set(WANTED["original"]) | set(WANTED["harbor"]))
+assert NAMES
 
 
 def sha(b):
@@ -65,14 +72,16 @@ def prepare():
         image = (SOURCE / PREFIX / source[name]["image_path"]).read_bytes()
         assert (folder / "environment/image.png").read_bytes() == image
         assert (folder / "tests/target.txt").read_bytes() == source[name]["ground_truth"].encode()
-    save(OUT / "plan.json", dict(round=ROUND, shard=SHARD, items=NAMES, revision=PIN["commit"],
+    save(OUT / "plan.json", dict(round=ROUND, shard=SHARD, items=NAMES, requested=WANTED, revision=PIN["commit"],
                                  model=MODEL, prompt=PROMPT, effort="medium", tools=[]))
 
 
 def run():
     assert os.environ.get("OPENAI_API_KEY")
     metadata = labels(SOURCE / PREFIX / "labels.jsonl")
-    paths = [SOURCE / PREFIX / metadata[n]["image_path"] for n in NAMES]
+    paths = [SOURCE / PREFIX / metadata[n]["image_path"] for n in WANTED["original"]]
+    for name in set(NAMES) - set(WANTED["harbor"]):
+        (TASKS / name).rename(ROOT / name)
     cmd = ["harbor", "run", "-p", str(TASKS), "--agent-import-path", "braillebench.agent:BrailleAgent",
            "-m", "openai/" + MODEL, "-e", "docker", "--jobs-dir", str(JOBS),
            "--job-name", "g2", "-n", "2", "--max-retries", "0"]
@@ -84,9 +93,11 @@ def run():
             print("Original HTTP error:", name, e.code, flush=True)
         except Exception as e:
             print("Original transport failure:", name, type(e).__name__, flush=True)
-    with subprocess.Popen(cmd) as h, ThreadPoolExecutor(2) as workers:
-        list(workers.map(original, NAMES, paths))
-        print("Harbor exit:", h.wait(), flush=True)
+    with ThreadPoolExecutor(3) as workers:
+        h = workers.submit(subprocess.call, cmd) if WANTED["harbor"] else None
+        list(workers.map(original, WANTED["original"], paths))
+        if h:
+            print("Harbor exit:", h.result(), flush=True)
 
 
 def audit():
@@ -104,6 +115,8 @@ def audit():
         image = (SOURCE / PREFIX / row["image_path"]).read_bytes()
         expected = sha(json.dumps(payload(image)).encode())
         for side in ["original", "harbor"]:
+            if name not in WANTED[side]:
+                continue
             try:
                 folder = DIRECT / name
                 if side == "harbor":

@@ -1,0 +1,71 @@
+name: BrailleBench Grade-2 additional trials
+on:
+  push:
+    branches: [experiment/braillebench-g2-54-smoke]
+    paths: [supplement.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    outputs:
+      batches: ${{ steps.matrix.outputs.batches }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: matrix
+        run: |
+          python - <<'PY'
+          import json,os
+          plan=json.load(open('supplement.json'))
+          batches=[dict(zip(['round','shard'],map(int,k.split('-')))) for k in plan]
+          assert 1 <= len(batches) <= 8
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('batches='+json.dumps(batches),file=f)
+          PY
+  extra:
+    needs: plan
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.batches) }}
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src/braillebench/src
+      ROUND: ${{ matrix.round }}
+      SHARD: ${{ matrix.shard }}
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the pilot and freeze the inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/2018cx/adapters/actions/runs/51968631008 --jq '.conclusion')" = success
+          python -m pip install -q harbor==0.29.0
+          python braille_full.py prepare
+      - name: Independent single-turn vision requests on both sides
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: python -u braille_full.py run
+      - name: Audit paired inputs and scores
+        if: always()
+        run: python braille_full.py audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g2-r${{ matrix.round }}-s${{ matrix.shard }}
+          path: receipts/
+          if-no-files-found: error
