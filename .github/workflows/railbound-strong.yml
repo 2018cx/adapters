@@ -9,7 +9,7 @@ jobs:
   pairs:
     if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 220
     env:
       PYTHONPATH: ${{ github.workspace }}/upstream:${{ github.workspace }}/src/railbound/src
       RAILBOUND_CONFIG: ${{ github.workspace }}/src/railbound/checks/strong.json

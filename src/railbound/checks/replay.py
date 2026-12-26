@@ -1,4 +1,4 @@
-"""Offline replay of the four batches in the paired Actions artifact."""
+"""Offline replay of all batches in the paired Actions artifact."""
 import argparse
 import hashlib
 import json
@@ -14,8 +14,8 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def check(root, levels, dataset):
-    cfg = ModelConfig.load(Path(__file__).with_name("mini.json"))
+def check(root, levels, dataset, config, rounds):
+    cfg = ModelConfig.load(config)
     model = cfg.api_model
     tasks = [f"eh-{i:04d}" for i in range(1,201,10)]
     provider = create_provider(cfg)
@@ -31,7 +31,9 @@ def check(root, levels, dataset):
     sessions = set()
     requests = {}
     table = []
-    for label, sample in [("r1pilot", tasks[:1]), ("r1rest", tasks[1:]), ("r2", tasks), ("r3", tasks)]:
+    batches = [("r1pilot", tasks[:1]), ("r1rest", tasks[1:])]
+    batches.extend((f"r{i}", tasks) for i in range(2, rounds + 1))
+    for label, sample in batches:
         batch = root / label
         checked = load(batch / "verified.json")
         assert sorted(x["task"] for x in checked) == sample
@@ -61,11 +63,11 @@ def check(root, levels, dataset):
                     assert float((logs / "reward.txt").read_text()) == row[arm]
                     assert load(logs / "verdict.json")["success"] == result["success"]
             table.append(dict(round=int(label[1]),**row))
-    assert len(sessions) == 120 and len(set(requests.values())) == 20
+    assert len(sessions) == len(tasks) * rounds * 2 and len(set(requests.values())) == 20
     results = {}
     for arm in ("native","harbor"):
-        values = [100*mean(row[arm] for row in table if row["round"]==i) for i in (1,2,3)]
-        results[arm] = dict(runs=values, mean=mean(values), sem=stdev(values)/sqrt(3))
+        values = [100*mean(row[arm] for row in table if row["round"]==i) for i in range(1, rounds + 1)]
+        results[arm] = dict(runs=values, mean=mean(values), sem=stdev(values)/sqrt(rounds))
     a,b = (results[k]["runs"] for k in ("native","harbor"))
     results["ranges_overlap"] = max(min(a),min(b)) <= min(max(a),max(b))
     return results
@@ -76,7 +78,9 @@ if __name__ == "__main__":
     parser.add_argument("artifact",type=Path)
     parser.add_argument("levels",type=Path)
     parser.add_argument("dataset",type=Path)
+    parser.add_argument("--config", type=Path, default=Path(__file__).with_name("mini.json"))
+    parser.add_argument("--rounds", type=int, choices=(2, 3), default=3)
     args=parser.parse_args()
     if not __debug__:
         raise RuntimeError("Run without -O")
-    print(json.dumps(check(args.artifact,args.levels,args.dataset),indent=2))
+    print(json.dumps(check(args.artifact,args.levels,args.dataset,args.config,args.rounds),indent=2))

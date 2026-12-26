@@ -5,7 +5,7 @@
   "api_key_env": "OPENAI_API_KEY",
   "supports_images": true,
   "stream": false,
-  "timeout": 600,
+  "timeout": 840,
   "output_budget": "explicit",
   "model_limits": {
     "api_model": "gpt-5.4-2026-03-05",
@@ -13,7 +13,7 @@
     "source": "https://developers.openai.com/api/docs/models/gpt-5.4"
   },
   "parameters": {
-    "reasoning_effort": "medium",
-    "max_completion_tokens": 16384
+    "reasoning_effort": "low",
+    "max_completion_tokens": 49152
   }
 }
