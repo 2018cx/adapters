@@ -1,0 +1,48 @@
+[
+  {
+    "adapter_name": "braillebench",
+    "adapter_builders": [
+      "Xiao Cui (cuixiao2001@mail.ustc.edu.cn)"
+    ],
+    "original_benchmark": [
+      {
+        "split": "grade-2",
+        "size": 44,
+        "harness": "llm",
+        "supported_agents": [
+          "Codex",
+          "Claude Code"
+        ],
+        "adaptable": true,
+        "notes": "All real Grade-2 photos; primary endpoint is standalone vision transcription."
+      },
+      {
+        "split": "grade-1",
+        "size": 215,
+        "harness": "llm",
+        "supported_agents": [
+          "Codex",
+          "Claude Code"
+        ],
+        "adaptable": false,
+        "notes": "Excluded by scope, not a technical limitation."
+      }
+    ],
+    "harbor_adapter": [
+      {
+        "split": "grade-2",
+        "adapted_benchmark_size": 44,
+        "parity_benchmark_size": 44,
+        "parity_sampling_rate": 1,
+        "registry_benchmark_size": 0,
+        "added_agents": [
+          "braillebench-vision@0.1.0"
+        ],
+        "parity_matching_agents": [],
+        "parity_unmatching_agents": [],
+        "parity_costs": "Pending plan approval; no parity requests sent.",
+        "notes": "Proposed full-split parity. No parity outcomes recorded."
+      }
+    ]
+  }
+]
