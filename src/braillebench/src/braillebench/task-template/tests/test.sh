@@ -1,3 +1,5 @@
 #!/bin/sh
 set -eu
-exec python3 -I /tests/grade.py
+rm -f /logs/verifier/reward.txt
+python3 -I /tests/grade.py
+test -s /logs/verifier/reward.txt
