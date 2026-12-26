@@ -2,7 +2,11 @@ datasets:
   - path: datasets/braillebench
 agents:
   - name: oracle
-# Replace the agents block with a vision-capable agent for tool-assisted evaluation.
+# For parity, set PYTHONPATH to the absolute src directory and replace agents:
+# agents:
+#   - import_path: braillebench.agent:BrailleAgent
+#     model_name: openai/gpt-5.4-2026-03-05
+# Alternatively, for tool-assisted evaluation:
 # agents:
 #   - name: codex
 #     model_name: openai/gpt-5.4-2026-03-05

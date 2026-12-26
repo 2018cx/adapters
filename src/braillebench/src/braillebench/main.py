@@ -1,7 +1,7 @@
 """Generate real-image transcription tasks, using public upstream data."""
 import argparse
 from pathlib import Path
-from braillebench.adapter import build
+from .adapter import BraillebenchAdapter
 
 
 def main():
@@ -14,7 +14,11 @@ def main():
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
     try:
-        made, skipped = build(args.output_dir, args.upstream_dir, args.task_ids, args.limit, args.overwrite)
+        adapter = BraillebenchAdapter(
+            output_dir=args.output_dir, source=args.upstream_dir,
+            task_ids=args.task_ids, limit=args.limit, overwrite=args.overwrite,
+        )
+        made, skipped = adapter.run()
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     print(f"BrailleBench {args.split}: {made} generated, {skipped} skipped")

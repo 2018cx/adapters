@@ -3,6 +3,7 @@ import hashlib
 import json
 import shutil
 import time
+from dataclasses import dataclass
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -69,16 +70,30 @@ def materialize(output, source, name, row, overwrite):
     return True
 
 
-def build(output, source=None, task_ids=None, limit=None, overwrite=False):
-    data = rows(source)
-    names = list(data) if task_ids is None else list(dict.fromkeys(
-        name.removeprefix("braillebench/") for name in task_ids))
-    if bad := set(names) - data.keys():
-        raise ValueError(f"Unknown task IDs: {sorted(bad)}")
-    if limit is not None and limit < 1:
-        raise ValueError("limit must be positive")
-    names = names[:limit]
-    output.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        count = sum(pool.map(lambda name: materialize(output, source, name, data[name], overwrite), names))
-    return count, len(names) - count
+@dataclass
+class BraillebenchAdapter:
+    output_dir: Path
+    source: Path | None = None
+    task_ids: list[str] | None = None
+    limit: int | None = None
+    overwrite: bool = False
+
+    def run(self) -> tuple[int, int]:
+        data = rows(self.source)
+        names = list(data) if self.task_ids is None else list(dict.fromkeys(
+            name.removeprefix("braillebench/") for name in self.task_ids))
+        if bad := set(names) - data.keys():
+            raise ValueError(f"Unknown task IDs: {sorted(bad)}")
+        if self.limit is not None and self.limit < 1:
+            raise ValueError("limit must be positive")
+        names = names[:self.limit]
+        if not names:
+            raise ValueError("Select at least one task")
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+
+        def render(name):
+            return materialize(self.output_dir, self.source, name, data[name], self.overwrite)
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            count = sum(pool.map(render, names))
+        return count, len(names) - count
