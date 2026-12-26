@@ -4,8 +4,8 @@ import tomllib
 from pathlib import Path
 from shutil import copytree
 
-from harbor.publisher.packager import Packager
 from harbor.models.dataset.manifest import DatasetManifest
+from harbor.publisher.packager import Packager
 
 
 def build(directory):
@@ -14,8 +14,10 @@ def build(directory):
     lines = [
         "[dataset]",
         'name = "railbound/railbound"',
-        'description = "Railbound-Bench Hard200, first-attempt visual planning. '
-        f'{count} puzzles. Paired S@1: GPT-5.4 Mini (3 runs) and GPT-5.4 (2 runs) each solved 0/20 per run on both arms. Adapter by Xiao Cui. Upstream: Li et al., arXiv:2611.28726."',
+        (
+            'description = "Railbound-Bench Hard200, first-attempt visual planning. '
+            f'{count} puzzles. Paired S@1: GPT-5.4 Mini (3 runs) and GPT-5.4 (2 runs) each solved 0/20 per run on both arms. Adapter by Xiao Cui. Upstream: Li et al., arXiv:2611.28726."'
+        ),
         'keywords = ["planning", "multimodal"]',
     ]
     for author in ["Siyuan Li", "Ethan Lin", "Xiang Li", "Tianming Liu"]:

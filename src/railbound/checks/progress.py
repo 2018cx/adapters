@@ -80,13 +80,13 @@ def compare(evidence, upstream, tasks):
                     }
                     response = json.loads(value)
                     rows.append(
-                        dict(
-                            model=model,
-                            arm=arm,
-                            trial=trial,
-                            task=slug,
-                            response_hash=digest(response["text"].encode()),
-                        )
+                        {
+                            "model": model,
+                            "arm": arm,
+                            "trial": trial,
+                            "task": slug,
+                            "response_hash": digest(response["text"].encode()),
+                        }
                     )
                     original.append(
                         [

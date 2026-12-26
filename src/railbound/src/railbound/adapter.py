@@ -3,10 +3,11 @@ import shutil
 import subprocess
 import sys
 from contextlib import contextmanager
-from tempfile import TemporaryDirectory
-from .protocol import HEADER, CLI_HEADER
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from .protocol import CLI_HEADER, HEADER
 
 TEMPLATE = Path(__file__).with_name("task-template")
 CONFIG = (TEMPLATE / "task.toml").read_text(encoding="utf8")
@@ -92,8 +93,8 @@ def write(path, text):
 
 
 def generate(src, out, slug, config, cli):
-    from prompts import initial_prompt
     from make_images.render import render
+    from prompts import initial_prompt
     from validator import validate
 
     rel = Path("extended-hard/hard") / (slug.upper() + ".json")

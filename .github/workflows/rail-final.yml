@@ -45,10 +45,11 @@ jobs:
           mkdir datasets
           mv full datasets/railbound
           python src/railbound/checks/release.py
-      - name: Final single-board offline Oracle and no-op checks
+      - name: Verify the final formatted grader with Oracle and no-op
         run: |
           for agent in oracle nop; do
             harbor run -p datasets/railbound/eh-0001 -a "$agent" -e docker --job-name "$agent" --max-retries 0
+            test -s jobs/"$agent"/eh-*/verifier/reward.txt
           done
           python -c 'from pathlib import Path; a,b=[list(Path("jobs",s).glob("eh-*/verifier/reward.txt")) for s in ["oracle","nop"]]; assert len(a)==len(b)==1 and a[0].read_text().strip()=="1" and b[0].read_text().strip()=="0"'
       - uses: actions/upload-artifact@v4

@@ -5,7 +5,6 @@ from pathlib import Path
 
 from validator import validate
 
-
 MAX_ANSWER = 1024 * 1024
 
 

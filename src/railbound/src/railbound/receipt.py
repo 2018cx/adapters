@@ -33,14 +33,14 @@ def save_receipt(response, path):
     ):
         raise ValueError("Expected a single tool-free prompt and PNG")
     digest = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
-    data = dict(
-        request_sha256=digest,
-        model=response.raw.get("model"),
-        id=response.raw.get("id"),
-        finish=response.finish_reason,
-        usage=response.usage,
-        elapsed=response.elapsed_seconds,
-        text=response.text,
-    )
+    data = {
+        "request_sha256": digest,
+        "model": response.raw.get("model"),
+        "id": response.raw.get("id"),
+        "finish": response.finish_reason,
+        "usage": response.usage,
+        "elapsed": response.elapsed_seconds,
+        "text": response.text,
+    }
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf8")
     print(path.parent.name, data["model"], data["finish"], flush=True)

@@ -3,13 +3,13 @@
 import argparse
 import hashlib
 import json
+from math import sqrt
 from pathlib import Path
 from statistics import mean, stdev
-from math import sqrt
 
-from validator import validate
-from railbound.protocol import model_prompt
 from models import ModelConfig, create_provider, image_part
+from railbound.protocol import model_prompt
+from validator import validate
 
 
 def load(path):
@@ -94,9 +94,11 @@ def check(root, levels, dataset, config, rounds):
             100 * mean(row[arm] for row in table if row["round"] == i)
             for i in range(1, rounds + 1)
         ]
-        results[arm] = dict(
-            runs=values, mean=mean(values), sem=stdev(values) / sqrt(rounds)
-        )
+        results[arm] = {
+            "runs": values,
+            "mean": mean(values),
+            "sem": stdev(values) / sqrt(rounds),
+        }
     a, b = (results[k]["runs"] for k in ("native", "harbor"))
     results["ranges_overlap"] = max(min(a), min(b)) <= min(max(a), max(b))
     return results

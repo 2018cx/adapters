@@ -33,7 +33,7 @@ def native(slug, config, out):
             if response.finish_reason != "stop" or not response.text.strip():
                 raise SystemExit("Incomplete response")
             return response
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - redact provider errors before logging
             raise SystemExit(
                 f"{type(exc).__name__} status={getattr(exc, 'status_code', None)}"
             ) from None
@@ -62,9 +62,12 @@ def verify(slug, config, out):
     original = read(native_dir / (slug.upper() + ".json"))
     assert scores[0] == int(original["status"] == "success")
     assert scores[1] == float((path.parents[1] / "verifier/reward.txt").read_text())
-    return dict(
-        task=slug, native=scores[0], harbor=scores[1], sha256=a["request_sha256"]
-    )
+    return {
+        "task": slug,
+        "native": scores[0],
+        "harbor": scores[1],
+        "sha256": a["request_sha256"],
+    }
 
 
 def main():
