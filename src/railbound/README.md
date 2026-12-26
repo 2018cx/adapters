@@ -7,7 +7,7 @@ This adapter evaluates first-attempt planning on Railbound-Bench Hard200.
 (S@1, 39/200) for GPT-6 Astra** on the full Hard200 split. This published baseline
 uses a different model and sample size from the adapter parity study.
 
-[Reproduction fork](https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459) · [Harbor dataset PR #413](https://github.com/harbor-framework/harbor-datasets/pull/413) · [Oracle terminal output](https://raw.githubusercontent.com/2018cx/adapters/ee292d427d8e3aedc69dca571d9e05c59412d499/railbound-evidence/oracle-terminal.png).
+[HF parity PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/407) · [Evidence mirror](https://github.com/2018cx/adapters/tree/6333e3c650a0f6ac06712f0a6fe29dad9b76c33b/railbound-evidence/adapters/railbound) · [Reproduction fork](https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459) · [Harbor dataset PR #413](https://github.com/harbor-framework/harbor-datasets/pull/413) · [Oracle terminal output](https://raw.githubusercontent.com/2018cx/adapters/ee292d427d8e3aedc69dca571d9e05c59412d499/railbound-evidence/oracle-terminal.png).
 
 ## What is Railbound-Bench?
 
@@ -61,26 +61,29 @@ Additional flags: --limit 2, --task-ids eh-0001 eh-0011, --overwrite.
 | Agent | Model | Metric | Number of Runs | Dataset Size | Original Performance | Harbor Performance |
 |---|---|---|---|---|---|---|
 | railbound 0.1.0 | gpt-5.4-mini-2026-03-17 | S@1 | 3 per arm | 20/200 | 0.00 ± 0.00% | 0.00 ± 0.00% |
+| railbound 0.1.0 | gpt-5.4-2026-03-05 | S@1 | 2 per arm | 20/200 | 0.00 ± 0.00% | 0.00 ± 0.00% |
 
-Each arm scored 0/20 in each run. The raw scores match at the floor.
-The stronger parity check here is input and scoring agreement: 120 distinct
-completion IDs, one identical request digest per puzzle across all six calls,
-and 120/120 labels reproduced by the original simulator. Both sides used low
-reasoning effort, 16,384 maximum completion tokens, high image detail and no tools.
-Each response ended with `stop`. No incomplete responses entered the scores.
+Both models scored 0/20 on each complete round. All 200 answers had distinct
+completion IDs and ended with `stop`. Rebuilding each request gave an identical
+digest across both arms for each model-board pair. The original simulator
+reproduced all 200 labels. Low effort, high image detail, no tools; maximum
+completion tokens: 16,384 for Mini and 49,152 for GPT-5.4. The paired rounds
+cost an estimated $10.59 at list prices, including cached prompts.
 
-| Failure | Original | Harbor |
-|---|---:|---:|
-| Derailment | 41 | 39 |
-| Illegal edit | 16 | 18 |
-| Invalid schema | 2 | 3 |
-| Track budget | 1 | 0 |
+| Failure | Mini original | Mini Harbor | GPT-5.4 original | GPT-5.4 Harbor |
+|---|---:|---:|---:|---:|
+| Derailment | 41 | 39 | 24 | 26 |
+| Illegal edit | 16 | 18 | 9 | 8 |
+| Invalid schema | 2 | 3 | 3 | 1 |
+| Track budget | 1 | 0 | 1 | 4 |
+| Collision | 0 | 0 | 2 | 1 |
+| Wrong order | 0 | 0 | 1 | 0 |
 
-[Paired run](https://github.com/2018cx/adapters/actions/runs/51970694832) ·
+[GPT-5.4](https://github.com/2018cx/adapters/actions/runs/51973830828) ·
+[Mini](https://github.com/2018cx/adapters/actions/runs/51970694832) ·
 [Dataset build](https://github.com/2018cx/adapters/actions/runs/51971630225).
 The first pair (EH-0001) was a preflight included in round one regardless
-of score. Round one then used the other 19 IDs. Rounds two and three each used
-all 20. The workflow fails closed on a repeated request within a trial.
+of score. Round one then used the other 19 IDs. All later rounds used all 20. The workflow fails closed on a repeated request within a trial.
 The unit of replication for SEM is one complete round.
 
 To reproduce, start in this adapter directory after generating the tasks above.
@@ -89,22 +92,26 @@ Set OPENAI_API_KEY in your shell. Use a clean working directory per experiment.
 ```bash
 set -euo pipefail
 export PYTHONPATH="$PWD/Railbound_Bench:$PWD/src"
-export RAILBOUND_CONFIG="$PWD/checks/mini.json"
+# Set MODEL=strong before running this block for GPT-5.4.
+export RAILBOUND_CONFIG="$PWD/checks/${MODEL:-mini}.json"
+snap=$(uv run python -c 'import json,sys;print(json.load(open(sys.argv[1]))["api_model"])' "$RAILBOUND_CONFIG")
+rounds=3
+if [ "${MODEL:-mini}" = strong ]; then rounds=2; fi
 ln -s Railbound_Bench upstream
 mkdir -p tasks/pilot
 cp -r parity tasks/all
 cp -r parity tasks/rest
 mv tasks/rest/eh-0001 tasks/pilot/
-for label in r1pilot r1rest r2 r3; do
+for label in r1pilot r1rest $(seq -f 'r%g' 2 "$rounds"); do
   export RUN_LABEL=$label
   case $label in r1pilot) batch=pilot;; r1rest) batch=rest;; *) batch=all;; esac
   uv run python checks/paired.py native "$batch"
   uv run --with harbor==0.25.0 harbor run -p "$PWD/tasks/$batch" \
-    --agent-import-path railbound.agent:RailboundAgent -m openai/gpt-5.4-mini-2026-03-17 \
+    --agent-import-path railbound.agent:RailboundAgent -m "openai/$snap" \
     -e docker -n 5 --jobs-dir "$PWD/results/$label/jobs" --max-retries 0
   uv run python checks/paired.py verify "$batch"
 done
-uv run python checks/replay.py results upstream/levels/extended-hard/hard parity
+uv run python checks/replay.py results upstream/levels/extended-hard/hard parity --config "$RAILBOUND_CONFIG" --rounds "$rounds"
 ```
 
 For offline verification, use the published parity boards, the same PYTHONPATH
@@ -115,6 +122,8 @@ finish reasons, original labels and Harbor rewards. No model calls are made.
 ```bash
 uv run python checks/unpack.py "$EVIDENCE" mini replay-mini
 uv run python checks/replay.py replay-mini upstream/levels/extended-hard/hard parity
+uv run python checks/unpack.py "$EVIDENCE" strong replay-strong
+uv run python checks/replay.py replay-strong upstream/levels/extended-hard/hard parity --config checks/strong.json --rounds 2
 ```
 
 ## Notes & Caveats
@@ -122,8 +131,8 @@ uv run python checks/replay.py replay-mini upstream/levels/extended-hard/hard pa
 Use the dedicated agent. A shell agent would change the available tools.
 S@1 measures the initial plan; the five-round feedback experiment is a separate
 protocol. Zero successes give little information about performance differences
-on easier inputs or with stronger models. The upstream solutions supply positive
-controls. Aborted DeepSeek endpoint tests were excluded before the paired study.
+on easier inputs or with stronger models. All 200 upstream solutions passed. Rotating the answers by one ID
+produced 200 rejections with identical error categories in both validators. Aborted DeepSeek endpoint tests were excluded before the paired study.
 The verifier writes reward 0 for an incorrect submission; exceptions signal a
 broken grader or level. The original prompt, solution and validator are unmodified.
 The first GPT-5.4 medium-effort preflight exhausted 16,384 tokens, producing no

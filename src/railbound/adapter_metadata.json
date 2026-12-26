@@ -27,13 +27,14 @@
           "railbound@0.1.0"
         ],
         "parity_matching_agents": [
-          "railbound@0.1.0+gpt-5.4-mini-2026-03-17"
+          "railbound@0.1.0+gpt-5.4-mini-2026-03-17",
+          "railbound@0.1.0+gpt-5.4-2026-03-05"
         ],
         "parity_unmatching_agents": [
           "None"
         ],
-        "parity_costs": "$1.95",
-        "notes": "Three matched rounds on 20 fixed IDs. Floor scores; compare input hashes and replay labels. Cost estimate at list rates including cached input. Registry publication pending."
+        "parity_costs": "$10.59",
+        "notes": "Fixed 20-board split. Sample SEM across independent rounds. List-price estimate including cached input for completed comparisons. Registry publication pending."
       }
     ]
   }
