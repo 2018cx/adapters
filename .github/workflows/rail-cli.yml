@@ -48,8 +48,30 @@ jobs:
         run: |
           set -eu
           test -n "$OPENAI_API_KEY"
-          harbor run -p cli -a codex -m openai/gpt-5.4-mini-2026-03-17 --agent-kwarg version=0.180.0 --agent-kwarg reasoning_effort=medium -e docker -n 3 --job-name smoke --max-retries 0
-          python -c 'import pathlib; p=list(pathlib.Path("jobs/smoke").glob("eh-*/verifier/reward.txt")); print([i.read_text() for i in p]); assert len(p)==5'
+          mkdir rest
+          mv cli/eh-00{11,21,31,41} rest/
+          for batch in cli rest; do
+            harbor run -p "$batch" -a codex -m openai/gpt-5.4-mini-2026-03-17 --agent-kwarg version=0.180.0 --agent-kwarg reasoning_effort=medium -e docker -n 3 --job-name "$batch" --max-retries 0
+            python - "$batch" <<'PY'
+          import json,sys,pathlib,re
+          root=pathlib.Path('jobs',sys.argv[1])
+          trials=list(root.glob('eh-*'))
+          assert len(trials)==(1 if sys.argv[1]=='cli' else 4)
+          for trial in trials:
+              res=json.loads((trial/'result.json').read_bytes())
+              if res.get('exception_info'):
+                  print('Exception',res['exception_info']['exception_type'])
+                  for p in trial.glob('agent/codex.txt'):
+                      for line in p.read_text(errors='replace').splitlines()[-8:]:
+                          if 'error' in line.lower():
+                              print('error:',re.findall(r'(?i)\b(?:[45]\d\d|unrecognized|unexpected|missing|quota|timed? out|stream|unsupported|model|invalid|request|sandbox|proxy|network|denied|not found|permission|refused|reset|websocket|connect|rate limit|bad gateway|unauthorized|authentication|disconnect\w*|tls|certificate|reconnecting|dns|failed|forbidden|unknown|error|model_not_found)\b',line))
+                  raise RuntimeError('Agent failure')
+              score=(trial/'verifier/reward.txt').read_text().strip()
+              ctx=res['agent_result']
+              print(trial.name,score,ctx.get('n_input_tokens'),ctx.get('n_output_tokens'))
+              assert score in ('0','1') and ctx['n_output_tokens']>0
+          PY
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -57,5 +79,5 @@ jobs:
           retention-days: 30
           path: |
             cli-checks.json
-            jobs/smoke/*/verifier/verdict.json
-            jobs/smoke/*/verifier/reward.txt
+            jobs/*/*/verifier/verdict.json
+            jobs/*/*/verifier/reward.txt

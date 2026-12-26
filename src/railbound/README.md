@@ -7,7 +7,7 @@ This adapter evaluates first-attempt planning on Railbound-Bench Hard200.
 (S@1, 39/200) for GPT-6 Astra** on the full Hard200 split. This published baseline
 uses a different model and sample size from the adapter parity study.
 
-[Adapter PR](https://github.com/harbor-index/adapters/pull/158) · [HF parity PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/407) · [Evidence mirror](https://github.com/2018cx/adapters/tree/6333e3c650a0f6ac06712f0a6fe29dad9b76c33b/railbound-evidence/adapters/railbound) · [Reproduction fork](https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459) · [Harbor dataset PR #413](https://github.com/harbor-framework/harbor-datasets/pull/413) · [Oracle terminal output](https://raw.githubusercontent.com/2018cx/adapters/ee292d427d8e3aedc69dca571d9e05c59412d499/railbound-evidence/oracle-terminal.png).
+[Adapter PR](https://github.com/harbor-index/adapters/pull/158) · [HF files #13](https://huggingface.co/datasets/harbor-index/parity-experiments-1/discussions/13) · [Original HF PR #407](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/407) · [Evidence mirror](https://github.com/2018cx/adapters/tree/6333e3c650a0f6ac06712f0a6fe29dad9b76c33b/railbound-evidence/adapters/railbound) · [Reproduction fork](https://github.com/2018cx/Railbound_Bench/tree/2cab497b2ad0187f11d527d1bb76a3f2c67bd459) · [Harbor dataset PR #413](https://github.com/harbor-framework/harbor-datasets/pull/413) · [Oracle terminal output](https://raw.githubusercontent.com/2018cx/adapters/ee292d427d8e3aedc69dca571d9e05c59412d499/railbound-evidence/oracle-terminal.png).
 
 ## What is Railbound-Bench?
 
@@ -23,7 +23,7 @@ of the entire leaderboard. Use full for definitive comparisons.
 ## Adapter Features
 
 The custom host agent sends only the upstream image_rules prompt and rendered PNG,
-in that order. No tools, feedback or extraction. The verifier runs the original
+in that order. It strips the file-transport header from instruction.md before sending. No tools, feedback or extraction. The verifier runs the original
 validator on the raw response. The solution copies the upstream additions JSON.
 Only the board is copied into the agent image. A separate verifier image
 bundles the tests. Both containers use the same digest-pinned Python base
@@ -42,7 +42,7 @@ or `harbor run -t railbound/eh-0001 -a oracle` for a single board.
 
 For local evaluation, generate `full` as below, then run
 `uv run --with harbor==0.25.0 harbor run -c run_railbound.yaml`.
-The release passed 200/200 on Linux with zero exceptions and zero retries.
+The [isolated Linux Oracle run](https://github.com/2018cx/adapters/actions/runs/51981775086) passed 200/200 with zero exceptions and zero retries.
 For model runs use the dedicated agent with a matching model config, as shown below.
 
 ## Usage: Create Task Directories
@@ -63,8 +63,8 @@ Additional flags: --limit 2, --task-ids eh-0001 eh-0011, --overwrite.
 
 | Agent | Model | Metric | Number of Runs | Dataset Size | Original Performance | Harbor Performance |
 |---|---|---|---|---|---|---|
-| railbound 0.1.0 | gpt-5.4-mini-2026-03-17 | S@1 | 3 per arm | 20/200 | 0.00 ± 0.00% | 0.00 ± 0.00% |
-| railbound 0.1.0 | gpt-5.4-2026-03-05 | S@1 | 2 per arm | 20/200 | 0.00 ± 0.00% | 0.00 ± 0.00% |
+| railbound 0.1.0 | gpt-5.4-mini-2026-03-17 | S@1 | 3 per arm | 20/200 | 0.00 ± 0.00 | 0.00 ± 0.00 |
+| railbound 0.1.0 | gpt-5.4-2026-03-05 | S@1 | 2 per arm | 20/200 | 0.00 ± 0.00 | 0.00 ± 0.00 |
 
 Both models scored 0/20 on each complete round. All 200 answers had distinct
 completion IDs and ended with `stop`. Rebuilding each request gave an identical
@@ -100,11 +100,12 @@ export RAILBOUND_CONFIG="$PWD/checks/${MODEL:-mini}.json"
 snap=$(uv run python -c 'import json,sys;print(json.load(open(sys.argv[1]))["api_model"])' "$RAILBOUND_CONFIG")
 rounds=3
 if [ "${MODEL:-mini}" = strong ]; then rounds=2; fi
-ln -s Railbound_Bench upstream
+ln -sfn Railbound_Bench upstream
 mkdir -p tasks/pilot
 cp -r parity tasks/all
 cp -r parity tasks/rest
-mv tasks/rest/eh-0001 tasks/pilot/
+# Five-board sanity stage for new runs. Use only eh-0001 for the historical 1+19 layout.
+mv tasks/rest/eh-{0001,0011,0021,0031,0041} tasks/pilot/
 for label in r1pilot r1rest $(seq -f 'r%g' 2 "$rounds"); do
   export RUN_LABEL=$label
   case $label in r1pilot) batch=pilot;; r1rest) batch=rest;; *) batch=all;; esac
@@ -123,6 +124,9 @@ The checker rebuilds each request and verifies hashes, IDs, model snapshot,
 finish reasons, original labels and Harbor rewards. No model calls are made.
 
 ```bash
+git clone --no-checkout https://github.com/2018cx/adapters evidence-repo
+git -C evidence-repo checkout 6333e3c650a0f6ac06712f0a6fe29dad9b76c33b -- railbound-evidence/adapters/railbound
+export EVIDENCE="$PWD/evidence-repo/railbound-evidence/adapters/railbound"
 uv run python checks/unpack.py "$EVIDENCE" mini replay-mini
 uv run python checks/replay.py replay-mini upstream/levels/extended-hard/hard parity
 uv run python checks/unpack.py "$EVIDENCE" strong replay-strong
@@ -157,7 +161,8 @@ uv run python checks/progress.py "$EVIDENCE" Railbound_Bench parity
 
 ## Notes & Caveats
 
-Use the dedicated agent. A shell agent would change the available tools.
+Use the dedicated agent for S@1. The optional CLI experiment permits file and shell tools.
+The scored file must be regular UTF-8, at most 1 MiB. Invalid submissions score zero.
 S@1 measures the initial plan; the five-round feedback experiment is a separate
 protocol. Zero successes give little information about performance differences
 on easier inputs or with stronger models. All 200 upstream solutions passed. Rotating the answers by one ID

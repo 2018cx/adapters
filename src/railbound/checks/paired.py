@@ -1,4 +1,4 @@
-"""Run from the repo root with upstream and src/railbound/src on PYTHONPATH."""
+"""Run from src/railbound with upstream and src/railbound/src on PYTHONPATH."""
 
 import json
 import os
@@ -11,18 +11,12 @@ from models import ModelConfig, create_provider
 from railbound.receipt import save_receipt
 from validator import validate
 
-config = ModelConfig.load(os.environ["RAILBOUND_CONFIG"])
-mode, batch = sys.argv[1:]
-ids = sorted(p.name for p in (Path("tasks") / batch).glob("eh-*"))
-assert len(ids) == {"pilot": 1, "rest": 19, "all": 20}[batch]
-out = Path("results") / os.environ["RUN_LABEL"]
-
 
 def read(p):
     return json.loads(p.read_bytes())
 
 
-def native(slug):
+def native(slug, config, out):
     directory = out / "native" / slug
     provider = create_provider(config)
     call = provider.complete
@@ -39,7 +33,7 @@ def native(slug):
             if response.finish_reason != "stop" or not response.text.strip():
                 raise SystemExit("Incomplete response")
             return response
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - redact provider errors before logging
             raise SystemExit(
                 f"{type(exc).__name__} status={getattr(exc, 'status_code', None)}"
             ) from None
@@ -55,7 +49,7 @@ def native(slug):
         provider.close()
 
 
-def verify(slug):
+def verify(slug, config, out):
     native_dir = out / "native" / slug
     (path,) = (out / "jobs").glob(f"*/{slug}__*/agent/receipt.json")
     a, b = read(native_dir / "receipt.json"), read(path)
@@ -68,21 +62,37 @@ def verify(slug):
     original = read(native_dir / (slug.upper() + ".json"))
     assert scores[0] == int(original["status"] == "success")
     assert scores[1] == float((path.parents[1] / "verifier/reward.txt").read_text())
-    return dict(
-        task=slug, native=scores[0], harbor=scores[1], sha256=a["request_sha256"]
-    )
+    return {
+        "task": slug,
+        "native": scores[0],
+        "harbor": scores[1],
+        "sha256": a["request_sha256"],
+    }
 
 
-if mode == "native":
-    with ThreadPoolExecutor(5) as pool:
-        list(pool.map(native, ids))
-elif mode == "verify":
-    rows = [verify(slug) for slug in ids]
-    (out / "verified.json").write_text(json.dumps(rows, indent=2))
-    print(
-        "Matched and replayed:",
-        len(rows),
-        {k: sum(x[k] for x in rows) for k in ("native", "harbor")},
-    )
-else:
-    raise ValueError(mode)
+def main():
+    if not __debug__:
+        raise RuntimeError("Run without -O")
+    config = ModelConfig.load(os.environ["RAILBOUND_CONFIG"])
+    mode, batch = sys.argv[1:]
+    ids = sorted(p.name for p in (Path("tasks") / batch).glob("eh-*"))
+    assert len(ids) in {"pilot": (1, 5), "rest": (15, 19), "all": (20,)}[batch]
+    out = Path("results") / os.environ["RUN_LABEL"]
+
+    if mode == "native":
+        with ThreadPoolExecutor(5) as pool:
+            list(pool.map(lambda slug: native(slug, config, out), ids))
+    elif mode == "verify":
+        rows = [verify(slug, config, out) for slug in ids]
+        (out / "verified.json").write_text(json.dumps(rows, indent=2))
+        print(
+            "Matched and replayed:",
+            len(rows),
+            {k: sum(x[k] for x in rows) for k in ("native", "harbor")},
+        )
+    else:
+        raise ValueError(mode)
+
+
+if __name__ == "__main__":
+    main()
