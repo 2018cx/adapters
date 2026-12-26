@@ -8,8 +8,9 @@ from pathlib import Path
 from statistics import mean, stdev
 
 from models import ModelConfig, create_provider, image_part
-from railbound.protocol import model_prompt
 from validator import validate
+
+from railbound.protocol import model_prompt
 
 
 def load(path):

@@ -13,3 +13,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/railbound"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["railbound"]
