@@ -1,4 +1,4 @@
-"""One standard Harbor Codex trial per task; publish only redacted diagnostics."""
+"""One standard Harbor OpenCode trial per task; publish only redacted diagnostics."""
 from pathlib import Path
 import hashlib, json, os, re, subprocess, sys
 from braillebench.adapter import PIN, rows, materialize
@@ -10,7 +10,7 @@ assert len(ids)==44 and 0<=shard<=6
 names=ids[:1] if not shard else ids[shard::6]
 root=Path("tasks")
 out=Path("receipts")
-version="0.118.0"
+version="1.19.6"
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
@@ -26,10 +26,11 @@ def prepare():
         d=root/name/"environment/Dockerfile"
         base=d.read_text()
         assert 'COPY image.png' in base
-        d.write_text(f"""FROM node:22-bookworm-slim AS builder
-RUN npm install -g @openai/codex@{version} && cp "$(find /usr/local/lib/node_modules -type f -name codex | head -1)" /codex && /codex --version
-{base.split("COPY image.png")[0]}COPY --from=builder /codex /usr/local/bin/codex
-RUN codex --version
+        d.write_text(f"""FROM python:3.12-slim-trixie@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS builder
+RUN python -c "import base64,hashlib,urllib.request; b=urllib.request.urlopen('https://registry.npmjs.org/opencode-linux-x64/-/opencode-linux-x64-{version}.tgz').read(); assert base64.b64encode(hashlib.sha512(b).digest()).decode()=='SUQS023u46+2+wMUej1Cm8VSFpHUd2c6cO4m2r7suRaCgrdIjR1iXr7ebl31xb/gHzaYS65xnj1fxRqHpzhU1A==';open('/oc.tgz','wb').write(b)" && tar xzf /oc.tgz package/bin/opencode
+{base.split("COPY image.png")[0]}COPY --from=builder /package/bin/opencode /usr/local/bin/opencode
+ENV OPENCODE_DISABLE_AUTOUPDATE=true OPENCODE_DISABLE_MODELS_FETCH=true OPENCODE_DISABLE_DEFAULT_PLUGINS=true
+RUN opencode --version && opencode run --help | grep -q dangerously-skip-permissions
 COPY image.png /workspace/image.png
 """)
         assert sha((d.parent/"image.png").read_bytes())==PIN["images"][name.split("-")[-1]]
@@ -38,9 +39,16 @@ COPY image.png /workspace/image.png
 
 def run():
     assert os.environ.get("OPENAI_API_KEY")
-    args=["harbor","run","-p",str(root.resolve()),"-a","codex","-m","openai/"+MODEL,
+    config={"enabled_providers":["openai"],"autoupdate":False,"share":"disabled",
+        "agent":{"title":{"disable":True},"summary":{"disable":True}},
+        "small_model":"openai/"+MODEL,
+        "provider":{"openai":{"models":{MODEL:{"name":MODEL,"reasoning":True,"attachment":True,
+            "modalities":{"input":["text","image"],"output":["text"]},
+            "limit":{"context":272000,"output":128000},
+            "options":{"reasoningEffort":"medium","store":False}}}}}}
+    args=["harbor","run","-p",str(root.resolve()),"-a","opencode","-m","openai/"+MODEL,
           "--agent-kwarg","version="+version,"--agent-kwarg","reasoning_effort=medium",
-          "--agent-kwarg","reasoning_summary=none","--agent-kwarg","web_search=disabled",
+          "--agent-kwarg","opencode_config="+json.dumps(config),"--agent-kwarg","disable_web_search=true",
           "-e","docker","-n","2","--job-name","cli","--max-retries","0"]
     p=subprocess.run(args,capture_output=True,text=True)
     print("CLI exit",p.returncode)
@@ -57,29 +65,33 @@ def audit():
         assert name in names and name not in done
         path=f.parent
         err=r.get("exception_info")
-        log=path/"agent/codex.txt"
+        log=path/"agent/opencode.txt"
         text=log.read_text(errors="replace") if log.exists() else ""
-        if err or '"turn.completed"' not in text:
+        events=[]
+        for line in text.splitlines():
+            try:
+                events.append(json.loads(line))
+            except ValueError:
+                continue
+        finished=[e["part"] for e in events if e.get("type")=="step_finish"]
+        tools=[e["part"].get("tool") for e in events if e.get("type")=="tool_use"]
+        if err or not finished or any(e.get("type")=="error" for e in events) or finished[-1].get("reason")!="stop":
+            print("Step count",len(finished),"Tools",len(tools),"Events",len(events))
+
             info=str(err)+text[-3000:]
-            words=re.findall(r"(?i)\b(?:[a-z]+Error|[a-z]+Exception|[45]\d\d|invalid_request_error|insufficient_quota|organization|must|verified|verify|billing|encrypted|reasoning|summary|stream|free|credit|inference|supported|unsupported|parameter|invalid|tier|access|requires?|denied|status|model|permission|blocked|enabled|network|dns|proxy|resolve|api|tls|timeout|connect|certificate|failed|not|key|install|file|found|read|write|quota|error|version|codex|command|auth)\b",info)
+            words=re.findall(r"(?i)\b(?:[a-z]+Error|[a-z]+Exception|[45]\d\d|invalid_request_error|opencode|missing|provider|available|bad|config|value|option|unknown|unrecognized|property|schema|input|expected|connection|invalid_api_key|limit|requires|response|streaming|request|denied|apierror|insufficient_quota|organization|must|verified|verify|billing|encrypted|reasoning|summary|stream|free|credit|inference|supported|unsupported|parameter|invalid|tier|access|requires?|denied|status|model|permission|blocked|enabled|network|dns|proxy|resolve|api|tls|timeout|connect|certificate|failed|not|key|install|file|found|read|write|quota|error|version|opencode|command|auth)\b",info)
             print("Invalid",name,err.get("exception_type") if err else "Missing completed turn",words[-75:])
             continue
-        assert r["agent_info"]["name"]=="codex" and r["verifier_environment_mode"]=="separate"
+        assert r["agent_info"]["name"]=="opencode" and r["verifier_environment_mode"]=="separate"
         score=r["verifier_result"]["rewards"]["reward"]
         assert score in (0,1) and float((path/"verifier/reward.txt").read_text())==score
         ans=path/"artifacts/logs/artifacts/answer.txt"
         data=ans.read_bytes() if ans.is_file() else None
         key=(root/name/"tests/target.txt").read_bytes()
-        assert int(data in (key,key+b"\\n",key+b"\\r\\n"))==score
-        usage=[]
-        for line in text.splitlines():
-            try:
-                e=json.loads(line)
-            except ValueError:
-                continue
-            if e.get("type")=="turn.completed":
-                usage.append({k:v for k,v in e.get("usage",{}).items() if isinstance(v,int)})
-        row=dict(task=name,model=MODEL,agent="codex",version=version,reward=score,usage=usage,
+        assert int(data in (key,key+b"\n",key+b"\r\n"))==score
+        usage=[{k:v for k,v in step["tokens"].items() if isinstance(v,int)} for step in finished]
+        assert sum(v.get("output",0) for v in usage)>0
+        row=dict(tool_count=len(tools),read_calls=tools.count("read"),task=name,model=MODEL,agent="opencode",version=version,reward=score,usage=usage,
                  checksum=r["task_checksum"],output_sha=sha(data) if data is not None else None,
                  log_sha=sha(log.read_bytes()),verifier="separate",started_at=r["started_at"],finished_at=r["finished_at"])
         (out/(name+".json")).write_text(json.dumps(row,indent=2))

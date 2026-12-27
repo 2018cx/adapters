@@ -1,4 +1,4 @@
-name: BrailleBench standard Codex Grade-2 review
+name: BrailleBench standard OpenCode Grade-2 review
 on:
   push:
     branches: [experiment/braillebench-g2-54-smoke]
