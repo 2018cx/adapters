@@ -1,0 +1,55 @@
+name: BrailleBench image 182 paired review
+on:
+  push:
+    branches: [experiment/braillebench-g2-54-smoke]
+    paths: [.github/workflows/g2-182.yml]
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    env:
+      PYTHONPATH: ${{ github.workspace }}/review/src/braillebench/src:${{ github.workspace }}/review/src/braillebench/checks
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /repeat182.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0159e626ec72bc6deeb2f561c63e01d66bc59774
+          sparse-checkout: src/braillebench
+          persist-credentials: false
+          path: review
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned inputs without credentials
+        run: |
+          python -m pip install -q harbor==0.29.0
+          python repeat182.py prepare
+      - name: Run
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: python -u repeat182.py run
+      - name: Verify
+        if: always()
+        run: python repeat182.py audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g2-182-${{ matrix.shard }}
+          path: receipts/
+          if-no-files-found: error
