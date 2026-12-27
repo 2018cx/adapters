@@ -55,17 +55,37 @@ For paired model runs use the dedicated agent with a matching model config, as s
 
 ### Separate standard CLI experiment
 
-The optional CLI variant gives Codex the file locations instead of the
-tool-free first paragraph. The board, puzzle rules, answer schema and
-offline verifier stay the same. Only the CLI agent image adds Codex
-and allows API traffic to api.openai.com. Use a separate output directory.
-This experiment is outside the paired S@1 table.
+Codex CLI 0.118.0 with openai.gpt-5.5-2026-04-23 (Bedrock Mantle, medium effort) solved 1/5 boards in a separate tool-enabled experiment.
+These were the first five parity boards in order, with one attempt each. Codex
+received the board and answer paths and could inspect files and run shell commands.
+The board PNGs match the dataset by SHA-256. The offline verifier and puzzle
+rules are unchanged. The CLI results are separate from tool-free S@1.
+
+| Board | Input tokens | Output tokens | Answer bytes | Reward | Verdict |
+|---|---:|---:|---:|---:|---|
+| EH-0001 | 1168232 | 48505 | 190 | 0 | derailment |
+| EH-0011 | 134918 | 32533 | 147 | 1 | success |
+| EH-0021 | 636871 | 26744 | 190 | 0 | derailment |
+| EH-0031 | 1512461 | 38868 | 176 | 0 | derailment |
+| EH-0041 | 377224 | 49561 | 193 | 0 | collision |
+
+[Checked run](https://github.com/2018cx/adapters/actions/runs/52036288975) · [Workflow](https://github.com/2018cx/adapters/blob/9d8f0cff18dcab1ecaebc6837becf253200f382d/.github/workflows/rail-cli.yml) · [Per-board receipts](checks/cli-results.json)
+
+Set `AWS_BEARER_TOKEN_BEDROCK` in the runner environment. The optional
+Bedrock profile allows only `bedrock-mantle.us-east-1.api.aws` in the agent
+container. The verifier has no network access. From this adapter directory:
 
 ```bash
-uv run railbound --cli --split parity --limit 5 --output-dir cli
-uv run --with harbor==0.25.0 harbor run -p cli -a codex -m openai/gpt-5.4-mini-2026-03-17 \
-  --agent-kwarg version=0.118.0 --agent-kwarg reasoning_effort=medium \
-  --agent-kwarg web_search=disabled -e docker -n 3 --max-retries 0
+uv run railbound --cli --cli-provider bedrock --split parity --limit 5 --output-dir cli
+mkdir rest
+mv cli/eh-00{11,21,31,41} rest/
+for batch in cli rest; do
+  uv run --with harbor==0.25.0 harbor run -p "$batch" -a codex \
+    -m openai/openai.gpt-5.5-2026-04-23 --agent-kwarg config="$PWD/checks/bedrock.toml" \
+    --agent-kwarg version=0.118.0 --agent-kwarg reasoning_effort=medium \
+    --agent-kwarg reasoning_summary=none --agent-kwarg web_search=disabled \
+    -e docker -n 3 --job-name "$batch" --max-retries 0
+done
 ```
 
 ## Usage: Create Task Directories

@@ -40,6 +40,7 @@ class RailboundAdapter:
     overwrite: bool = False
 
     cli: bool = False
+    cli_provider: str = "openai"
 
     def run(self):
         src = self.source.resolve()
@@ -57,9 +58,13 @@ class RailboundAdapter:
                 config = CONFIG.replace("{slug}", slug)
                 if self.cli:
                     # Only the CLI variant needs agent installation and API access.
+                    host = {
+                        "openai": "api.openai.com",
+                        "bedrock": "bedrock-mantle.us-east-1.api.aws",
+                    }[self.cli_provider]
                     config = config.replace(
                         '[environment]\nnetwork_mode = "no-network"',
-                        '[environment]\nnetwork_mode = "allowlist"\nallowed_hosts = ["api.openai.com"]',
+                        f'[environment]\nnetwork_mode = "allowlist"\nallowed_hosts = ["{host}"]',
                     )
                 if out.is_symlink():
                     raise ValueError(f"Refusing symlink: {out}")
