@@ -15,7 +15,10 @@ def main():
     parser.add_argument(
         "--cli", action="store_true", help="Generate a separate standard CLI experiment"
     )
+    parser.add_argument("--cli-provider", choices=["openai", "bedrock"])
     args = parser.parse_args()
+    if args.cli_provider and not args.cli:
+        parser.error("--cli-provider requires --cli")
     ids = [f"eh-{i:04d}" for i in range(1, 201, 10 if args.split == "parity" else 1)]
     if args.task_ids:
         wanted = {v.lower() for item in args.task_ids for v in item.split(",")}
@@ -25,7 +28,12 @@ def main():
     if args.limit is not None and args.limit < 1:
         parser.error("limit must be positive")
     RailboundAdapter(
-        args.source, args.output_dir, ids[: args.limit], args.overwrite, args.cli
+        args.source,
+        args.output_dir,
+        ids[: args.limit],
+        args.overwrite,
+        args.cli,
+        args.cli_provider or "openai",
     ).run()
 
 
