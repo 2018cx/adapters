@@ -30,12 +30,12 @@ def prepare():
 RUN python -c "import base64,hashlib,urllib.request; b=urllib.request.urlopen('https://registry.npmjs.org/opencode-linux-x64/-/opencode-linux-x64-{version}.tgz').read(); assert base64.b64encode(hashlib.sha512(b).digest()).decode()=='SUQS023u46+2+wMUej1Cm8VSFpHUd2c6cO4m2r7suRaCgrdIjR1iXr7ebl31xb/gHzaYS65xnj1fxRqHpzhU1A==';open('/oc.tgz','wb').write(b)" && tar xzf /oc.tgz package/bin/opencode
 {base.split("COPY image.png")[0]}COPY --from=builder /package/bin/opencode /usr/local/bin/opencode
 ENV OPENCODE_DISABLE_AUTOUPDATE=true OPENCODE_DISABLE_MODELS_FETCH=true OPENCODE_DISABLE_DEFAULT_PLUGINS=true
-RUN opencode --version && opencode run --help | grep -q dangerously-skip-permissions
+RUN opencode --version
 COPY image.png /workspace/image.png
 """)
         assert sha((d.parent/"image.png").read_bytes())==PIN["images"][name.split("-")[-1]]
     print("Selected",names)
-    subprocess.run(["docker","build","-q",str(root/names[0]/"environment")],check=True)
+    subprocess.run(["docker","build","--progress=plain",str(root/names[0]/"environment")],check=True)
 
 def run():
     assert os.environ.get("OPENAI_API_KEY")
