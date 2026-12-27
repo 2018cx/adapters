@@ -74,12 +74,12 @@ def main():
         raise RuntimeError("Run without -O")
     config = ModelConfig.load(os.environ["RAILBOUND_CONFIG"])
     mode, batch = sys.argv[1:]
-    if batch == "control":
+    if batch in ("control", "spread"):
         from positive import select
 
         levels = Path("upstream/levels/extended/easy")
-        ids = select(levels)
-        assert ids == sorted(p.name for p in Path("tasks/control").iterdir())
+        ids = select(levels, batch)
+        assert ids == sorted(p.name for p in (Path("tasks") / batch).iterdir())
     else:
         levels = Path("upstream/levels/extended-hard/hard")
         ids = sorted(p.name for p in (Path("tasks") / batch).glob("eh-*"))
