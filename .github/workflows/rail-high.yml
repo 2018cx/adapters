@@ -1,0 +1,99 @@
+name: Railbound high-effort paired diagnostic
+on:
+  push:
+    branches: [experiment/railbound-high-pilot]
+    paths: [.github/workflows/rail-high.yml]
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONPATH: ${{ github.workspace }}/upstream:${{ github.workspace }}/src/railbound/src
+      RAILBOUND_CONFIG: ${{ github.workspace }}/src/railbound/checks/high.json
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: src/railbound
+      - uses: actions/checkout@v4
+        with:
+          repository: liaoyanqing666/Railbound_Bench
+          ref: fc24a7a51d4ca2647fd8df70bb7400988f44061c
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            validator
+            models
+            make_images
+            levels/extended-hard
+            solutions/extended-hard
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify both transports before making any paid call
+        run: |
+          python -m pip install -q harbor==0.25.0 Pillow==11.3.0 python-dotenv
+          python -m railbound.main --source upstream --output-dir tasks/all --split parity
+          python src/railbound/check.py tasks/all 20
+          python src/railbound/checks/transport.py tasks/all/eh-0001
+          docker pull python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+      - name: Paired diagnostic, blocks of five in the fixed parity order
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,urllib.request
+          model=json.load(open(os.environ['RAILBOUND_CONFIG']))['api_model']
+          req=urllib.request.Request('https://api.openai.com/v1/models/'+model,
+                                     headers={'Authorization':'Bearer '+os.environ['OPENAI_API_KEY']})
+          with urllib.request.urlopen(req,timeout=20) as r:
+              assert json.load(r)['id']==model
+          print('Snapshot available:',model)
+          PY
+          boards=(tasks/all/eh-*)
+          test "${#boards[@]}" -eq 20
+          for start in 0 5 10 15; do
+            export RUN_LABEL="block-$start"
+            mkdir tasks/pilot
+            cp -r "${boards[@]:start:5}" tasks/pilot/
+            echo "$RUN_LABEL: ${boards[*]:start:5}"
+            python src/railbound/checks/paired.py native pilot &
+            pid=$!
+            harbor run -p "$PWD/tasks/pilot" --agent-import-path railbound.agent:RailboundAgent -m openai/gpt-5.5-2026-04-23 -e docker -n 5 --jobs-dir "$PWD/results/$RUN_LABEL/jobs" --max-retries 0
+            wait "$pid"
+            python src/railbound/checks/paired.py verify pilot
+            mv tasks/pilot "tasks/$RUN_LABEL"
+            if python -c 'import sys,json;sys.exit(not any(x["native"] or x["harbor"] for x in json.load(open(sys.argv[1]))))' "results/$RUN_LABEL/verified.json"; then
+              echo "Stopping after first verified positive block"
+              break
+            fi
+          done
+      - name: Stage only redacted experiment receipts
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,re
+          root=Path('results')
+          for pat in ['*/native/*/receipt.json','*/jobs/*/*/agent/receipt.json','*/jobs/*/*/verifier/verdict.json','*/jobs/*/*/verifier/reward.txt','*/verified.json']:
+              for p in root.glob(pat):
+                  data=p.read_bytes()
+                  json.loads(data)
+                  assert not re.search(rb'(?:sk-[A-Za-z0-9_-]{20,}|ABSK[A-Za-z0-9+/]{30,}|Bearer\s+\S{10,})',data)
+                  dest=Path('receipts')/p.relative_to(root)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(data)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: high-diagnostic
+          path: receipts/
+          retention-days: 30
