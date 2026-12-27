@@ -118,7 +118,7 @@ Both models scored 0/20 on each complete round. All 200 answers had distinct
 completion IDs and ended with `stop`. Rebuilding each request gave an identical
 digest across both arms for each model-board pair. The original simulator
 reproduced all 200 labels. Low effort, high image detail, no tools; maximum
-completion tokens: 16,384 for Mini and 49,152 for GPT-5.4. The paired rounds
+completion tokens: 16,384 for Mini and 49,152 for GPT-5.4. The paired rounds in this table
 cost an estimated $10.59 at list prices, including cached prompts.
 
 | Failure | Mini original | Mini Harbor | GPT-5.4 original | GPT-5.4 Harbor |
@@ -135,7 +135,7 @@ cost an estimated $10.59 at list prices, including cached prompts.
 [Dataset build](https://github.com/2018cx/adapters/actions/runs/51971630225).
 The saved fork revision reproduces the historical protocol. The refreshed
 adapter here adds separate verification, preflight checks and file I/O notes.
-Both stored experiments used **1+19** in round one. The preflight pair
+Both experiments in the main table used **1+19** in round one. The preflight pair
 (EH-0001) counted regardless of score. The **5+15** split below is for new
 runs only. All later rounds used all 20 boards. The workflow fails closed on a repeated request within a trial.
 The unit of replication for SEM is one complete round.
@@ -182,6 +182,69 @@ uv run python checks/unpack.py "$EVIDENCE" mini replay-mini
 uv run python checks/replay.py replay-mini upstream/levels/extended-hard/hard parity
 uv run python checks/unpack.py "$EVIDENCE" strong replay-strong
 uv run python checks/replay.py replay-strong upstream/levels/extended-hard/hard parity --config checks/strong.json --rounds 2
+```
+
+### Paired checks on the isolated adapter
+
+We ran the same tool-free agent at medium effort on three sets of
+upstream puzzles. Each arm made one independent image_rules call per puzzle
+per round. Harbor 0.25.0 transferred the raw answer to the separate offline
+verifier. The agent timeout multiplier was 2.2; Harbor retries were disabled.
+
+**Hard200.** With `gpt-5.5-2026-04-23` (98,304-token cap) we used the original
+parity order in blocks of five, stopping at the first block with a solve or
+after three blocks. Both runners scored 0/15. An [earlier high-effort pilot](https://github.com/2018cx/adapters/tree/0cf28c5d79b6b74baa75801b038b8c0c01357c82/railbound-evidence/excluded-high-52037910326)
+yielded no complete pairs: nine calls hit the 49,152-token cap and one answer
+was unpaired. All ten were excluded. [Run](https://github.com/2018cx/adapters/actions/runs/52039145003) · [Receipts](https://github.com/2018cx/adapters/tree/0cf28c5d79b6b74baa75801b038b8c0c01357c82/railbound-evidence/medium-52039145003)
+
+**Extended Easy controls.** We sorted the 598 upstream Easy boards by
+track plus semaphore budget, then area and ID. The positive control used
+the first five with the same GPT-5.5 settings. To check a wider range after
+both runners hit the ceiling, we took the midpoint of each fifth of that
+ordering (zero-based index `floor(598q/10)`, q = 1, 3, 5, 7, 9). This second
+control used `gpt-5.4-2026-03-05` with a 30,000-token cap. We locked each set
+before its first call. Both controls are separate from the Hard200 estimates.
+
+| Control | Runner | Round 1 | Round 2 | Mean ± sample SEM |
+|---|---|---:|---:|---:|
+| Smallest budgets | Original | 5/5 | 5/5 | 1.00 ± 0.00 |
+| Smallest budgets | Harbor | 5/5 | 5/5 | 1.00 ± 0.00 |
+
+**Quintile check (interrupted).** Four of five pairs completed. Both calls
+on E-CF0053 returned provider errors. The [resume](https://github.com/2018cx/adapters/actions/runs/52045801736) and
+[single follow-up](https://github.com/2018cx/adapters/actions/runs/52046115951) returned HTTP 429, with no new answers.
+We report the four pairs below as individual observations; the second round
+has no scores. The offline checker recomputes these verdicts from the receipts.
+
+| Board | Original | Harbor |
+|---|---|---|
+| E-DC0039 | Collision | Solved |
+| E-LG0180 | Solved | Solved |
+| E-SE0185 | Solved | Solved |
+| E-SE0196 | Derailment | Derailment |
+
+Across the three checks all 29 complete pairs had matching request hashes. Replaying
+each of the 58 answers through both simulators reproduced the same verdict
+and full trace hash for that answer. The controls test the scoring path;
+they use different boards and models and are not a model ranking.
+
+[Smallest budgets: run](https://github.com/2018cx/adapters/actions/runs/52041485479) · [Receipts](https://github.com/2018cx/adapters/tree/0cf28c5d79b6b74baa75801b038b8c0c01357c82/railbound-evidence/easy-52041485479) · [Quintiles: run](https://github.com/2018cx/adapters/actions/runs/52042315915) · [Receipts](https://github.com/2018cx/adapters/tree/0cf28c5d79b6b74baa75801b038b8c0c01357c82/railbound-evidence/quintiles-52042315915) · [Workflow](https://github.com/2018cx/adapters/blob/119dfc6b8c6e6a2cd0a349f91d6716f11069b1b9/.github/workflows/rail-quintiles.yml)
+
+For offline replay, use the clone above, the published Linux parity tasks,
+and fresh `tasks/control` and `tasks/spread` directories. The receipts include
+the control PNGs because rendering can differ across platforms.
+
+```bash
+export PYTHONPATH="$PWD/Railbound_Bench:$PWD/src"
+git -C evidence-repo fetch origin experiment/railbound-review-evidence
+git -C evidence-repo checkout 0cf28c5d79b6b74baa75801b038b8c0c01357c82 -- railbound-evidence/{medium-52039145003,easy-52041485479,quintiles-52042315915}
+base=evidence-repo/railbound-evidence
+uv run python checks/check_pilot.py "$base/medium-52039145003" parity Railbound_Bench
+ln -sfn Railbound_Bench upstream
+uv run python checks/positive.py control
+uv run python checks/positive.py spread
+uv run python checks/check_pilot.py --group control "$base/easy-52041485479" tasks/control Railbound_Bench
+uv run python checks/check_pilot.py --group spread "$base/quintiles-52042315915" tasks/spread Railbound_Bench
 ```
 
 ### Simulator progress on the same frozen completions

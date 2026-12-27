@@ -97,12 +97,12 @@ def write(path, text):
         path.chmod(0o755)
 
 
-def generate(src, out, slug, config, cli):
+def generate(src, out, slug, config, cli, *, split="extended-hard/hard"):
     from make_images.render import render
     from prompts import initial_prompt
     from validator import validate
 
-    rel = Path("extended-hard/hard") / (slug.upper() + ".json")
+    rel = Path(split) / (slug.upper() + ".json")
     question = src / "levels" / rel
     answer = src / "solutions" / rel
     level = json.loads(question.read_bytes())

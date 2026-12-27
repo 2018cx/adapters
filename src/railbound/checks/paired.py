@@ -17,7 +17,7 @@ def read(p):
     return json.loads(p.read_bytes())
 
 
-def native(slug, config, out):
+def native(slug, config, out, levels):
     directory = out / "native" / slug
     provider = create_provider(config)
     call = provider.complete
@@ -41,16 +41,14 @@ def native(slug, config, out):
 
     provider.complete = once
     try:
-        level = read(
-            Path("upstream/levels/extended-hard/hard") / (slug.upper() + ".json")
-        )
+        level = read(levels / (slug.upper() + ".json"))
         result = run_level(provider, level, directory, RunOptions(rounds=1))
         assert result["status"] in ("success", "exhausted")
     finally:
         provider.close()
 
 
-def verify(slug, config, out):
+def verify(slug, config, out, levels):
     native_dir = out / "native" / slug
     (path,) = (out / "jobs").glob(f"*/{slug}__*/agent/receipt.json")
     a, b = read(native_dir / "receipt.json"), read(path)
@@ -58,7 +56,7 @@ def verify(slug, config, out):
     assert a["id"] and b["id"] and a["id"] != b["id"]
     assert a["model"] == b["model"] == config.api_model
     assert a["finish"] == b["finish"] == "stop"
-    level = read(Path("upstream/levels/extended-hard/hard") / (slug.upper() + ".json"))
+    level = read(levels / (slug.upper() + ".json"))
     scores = [int(validate(level, rec["text"])["success"]) for rec in (a, b)]
     original = read(native_dir / (slug.upper() + ".json"))
     assert scores[0] == int(original["status"] == "success")
@@ -76,15 +74,23 @@ def main():
         raise RuntimeError("Run without -O")
     config = ModelConfig.load(os.environ["RAILBOUND_CONFIG"])
     mode, batch = sys.argv[1:]
-    ids = sorted(p.name for p in (Path("tasks") / batch).glob("eh-*"))
-    assert len(ids) in {"pilot": (1, 5), "rest": (15, 19), "all": (20,)}[batch]
+    if batch in ("control", "spread"):
+        from positive import select
+
+        levels = Path("upstream/levels/extended/easy")
+        ids = select(levels, batch)
+        assert ids == sorted(p.name for p in (Path("tasks") / batch).iterdir())
+    else:
+        levels = Path("upstream/levels/extended-hard/hard")
+        ids = sorted(p.name for p in (Path("tasks") / batch).glob("eh-*"))
+        assert len(ids) in {"pilot": (1, 5), "rest": (15, 19), "all": (20,)}[batch]
     out = Path("results") / os.environ["RUN_LABEL"]
 
     if mode == "native":
         with ThreadPoolExecutor(5) as pool:
-            list(pool.map(lambda slug: native(slug, config, out), ids))
+            list(pool.map(lambda slug: native(slug, config, out, levels), ids))
     elif mode == "verify":
-        rows = [verify(slug, config, out) for slug in ids]
+        rows = [verify(slug, config, out, levels) for slug in ids]
         (out / "verified.json").write_text(json.dumps(rows, indent=2))
         print(
             "Matched and replayed:",
