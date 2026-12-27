@@ -11,6 +11,8 @@ assert names[0] in ids
 root=Path("tasks")
 out=Path("receipts")
 version="1.19.6"
+endpoint="https://bedrock-mantle.us-east-1.api.aws/openai/v1"
+remote_id="openai."+MODEL
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
@@ -22,7 +24,7 @@ def prepare():
         materialize(root,None,name,labels[name],False)
         t=root/name/"task.toml"
         assert t.read_text().count('allowed_hosts = []')==1
-        t.write_text(t.read_text().replace('allowed_hosts = []','allowed_hosts = ["api.openai.com"]'))
+        t.write_text(t.read_text().replace('allowed_hosts = []','allowed_hosts = ["bedrock-mantle.us-east-1.api.aws"]'))
         d=root/name/"environment/Dockerfile"
         base=d.read_text()
         assert 'COPY image.png' in base
@@ -39,10 +41,12 @@ COPY image.png /workspace/image.png
 
 def run():
     assert os.environ.get("OPENAI_API_KEY")
+    assert os.environ.get("OPENAI_BASE_URL")==endpoint
+    assert remote_id=="openai.gpt-5.4-2026-03-05"
     config={"enabled_providers":["openai"],"autoupdate":False,"share":"disabled",
         "agent":{"title":{"disable":True},"summary":{"disable":True}},
         "small_model":"openai/"+MODEL,
-        "provider":{"openai":{"models":{MODEL:{"name":MODEL,"reasoning":True,"attachment":True,
+        "provider":{"openai":{"options":{"baseURL":endpoint},"models":{MODEL:{"id":remote_id,"name":MODEL,"reasoning":True,"attachment":True,
             "modalities":{"input":["text","image"],"output":["text"]},
             "limit":{"context":272000,"output":128000},
             "options":{"reasoningEffort":"medium","store":False}}}}}}
@@ -50,10 +54,22 @@ def run():
           "--agent-kwarg","version="+version,"--agent-kwarg","reasoning_effort=medium",
           "--agent-kwarg","opencode_config="+json.dumps(config),"--agent-kwarg","disable_web_search=true",
           "-e","docker","-n","2","--job-name","cli","--max-retries","0"]
-    p=subprocess.run(args,capture_output=True,text=True)
+    import tempfile
+    print("Bedrock only",endpoint,remote_id,names)
+    with tempfile.TemporaryFile(mode="w+t") as stream:
+        p=subprocess.Popen(args,stdout=stream,stderr=subprocess.STDOUT,text=True)
+        while p.poll() is None:
+            try:
+                p.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                for log in Path("jobs/cli").glob("*/agent/opencode.txt"):
+                    data=log.read_bytes()
+                    print("Progress: completed steps",data.count(b'"type":"step_finish"'),"errors",data.count(b'"type":"error"'))
+        stream.seek(0)
+        messages=stream.read()
     print("CLI exit",p.returncode)
     if p.returncode:
-        print("Diagnostics",re.findall(r"(?:[A-Za-z]+Error|[A-Za-z]+Exception|No such option|Invalid value|not supported)",p.stdout+p.stderr)[-10:])
+        print("Diagnostics",re.findall(r"(?:[A-Za-z]+Error|[A-Za-z]+Exception|No such option|Invalid value|not supported)",messages)[-10:])
 
 def audit():
     assert not os.environ.get("OPENAI_API_KEY")
@@ -90,6 +106,8 @@ def audit():
                 print("Agent timeout after model steps",name,len(finished))
                 continue
             info=str(err)+text[-3000:]
+            flags=[k for k in ("encrypted_content","reasoning","invalid_request","instructions","store","stream","tools","text.format","schema","parameter","baseurl","base_url","allowlist","bedrock-mantle","not supported","model_not_found","permission","invalid","unsupported","missing","timeout","denied","subscription","provider","apierror","quota","service_tier","temperature","api key") if k in info.lower()]
+            print("Failure flags",flags)
             words=re.findall(r"(?i)\b(?:[a-z]+Error|[a-z]+Exception|[45]\d\d|invalid_request_error|opencode|missing|provider|available|bad|config|value|option|unknown|unrecognized|property|schema|input|expected|connection|invalid_api_key|limit|requires|response|streaming|request|denied|apierror|insufficient_quota|organization|must|verified|verify|billing|encrypted|reasoning|summary|stream|free|credit|inference|supported|unsupported|parameter|invalid|tier|access|requires?|denied|status|model|permission|blocked|enabled|network|dns|proxy|resolve|api|tls|timeout|connect|certificate|failed|not|key|install|file|found|read|write|quota|error|version|opencode|command|auth)\b",info)
             print("Invalid",name,err.get("exception_type") if err else "Missing completed turn",words[-75:])
             continue
@@ -102,7 +120,7 @@ def audit():
         assert int(data in (key,key+b"\n",key+b"\r\n"))==score
         usage=[{k:v for k,v in step["tokens"].items() if isinstance(v,int)} for step in finished]
         assert sum(v.get("output",0) for v in usage)>0
-        row=dict(tool_count=len(tools),read_calls=tools.count("read"),task=name,model=MODEL,agent="opencode",version=version,reward=score,usage=usage,
+        row=dict(tool_count=len(tools),read_calls=tools.count("read"),task=name,model=MODEL,provider="bedrock-mantle",remote_id=remote_id,agent="opencode",version=version,reward=score,usage=usage,
                  checksum=r["task_checksum"],output_sha=sha(data) if data is not None else None,
                  log_sha=sha(log.read_bytes()),verifier="separate",started_at=r["started_at"],finished_at=r["finished_at"])
         (out/(name+".json")).write_text(json.dumps(row,indent=2))
