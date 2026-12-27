@@ -129,14 +129,22 @@ if __name__ == "__main__":
     parser.add_argument("bundle", type=Path)
     parser.add_argument("tasks", type=Path)
     parser.add_argument("upstream", type=Path)
-    parser.add_argument("--runs", type=int, default=2)
+    parser.add_argument("--runs", type=int, default=None)
     parser.add_argument(
         "--breakdown", type=Path, help="Write per-output diagnostics as CSV"
     )
     args = parser.parse_args()
     print(
         json.dumps(
-            score(args.bundle, args.tasks, args.upstream, args.runs, args.breakdown),
+            score(
+                args.bundle,
+                args.tasks,
+                args.upstream,
+                args.runs
+                if args.runs is not None
+                else json.loads((args.bundle / "summary.json").read_bytes())["n"],
+                args.breakdown,
+            ),
             indent=2,
         )
     )

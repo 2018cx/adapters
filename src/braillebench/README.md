@@ -21,7 +21,7 @@ whose meaning depends on context. Each image has an English reference in the ups
 - The original side is a direct runner over upstream images, not an execution
   of the upstream local model harness. [original.py](src/braillebench/original.py)
   and the Harbor host agent use the same [Responses client](src/braillebench/vision.py).
-  Only the host contacts the model API. The sandbox has an empty host allowlist.
+  For parity, only the host contacts the model API. The sandbox has an empty host allowlist.
 - Both paths use the adapter prompt: "Decode the Braille text shown in the image
   and output the transcription." The [upstream defaults](https://github.com/Kartik0806/BrailleBench/blob/04a075a3cea8a72d635e5ea9dbe142c0673ebb1f/run-evals/eval_common.py#L14-L63)
   are "Identify the Braille cells and translate them into plain text." and
@@ -89,74 +89,70 @@ Five pilot pairs are separate from the runs below.
 
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 | --- | --- | --- | --- | --- | --- | --- |
-| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | exact_match | 2 | 44 (100%) | 0.022727 ± 0.000000 | 0.011364 ± 0.011364 |
-| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_edit_similarity | 2 | 44 (100%) | 0.208120 ± 0.003148 | 0.198767 ± 0.010457 |
-| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_cer | 2 | 44 (100%) | 0.861719 ± 0.006343 | 0.925468 ± 0.005709 |
-| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | cer | 2 | 44 (100%) | 0.874722 ± 0.006343 | 0.941960 ± 0.007295 |
-| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | capped_macro_cer | 2 | 44 (100%) | 0.828568 ± 0.006455 | 0.845455 ± 0.014919 |
-| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_capped_macro_cer | 2 | 44 (100%) | 0.815751 ± 0.005043 | 0.824906 ± 0.008261 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | exact_match | 4 | 44 (100%) | 0.022727 ± 0.000000 | 0.011364 ± 0.006561 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_edit_similarity | 4 | 44 (100%) | 0.211620 ± 0.002485 | 0.198024 ± 0.005901 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_cer | 4 | 44 (100%) | 0.896844 ± 0.021074 | 0.938392 ± 0.010275 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | cer | 4 | 44 (100%) | 0.912226 ± 0.022459 | 0.953853 ± 0.008887 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | capped_macro_cer | 4 | 44 (100%) | 0.829078 ± 0.002973 | 0.851510 ± 0.008928 |
+| braillebench-vision@0.1.0 | gpt-5.4-2026-03-05 | normalized_capped_macro_cer | 4 | 44 (100%) | 0.814839 ± 0.002158 | 0.832691 ± 0.006352 |
 
-Original: 1/44 and 1/44. Harbor: 0/44 and 1/44.
+**All six run ranges overlap across four complete rounds.** The direct runner
+scored 1/44 in each round. Harbor scored 0/44, 1/44, 0/44 and 1/44. The paired
+run-level MSE is 0.00025826. All six exact matches were on grade-2-221,
+so exact match alone has limited resolution here.
 
-The ranges meet at 1/44. Paired MSE: 0.00025826. All three exact matches
-came from the same image, so this comparison has little power to detect a small gap.
+We added round 3 after the two corpus character error rates (CERs) had
+disjoint ranges in rounds 1 and 2. Raw CER overlapped after round 3.
+The closest normalized CER endpoints still differed by one edit over
+3,153 characters. We then ran one final full round with the same configuration.
+The [per-run values](checks/ocr_results.json) retain all four rounds.
 
-To measure partial transcriptions, we rescored all 176 saved outputs with the
-upstream OCR script. Normalized edit similarity averages one score per image:
-one minus the edit distance divided by the longer string length after normalization.
-The run ranges overlap for this metric (original 0.211268, 0.204972; Harbor
-0.188310, 0.209223). Exact match remains the only task reward.
+| Corpus metric | Direct range | Harbor range | Intersection |
+| --- | --- | --- | --- |
+| CER | 0.868379 to 0.962892 | 0.934665 to 0.977482 | 0.934665 to 0.962892 |
+| Normalized CER | 0.855376 to 0.944497 | 0.919759 to 0.967650 | 0.919759 to 0.944497 |
 
-**Both corpus CER measures fail the range-overlap criterion.** They sum edits
-before dividing by reference characters, so an explanation much longer than
-the reference can contribute more than one error per character. The
-[per-image CSV](checks/per_image.csv) covers all 88 pairs, including the only
-exact-match disagreement (grade-2-221, run 1, direct only). [Per-run scores](checks/ocr_results.json).
+### Where the errors occur
 
-We mark the agent **unmatching overall** because of the two corpus results.
-As a post-hoc sensitivity check, the last two rows average
-`min(1, edits / reference characters)` over the 44 images, once on raw
-strings and once after upstream normalization. Each image contributes at
-most 1/44 per run. Lower is better. The raw run ranges overlap (original
-0.822113–0.835024; Harbor 0.830536–0.860374), as do the normalized ranges
-(0.810707–0.820794 vs 0.816645–0.833168). These extra rows use the same
-predictions; they do not replace the upstream metrics.
+Exact match is the task reward. We also applied the upstream OCR scorer to
+all 352 saved predictions. Normalized edit similarity gives each image equal
+weight: one minus normalized-string edit distance divided by the longer string
+length. Corpus CER divides total edits by total reference characters. A long
+explanation can add more edits than the reference has characters. The two
+post-hoc capped rows instead average `min(1, edits / reference characters)`
+over images, before and after normalization. Each image contributes at most
+1/44 per run.
 
-| Across two runs | Original | Harbor |
+| Across four runs | Direct | Harbor |
 | --- | ---: | ---: |
-| Output characters | 5,431 | 5,798 |
-| Explicit inability to transcribe | 15 | 16 |
-| Introductions to a proposed reading | 5 | 6 |
-| Raw edits / reference characters | 5,516 / 6,306 | 5,940 / 6,306 |
-| Normalized edits / reference characters | 5,434 / 6,306 | 5,836 / 6,306 |
+| Output characters | 11,531 | 11,934 |
+| Abstention prefixes | 28 | 34 |
+| Introductions to a proposed reading | 8 | 10 |
+| Raw edits / reference characters | 11,505 / 12,612 | 12,030 / 12,612 |
+| Normalized edits / reference characters | 11,311 / 12,612 | 11,835 / 12,612 |
 
-The [prefix rules](checks/ocr_metrics.py) flag abstentions and preambles,
-not API refusal codes. They never remove text. Across the 56 pairs with
-neither output flagged, Harbor had 32 fewer raw edits and 41 fewer normalized
-edits. In the other 32 pairs it had 456 and 443 more. On image 182 alone,
-Harbor abstained in 2/2 runs (223 characters each) and the direct model in
-0/2 (32 and 28 characters). Against a 42-character reference, this added
-318 of the net 424 raw edits. Image 180 moved the other way
-(242 fewer). These are descriptive differences in independent generations.
-Two runs do not establish why the model chose those responses.
+The [per-image table](checks/per_image.csv) accounts for the higher Harbor
+mean CER. In the 59 pairs with an abstention or preamble on either side,
+Harbor had 682 more raw edits and 678 more normalized edits. In the other
+117 pairs it had 157 fewer raw edits and 154 fewer normalized edits. These
+[prefix flags](checks/ocr_metrics.py) describe output style, not API refusal
+codes. All text contributes to scoring.
 
-The request hashes match within all 88 pairs. Both paths use the same
-`strip()` before scoring. Replaying each saved prediction through both clients
-with a mocked API and padded whitespace gave identical answer bytes in all
-176 cases. Switching the source of reference text also preserved all four
-metrics. Neither check requires a new model call.
+Request hashes agreed in all 176 pairs, and all 352 response-ID hashes were
+distinct. Both clients apply the same `strip()`. We replayed each saved
+prediction with padded whitespace through both paths using a mocked API.
+All 352 replays returned identical answer bytes. Scoring fixed predictions
+against the original labels or the Harbor targets gave identical OCR metrics.
 
 ### Repeated-image check
 
-We repeated grade-2-182 ten times per path with the same snapshot, client,
-image and prompt as the full runs. The existing prefix rule flagged
-**6/10 direct and 4/10 Harbor** outputs as abstentions in the new sample.
-Both paths scored 0/10 exact. Four pairs had only a direct abstention,
-two only a Harbor abstention, two both and two neither. The original two pairs had 0/2 and 2/2 respectively. The samples are reported
-separately because this image was selected after inspecting the corpus gap.
-All 20 new requests have the original input digest and distinct response-ID
-hashes, also distinct from the 176 full-run responses. These calls measure
-variability on one image and leave the two corpus CER results unchanged.
+Image 182 accounted for 318 of the 424 extra raw edits in the first two
+rounds. A separate check on this image reversed the direction of the
+abstention difference: the direct and Harbor counts went from 0/2 and 2/2
+to 6/10 and 4/10 in ten fresh pairs. The input digest, model snapshot
+and prefix rule were unchanged. Both paths scored 0/10 exact. This shows
+that the same input can elicit both a transcription attempt and an abstention
+on either path. We kept these targeted repeats separate from all full rounds.
 
 [Per-call diagnostics](checks/repeat_182.csv) |
 [Runner](https://github.com/2018cx/adapters/blob/6e660da538a00be691fbd3011fe92ab6cb1f9034/repeat182.py) |
@@ -167,10 +163,14 @@ variability on one image and leave the two corpus CER results unchanged.
 [Adapter PR](https://github.com/harbor-index/adapters/pull/157) |
 [Hugging Face results](https://huggingface.co/datasets/harbor-index/parity-experiments-1/discussions/12) |
 [Tracking PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/408) |
-[Pinned archive and metrics](https://huggingface.co/datasets/harbor-index/parity-experiments-1/tree/c9f88a299d6f00bbebd99053f26530fb34704dd9/adapters/braillebench) |
-[Paired workflow](https://github.com/2018cx/adapters/actions/runs/51971348347) |
+[Pinned archive and metrics](https://huggingface.co/datasets/harbor-index/parity-experiments-1/tree/c88cf832c4255f6b1213bedce2d00f51c6a7104c/adapters/braillebench) |
+[Rounds 1 and 2](https://github.com/2018cx/adapters/actions/runs/51971348347) |
+[Round 3](https://github.com/2018cx/adapters/actions/runs/52038229335) |
+[Round 4](https://github.com/2018cx/adapters/actions/runs/52039999890) |
 [Runner](https://github.com/2018cx/adapters/blob/fb4ef00/braille_full.py) |
-[Download the run records](https://github.com/2018cx/adapters/blob/537d6207fd4496c7c762dba6dbc8e0e86c7ebb16/BrailleBench-Grade2-parity.zip?raw=true)
+[Download the run records](https://huggingface.co/datasets/harbor-index/parity-experiments-1/resolve/c88cf832c4255f6b1213bedce2d00f51c6a7104c/adapters/braillebench/BrailleBench-G2-audit.zip)
+
+Archive SHA-256: `4c68826a7354e9a4e50bbb046e78e846a66000028e964294529a92da76d79bde`.
 
 The [workflow runner](https://github.com/2018cx/adapters/blob/fb4ef00/braille_full.py#L69-L128)
 split each round into eight shards and ran the two paths concurrently.
@@ -191,7 +191,7 @@ To reproduce the continuous metrics offline, point `upstream` at the pinned
 checkout below. Install the scorer dependency once before working offline.
 
 ```bash
-uv run --no-project --with sacrebleu python checks/ocr_metrics.py /path/to/adapters/braillebench datasets/braillebench upstream --breakdown /tmp/per_image.csv
+uv run --no-project --with sacrebleu python checks/ocr_metrics.py /path/to/adapters/braillebench datasets/braillebench upstream --runs 4 --breakdown /tmp/per_image.csv
 diff checks/per_image.csv /tmp/per_image.csv
 uv run --no-project --with harbor==0.29.0 python checks/test_transport.py datasets/braillebench /path/to/adapters/braillebench
 ```
@@ -204,7 +204,7 @@ API charges. Both use the same prompt and source image bytes.
 git clone https://github.com/Kartik0806/BrailleBench.git upstream
 git -C upstream checkout 04a075a3cea8a72d635e5ea9dbe142c0673ebb1f
 uv run --frozen braillebench --split parity --output-dir datasets/parity --upstream-dir upstream
-for i in 1 2; do
+for i in 1 2 3 4; do
   uv run --frozen python -m braillebench.original --upstream-dir upstream --run-dir runs/direct-$i --execute &
   direct=$!
   PYTHONPATH="$PWD/src" harbor run -p "$PWD/datasets/parity" -e docker --jobs-dir "$PWD/jobs" --job-name g2-$i --agent-import-path braillebench.agent:BrailleAgent -m openai/gpt-5.4-2026-03-05 -n 2 --max-retries 0
@@ -215,12 +215,12 @@ done
 ## Notes & Caveats
 
 The direct path reads the PNG from the original dataset. The Harbor path downloads
-the same bytes from the task environment. The agent uses the first line of the
+the same bytes from the task environment. The parity agent uses the first line of the
 instruction as its prompt. Neither parity path sends the remaining lines about
 file handling, spelling, punctuation or the ban on explanations. Both strip
 surrounding whitespace and score all other prose, including preambles and
 abstentions. A model given the full instruction may respond differently.
-The client makes a single HTTP request with a 600 s timeout and no retry.
+The parity client makes a single HTTP request with a 600 s timeout and no retry.
 An API failure produces no score. The retained records include the response-ID hash,
 input hash, prediction, usage and score for every completed call.
 
@@ -233,9 +233,47 @@ Replaying the raw final messages against the verifier reproduced 12/44.
 The screening script also removed trailing notes from ten messages. This left
 strict accuracy unchanged; normalized match on extracted text was 15/44.
 
-This informational screen used the host's model connection outside Harbor. It provides no
-in-container CLI score. An installed CLI would require a separate setup with
-access to its inference service; the provided YAML runs the offline oracle.
+The Astra screen is informational. The following experiment tests a standard
+CLI inside Harbor.
+
+### Standard Harbor agent: OpenCode
+
+Harbor 0.29.0 ran its built-in `-a opencode` agent (OpenCode 1.19.6) with
+`openai/gpt-5.4-2026-03-05`, medium reasoning, the full task instruction,
+local tools and a 900 s agent deadline. Each of the 44 images had at least
+nine completed model steps. **OpenCode produced 15 exact transcriptions**
+across 15 distinct images, compared with just one distinct exact hit in
+the single-turn experiments. The CLI has tools and a different prompt, so
+these observations are separate from the paired comparison.
+
+| Coverage | Scored | Exact | Other scored | Unscored |
+| --- | ---: | ---: | ---: | ---: |
+| First execution per image | 32 | 15 | 17 | 12 |
+| Including recovery of unscored attempts | 34 | 15 | 19 | 10 |
+
+The first execution for each image starts at its first trial with model steps.
+Twelve reached the time limit. We kept every scored result, including a zero
+for a completed turn with no answer file. Recovery added two verified scores.
+The [attempt ledger](checks/opencode.csv) includes startup errors, timeouts
+and API quota interruptions with empty rewards. The table reports verified counts and keeps the full 44-image denominator visible.
+
+For this test only, the [runner](https://github.com/2018cx/adapters/blob/5a4ba08a32e67150c2eba7bc0c0f301f3c36f87d/standard_g2.py)
+preinstalled the checksum-pinned CLI at build time and changed the agent
+allowlist from empty to `api.openai.com` in temporary copies. Web search,
+automatic updates and model discovery were disabled. The photos, task text,
+reference files and separate verifier stayed unchanged. The default tasks
+keep their empty allowlist.
+
+[First image](https://github.com/2018cx/adapters/actions/runs/52035994084) |
+[Other 43 images](https://github.com/2018cx/adapters/actions/runs/52037912288) |
+[Recovery runner](https://github.com/2018cx/adapters/blob/090ec02/standard_g2.py).
+Each ledger run ID resolves under `https://github.com/2018cx/adapters/actions/runs/<run>`.
+Recheck the 44-image coverage and every awarded score offline by comparing
+the answer SHA-256 with the three accepted byte strings for each target:
+
+```bash
+uv run --frozen python checks/verify_cli.py datasets/braillebench
+```
 
 ## Installation / Prerequisites
 

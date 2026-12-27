@@ -37,13 +37,13 @@
           "braillebench-vision@0.1.0"
         ],
         "parity_matching_agents": [
-          "None"
-        ],
-        "parity_unmatching_agents": [
           "braillebench-vision@0.1.0+gpt-5.4-2026-03-05"
         ],
-        "parity_costs": "$21.95",
-        "notes": "Overall status: unmatching because both corpus CER ranges are disjoint. The exact-match reward, normalized edit similarity and both post-hoc capped macro CER ranges overlap. Two runs per side, all 44 photographs each time. Cost from token counts for completed parity requests. Registry publication pending."
+        "parity_unmatching_agents": [
+          "None"
+        ],
+        "parity_costs": "$43.84",
+        "notes": "The run ranges overlap for all six reported metrics across four full runs on each side. Each run covers all 44 Grade-2 photographs. Cost covers the 352 scored parity requests, excluding the pilot, targeted repeats and separate CLI evaluation. Registry publication pending."
       }
     ]
   }

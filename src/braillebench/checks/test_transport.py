@@ -67,15 +67,23 @@ async def test_one(task, work, prediction):
 async def check():
     tasks = sorted(Path(sys.argv[1]).glob("grade-2-*"))
     assert len(tasks) == 44
+    bundle = Path(sys.argv[2]) if len(sys.argv) == 3 else None
+    if bundle is not None:
+        n = json.loads((bundle / "summary.json").read_bytes())["n"]
+        assert n >= 2
     with TemporaryDirectory() as tmp:
         count = 0
         for task in tasks:
             answers = ["Ab C!"]
-            if len(sys.argv) == 3:
-                logs = sorted(
-                    Path(sys.argv[2]).glob(f"*_parity/trial*/{task.name}.json")
+            if bundle is not None:
+                logs = [
+                    bundle / f"{side}_parity/trial{i}/{task.name}.json"
+                    for side in ("original", "harbor")
+                    for i in range(1, n + 1)
+                ]
+                assert set(logs) == set(
+                    bundle.glob(f"*_parity/trial*/{task.name}.json")
                 )
-                assert len(logs) == 4
                 answers = [json.loads(f.read_bytes())["transcription"] for f in logs]
             for answer in answers:
                 await test_one(task, Path(tmp) / task.name, answer)
