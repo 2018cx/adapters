@@ -1,0 +1,32 @@
+[
+  {
+    "task": "eh-0001",
+    "native": 0,
+    "harbor": 0,
+    "sha256": "32b198df7491cfe3235043a82b12e8c8762db24acb0fbbdaefedece9f1b21de9"
+  },
+  {
+    "task": "eh-0011",
+    "native": 0,
+    "harbor": 0,
+    "sha256": "e2d7cbec8858753c00b426ea6e7066bec398e19bc9b726c24a9ccb1021f2c2eb"
+  },
+  {
+    "task": "eh-0021",
+    "native": 0,
+    "harbor": 0,
+    "sha256": "7ce70e0b3e1f4b84cab05ebe7f53da044e34327f728b12f84c4c4deb44a1b1a2"
+  },
+  {
+    "task": "eh-0031",
+    "native": 0,
+    "harbor": 0,
+    "sha256": "5bda73147663525224a272f5f4ca19bf731d34cc6f46cf4bb9f768adc9db1197"
+  },
+  {
+    "task": "eh-0041",
+    "native": 0,
+    "harbor": 0,
+    "sha256": "c1f7f67d205486542a5dd152624d1be84c1abb4bb7abfa74afc95ef16e40d6b0"
+  }
+]
