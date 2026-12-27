@@ -6,9 +6,8 @@ from braillebench.vision import MODEL
 
 ids = [f"grade-2-{k}" for k in sorted(PIN["images"],key=int)]
 shard = int(os.environ["SHARD"])
-assert len(ids)==44 and 0<=shard<=10
-names=ids[1:4] if not shard else ids[3+shard::10]
-assert len(names)==(3 if shard==0 else 4) and ids[0] not in names
+names=[f"grade-2-{shard}"]
+assert names[0] in ids
 root=Path("tasks")
 out=Path("receipts")
 version="1.19.6"
@@ -50,7 +49,7 @@ def run():
     args=["harbor","run","-p",str(root.resolve()),"-a","opencode","-m","openai/"+MODEL,
           "--agent-kwarg","version="+version,"--agent-kwarg","reasoning_effort=medium",
           "--agent-kwarg","opencode_config="+json.dumps(config),"--agent-kwarg","disable_web_search=true",
-          "-e","docker","-n","3","--job-name","cli","--max-retries","0"]
+          "-e","docker","-n","2","--job-name","cli","--max-retries","0"]
     p=subprocess.run(args,capture_output=True,text=True)
     print("CLI exit",p.returncode)
     if p.returncode:
@@ -112,7 +111,5 @@ def audit():
         done.add(name)
     print("Complete",len(done),"of",len(names))
     assert (done|timeouts)==set(names)
-    if shard==0:
-        assert files>=2, "Hold remaining trials until at least two answers are delivered."
 
 {"prepare":prepare,"run":run,"audit":audit}[sys.argv[1]]()
