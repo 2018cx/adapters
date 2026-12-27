@@ -77,7 +77,7 @@ uses checksum-pinned build inputs instead of redistributing images and labels.
 [checks/export_registry.py](checks/export_registry.py) writes `prepare_oracle.py`
 beside the registry's `dataset.toml`. Run `python3 prepare_oracle.py` there before
 using the registry oracle. Locally generated tasks already include oracle files. The [Docker regression run](https://github.com/2018cx/adapters/actions/runs/51978473796)
-passed 44/44 for both the local and registry layouts. With a stale reward of 1
+passed 44/44 for both the local and registry layouts. A [repeat at 0159e62](https://github.com/2018cx/adapters/actions/runs/52036166831) also scored 44/44 on each layout. With a stale reward of 1
 and no submitted answer, the verifier wrote 0.
 
 ## Comparison with Original Benchmark (Parity)
@@ -145,6 +145,24 @@ The request hashes match within all 88 pairs. Both paths use the same
 with a mocked API and padded whitespace gave identical answer bytes in all
 176 cases. Switching the source of reference text also preserved all four
 metrics. Neither check requires a new model call.
+
+### Repeated-image check
+
+We repeated grade-2-182 ten times per path with the same snapshot, client,
+image and prompt as the full runs. The existing prefix rule flagged
+**6/10 direct and 4/10 Harbor** outputs as abstentions in the new sample.
+Both paths scored 0/10 exact. Four pairs had only a direct abstention,
+two only a Harbor abstention, two both and two neither. The original two pairs had 0/2 and 2/2 respectively. The samples are reported
+separately because this image was selected after inspecting the corpus gap.
+All 20 new requests have the original input digest and distinct response-ID
+hashes, also distinct from the 176 full-run responses. These calls measure
+variability on one image and leave the two corpus CER results unchanged.
+
+[Per-call diagnostics](checks/repeat_182.csv) |
+[Runner](https://github.com/2018cx/adapters/blob/6e660da538a00be691fbd3011fe92ab6cb1f9034/repeat182.py) |
+[Five two-pair shards](https://github.com/2018cx/adapters/actions/runs/52035182821)
+
+### Records and reproduction
 
 [Adapter PR](https://github.com/harbor-index/adapters/pull/157) |
 [Hugging Face results](https://huggingface.co/datasets/harbor-index/parity-experiments-1/discussions/12) |
