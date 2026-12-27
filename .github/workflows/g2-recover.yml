@@ -1,4 +1,4 @@
-name: BrailleBench OpenCode single recovery for unscored timeouts
+name: BrailleBench OpenCode recovery for ten unscored images
 on:
   push:
     branches: [experiment/braillebench-g2-54-smoke]
@@ -17,12 +17,30 @@ jobs:
           persist-credentials: false
           sparse-checkout: /recover-cli.json
           sparse-checkout-cone-mode: false
+      - name: Check inference availability before allocating runners
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          data = dict(model="gpt-5.4-2026-03-05",input="Say OK",store=False,max_output_tokens=32)
+          req = urllib.request.Request("https://api.openai.com/v1/responses",
+              data=json.dumps(data).encode(), headers={"Content-Type":"application/json",
+              "Authorization":"Bearer "+os.environ["OPENAI_API_KEY"]})
+          try:
+              with urllib.request.urlopen(req,timeout=90) as response:
+                  assert json.load(response)["status"] in ("completed","incomplete")
+          except urllib.error.HTTPError as err:
+              code = json.loads(err.read()).get("error",{}).get("code")
+              print("Inference HTTP", err.code, code if code in ("insufficient_quota","rate_limit_exceeded","invalid_api_key","model_not_found","billing_hard_limit_reached") else "unknown")
+              raise SystemExit(1)
+          PY
       - id: names
         run: |
           python - <<'PY'
           import json, os
           names=json.load(open('recover-cli.json'))
-          assert len(names)==len(set(names)) and 1<=len(names)<=44 and all(type(k)==int for k in names)
+          assert names == [92,122,175,179,180,188,275,276,291,292]
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               print('ids='+json.dumps(names), file=f)
           PY
