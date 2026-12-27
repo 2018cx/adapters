@@ -1,0 +1,111 @@
+name: Complete the missing Railbound pair and second round via Bedrock only
+on:
+  push:
+    branches: [experiment/railbound-quintile-bedrock]
+    paths: [.github/workflows/rail-quintile-bedrock.yml]
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      PYTHONPATH: ${{ github.workspace }}/upstream:${{ github.workspace }}/src/railbound/src
+      RAILBOUND_CONFIG: ${{ github.workspace }}/src/railbound/checks/spread-bedrock.json
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: src/railbound
+      - uses: actions/checkout@v4
+        with:
+          repository: liaoyanqing666/Railbound_Bench
+          ref: fc24a7a51d4ca2647fd8df70bb7400988f44061c
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            validator
+            models
+            make_images
+            levels/extended/easy
+            solutions/extended/easy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify both transports before making any paid call
+        run: |
+          python -m pip install -q harbor==0.25.0 Pillow==11.3.0 python-dotenv
+          python src/railbound/checks/positive.py spread
+          python src/railbound/checks/transport.py tasks/spread/e-cf0053
+          docker pull python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+      - name: Run exactly one missing pair and five round-two pairs on Bedrock
+        env:
+          AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.RAIL_AWS_QUINT_1227B }}
+        run: |
+          set -euo pipefail
+          unset OPENAI_API_KEY
+          export PYTHONPATH="$PYTHONPATH:$PWD/src/railbound/checks"
+          python - <<'PY'
+          from paired import ModelConfig,os
+          from models import create_provider
+          cfg=ModelConfig.load(os.environ['RAILBOUND_CONFIG'])
+          assert cfg.api_key_env=='AWS_BEARER_TOKEN_BEDROCK' and os.environ.get(cfg.api_key_env)
+          assert cfg.api_model=='openai.gpt-5.4-2026-03-05'
+          assert cfg.provider=='openai_compatible'
+          assert cfg.parameters==dict(reasoning_effort='medium',max_completion_tokens=30000)
+          assert create_provider(cfg)._chat_transport()[0]=='https://bedrock-mantle.us-east-1.api.aws/openai/v1/chat/completions'
+          PY
+          mkdir tasks/gap
+          cp -r tasks/spread/e-cf0053 tasks/gap/
+          for round in 1 2; do
+            export RUN_LABEL="round-$round"
+            if [ "$round" = 1 ]; then
+              batch=gap
+              python -c 'from paired import native, ModelConfig, os, Path; native("e-cf0053",ModelConfig.load(os.environ["RAILBOUND_CONFIG"]),Path("results/round-1"),Path("upstream/levels/extended/easy"))' &
+              pid=$!
+            else
+              batch=spread
+              python src/railbound/checks/paired.py native spread &
+              pid=$!
+            fi
+            harbor run -p "$PWD/tasks/$batch" --agent-import-path railbound.agent:RailboundAgent -m openai/openai.gpt-5.4-2026-03-05 -e docker -n 5 --agent-timeout-multiplier 2.2 --jobs-dir "$PWD/results/$RUN_LABEL/jobs" --max-retries 0
+            wait "$pid"
+            if [ "$round" = 1 ]; then
+              python - <<'PY'
+          from paired import verify, ModelConfig, os, Path
+          print(verify('e-cf0053',ModelConfig.load(os.environ['RAILBOUND_CONFIG']),Path('results/round-1'),Path('upstream/levels/extended/easy')))
+          PY
+            else
+              python src/railbound/checks/paired.py verify spread
+            fi
+          done
+      - name: Stage only redacted experiment receipts
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,re
+          root=Path('results')
+          for p in Path('tasks/spread').glob('*/environment/board.png'):
+              dest=Path('receipts/boards')/p.parents[1].name/'board.png'
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              dest.write_bytes(p.read_bytes())
+          for pat in ['*/native/*/receipt.json','*/jobs/*/*/agent/receipt.json','*/jobs/*/*/verifier/verdict.json','*/jobs/*/*/verifier/reward.txt','*/verified.json']:
+              for p in root.glob(pat):
+                  data=p.read_bytes()
+                  json.loads(data)
+                  assert not re.search(rb'(?:sk-[A-Za-z0-9_-]{20,}|ABSK[A-Za-z0-9+/]{30,}|Bearer\s+\S{10,})',data)
+                  dest=Path('receipts')/p.relative_to(root)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(data)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quintile-bedrock
+          path: receipts/
+          retention-days: 30
