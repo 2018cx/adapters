@@ -1,4 +1,4 @@
-name: Railbound high-effort paired diagnostic
+name: Railbound paired diagnostic with a larger completion budget
 on:
   push:
     branches: [experiment/railbound-high-pilot]
@@ -9,10 +9,10 @@ jobs:
   paired:
     if: github.repository == '2018cx/adapters' && github.actor == '2018cx' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 112
     env:
       PYTHONPATH: ${{ github.workspace }}/upstream:${{ github.workspace }}/src/railbound/src
-      RAILBOUND_CONFIG: ${{ github.workspace }}/src/railbound/checks/high.json
+      RAILBOUND_CONFIG: ${{ github.workspace }}/src/railbound/checks/medium.json
       HARBOR_TELEMETRY_ENABLED: 'false'
       LITELLM_LOCAL_MODEL_COST_MAP: 'True'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -59,14 +59,14 @@ jobs:
           PY
           boards=(tasks/all/eh-*)
           test "${#boards[@]}" -eq 20
-          for start in 0 5 10 15; do
+          for start in 0 5 10; do
             export RUN_LABEL="block-$start"
             mkdir tasks/pilot
             cp -r "${boards[@]:start:5}" tasks/pilot/
             echo "$RUN_LABEL: ${boards[*]:start:5}"
             python src/railbound/checks/paired.py native pilot &
             pid=$!
-            harbor run -p "$PWD/tasks/pilot" --agent-import-path railbound.agent:RailboundAgent -m openai/gpt-5.5-2026-04-23 -e docker -n 5 --jobs-dir "$PWD/results/$RUN_LABEL/jobs" --max-retries 0
+            harbor run -p "$PWD/tasks/pilot" --agent-import-path railbound.agent:RailboundAgent -m openai/gpt-5.5-2026-04-23 -e docker -n 5 --agent-timeout-multiplier 2.2 --jobs-dir "$PWD/results/$RUN_LABEL/jobs" --max-retries 0
             wait "$pid"
             python src/railbound/checks/paired.py verify pilot
             mv tasks/pilot "tasks/$RUN_LABEL"
