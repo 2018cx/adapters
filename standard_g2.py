@@ -6,8 +6,9 @@ from braillebench.vision import MODEL
 
 ids = [f"grade-2-{k}" for k in sorted(PIN["images"],key=int)]
 shard = int(os.environ["SHARD"])
-assert len(ids)==44 and 0<=shard<=6
-names=ids[:1] if not shard else ids[shard::6]
+assert len(ids)==44 and 0<=shard<=10
+names=ids[1:4] if not shard else ids[3+shard::10]
+assert len(names)==(3 if shard==0 else 4) and ids[0] not in names
 root=Path("tasks")
 out=Path("receipts")
 version="1.19.6"
@@ -49,7 +50,7 @@ def run():
     args=["harbor","run","-p",str(root.resolve()),"-a","opencode","-m","openai/"+MODEL,
           "--agent-kwarg","version="+version,"--agent-kwarg","reasoning_effort=medium",
           "--agent-kwarg","opencode_config="+json.dumps(config),"--agent-kwarg","disable_web_search=true",
-          "-e","docker","-n","2","--job-name","cli","--max-retries","0"]
+          "-e","docker","-n","3","--job-name","cli","--max-retries","0"]
     p=subprocess.run(args,capture_output=True,text=True)
     print("CLI exit",p.returncode)
     if p.returncode:
@@ -59,6 +60,8 @@ def audit():
     assert not os.environ.get("OPENAI_API_KEY")
     out.mkdir()
     done=set()
+    timeouts=set()
+    files=0
     for f in sorted(Path("jobs/cli").glob("*/result.json")):
         r=json.loads(f.read_bytes())
         name=r["task_name"].split("/")[-1]
@@ -78,6 +81,15 @@ def audit():
         if err or not finished or any(e.get("type")=="error" for e in events) or finished[-1].get("reason")!="stop":
             print("Step count",len(finished),"Tools",len(tools),"Events",len(events))
 
+            if err and err.get("exception_type")=="AgentTimeoutError" and finished:
+                row=dict(task=name,model=MODEL,agent="opencode",version=version,timeout=True,
+                    steps=len(finished),tool_count=len(tools),read_calls=tools.count("read"),
+                    log_sha=sha(log.read_bytes()),started_at=r["started_at"],finished_at=r["finished_at"],
+                    usage=[{k:v for k,v in s["tokens"].items() if isinstance(v,int)} for s in finished])
+                timeouts.add(name)
+                (out/(name+".json")).write_text(json.dumps(row,indent=2))
+                print("Agent timeout after model steps",name,len(finished))
+                continue
             info=str(err)+text[-3000:]
             words=re.findall(r"(?i)\b(?:[a-z]+Error|[a-z]+Exception|[45]\d\d|invalid_request_error|opencode|missing|provider|available|bad|config|value|option|unknown|unrecognized|property|schema|input|expected|connection|invalid_api_key|limit|requires|response|streaming|request|denied|apierror|insufficient_quota|organization|must|verified|verify|billing|encrypted|reasoning|summary|stream|free|credit|inference|supported|unsupported|parameter|invalid|tier|access|requires?|denied|status|model|permission|blocked|enabled|network|dns|proxy|resolve|api|tls|timeout|connect|certificate|failed|not|key|install|file|found|read|write|quota|error|version|opencode|command|auth)\b",info)
             print("Invalid",name,err.get("exception_type") if err else "Missing completed turn",words[-75:])
@@ -96,8 +108,11 @@ def audit():
                  log_sha=sha(log.read_bytes()),verifier="separate",started_at=r["started_at"],finished_at=r["finished_at"])
         (out/(name+".json")).write_text(json.dumps(row,indent=2))
         print(name,score,usage)
+        files+=int(data is not None)
         done.add(name)
     print("Complete",len(done),"of",len(names))
-    assert done==set(names)
+    assert (done|timeouts)==set(names)
+    if shard==0:
+        assert files>=2, "Hold remaining trials until at least two answers are delivered."
 
 {"prepare":prepare,"run":run,"audit":audit}[sys.argv[1]]()
