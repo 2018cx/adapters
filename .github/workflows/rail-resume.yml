@@ -1,0 +1,115 @@
+name: Resume one missing pair, then complete the second quintile round
+on:
+  push:
+    branches: [experiment/railbound-quintile-resume]
+    paths: [.github/workflows/rail-resume.yml]
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 112
+    env:
+      PYTHONPATH: ${{ github.workspace }}/upstream:${{ github.workspace }}/src/railbound/src
+      RAILBOUND_CONFIG: ${{ github.workspace }}/src/railbound/checks/spread.json
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: src/railbound
+      - uses: actions/checkout@v4
+        with:
+          repository: liaoyanqing666/Railbound_Bench
+          ref: fc24a7a51d4ca2647fd8df70bb7400988f44061c
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            validator
+            models
+            make_images
+            levels/extended/easy
+            solutions/extended/easy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify both transports before making any paid call
+        run: |
+          python -m pip install -q harbor==0.25.0 Pillow==11.3.0 python-dotenv
+          python src/railbound/checks/positive.py spread
+          python src/railbound/checks/transport.py tasks/spread/e-cf0053
+          docker pull python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+      - name: Resume E-CF0053 only in round 1, then run all five in round 2
+        env:
+          OPENAI_API_KEY: ${{ secrets.TEST }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,urllib.request
+          model=json.load(open(os.environ['RAILBOUND_CONFIG']))['api_model']
+          req=urllib.request.Request('https://api.openai.com/v1/models/'+model,
+                                     headers={'Authorization':'Bearer '+os.environ['OPENAI_API_KEY']})
+          with urllib.request.urlopen(req,timeout=20) as r:
+              assert json.load(r)['id']==model
+          print('Snapshot available:',model)
+          PY
+          test "$(find tasks/spread -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 5
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RAILBOUND_CONFIG'])
+          config=json.loads(p.read_bytes())
+          config['timeout']=600
+          p.write_text(json.dumps(config))
+          PY
+          export PYTHONPATH="$PYTHONPATH:$PWD/src/railbound/checks"
+          mkdir tasks/gap
+          cp -r tasks/spread/e-cf0053 tasks/gap/
+          for round in 1 2; do
+            export RUN_LABEL="round-$round"
+            if [ "$round" = 1 ]; then
+              batch=gap
+              python -c 'from paired import native, ModelConfig, os, Path; native("e-cf0053",ModelConfig.load(os.environ["RAILBOUND_CONFIG"]),Path("results/round-1"),Path("upstream/levels/extended/easy"))' &
+              pid=$!
+            else
+              batch=spread
+              python src/railbound/checks/paired.py native spread &
+              pid=$!
+            fi
+            harbor run -p "$PWD/tasks/$batch" --agent-import-path railbound.agent:RailboundAgent -m openai/gpt-5.4-2026-03-05 -e docker -n 5 --agent-timeout-multiplier 2.2 --jobs-dir "$PWD/results/$RUN_LABEL/jobs" --max-retries 0 || echo "Review Harbor completion status: $batch"
+            wait "$pid" || echo "Review upstream completion status: $batch"
+            if [ "$round" = 2 ]; then python src/railbound/checks/paired.py verify spread; fi
+          done
+      - name: Stage only redacted experiment receipts
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,re
+          root=Path('results')
+          for p in Path('tasks/spread').glob('*/environment/board.png'):
+              dest=Path('receipts/boards')/p.parents[1].name/'board.png'
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              dest.write_bytes(p.read_bytes())
+          for pat in ['*/native/*/receipt.json','*/jobs/*/*/agent/receipt.json','*/jobs/*/*/verifier/verdict.json','*/jobs/*/*/verifier/reward.txt','*/verified.json']:
+              for p in root.glob(pat):
+                  data=p.read_bytes()
+                  json.loads(data)
+                  assert not re.search(rb'(?:sk-[A-Za-z0-9_-]{20,}|ABSK[A-Za-z0-9+/]{30,}|Bearer\s+\S{10,})',data)
+                  dest=Path('receipts')/p.relative_to(root)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(data)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quintile-diagnostic
+          path: receipts/
+          retention-days: 30
+      - name: Confirm both missing completions and the complete second round
+        run: |
+          test "$(find receipts/round-1 -name receipt.json | wc -l)" -eq 2
+          test "$(find receipts/round-2 -name receipt.json | wc -l)" -eq 10
+          test -s receipts/round-2/verified.json
