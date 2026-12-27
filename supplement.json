@@ -1,0 +1,138 @@
+{
+  "3-0": {
+    "original": [
+      "grade-2-5",
+      "grade-2-94",
+      "grade-2-180",
+      "grade-2-221",
+      "grade-2-251",
+      "grade-2-298"
+    ],
+    "harbor": [
+      "grade-2-5",
+      "grade-2-94",
+      "grade-2-180",
+      "grade-2-221",
+      "grade-2-251",
+      "grade-2-298"
+    ]
+  },
+  "3-1": {
+    "original": [
+      "grade-2-9",
+      "grade-2-102",
+      "grade-2-181",
+      "grade-2-222",
+      "grade-2-253",
+      "grade-2-300"
+    ],
+    "harbor": [
+      "grade-2-9",
+      "grade-2-102",
+      "grade-2-181",
+      "grade-2-222",
+      "grade-2-253",
+      "grade-2-300"
+    ]
+  },
+  "3-2": {
+    "original": [
+      "grade-2-60",
+      "grade-2-122",
+      "grade-2-182",
+      "grade-2-224",
+      "grade-2-275",
+      "grade-2-1321"
+    ],
+    "harbor": [
+      "grade-2-60",
+      "grade-2-122",
+      "grade-2-182",
+      "grade-2-224",
+      "grade-2-275",
+      "grade-2-1321"
+    ]
+  },
+  "3-3": {
+    "original": [
+      "grade-2-76",
+      "grade-2-175",
+      "grade-2-183",
+      "grade-2-225",
+      "grade-2-276",
+      "grade-2-1322"
+    ],
+    "harbor": [
+      "grade-2-76",
+      "grade-2-175",
+      "grade-2-183",
+      "grade-2-225",
+      "grade-2-276",
+      "grade-2-1322"
+    ]
+  },
+  "3-4": {
+    "original": [
+      "grade-2-77",
+      "grade-2-176",
+      "grade-2-184",
+      "grade-2-226",
+      "grade-2-291"
+    ],
+    "harbor": [
+      "grade-2-77",
+      "grade-2-176",
+      "grade-2-184",
+      "grade-2-226",
+      "grade-2-291"
+    ]
+  },
+  "3-5": {
+    "original": [
+      "grade-2-78",
+      "grade-2-177",
+      "grade-2-185",
+      "grade-2-227",
+      "grade-2-292"
+    ],
+    "harbor": [
+      "grade-2-78",
+      "grade-2-177",
+      "grade-2-185",
+      "grade-2-227",
+      "grade-2-292"
+    ]
+  },
+  "3-6": {
+    "original": [
+      "grade-2-92",
+      "grade-2-178",
+      "grade-2-188",
+      "grade-2-249",
+      "grade-2-293"
+    ],
+    "harbor": [
+      "grade-2-92",
+      "grade-2-178",
+      "grade-2-188",
+      "grade-2-249",
+      "grade-2-293"
+    ]
+  },
+  "3-7": {
+    "original": [
+      "grade-2-93",
+      "grade-2-179",
+      "grade-2-189",
+      "grade-2-250",
+      "grade-2-297"
+    ],
+    "harbor": [
+      "grade-2-93",
+      "grade-2-179",
+      "grade-2-189",
+      "grade-2-250",
+      "grade-2-297"
+    ]
+  }
+}
