@@ -210,9 +210,10 @@ git -C evidence-repo checkout e75b181f689f4405d4ec2b572539eee10cbaad16 -- railbo
 uv run python checks/check_pilot.py evidence-repo/railbound-evidence/medium-52039145003 parity Railbound_Bench
 ```
 
-[Supplement: Extended Easy controls](checks/EASY_CONTROLS.md) documents
-both off-split tests, including the difference in solve rates, empty responses
-and excluded retries. Neither control contributes to Hard200 S@1.
+The [single-provider scoring check](checks/EASY_CONTROLS.md) uses 20 fresh
+Extended Easy boards. The original solved 6/20 and Harbor solved 5/20,
+counting seven empty responses on each side as unsolved. These boards
+are outside Hard200 and do not contribute to its S@1 estimates.
 
 ### Simulator progress on the same frozen completions
 

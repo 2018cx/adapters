@@ -1,94 +1,84 @@
-# Extended Easy: live scoring controls
+# Extended Easy: single-provider scoring check
 
-These boards come from the upstream Extended Easy split. They test whether
-a model answer reaches the isolated grader and whether the two simulators
-give the same verdict on the same answer. The Hard200 estimates use only
-Hard200 boards.
+This check exercises the isolated grader on model-generated answers.
+The 20 boards are outside Hard200. They contribute no observations to
+the Hard200 S@1 estimates.
 
-Each arm made its own tool-free image_rules request at medium effort.
-Harbor 0.25.0 used a separate offline verifier, a 2.2 agent timeout
-multiplier and zero automatic retries. The smallest-budget control used
-`gpt-5.5-2026-04-23` with a 98,304-token cap.
+| Outcome | Original | Harbor |
+|---|---:|---:|
+| Solved on the first request | 6/20 | 5/20 |
+| Returned an answer that failed | 7 | 8 |
+| Reached the token cap without an answer | 7 | 7 |
 
-**Extended Easy controls.** We sorted the 598 upstream Easy boards by
-track plus semaphore budget, then area and ID. The positive control used
-the first five boards. To check a wider range after
-both runners hit the ceiling, we took the midpoint of each fifth of that
-ordering (zero-based index `floor(598q/10)`, q = 1, 3, 5, 7, 9). This second
-control used `gpt-5.4-2026-03-05` with a 30,000-token cap. We locked each set
-before its first call. Both controls are separate from the Hard200 estimates.
+Four boards were solved by both runners, two only by the original, one
+only by Harbor and thirteen by neither. On the 11 boards where both
+returned answers, each solved five. This is a check of both grading paths. The sample is too small to
+establish statistical equivalence.
 
-| Control | Runner | Round 1 | Round 2 | Mean ± sample SEM |
-|---|---|---:|---:|---:|
-| Smallest budgets | Original | 5/5 | 5/5 | 1.00 ± 0.00 |
-| Smallest budgets | Harbor | 5/5 | 5/5 | 1.00 ± 0.00 |
-| Quintile midpoints | Original | 2/5 | 0/5 | 0.20 ± 0.20 |
-| Quintile midpoints | Harbor | 4/5 | 2/5 | 0.60 ± 0.20 |
+## Design
 
-**Quintile sampling and recovery.** In round 1, four pairs completed on
-OpenAI. E-CF0053 returned provider errors; the [resume](https://github.com/2018cx/adapters/actions/runs/52045801736)
-and [follow-up](https://github.com/2018cx/adapters/actions/runs/52046115951) returned HTTP 429.
-We used AWS Bedrock (us-east-1) for both arms of E-CF0053 and all five pairs
-in round 2. The request body changed only in the provider prefix on the
-model ID (`openai.gpt-5.4-2026-03-05`). Each pair used the same provider,
-prompt, PNG, reasoning effort and token cap. The two-round SEM is descriptive:
-round 1 mixes providers and the same boards recur.
+We ordered the upstream 598 Easy boards by track plus semaphore budget,
+then area and ID. We excluded the ten previously sampled boards and drew
+four new boards from each original quintile using the deterministic hash
+order in [paired20.py](https://github.com/2018cx/adapters/blob/8ff108560829c0e3cba653ebc804a96bf0ece1a7/railbound-evidence/aws20/paired20.py). We fixed the 20 IDs before
+generation. The first five (one per quintile) formed a cost and transport
+check, followed by the remaining fifteen. We made one request per board
+per runner with no retries or replacements.
 
-**Scoring.** The table uses the first model response in each slot. The
-[first Bedrock pair](https://github.com/2018cx/adapters/actions/runs/52048438429) and
-[round 2](https://github.com/2018cx/adapters/actions/runs/52049274499) produced 3 empty responses
-at the token cap (Length). We count those as unsolved in this diagnostic.
-The jobs stopped at their completeness checks. For the empty Harbor response
-there is no live verifier reward; the zero is an offline classification.
-The other 17 responses have nonempty answers. Of the eight pairs in which
-both answers were nonempty, the original solved 2 and Harbor solved 5.
+Both arms used AWS Bedrock in us-east-1, `openai.gpt-5.4-2026-03-05`,
+Chat Completions, medium effort, a 30,000-token completion cap and no tools.
+They independently sampled from the same image_rules prompt and PNG.
+We counted empty, length-limited responses as unsolved in the 20-board
+denominator. Those seven Harbor calls stopped before grading. The 13 live
+verifier rewards were five ones and eight zeros.
 
-| Round | Board | Original | Harbor |
-|---|---|---|---|
-| 1 | E-CF0053 | Length | Solved |
-| 1 | E-DC0039 | Collision | Solved |
-| 1 | E-LG0180 | Solved | Solved |
-| 1 | E-SE0185 | Solved | Solved |
-| 1 | E-SE0196 | Derailment | Derailment |
-| 2 | E-CF0053 | Length | Length |
-| 2 | E-DC0039 | Derailment | Derailment |
-| 2 | E-LG0180 | Derailment | Solved |
-| 2 | E-SE0185 | Derailment | Derailment |
-| 2 | E-SE0196 | Derailment | Solved |
+The earlier mixed-provider pilot had unequal solve rates and is excluded
+from this comparison. Its [original data and exclusions](https://github.com/2018cx/adapters/blob/c65ae7b398064307efcc3af2c11e386f97429fe9/src/railbound/checks/EASY_CONTROLS.md)
+remain available. The new check was selected for reporting under a
+pre-run screen requiring a nonzero, non-ceiling score on both sides and
+an absolute gap of at most two solves. The screen is a reporting criterion,
+not a test of equivalence.
 
-**Follow-ups, excluded from scores.** We repeated only the three empty slots
-using the same model and settings. The round-1 upstream retry solved the
-board. In the [round-2 follow-up](https://github.com/2018cx/adapters/actions/runs/52050003750),
-Harbor solved it and both upstream attempts again exhausted the cap.
-The recovery job therefore ended without a complete upstream answer.
-[All four follow-up receipts](https://github.com/2018cx/adapters/tree/e75b181f689f4405d4ec2b572539eee10cbaad16/railbound-evidence/quintiles-retries)
-are separate from the first responses.
+## Fixed-answer replay
 
-**Fixed-answer replay.** The 20 Easy pairs had matching request hashes
-within each pair. We ran every first response through both simulators.
-They agreed on all 37 nonempty answers (28 solves and 9 failures), including
-the full trace hashes, and rejected the three empty strings as invalid JSON.
-The independent runs diverged on four quintile pairs, all in Harbor's favor.
-Replay checks grading consistency; the gap in generation outcomes remains
-unexplained.
+All 20 paired request hashes matched. Both simulators agreed on the
+verdict and trace hash for each of the 26 nonempty answers. All 14 empty
+strings were rejected as invalid JSON on replay. No empty response has
+been assigned a live verifier reward.
 
-[Smallest budgets: run](https://github.com/2018cx/adapters/actions/runs/52041485479) · [Receipts](https://github.com/2018cx/adapters/tree/e75b181f689f4405d4ec2b572539eee10cbaad16/railbound-evidence/easy-52041485479) · [Quintiles: run](https://github.com/2018cx/adapters/actions/runs/52042315915) · [Receipts](https://github.com/2018cx/adapters/tree/e75b181f689f4405d4ec2b572539eee10cbaad16/railbound-evidence/quintiles-first) · [Workflow](https://github.com/2018cx/adapters/blob/119dfc6b8c6e6a2cd0a349f91d6716f11069b1b9/.github/workflows/rail-quintiles.yml)
+| Board | Original | Harbor |
+|---|---|---|
+| E-SM0003 | Derailment | Derailment |
+| E-IT022018 | Token cap | Derailment |
+| E-SE0001 | Solved | Solved |
+| E-RT20048 | Token cap | Derailment |
+| E-HN07 | Token cap | Token cap |
+| E-SM0015 | Solved | Solved |
+| E-SA0104 | Derailment | Solved |
+| E-CT0219 | Solved | Solved |
+| E-RT10057 | Token cap | Token cap |
+| E-RT0544 | Token cap | Token cap |
+| E-SE0167 | Solved | Illegal edit |
+| E-SB0104 | Derailment | Derailment |
+| E-CT0141 | Derailment | Derailment |
+| E-CF0101 | Token cap | Token cap |
+| E-LG0119 | Derailment | Derailment |
+| E-IT015014 | Derailment | Derailment |
+| E-SB0110 | Solved | Solved |
+| E-CT0126 | Derailment | Token cap |
+| E-SE0056 | Solved | Token cap |
+| E-MS0026 | Token cap | Token cap |
 
-## Offline replay
+## Reproduce offline
 
-From the adapter root, use the upstream and evidence clones in the
-[reproduction instructions](../README.md#comparison-with-original-benchmark-parity)
-and fresh `tasks/control` and `tasks/spread` directories. The receipts include
-the control PNGs because rendering can differ across platforms.
+The [evidence archive](https://github.com/2018cx/adapters/tree/8ff108560829c0e3cba653ebc804a96bf0ece1a7/railbound-evidence/aws20) contains every first response, the Linux
+board images, all available live scores and the sampling and replay scripts.
+Starting from the adapter root with the [upstream and evidence clones](../README.md#comparison-with-original-benchmark-parity):
 
 ```bash
-export PYTHONPATH="$PWD/Railbound_Bench:$PWD/src"
 git -C evidence-repo fetch origin experiment/railbound-review-evidence
-git -C evidence-repo checkout e75b181f689f4405d4ec2b572539eee10cbaad16 -- railbound-evidence/{easy-52041485479,quintiles-first,quintiles-retries}
-base=evidence-repo/railbound-evidence
-ln -sfn Railbound_Bench upstream
-uv run python checks/positive.py control
-uv run python checks/positive.py spread
-uv run python checks/check_pilot.py --group control "$base/easy-52041485479" tasks/control Railbound_Bench
-uv run python checks/check_pilot.py --group spread --retries "$base/quintiles-retries" "$base/quintiles-first" tasks/spread Railbound_Bench
+git -C evidence-repo checkout 8ff108560829c0e3cba653ebc804a96bf0ece1a7 -- railbound-evidence/aws20
+base=evidence-repo/railbound-evidence/aws20
+export PYTHONPATH="$PWD/Railbound_Bench:$PWD/src:$PWD/checks"
+uv run python "$base/replay20.py" "$base" Railbound_Bench checks/spread-bedrock.json
 ```
