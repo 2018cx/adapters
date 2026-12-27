@@ -20,7 +20,7 @@ OUT = ROOT / "receipts"
 JOBS = ROOT / "jobs"
 DIRECT = ROOT / "direct"
 ALL = [f"grade-2-{i}" for i in sorted(PIN["images"], key=int)]
-assert len(ALL) == 44 and ROUND in (0, 1, 2, 3) and SHARD in range(8)
+assert len(ALL) == 44 and ROUND in (0, 1, 2, 3, 4) and SHARD in range(8)
 NAMES = ALL[SHARD::8] if ROUND else [ALL[i] for i in (1, 11, 21, 31)]
 assert ROUND or SHARD == 0
 PLAN = ROOT / "supplement.json"
