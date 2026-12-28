@@ -15,3 +15,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends git ca-certific
     && rm -rf /root/.cache/mathlib .git .lake/build/ir \
     && find /opt -type f \( -name '*.a' -o -name '*.ilean' \) -delete
 WORKDIR /tmp
+COPY . /tests

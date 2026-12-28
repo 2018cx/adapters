@@ -39,8 +39,12 @@ jobs:
           PY
       - name: Populate Docker cache
         run: |
-          docker build -t lean-offline:verified src/olymmath-lean/src/olymmath_lean/task-template/tests
-          docker run --rm --network none -v "$PWD/src/olymmath-lean/src/olymmath_lean/task-template/tests:/tests:ro" lean-offline:verified lean /tests/Check.lean
+          docker build -t lean-offline:verified "$(find tasks -name tests -type d -print -quit)"
+          docker run --rm --network none lean-offline:verified sh -euc '
+            test -s /tests/test.sh
+            test -s /tests/grade.py
+            test -s /tests/Goal.lean
+            lean /tests/Check.lean'
           df -h /
       - name: Full Harbor oracle
         run: harbor run -p "$PWD/tasks" -a oracle -e docker --jobs-dir "$PWD/jobs" --job-name olympiad -n 2 --max-retries 0

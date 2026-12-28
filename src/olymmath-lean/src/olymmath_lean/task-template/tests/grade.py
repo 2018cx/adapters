@@ -50,11 +50,14 @@ def grade(work):
         return 0
     # Reject executable commands early. Kernel replay, not this filter, checks the proof.
     code = re.sub(r"(?s)/-.*?-/|--[^\n]*", "", text)
-    if re.search(
-        r"\b(?:sorry|admit|axioms?|unsafe|run_tac|run_cmd|elab|macro|syntax|initialize|"
-        r"extern|meta|sorryAx|builtin_initialize|implemented_by|IO)\b|(?m:^\s*#\w+)",
-        code,
-    ) or len(re.findall(r"\bimport\b", code)) != 1:
+    if (
+        re.search(
+            r"\b(?:sorry|admit|axioms?|unsafe|run_tac|run_cmd|elab|macro|syntax|initialize|"
+            r"extern|meta|sorryAx|builtin_initialize|implemented_by|IO)\b|(?m:^\s*#\w+)",
+            code,
+        )
+        or len(re.findall(r"\bimport\b", code)) != 1
+    ):
         return 0
     # Keep the toolchain, goal, output receipt and kernel checker outside the writer's scope.
     work.chmod(0o755)
