@@ -73,7 +73,7 @@ def run_one(item, arm):
         record["failure"]=type(error).__name__
     record["end"]=time.time()
     (records / f"{key}.json").write_text(json.dumps(record,indent=2)+"\n")
-    print(key,record.get("reward"),record.get("diagnostic"),record.get("usage",{}).get("output_tokens"),flush=True)
+    print(key,record.get("reward"),record.get("diagnostic"),(record.get("usage") or {}).get("output_tokens"),flush=True)
     return record
 
 

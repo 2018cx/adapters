@@ -1,10 +1,1345 @@
 {
-  "label": "first-counted-pair",
+  "label": "remaining-302",
+  "stages": {
+    "pilot": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "first": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "second": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
   "groups": [
     [
       {
         "round": 1,
+        "task": "lean-108",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-121",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-106",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-100",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-59",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-53",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-4",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-2",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-33",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-68",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-94",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-8",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-35",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-69",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-98",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-9",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-37",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-71",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-101",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-11",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-38",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-72",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-103",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-13",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-40",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-73",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-104",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-14",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-42",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-74",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-105",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-15",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-43",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-76",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-107",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-16",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-44",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-77",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-109",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-17",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-45",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-79",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-110",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-19",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-50",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-80",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-112",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-20",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-51",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-81",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-113",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-23",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-55",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-82",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-114",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-24",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-56",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-83",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-117",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-26",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-57",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-87",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-120",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-27",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-58",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-89",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-122",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-30",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-60",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-90",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-133",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 1,
+        "task": "lean-31",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-61",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-93",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 1,
+        "task": "lean-137",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
         "task": "lean-0",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-33",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-68",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-100",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-2",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-35",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-69",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-101",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-4",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-37",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-71",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-103",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-8",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-38",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-72",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-104",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-9",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-40",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-73",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-105",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-11",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-42",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-74",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-106",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-13",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-43",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-76",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-107",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-14",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-44",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-77",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-108",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-15",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-45",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-79",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-109",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-16",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-50",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-80",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-110",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-17",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-51",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-81",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-112",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-19",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-53",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-82",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-113",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-20",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-55",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-83",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-114",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-23",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-56",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-87",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-117",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-24",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-57",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-89",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-120",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-26",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-58",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-90",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-121",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-27",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-59",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-93",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-122",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-30",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-60",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-94",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-133",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ],
+    [
+      {
+        "round": 2,
+        "task": "lean-31",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-61",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-98",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      },
+      {
+        "round": 2,
+        "task": "lean-137",
         "arms": [
           "direct",
           "harbor"
