@@ -20,14 +20,14 @@
       {
         "split": "verified-76",
         "adapted_benchmark_size": 76,
-        "parity_benchmark_size": 7,
-        "parity_sampling_rate": 0.09210526315789473,
+        "parity_benchmark_size": 76,
+        "parity_sampling_rate": 1,
         "registry_benchmark_size": 0,
         "added_agents": ["olymmath-lean-whole-proof@0.1.0"],
         "parity_matching_agents": [],
         "parity_unmatching_agents": [],
-        "parity_costs": "$5.77 estimated (not run)",
-        "notes": "Proposed parity scope only; no model comparison or registry release yet. The reference screen predates any model evaluations; see checks/selection.csv."
+        "parity_costs": "$41.76 estimated",
+        "notes": "Full evaluation scope: two rounds per arm. The reference screen predates model evaluation; see checks/selection.csv."
       }
     ]
   }

@@ -66,10 +66,10 @@ existing task directories by default and supports `--overwrite` and `--limit`.
 
 ## Comparison with Original Benchmark (Parity)
 
-**Proposed, pending confirmation.** Run three paired rounds of seven tasks per
-arm (42 completions). Within each subject sort the UTF-8 source IDs by ascending
-SHA-256 and take four algebra and one each of number theory, geometry and
-combinatorics. This fixes IDs 108, 121, 106, 100, 59, 53 and 4 before inference.
+Two paired rounds cover all 76 frozen tasks on each arm (304 completions).
+The first pair counts toward round one. Each task receives an independent
+request on each arm. Only infrastructure failures without a score are eligible
+for recovery. Retain valid scores including zeros.
 
 The [upstream bridge](https://github.com/2018cx/OlymMATH/tree/harbor-lean/harbor_lean)
 reads raw statements. Harbor passes rendered instructions to `WholeProofAgent`.
@@ -80,7 +80,7 @@ text verbatim. Both arms apply this subset's strict kernel check; the direct
 arm bypasses Harbor orchestration. This tests transport and delivery, not
 agreement with a separately published official scorer.
 
-Generate the sample and check the request bytes without making any model calls:
+Generate the full parity split and check the request bytes without making any model calls:
 
 ```sh
 uv run olymmath-lean --split parity --output-dir tasks

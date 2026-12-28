@@ -8,14 +8,8 @@ from pathlib import Path
 
 MODEL = "openai.gpt-5.4-2026-03-05"
 ENDPOINT = "https://bedrock-mantle.us-east-1.api.aws/openai/v1/responses"
-PARITY_IDS = (
-    "lean-108",
-    "lean-121",
-    "lean-106",
-    "lean-100",
-    "lean-59",
-    "lean-53",
-    "lean-4",
+PARITY_IDS = tuple(
+    f"lean-{i}" for i in json.loads(Path(__file__).with_name("split.json").read_bytes())
 )
 PREFIX = "Return only the complete Lean source. The harness saves your reply as Candidate.lean.\n\n"
 

@@ -31,21 +31,8 @@ class OfflineAgent(WholeProofAgent):
 
 def check_prompts(tasks, source=None):
     rows = load_records(source)
-    expected = []
-    for subject, n in [
-        ("Algebra", 4),
-        ("Number Theory", 1),
-        ("Geometry", 1),
-        ("Combinatorics", 1),
-    ]:
-        keys = [k for k in rows if rows[k]["subject"] == subject]
-        expected.extend(
-            sorted(
-                keys,
-                key=lambda k: hashlib.sha256(rows[k]["unique_id"].encode()).digest(),
-            )[:n]
-        )
-    assert tuple(expected) == PARITY_IDS
+    expected = list(rows)
+    assert len(expected) == 76 and tuple(expected) == PARITY_IDS
     assert {p.parent.name for p in tasks.glob("*/task.toml")} == set(PARITY_IDS)
     for name in expected:
         original = request_bytes(prompt(rows[name]["formal_statement"]))
