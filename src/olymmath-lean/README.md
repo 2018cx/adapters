@@ -20,7 +20,10 @@ file enters verification. The verifier compiles it separately from the original
 goal, checks the elaborated theorem type, restores the original supporting
 declarations, then replays the proof's transitive dependencies in the Lean
 kernel. Only `propext`, `Quot.sound` and `Classical.choice` are permitted as
-axioms of the final proof. The reward is binary.
+axioms of the final proof. The type comparison aligns universe parameters by
+position, so helper lemmas can change fresh names but not the universe arity.
+Candidate compilation timeout scores 0. A timeout or signal in the final
+trusted checker aborts grading without a reward.
 
 `WholeProofAgent` sends the task instruction in a single request with a shared
 prefix asking for Lean source only. It writes the final message verbatim to
@@ -46,6 +49,7 @@ From the adapter directory, generate the tasks as below, then run:
 uvx --from harbor==0.29.0 harbor run -p datasets/olymmath-lean -a oracle -e docker -n 2 --max-retries 0
 docker build -t lean-offline:verified src/olymmath_lean/task-template/tests
 uv run python checks/test_verifier.py
+uv run python checks/test_interruptions.py
 ```
 
 All 76 reference proofs scored 1 in isolated Harbor grading (76/76).
@@ -54,8 +58,10 @@ from the [Harbor run](https://github.com/2018cx/adapters/actions/runs/5224567611
 without extracting them. Run `uv run python checks/check_oracle.py oracle-lean-*.zip --output oracle.json`.
 The check compares the original proof hashes and the raw reward files against the
 trial records, and rejects duplicates, missing IDs and kernel panic messages.
-[Verifier controls](https://github.com/2018cx/adapters/actions/runs/52245012327)
-exercise two valid proofs and seven invalid or missing submissions.
+The Oracle and parity receipts identify the original task checksums. The
+subsequent verifier revision adds controls for line-leading Finset cardinality,
+universe renaming, changed arity and interrupted verification. The archived
+scores are from the original runs.
 
 ## Usage: Create Task Directories
 
@@ -78,6 +84,11 @@ the first test pair in round one. No attempts were replaced.
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 |-------|-------|--------|------|--------------|-----------------------|---------------------|
 | olymmath-lean-whole-proof@0.1.0 | openai.gpt-5.4-2026-03-05 | pass@1 | 2 | 76 (100%) | 0.16447368 ± 0.00657895 | 0.13157895 ± 0.02631579 |
+
+One upstream statement, `lean-133`, supplies the general lemma needed to solve
+the goal with `exact a_lt_five 2018`. This is a specialization task. All four
+attempts passed. Keeping the frozen split gives the scores above; excluding
+that item gives 23/150 direct and 18/150 Harbor across both rounds.
 
 Direct: **13/76, 12/76**. Harbor: **12/76, 8/76**. The mean squared difference
 between paired round rates was 0.001472. Uncertainty is the sample SEM across
