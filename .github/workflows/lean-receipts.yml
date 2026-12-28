@@ -1,0 +1,56 @@
+name: OlymMATH Lean oracle evidence
+on:
+  push:
+    branches: [experiment/olymmath-lean]
+    paths: [.github/workflows/lean-receipts.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receipts:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src/olymmath-lean/src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download the four original archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/2018cx/adapters/actions/runs/52245676119/artifacts --jq '.artifacts[] | [.name,.id,.digest] | @tsv' > artifacts.tsv
+          while read -r name id digest; do
+            [[ "$name" =~ ^oracle-lean-[0-3]$ ]]
+            gh api "repos/2018cx/adapters/actions/artifacts/$id/zip" > "$name.zip"
+            echo "${digest#sha256:}  $name.zip" | sha256sum -c -
+          done < artifacts.tsv
+      - name: Check all 76 original receipts and capture the terminal
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qy xterm xvfb xauth imagemagick fonts-dejavu-core
+          python3 src/olymmath-lean/checks/check_oracle.py oracle-lean-*.zip --output oracle.json | tee audit.txt
+          python3 - <<'PY' | tee -a audit.txt
+          import glob, json, zipfile
+          print("\nSource: 2018cx/adapters/actions/runs/52245676119\n")
+          for p in sorted(glob.glob("oracle-lean-*.zip")):
+              with zipfile.ZipFile(p) as z:
+                  s=json.loads(z.read("jobs/olympiad/result.json"))["stats"]
+                  print(p, "   completed:", s["n_completed_trials"],"   errors:",s["n_errored_trials"])
+                  assert s["n_completed_trials"]==19 and s["n_errored_trials"]==0
+          PY
+          xvfb-run -a -s '-screen 0 1120x316x24' bash -c '
+            xterm -geometry 101x14 -fa "DejaVu Sans Mono" -fs 13 -bg black -fg white -hold -e cat audit.txt &
+            sleep 2
+            import -window root screenshot.png
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-76-receipts
+          path: |
+            oracle.json
+            screenshot.png
+            artifacts.tsv
+            audit.txt
