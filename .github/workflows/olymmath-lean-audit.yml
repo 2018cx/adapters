@@ -28,13 +28,16 @@ jobs:
           test "$(git rev-parse HEAD)" = f897ebcf72cd16f89ab4577d0c826cd14afaafc7
           lake exe cache get
           df -h /
-      - name: Check each reference independently
+      - name: Recheck the three candidate heartbeat failures
+        env:
+          RECHECK_IDS: "21,52,119"
+          HEARTBEATS: "2000000"
         run: |
           export PATH="/tmp/lean/bin:$PATH"
           cd /tmp/mathlib
           lake env python3 "$GITHUB_WORKSPACE/scan.py"
       - uses: actions/upload-artifact@v4
         with:
-          name: upstream-audit
+          name: heartbeat-recheck
           path: /tmp/mathlib/audit.json
           if-no-files-found: error

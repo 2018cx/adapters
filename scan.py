@@ -44,7 +44,9 @@ def scan(row):
     source.write_text(row["formal_proof"] + "\n#print axioms to_prove\n")
     t0 = time.monotonic()
     try:
-        p = subprocess.run(["lean", "-j1", str(source)], timeout=180, capture_output=True, text=True)
+        limit = int(os.environ.get("HEARTBEATS", "200000"))
+        rec["max_heartbeats"] = limit
+        p = subprocess.run(["lean", "-j1", f"-DmaxHeartbeats={limit}", str(source)], timeout=180, capture_output=True, text=True)
         log = p.stdout + p.stderr
         m = re.search(r"'to_prove' depends on axioms:\s*\[([^]]*)\]", log)
         empty = "'to_prove' does not depend on any axioms" in log
@@ -64,6 +66,8 @@ def scan(row):
 
 if __name__ == "__main__":
     rows = records()
+    if os.environ.get("RECHECK_IDS"):
+        rows = [rows[int(i)] for i in os.environ["RECHECK_IDS"].split(",")]
     if os.environ.get("STATIC_ONLY"):
         results = list(map(info, rows))
         print(collections.Counter((bool(r["proof_axioms"]), bool(r["statement_axioms"]), r["native"]) for r in results))
