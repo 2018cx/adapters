@@ -1,0 +1,40 @@
+name: OlymMATH Lean reference screen
+on:
+  push:
+    branches: [experiment/olymmath-lean]
+    paths: [.github/workflows/olymmath-lean-audit.yml, scan.py]
+permissions:
+  contents: read
+jobs:
+  references:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare Lean and Mathlib 4.24
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          mkdir -p /tmp/lean
+          wget -q -O - https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst | tar --zstd -xf - -C /tmp/lean --strip-components=1
+          export PATH="/tmp/lean/bin:$PATH"
+          lean --version
+          git clone -q --branch v4.24.0 --depth 1 https://github.com/leanprover-community/mathlib4.git /tmp/mathlib
+          cd /tmp/mathlib
+          test "$(git rev-parse HEAD)" = f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+          lake exe cache get
+          df -h /
+      - name: Check each reference independently
+        run: |
+          export PATH="/tmp/lean/bin:$PATH"
+          cd /tmp/mathlib
+          lake env python3 "$GITHUB_WORKSPACE/scan.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upstream-audit
+          path: /tmp/mathlib/audit.json
+          if-no-files-found: error
