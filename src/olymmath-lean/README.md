@@ -22,6 +22,11 @@ declarations, then replays the proof's transitive dependencies in the Lean
 kernel. Only `propext`, `Quot.sound` and `Classical.choice` are permitted as
 axioms of the final proof. The reward is binary.
 
+`WholeProofAgent` sends the task instruction in a single request with a shared
+prefix asking for Lean source only. It writes the final message verbatim to
+`Candidate.lean` and checks the delivered bytes in the paired runner. The agent
+receives no tools, examples, reference proof or compile feedback.
+
 ## Generated Task Structure
 
 ```text
@@ -66,12 +71,21 @@ existing task directories by default and supports `--overwrite` and `--limit`.
 
 ## Comparison with Original Benchmark (Parity)
 
-Two paired rounds cover all 76 frozen tasks on each arm (304 completions).
-The first pair counts toward round one. Each task receives an independent
-request on each arm. Only infrastructure failures without a score are eligible
-for recovery. Retain valid scores including zeros.
+**The results meet the parity criterion.** We ran two complete rounds over
+all 76 tasks per side. All 304 independent attempts received a score, including
+the first test pair in round one. No attempts were replaced.
 
-The [upstream bridge](https://github.com/2018cx/OlymMATH/tree/harbor-lean/harbor_lean)
+| Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
+|-------|-------|--------|------|--------------|-----------------------|---------------------|
+| olymmath-lean-whole-proof@0.1.0 | openai.gpt-5.4-2026-03-05 | pass@1 | 2 | 76 (100%) | 0.16447368 ± 0.00657895 | 0.13157895 ± 0.02631579 |
+
+Direct: **13/76, 12/76**. Harbor: **12/76, 8/76**. The mean squared difference
+between paired round rates was 0.001472. Uncertainty is the sample SEM across
+the two rounds. [Per-round scores and task disagreements](https://github.com/2018cx/adapters/tree/521cb8b34865d13c93a2714ab450d7f7e500aa48/adapters/olymmath-lean/results_collection).
+
+[Adapter #167](https://github.com/harbor-index/adapters/pull/167) · [Dataset #420](https://github.com/harbor-framework/harbor-datasets/pull/420) · [Pinned receipts](https://github.com/2018cx/adapters/tree/521cb8b34865d13c93a2714ab450d7f7e500aa48/adapters/olymmath-lean)
+
+The [upstream bridge](https://github.com/2018cx/OlymMATH/tree/c1e1c2aee5bafb09bcf77b589c2061b65dbf3a5a/harbor_lean)
 reads raw statements. Harbor passes rendered instructions to `WholeProofAgent`.
 Both use the same single-response client with `openai.gpt-5.4-2026-03-05`
 on Bedrock Mantle, medium effort, 32,768 maximum output tokens, a 1,500 s
@@ -87,7 +101,7 @@ uv run olymmath-lean --split parity --output-dir tasks
 PYTHONPATH=src:checks uv run --with harbor==0.29.0 python -c 'import offline, pathlib; offline.check_prompts(pathlib.Path("tasks"))'
 ```
 
-After confirmation, set `AWS_BEARER_TOKEN_BEDROCK` only on the calling host.
+For a new paid run, set `AWS_BEARER_TOKEN_BEDROCK` only on the calling host.
 Build the verifier image as above. Example of one pair (use a fresh output
 directory per task and round):
 
@@ -96,10 +110,27 @@ uv run python -m olymmath_lean.original --task lean-4 --output direct/r1/lean-4
 PYTHONPATH=src uvx --from harbor==0.29.0 harbor run -p tasks/lean-4 --agent-import-path olymmath_lean.agent:WholeProofAgent -m bedrock/openai.gpt-5.4-2026-03-05 -e docker --max-retries 0
 ```
 
-Compare pass@1 as mean and SEM across rounds, paired MSE and range overlap.
-Preserve infrastructure failures separately. No live model scores are claimed.
+To reproduce the statistics without model calls, download the
+[results ZIP](https://codeload.github.com/2018cx/adapters/zip/521cb8b34865d13c93a2714ab450d7f7e500aa48)
+as `results.zip` and the [oracle JSON](https://raw.githubusercontent.com/2018cx/adapters/521cb8b34865d13c93a2714ab450d7f7e500aa48/adapters/olymmath-lean/oracle/oracle.json)
+as `oracle.json`. Run from this adapter directory:
+
+```sh
+uv run python checks/check_pairs.py --oracle oracle.json results.zip
+```
+
+The script checks request hashes against the upstream statements, distinct
+response IDs, task checksums and the full score grid. It also accepts the raw
+ZIPs from the [first pair](https://github.com/2018cx/adapters/actions/runs/52250472817)
+and [remaining 302 trials](https://github.com/2018cx/adapters/actions/runs/52251239589).
+The runs reported 98,236 input and 5,215,517 output tokens, approximately
+$86.33 at Bedrock list rates ($2.75 and $16.50 per million tokens respectively).
 
 ## Notes & Caveats
+
+The same output-only prefix and token limit apply to both routes. Reaching
+the output limit counts as an attempt, and a missing proof scores zero. The
+archive contains receipts with answer hashes, not model-generated proof text.
 
 The [initial screen](https://github.com/2018cx/adapters/actions/runs/52241618839)
 used Lean 4.24.0 and Mathlib commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`.
@@ -131,6 +162,20 @@ cache. Inspect the verifier log before attributing a failure to a proof.
 ## Citation
 
 Sun et al. (ACL 2026). [Challenging the Boundaries of Reasoning: An Olympiad-Level Math Benchmark for Large Language Models](https://aclanthology.org/2026.acl-long.792/).
+
+The upstream repository provides the following preprint citation:
+
+```bibtex
+@misc{sun2025challengingboundariesreasoningolympiadlevel,
+      title={Challenging the Boundaries of Reasoning: An Olympiad-Level Math Benchmark for Large Language Models},
+      author={Haoxiang Sun and Yingqian Min and Zhipeng Chen and Wayne Xin Zhao and Zheng Liu and Zhongyuan Wang and Lei Fang and Ji-Rong Wen},
+      year={2025},
+      eprint={2503.21380},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2503.21380},
+}
+```
 
 ## Authors & Contributions
 

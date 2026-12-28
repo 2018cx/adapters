@@ -24,10 +24,10 @@
         "parity_sampling_rate": 1,
         "registry_benchmark_size": 0,
         "added_agents": ["olymmath-lean-whole-proof@0.1.0"],
-        "parity_matching_agents": [],
-        "parity_unmatching_agents": [],
-        "parity_costs": "$41.76 estimated",
-        "notes": "Full evaluation scope: two rounds per arm. The reference screen predates model evaluation; see checks/selection.csv."
+        "parity_matching_agents": ["olymmath-lean-whole-proof@0.1.0+openai.gpt-5.4-2026-03-05"],
+        "parity_unmatching_agents": ["None"],
+        "parity_costs": "$86.33",
+        "notes": "Two complete rounds per arm. Cost estimated from reported tokens at Bedrock list prices. Dataset PR #420 contains all 76 tasks; registry publication is pending."
       }
     ]
   }
