@@ -1,0 +1,15 @@
+{
+  "label": "first-counted-pair",
+  "groups": [
+    [
+      {
+        "round": 1,
+        "task": "lean-0",
+        "arms": [
+          "direct",
+          "harbor"
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,95 @@
+name: Lean paired full evaluation
+on:
+  push:
+    branches: [experiment/olymmath-lean]
+    paths: [batch167.json]
+permissions:
+  contents: read
+jobs:
+  schedule:
+    runs-on: ubuntu-24.04
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx' && github.run_attempt == 1
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import json,os
+          groups=json.load(open("batch167.json"))["groups"]
+          seen=set()
+          for g in groups:
+              for p in g:
+                  for arm in p["arms"]:
+                      key=(p["round"],p["task"],arm)
+                      assert key not in seen and arm in ["direct","harbor"]
+                      seen.add(key)
+          assert 0 < len(seen) <= 304
+          print("Planned:",len(seen))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("shards="+json.dumps(list(range(len(groups)))), file=out)
+          PY
+  pair:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx' && github.run_attempt == 1
+    needs: schedule
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: ${{ fromJSON(needs.schedule.outputs.shards) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      SHARD: ${{ matrix.shard }}
+      PYTHONPATH: ${{ github.workspace }}/review/src/olymmath-lean/src:${{ github.workspace }}/review/src/olymmath-lean/checks
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /live167.py
+            /batch167.json
+      - uses: actions/checkout@v4
+        with:
+          ref: a62590eec01f958a02b1fda310cfc7c01cfb1998
+          sparse-checkout: src/olymmath-lean
+          persist-credentials: false
+          path: review
+      - uses: actions/checkout@v4
+        with:
+          repository: 2018cx/OlymMATH
+          ref: c1e1c2aee5bafb09bcf77b589c2061b65dbf3a5a
+          sparse-checkout: harbor_lean
+          persist-credentials: false
+          path: upstream
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate all 76 requests without credentials
+        run: |
+          python -m pip install -q harbor==0.29.0
+          python - <<'PY'
+          import urllib.request, pathlib, offline
+          from olymmath_lean.adapter import URL,generate
+          src=pathlib.Path("pinned.jsonl")
+          urllib.request.urlretrieve(URL,src)
+          generate(pathlib.Path("tasks"),src)
+          offline.check_prompts(pathlib.Path("tasks"),src)
+          PY
+          docker build -t lean-offline:verified review/src/olymmath-lean/src/olymmath_lean/task-template/tests
+      - name: Execute fixed pairs
+        env:
+          AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.LEAN167_TEMP }}
+        run: python -u live167.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-lean-${{ matrix.shard }}
+          path: receipts/*.json
+          if-no-files-found: error
