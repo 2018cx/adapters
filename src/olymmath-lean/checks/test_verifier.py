@@ -48,7 +48,7 @@ def check(image):
                 (work / folder).mkdir(parents=True)
             for name in ("Check.lean", "grade.py", "test.sh"):
                 (work / "tests" / name).write_bytes((TEMPLATE / name).read_bytes())
-            (work / "tests/Goal.lean").write_text(statement, encoding="utf-8")
+            (work / "tests/Goal.lean").write_text(statement + "  sorry\n", encoding="utf-8")
             if answer is not None:
                 (work / "logs/artifacts/Candidate.lean").write_text(
                     answer + "\n", encoding="utf-8"

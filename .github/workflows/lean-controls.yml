@@ -2,7 +2,7 @@ name: Lean verifier positive and negative controls
 on:
   push:
     branches: [experiment/olymmath-lean]
-    paths: [.github/workflows/lean-controls.yml]
+    paths: [.github/workflows/lean-controls.yml, src/olymmath-lean/checks/test_verifier.py]
 permissions:
   contents: read
 jobs:
