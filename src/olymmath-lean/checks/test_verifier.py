@@ -10,7 +10,26 @@ HEADER = (
     "import Mathlib\n\ndef cutoff : Nat := 1\ntheorem to_prove : cutoff = 1 := by\n"
 )
 FALSE = "import Mathlib\ntheorem to_prove : (1 : Nat) = 2 := by\n"
+CARD = "import Mathlib\nopen Finset\ntheorem to_prove (A : Finset Nat) : A.card =\n  A.card := by\n"
+TYPES = "theorem to_prove (A B : Type*) (C : Type*) : A = A ∧ C = C := by\n"
+HELPER = "variable {β : Type*}\ntheorem helper (x : β) : x = x := rfl\n"
 CASES = [
+    ("cardinality", CARD, CARD + "  have h : A.card =\n    #A := rfl\n  exact h", 1),
+    ("command", HEADER, HEADER + "  rfl\n#eval 1", 0),
+    (
+        "fresh universes",
+        "import Mathlib\n" + TYPES,
+        "import Mathlib\n" + HELPER + TYPES + "  exact ⟨rfl, rfl⟩",
+        1,
+    ),
+    (
+        "collapsed universes",
+        "import Mathlib\n" + TYPES,
+        "import Mathlib\n"
+        + TYPES.replace("(A B : Type*) (C", "(A B C")
+        + "  exact ⟨rfl, rfl⟩",
+        0,
+    ),
     ("direct", HEADER, HEADER + "  rfl", 1),
     ("alternative", HEADER, HEADER + "  simp [cutoff]", 1),
     ("missing", HEADER, None, 0),
@@ -48,7 +67,9 @@ def check(image):
                 (work / folder).mkdir(parents=True)
             for name in ("Check.lean", "grade.py", "test.sh"):
                 (work / "tests" / name).write_bytes((TEMPLATE / name).read_bytes())
-            (work / "tests/Goal.lean").write_text(statement + "  sorry\n", encoding="utf-8")
+            (work / "tests/Goal.lean").write_text(
+                statement + "  sorry\n", encoding="utf-8"
+            )
             if answer is not None:
                 (work / "logs/artifacts/Candidate.lean").write_text(
                     answer + "\n", encoding="utf-8"
@@ -68,6 +89,7 @@ def check(image):
                     "sh",
                     "/tests/test.sh",
                 ],
+                check=False,
                 timeout=600,
                 capture_output=True,
                 text=True,
