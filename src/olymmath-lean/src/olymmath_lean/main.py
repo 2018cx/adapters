@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from .adapter import generate
+from .parity import PARITY_IDS
 
 
 def main():
@@ -19,6 +20,14 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
+    if args.split == "parity":
+        if args.task_ids and not set(args.task_ids).issubset(PARITY_IDS):
+            parser.error("Task outside the fixed parity subset")
+        args.task_ids = args.task_ids or PARITY_IDS
+        if args.output_dir.is_dir() and any(
+            p.parent.name not in PARITY_IDS for p in args.output_dir.glob("*/task.toml")
+        ):
+            parser.error("Use a separate output directory for the parity subset")
     try:
         made, skipped = generate(
             args.output_dir, args.source, args.task_ids, args.limit, args.overwrite

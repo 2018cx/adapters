@@ -1,0 +1,48 @@
+name: Lean paired offline transport
+on:
+  push:
+    branches: [experiment/olymmath-lean]
+    paths: [.github/workflows/lean-offline.yml, src/olymmath-lean/checks/offline.py]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src/olymmath-lean/src:${{ github.workspace }}/src/olymmath-lean/checks
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate the frozen comparison subset
+        run: |
+          python -m pip install -q harbor==0.29.0
+          python -m olymmath_lean.main --split parity --output-dir tasks
+          python -c 'import offline, pathlib; offline.check_prompts(pathlib.Path("tasks"))'
+      - name: Direct fixture
+        run: |
+          docker build -t lean-offline:verified src/olymmath-lean/src/olymmath_lean/task-template/tests
+          python src/olymmath-lean/checks/offline.py
+      - name: Native Harbor fixture and receipt comparison
+        run: |
+          harbor run -p "$PWD/tasks/lean-4" --agent-import-path offline:OfflineAgent -m bedrock/openai.gpt-5.4-2026-03-05 -e docker --jobs-dir "$PWD/jobs" --max-retries 0
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p,=Path("jobs").glob("*/*/result.json")
+          r=json.loads(p.read_bytes())
+          print(r.get("exception_info"), r.get("verifier_result"))
+          assert not r.get("exception_info") and r["verifier_environment_mode"]=="separate"
+          assert r["verifier_result"]["rewards"]["reward"]==0
+          for file in ("request.json","receipt.json","Candidate.lean"):
+              assert (p.parent/"agent/proof"/file).read_bytes()==(Path("direct")/file).read_bytes()
+          assert (p.parent/"artifacts/logs/artifacts/Candidate.lean").read_bytes()==Path("direct/Candidate.lean").read_bytes()
+          print("Matching raw requests, response extraction, artifact bytes and rejection of a different theorem. No model calls.")
+          PY
