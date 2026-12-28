@@ -1,0 +1,81 @@
+name: OlymMATH Lean 76 Harbor Oracle
+on:
+  push:
+    branches: [experiment/olymmath-lean]
+    paths: [.github/workflows/lean-oracle.yml]
+permissions:
+  contents: read
+jobs:
+  oracle:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    timeout-minutes: 45
+    env:
+      PART: ${{ matrix.shard }}
+      PYTHONPATH: ${{ github.workspace }}/src/olymmath-lean/src
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate pinned shard
+        run: |
+          python -m pip install -q harbor==0.29.0
+          python - <<'PY'
+          import os, pathlib
+          from olymmath_lean.adapter import generate,load_records
+          ids=list(load_records(None))[int(os.environ["PART"])::4]
+          assert len(ids)==19
+          print(ids)
+          generate(pathlib.Path("tasks"),task_ids=ids)
+          PY
+      - name: Populate Docker cache
+        run: |
+          docker build -t lean-offline:verified src/olymmath-lean/src/olymmath_lean/task-template/tests
+          docker run --rm --network none -v "$PWD/src/olymmath-lean/src/olymmath_lean/task-template/tests:/tests:ro" lean-offline:verified lean /tests/Check.lean
+          df -h /
+      - name: Full Harbor oracle
+        run: harbor run -p "$PWD/tasks" -a oracle -e docker --jobs-dir "$PWD/jobs" --job-name olympiad -n 2 --max-retries 0
+      - name: Validate all receipts
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib
+          rows=[]
+          for p in sorted(pathlib.Path("jobs/olympiad").glob("*/result.json")):
+              t=json.loads(p.read_bytes())
+              name=t["task_name"].split("/")[-1]
+              print(name, t.get("exception_info"), t.get("verifier_result"))
+              ref=pathlib.Path("tasks")/name/"solution/reference.lean"
+              artifact=p.parent/"artifacts/logs/artifacts/Candidate.lean"
+              score=p.parent/"verifier/reward.txt"
+              rows.append(dict(task=name,checksum=t["task_checksum"],proof=hashlib.sha256(ref.read_bytes()).hexdigest(),
+                               identical=artifact.exists() and artifact.read_bytes()==ref.read_bytes(),
+                               isolated=t.get("verifier_environment_mode")=="separate",
+                               oracle=t["agent_info"]["name"]=="oracle",
+                               reward=(t.get("verifier_result") or {}).get("rewards",{}).get("reward"),
+                               receipt=score.exists() and score.read_text().strip()=="1",
+                               error=t.get("exception_info")))
+          pathlib.Path("oracle.json").write_text(json.dumps(rows,indent=2))
+          print(sum(r['reward']==1 for r in rows),"/19")
+          assert len(rows)==len({r["task"] for r in rows})==19
+          assert all(r['identical'] and r['isolated'] and r['oracle'] and r['receipt'] and not r['error'] and r['reward']==1 for r in rows)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oracle-lean-${{ matrix.shard }}
+          path: |
+            oracle.json
+            jobs/olympiad/result.json
+            jobs/olympiad/*/result.json
+            jobs/olympiad/*/verifier/
+          if-no-files-found: error
