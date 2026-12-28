@@ -1,0 +1,20 @@
+name: Lean verifier positive and negative controls
+on:
+  push:
+    branches: [experiment/olymmath-lean]
+    paths: [.github/workflows/lean-controls.yml]
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build offline verifier
+        run: docker build -t lean-offline:verified src/olymmath-lean/src/olymmath_lean/task-template/tests
+      - name: Score all control submissions
+        run: python3 src/olymmath-lean/checks/test_verifier.py
