@@ -83,7 +83,7 @@ Direct: **13/76, 12/76**. Harbor: **12/76, 8/76**. The mean squared difference
 between paired round rates was 0.001472. Uncertainty is the sample SEM across
 the two rounds. [Per-round scores and task disagreements](https://github.com/2018cx/adapters/tree/521cb8b34865d13c93a2714ab450d7f7e500aa48/adapters/olymmath-lean/results_collection).
 
-[Adapter #167](https://github.com/harbor-index/adapters/pull/167) · [Dataset #420](https://github.com/harbor-framework/harbor-datasets/pull/420) · [Pinned receipts](https://github.com/2018cx/adapters/tree/521cb8b34865d13c93a2714ab450d7f7e500aa48/adapters/olymmath-lean)
+[Adapter #167](https://github.com/harbor-index/adapters/pull/167) · [Dataset #420](https://github.com/harbor-framework/harbor-datasets/pull/420) · [Pinned receipts](https://github.com/2018cx/adapters/tree/521cb8b34865d13c93a2714ab450d7f7e500aa48/adapters/olymmath-lean) · [Parity PR #410](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/410)
 
 The [upstream bridge](https://github.com/2018cx/OlymMATH/tree/c1e1c2aee5bafb09bcf77b589c2061b65dbf3a5a/harbor_lean)
 reads raw statements. Harbor passes rendered instructions to `WholeProofAgent`.

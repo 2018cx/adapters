@@ -14,7 +14,9 @@
     "dataset_pr": [
       "https://github.com/harbor-framework/harbor-datasets/pull/420"
     ],
-    "parity_pr": null,
+    "parity_pr": [
+      "https://huggingface.co/datasets/harborframework/parity-experiments/discussions/410"
+    ],
     "notes": "Two full paired rounds (304/304 scored). One whole-proof completion per task, Bedrock Mantle, medium effort, 32768 output tokens, no tools, 1500 s request timeout. Direct: raw upstream statements and Docker. Harbor 0.29.0: generated tasks with a separate verifier. Both use the same Lean 4.24.0 kernel check. Direct: 13/76, 12/76. Harbor: 12/76, 8/76. Mean squared difference of paired run rates: 0.0014716066481994458. Receipts: https://github.com/2018cx/adapters/tree/521cb8b34865d13c93a2714ab450d7f7e500aa48/adapters/olymmath-lean",
     "metrics": [
       {
