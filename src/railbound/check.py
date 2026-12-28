@@ -20,8 +20,6 @@ def main():
     rows = []
     for task in tasks:
         tests = task / "tests"
-        with upstream_modules(tests):
-            fn = run_path(str(tests / "grade.py"))["grade"]
         assert (
             tomllib.loads((task / "task.toml").read_text())["task"]["name"]
             == "railbound/" + task.name
@@ -37,7 +35,9 @@ def main():
                 (task / "instruction.md").read_bytes()
             ).hexdigest(),
         }
-        with TemporaryDirectory() as d:
+        # validate() imports simulator modules lazily, during grading.
+        with upstream_modules(tests), TemporaryDirectory() as d:
+            fn = run_path(str(tests / "grade.py"))["grade"]
             logs = Path(d)
             answer = logs / "answer.txt"
             for kind, value in [

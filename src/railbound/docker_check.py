@@ -25,7 +25,9 @@ def check(task):
 
 
 if __name__ == "__main__":
+    tasks = sorted(Path("full").glob("eh-*"))
+    if len(tasks) != 200:
+        raise ValueError(f"Expected 200 tasks in full, found {len(tasks)}")
     with ThreadPoolExecutor(5) as pool:
-        rows = list(pool.map(check, sorted(Path("full").glob("eh-*"))))
-    assert len(rows) == 200
+        rows = list(pool.map(check, tasks))
     Path("docker-checks.json").write_text(json.dumps(rows, indent=2))

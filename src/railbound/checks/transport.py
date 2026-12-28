@@ -15,6 +15,7 @@ from harbor.models.agent.context import AgentContext
 from models import ModelConfig, create_provider
 from prompts import initial_prompt
 
+from railbound.adapter import upstream_modules
 from railbound.agent import RailboundAgent
 from railbound.receipt import load_config
 
@@ -24,7 +25,10 @@ async def check(task, tmp):
     cfg = ModelConfig.load(config)
     agent = RailboundAgent(logs_dir=tmp, model_name="openai/" + cfg.api_model)
     env = AsyncMock()
-    with patch.dict(os.environ, {"RAILBOUND_CONFIG": str(config)}):
+    with (
+        patch.dict(os.environ, {"RAILBOUND_CONFIG": str(config)}),
+        upstream_modules(task / "tests"),
+    ):
         with patch("models.create_provider") as factory:
             for mode in ("missing", "mismatch", "anthropic", "openai_chatgpt"):
                 os.environ["RAILBOUND_CONFIG"] = (
@@ -93,6 +97,11 @@ async def check(task, tmp):
             )
             assert dest.read_bytes() == value
             grade(dest, tmp)
+            assert (
+                Path(sys.modules["validator"].__file__)
+                .resolve()
+                .is_relative_to((task / "tests").resolve())
+            )
             assert (tmp / "reward.txt").read_text() == reward
         print(
             "Offline configuration, prompt, usage, answer and grading controls passed"

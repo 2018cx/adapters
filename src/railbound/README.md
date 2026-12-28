@@ -169,19 +169,21 @@ done
 uv run python checks/replay.py results upstream/levels/extended-hard/hard parity --config "$RAILBOUND_CONFIG" --rounds "$rounds"
 ```
 
-For offline verification, use the published parity boards, the same PYTHONPATH
-and an extracted copy of the HF `adapters/railbound` directory as EVIDENCE.
+For offline verification, start in the adapter directory with the pinned
+`Railbound_Bench` checkout and the published parity boards in `parity/`.
+The commands below use the mirror of the HF `adapters/railbound` directory.
 The checker rebuilds each request and verifies hashes, IDs, model snapshot,
 finish reasons, original labels and Harbor rewards. No model calls are made.
 
 ```bash
+export PYTHONPATH="$PWD/Railbound_Bench:$PWD/src"
 git clone --no-checkout https://github.com/2018cx/adapters evidence-repo
 git -C evidence-repo checkout 6333e3c650a0f6ac06712f0a6fe29dad9b76c33b -- railbound-evidence/adapters/railbound
 export EVIDENCE="$PWD/evidence-repo/railbound-evidence/adapters/railbound"
 uv run python checks/unpack.py "$EVIDENCE" mini replay-mini
-uv run python checks/replay.py replay-mini upstream/levels/extended-hard/hard parity
+uv run python checks/replay.py replay-mini Railbound_Bench/levels/extended-hard/hard parity
 uv run python checks/unpack.py "$EVIDENCE" strong replay-strong
-uv run python checks/replay.py replay-strong upstream/levels/extended-hard/hard parity --config checks/strong.json --rounds 2
+uv run python checks/replay.py replay-strong Railbound_Bench/levels/extended-hard/hard parity --config checks/strong.json --rounds 2
 ```
 
 ### Paired checks on the isolated adapter
