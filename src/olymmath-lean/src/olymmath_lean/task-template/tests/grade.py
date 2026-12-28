@@ -92,9 +92,13 @@ def grade(work):
     return int(status == 0)
 
 
-if __name__ == "__main__":
+def main():
     REWARD.parent.mkdir(parents=True, exist_ok=True)
     REWARD.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         score = grade(Path(tmp))
     REWARD.write_text(f"{score}\n")
+
+
+if __name__ == "__main__":
+    main()

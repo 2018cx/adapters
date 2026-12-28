@@ -11,7 +11,7 @@ HEADER = (
 )
 FALSE = "import Mathlib\ntheorem to_prove : (1 : Nat) = 2 := by\n"
 CARD = "import Mathlib\nopen Finset\ntheorem to_prove (A : Finset Nat) : A.card =\n  A.card := by\n"
-TYPES = "theorem to_prove (A B : Type*) (C : Type*) : A = A ∧ C = C := by\n"
+TYPES = "theorem to_prove (A : Type*) (C : Type*) : A = A ∧ C = C := by\n"
 HELPER = "variable {β : Type*}\ntheorem helper (x : β) : x = x := rfl\n"
 CASES = [
     ("cardinality", CARD, CARD + "  have h : A.card =\n    #A := rfl\n  exact h", 1),
@@ -25,8 +25,8 @@ CASES = [
     (
         "collapsed universes",
         "import Mathlib\n" + TYPES,
-        "import Mathlib\n"
-        + TYPES.replace("(A B : Type*) (C", "(A B C")
+        "import Mathlib\nuniverse u\n"
+        + TYPES.replace("Type*", "Type u")
         + "  exact ⟨rfl, rfl⟩",
         0,
     ),
