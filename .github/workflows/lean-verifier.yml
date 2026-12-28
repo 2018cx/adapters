@@ -1,0 +1,42 @@
+name: Lean verifier cross-check
+on:
+  push:
+    branches: [experiment/olymmath-lean]
+    paths: [.github/workflows/lean-verifier.yml]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build independent offline verifier
+        run: |
+          df -h /
+          docker build -t olm:v1 src/olymmath-lean/src/olymmath_lean/task-template/tests
+          df -h /
+      - name: Kernel checker
+        run: |
+          python3 - <<'PY'
+          import pathlib, scan
+          for i,x in enumerate(scan.records()):
+              if i not in [0,4,16,27,89,103,133]: continue
+              tmp=pathlib.Path("examples")/str(i)
+              tmp.mkdir(parents=True)
+              (tmp/"Goal.lean").write_text(x["formal_statement"])
+              (tmp/"Candidate.lean").write_text(x["formal_proof"])
+          PY
+          docker run --rm --network none -v "$PWD/examples:/examples" -v "$PWD/src/olymmath-lean/src/olymmath_lean/task-template/tests:/tests:ro" olm:v1 bash -euc '
+            export LEAN_PATH="$(cat /opt/lean-path)"
+            lean /tests/Check.lean
+            for d in /examples/*; do
+              cd "$d"
+              echo "$d"
+              lean -j1 -o Goal.olean Goal.lean
+              lean -j1 -o Candidate.olean Candidate.lean
+              lean -j1 --run /tests/Check.lean
+            done'
