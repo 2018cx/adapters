@@ -1,0 +1,30 @@
+{
+  "key": "r1-lean-33-harbor",
+  "arm": "harbor",
+  "round": 1,
+  "task": "lean-33",
+  "start": 1798444974.5004137,
+  "reward": 0,
+  "exit": 0,
+  "checksum": "e24b2323aa78aa3844f5b745192934e365b92cd32d5198cef6d741563b381a4c",
+  "exception": null,
+  "usage": {
+    "input_tokens": 304,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    },
+    "output_tokens": 19536,
+    "output_tokens_details": {
+      "reasoning_tokens": 17910
+    },
+    "total_tokens": 19840
+  },
+  "model": "openai.gpt-5.4-2026-03-05",
+  "request_sha256": "a9722f7ae4c605a7273d3763be58175c315a622ca3068616a567cccf8c300106",
+  "response_id_sha256": "8a9b4eb194559a45cbd7cd1ca945daa084a935423bfb32db61c297d79d2b4f72",
+  "answer_sha256": "b402eb82b1539d5a7a14692b3ce68b67a6a7cca4a8fe64d7e7d3020ff08b25d5",
+  "status": "completed",
+  "end": 1798445199.6175559,
+  "workflow_run": 52251239589
+}

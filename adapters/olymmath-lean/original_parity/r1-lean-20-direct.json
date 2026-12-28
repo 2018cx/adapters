@@ -1,0 +1,28 @@
+{
+  "key": "r1-lean-20-direct",
+  "arm": "direct",
+  "round": 1,
+  "task": "lean-20",
+  "start": 1798444867.5877037,
+  "reward": 0,
+  "exit": 0,
+  "usage": {
+    "input_tokens": 326,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    },
+    "output_tokens": 21990,
+    "output_tokens_details": {
+      "reasoning_tokens": 19819
+    },
+    "total_tokens": 22316
+  },
+  "model": "openai.gpt-5.4-2026-03-05",
+  "request_sha256": "b11ca200d2e7e0f62d7d1c10f93194e03346ba81a6de7951705b1ab3595ac903",
+  "response_id_sha256": "71e945254cb78aec8623429d8b6ccaf10ae1f313dfea3c74f386ecf549fd43d8",
+  "answer_sha256": "44bfeeba70de63b80f6f5e96e7a2d3924a913d5fc342893f62c66dfa81237e46",
+  "status": "completed",
+  "end": 1798445042.4240026,
+  "workflow_run": 52251239589
+}
