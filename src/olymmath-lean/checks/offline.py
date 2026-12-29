@@ -20,7 +20,12 @@ def fixture(body):
         "id": "offline-fixture",
         "status": "completed",
         "output": [
-            {"type": "message", "content": [{"type": "output_text", "text": BAD}]}
+            {
+                "type": "message",
+                "phase": "commentary",
+                "content": [{"type": "output_text", "text": "Working on the proof."}],
+            },
+            {"type": "message", "content": [{"type": "output_text", "text": BAD}]},
         ],
     }
 
@@ -31,21 +36,8 @@ class OfflineAgent(WholeProofAgent):
 
 def check_prompts(tasks, source=None):
     rows = load_records(source)
-    expected = []
-    for subject, n in [
-        ("Algebra", 4),
-        ("Number Theory", 1),
-        ("Geometry", 1),
-        ("Combinatorics", 1),
-    ]:
-        keys = [k for k in rows if rows[k]["subject"] == subject]
-        expected.extend(
-            sorted(
-                keys,
-                key=lambda k: hashlib.sha256(rows[k]["unique_id"].encode()).digest(),
-            )[:n]
-        )
-    assert tuple(expected) == PARITY_IDS
+    expected = list(rows)
+    assert len(expected) == 76 and tuple(expected) == PARITY_IDS
     assert {p.parent.name for p in tasks.glob("*/task.toml")} == set(PARITY_IDS)
     for name in expected:
         original = request_bytes(prompt(rows[name]["formal_statement"]))
@@ -63,3 +55,4 @@ if __name__ == "__main__":
     check_prompts(Path("tasks"))
     run("lean-4", Path("direct"), "lean-offline:verified", transport=fixture)
     assert Path("direct/reward.txt").read_text().strip() == "0"
+    assert Path("direct/Candidate.lean").read_bytes() == BAD.encode()

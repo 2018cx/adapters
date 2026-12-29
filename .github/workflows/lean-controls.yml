@@ -17,4 +17,25 @@ jobs:
       - name: Build offline verifier
         run: docker build -t lean-offline:verified src/olymmath-lean/src/olymmath_lean/task-template/tests
       - name: Score all control submissions
-        run: python3 src/olymmath-lean/checks/test_verifier.py
+        run: |
+          cd src/olymmath-lean
+          python3 checks/test_interruptions.py
+          python3 checks/test_verifier.py
+          PYTHONPATH=src python3 - <<'PY'
+          import json, pathlib
+          from olymmath_lean.adapter import load_records
+          from olymmath_lean.original import run
+          from olymmath_lean.parity import MODEL
+          row = load_records(None)['lean-17']
+          def msg(text,phase):
+              return dict(type="message",role="assistant",phase=phase,content=[dict(type="output_text",text=text)])
+          for i,suffix in enumerate(['','\n/- Proof notes /- complete -/ no sorry used -/']):
+              proof = row['formal_proof'] + suffix
+              def fixture(_):
+                  return dict(id="fixture",model=MODEL,status="completed",output=[msg('Working on it','commentary'),msg(proof,'final_answer')])
+              out = pathlib.Path(f'proof-{i}')
+              run('lean-17',out,'lean-offline:verified',transport=fixture)
+              assert (out/'Candidate.lean').read_bytes()==proof.encode()
+              assert (out/'reward.txt').read_text().strip()=='1'
+              print('lean-17', i, 'passed')
+          PY

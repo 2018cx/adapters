@@ -46,7 +46,7 @@ jobs:
             test -s /tests/Goal.lean
             lean /tests/Check.lean'
           df -h /
-      - name: Full Harbor oracle
+      - name: Full Harbor oracle on the reviewed verifier
         run: harbor run -p "$PWD/tasks" -a oracle -e docker --jobs-dir "$PWD/jobs" --job-name olympiad -n 2 --max-retries 0
       - name: Validate all receipts
         if: always()

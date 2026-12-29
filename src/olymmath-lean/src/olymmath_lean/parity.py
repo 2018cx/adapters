@@ -8,14 +8,8 @@ from pathlib import Path
 
 MODEL = "openai.gpt-5.4-2026-03-05"
 ENDPOINT = "https://bedrock-mantle.us-east-1.api.aws/openai/v1/responses"
-PARITY_IDS = (
-    "lean-108",
-    "lean-121",
-    "lean-106",
-    "lean-100",
-    "lean-59",
-    "lean-53",
-    "lean-4",
+PARITY_IDS = tuple(
+    f"lean-{i}" for i in json.loads(Path(__file__).with_name("split.json").read_bytes())
 )
 PREFIX = "Return only the complete Lean source. The harness saves your reply as Candidate.lean.\n\n"
 
@@ -61,12 +55,18 @@ def complete(instruction: str, dest: Path, transport=post) -> Path:
         != "max_output_tokens"
     ):
         raise RuntimeError("Unscored response interruption")
-    parts = [
-        part
+    messages = [
+        item
         for item in result["output"]
         if item["type"] == "message"
-        for part in item["content"]
+        and item.get("role", "assistant") == "assistant"
+        and item.get("phase") in (None, "final_answer")
     ]
+    final = next(
+        (m for m in reversed(messages) if m.get("phase") == "final_answer"),
+        messages[-1] if messages else None,
+    )
+    parts = final["content"] if final else []
     if not parts and result["status"] == "completed":
         raise RuntimeError("No final message in completed response")
     answer = "".join(p["text"] for p in parts if p["type"] == "output_text").encode()

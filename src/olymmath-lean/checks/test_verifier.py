@@ -14,6 +14,18 @@ CARD = "import Mathlib\nopen Finset\ntheorem to_prove (A : Finset Nat) : A.card 
 TYPES = "theorem to_prove (A : Type*) (C : Type*) : A = A ∧ C = C := by\n"
 HELPER = "variable {β : Type*}\ntheorem helper (x : β) : x = x := rfl\n"
 CASES = [
+    (
+        "nested comment",
+        HEADER,
+        HEADER + "  rfl\n/- Proof notes /- complete -/ no sorry used -/",
+        1,
+    ),
+    (
+        "real placeholder after nested comment",
+        HEADER,
+        HEADER + "  /- /- x -/ -/ sorry",
+        0,
+    ),
     ("cardinality", CARD, CARD + "  have h : A.card =\n    #A := rfl\n  exact h", 1),
     ("command", HEADER, HEADER + "  rfl\n#eval 1", 0),
     (
