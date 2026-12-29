@@ -39,7 +39,8 @@ class RewardTest(unittest.TestCase):
                 patch.object(grader, "run_lean", fake),
             ):
                 if score is None:
-                    with self.assertRaisesRegex(RuntimeError, "Check.lean"):
+                    label = "Check.lean" if stage == "check" else "Candidate.lean"
+                    with self.assertRaisesRegex(RuntimeError, label):
                         grader.main()
                     self.assertFalse(grader.REWARD.exists())
                 else:
@@ -53,6 +54,12 @@ class RewardTest(unittest.TestCase):
 
     def test_candidate_timeout(self):
         self.exercise("submission", subprocess.TimeoutExpired("lean", 180), 0)
+
+    def test_compiler_exit(self):
+        self.exercise("submission", 1, 0)
+        for status in (-9, -11, 137):
+            with self.subTest(status=status):
+                self.exercise("submission", status, None)
 
     def test_completed_check(self):
         for status in (0, 1):

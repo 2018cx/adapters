@@ -24,10 +24,10 @@
         "parity_sampling_rate": 1,
         "registry_benchmark_size": 0,
         "added_agents": ["olymmath-lean-whole-proof@0.1.0"],
-        "parity_matching_agents": ["olymmath-lean-whole-proof@0.1.0+openai.gpt-5.4-2026-03-05"],
+        "parity_matching_agents": ["olymmath-lean-whole-proof@0.1.0+deepseek-v4.1-flash-1214"],
         "parity_unmatching_agents": ["None"],
-        "parity_costs": "$86.33",
-        "notes": "Two complete rounds per arm. Cost estimated from reported tokens at Bedrock list prices. Dataset PR #420 contains all 76 tasks; registry publication is pending."
+        "parity_costs": "Unpriced shared endpoint: 159066 input and 9804222 completion tokens",
+        "notes": "Three complete paired rounds on the revised grader. All 456 attempts scored. Dataset PR #420 contains all 76 tasks; registry publication is pending."
       }
     ]
   }

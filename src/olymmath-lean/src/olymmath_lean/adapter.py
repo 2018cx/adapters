@@ -5,6 +5,7 @@ import json
 import shutil
 import tempfile
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -57,6 +58,20 @@ def render(task: Path, row: dict):
             dest.chmod(0o755)
     write(task / "tests/Goal.lean", row["formal_statement"])
     write(task / "solution/reference.lean", row["formal_proof"])
+
+
+@dataclass
+class OlymMathLeanAdapter:
+    output_dir: Path
+    source: Path | None = None
+    task_ids: list[str] | tuple[str, ...] | None = None
+    limit: int | None = None
+    overwrite: bool = False
+
+    def run(self):
+        return generate(
+            self.output_dir, self.source, self.task_ids, self.limit, self.overwrite
+        )
 
 
 def generate(output_dir: Path, source=None, task_ids=None, limit=None, overwrite=False):

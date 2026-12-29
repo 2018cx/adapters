@@ -14,13 +14,18 @@ BAD = "import Mathlib\ntheorem to_prove : True := by trivial\n"
 
 def fixture(body):
     req = json.loads(body)
-    assert req["tools"] == [] and req["model"] == MODEL
+    assert not req.get("tools") and req["model"] == MODEL
     return {
         "model": MODEL,
         "id": "offline-fixture",
         "status": "completed",
         "output": [
-            {"type": "message", "content": [{"type": "output_text", "text": BAD}]}
+            {
+                "type": "message",
+                "phase": "commentary",
+                "content": [{"type": "output_text", "text": "Working on the proof."}],
+            },
+            {"type": "message", "content": [{"type": "output_text", "text": BAD}]},
         ],
     }
 
@@ -50,3 +55,4 @@ if __name__ == "__main__":
     check_prompts(Path("tasks"))
     run("lean-4", Path("direct"), "lean-offline:verified", transport=fixture)
     assert Path("direct/reward.txt").read_text().strip() == "0"
+    assert Path("direct/Candidate.lean").read_bytes() == BAD.encode()

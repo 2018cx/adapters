@@ -1,4 +1,4 @@
-"""Audit paired Bedrock receipts against the frozen source and Harbor oracle."""
+"""Audit paired receipts against the frozen source and matching Harbor oracle."""
 
 import argparse
 import hashlib
@@ -10,10 +10,10 @@ from pathlib import Path
 
 from olymmath_lean.adapter import load_records
 from olymmath_lean.original import prompt
-from olymmath_lean.parity import MODEL, PARITY_IDS, request_bytes
+from olymmath_lean.parity import DEEPSEEK_MODEL, MODEL, PARITY_IDS, request_bytes
 
 ARMS = ("direct", "harbor")
-ROUNDS = (1, 2)
+ROUNDS = (1, 2, 3) if MODEL == DEEPSEEK_MODEL else (1, 2)
 
 
 def require(condition, message):
@@ -92,7 +92,10 @@ def summarize(scores):
             "sem": statistics.stdev(counts) / (n * len(ROUNDS) ** 0.5),
         }
     a, b = (result[arm]["passes"] for arm in ARMS)
-    result["overlap"] = min(a) <= max(b) and min(b) <= max(a)
+    left, right = (result[arm] for arm in ARMS)
+    result["overlap"] = (
+        abs(left["mean"] - right["mean"]) <= left["sem"] + right["sem"] + 1e-14
+    )
     result["run_mse"] = statistics.mean(((x - y) / n) ** 2 for x, y in zip(a, b))
     result["disagreements"] = [
         {

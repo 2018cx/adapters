@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from .adapter import generate
+from .adapter import OlymMathLeanAdapter
 from .parity import PARITY_IDS
 
 
@@ -29,9 +29,9 @@ def main():
         ):
             parser.error("Use a separate output directory for the parity subset")
     try:
-        made, skipped = generate(
+        made, skipped = OlymMathLeanAdapter(
             args.output_dir, args.source, args.task_ids, args.limit, args.overwrite
-        )
+        ).run()
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     print(f"OlymMATH-LEAN: {made} generated, {skipped} skipped")

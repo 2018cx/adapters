@@ -1,5 +1,5 @@
 [project]
-name = "olymmath-lean"
+name = "harbor-olymmath-lean-adapter"
 version = "0.1.0"
 description = "Frozen OlymMATH-LEAN reference-checked subset for Harbor"
 authors = [{ name = "Xiao Cui" }]
@@ -13,3 +13,6 @@ olymmath-lean = "olymmath_lean.main:main"
 [build-system]
 requires = ["uv_build>=0.13.17,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "olymmath_lean"

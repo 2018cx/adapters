@@ -5,7 +5,7 @@ from pathlib import Path
 
 from harbor.agents.base import BaseAgent
 
-from .parity import MODEL, complete, post
+from .parity import DEEPSEEK_MODEL, MODEL, complete, post
 
 
 class WholeProofAgent(BaseAgent):
@@ -19,7 +19,8 @@ class WholeProofAgent(BaseAgent):
         return "0.1.0"
 
     async def setup(self, environment):
-        if self.model_name not in {MODEL, "bedrock/" + MODEL}:
+        provider = "deepseek/" if MODEL == DEEPSEEK_MODEL else "bedrock/"
+        if self.model_name not in {MODEL, provider + MODEL}:
             raise ValueError("Unexpected snapshot")
 
     async def run(self, instruction, environment, context):

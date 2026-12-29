@@ -46,22 +46,25 @@ lean-<source index>/
 From the adapter directory, generate the tasks as below, then run:
 
 ```sh
-uvx --from harbor==0.29.0 harbor run -p datasets/olymmath-lean -a oracle -e docker -n 2 --max-retries 0
+uvx --from harbor==0.29.0 harbor run -c run_olymmath-lean.yaml
 docker build -t lean-offline:verified src/olymmath_lean/task-template/tests
 uv run python checks/test_verifier.py
 uv run python checks/test_interruptions.py
+uv run python checks/test_delivery.py
 ```
 
 All 76 reference proofs scored 1 in isolated Harbor grading (76/76).
 To reproduce the receipt audit, download the four `oracle-lean-*.zip` artifacts
-from the [Harbor run](https://github.com/2018cx/adapters/actions/runs/52245676119)
+from the [revised Harbor run](https://github.com/2018cx/adapters/actions/runs/52432815407)
 without extracting them. Run `uv run python checks/check_oracle.py oracle-lean-*.zip --output oracle.json`.
 The check compares the original proof hashes and the raw reward files against the
 trial records, and rejects duplicates, missing IDs and kernel panic messages.
-The Oracle and parity receipts identify the original task checksums. The
-subsequent verifier revision adds controls for line-leading Finset cardinality,
-universe renaming, changed arity and interrupted verification. The archived
-scores are from the original runs.
+The [offline controls](https://github.com/2018cx/adapters/actions/runs/52432815414)
+exercise nested comments, line-leading Finset cardinality, universe renaming,
+changed arity and interrupted verification. Both versions of the lean-17
+reference (with and without a nested comment) pass after a simulated commentary
+message. The [paired fixture](https://github.com/2018cx/adapters/actions/runs/52432815413)
+compares direct and Harbor delivery of the same incorrect theorem without model calls.
 
 ## Usage: Create Task Directories
 
@@ -77,7 +80,44 @@ existing task directories by default and supports `--overwrite` and `--limit`.
 
 ## Comparison with Original Benchmark (Parity)
 
-**The results meet the parity criterion.** We ran two complete rounds over
+### Revised verifier
+
+| Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
+|-------|-------|--------|------|--------------|-----------------------|---------------------|
+| olymmath-lean-whole-proof@0.1.0 | deepseek-v4.1-flash-1214 | pass@1 | 3 | 76 (100%) | 0.33333333 ± 0.01160417 | 0.30263158 ± 0.02009902 |
+
+Direct: 27, 24 and 25 successes. Harbor: 24, 20 and 25. Each round used all
+76 tasks. The mean ± sample SEM intervals overlap. All 456 responses count,
+including 68 direct and 76 Harbor attempts at the token cap. The six requests
+per statement matched byte for byte; all response IDs were distinct.
+
+The direct route read the upstream JSONL and the Harbor route read each
+generated instruction. We requested independent completions (high reasoning,
+temperature 0.6, 32,768 tokens, no tools) and froze them before grading.
+For offline grading, each runner replayed its own response in place of network
+transport. [Replay code](https://github.com/2018cx/adapters/blob/c94ced95e7be0d70a9bbdadef5125112089fbce3/replay167.py)
+checks request and candidate hashes and the artifact delivered through Harbor.
+Round three used two additional endpoints of the same snapshot, with both
+arms of each task assigned to the same endpoint.
+
+Download the [revised results ZIP](https://codeload.github.com/2018cx/adapters/zip/a43caf3cbaab658f00f2a6f17d594cadfbeee2b5)
+as `revised.zip` and its [Oracle receipts](https://raw.githubusercontent.com/2018cx/adapters/a43caf3cbaab658f00f2a6f17d594cadfbeee2b5/adapters/olymmath-lean/oracle/oracle.json)
+as `revised-oracle.json`. Verify offline with the pinned JSONL:
+
+```sh
+OLYMMATH_MODEL=deepseek-v4.1-flash-1214 uv run python checks/check_pairs.py --source OlymMATH-LEAN.jsonl --oracle revised-oracle.json revised.zip
+```
+
+For new calls, export `OLYMMATH_MODEL=deepseek-v4.1-flash-1214`,
+`DEEPSEEK_BASE_URL` (including /v1) and `DEEPSEEK_API_KEY` on the calling host.
+Use the example commands below with `-m deepseek/deepseek-v4.1-flash-1214`.
+Unset OLYMMATH_MODEL before auditing the historical receipts.
+
+### Historical comparison
+
+**Historical parity (original verifier).** These results met the parity
+criterion before the verifier and final-message fixes. They have not been
+rescored with the revised grader. We ran two complete rounds over
 all 76 tasks per side. All 304 independent attempts received a score, including
 the first test pair in round one. No attempts were replaced.
 
@@ -112,7 +152,7 @@ uv run olymmath-lean --split parity --output-dir tasks
 PYTHONPATH=src:checks uv run --with harbor==0.29.0 python -c 'import offline, pathlib; offline.check_prompts(pathlib.Path("tasks"))'
 ```
 
-For a new paid run, set `AWS_BEARER_TOKEN_BEDROCK` only on the calling host.
+For the historical model, set `AWS_BEARER_TOKEN_BEDROCK` only on the calling host.
 Build the verifier image as above. Example of one pair (use a fresh output
 directory per task and round):
 
@@ -127,10 +167,13 @@ as `results.zip` and the [oracle JSON](https://raw.githubusercontent.com/2018cx/
 as `oracle.json`. Run from this adapter directory:
 
 ```sh
-uv run python checks/check_pairs.py --oracle oracle.json results.zip
+# For historical results.zip use the matching original Oracle checksums.
+uv run python checks/check_oracle.py historical/oracle-lean-*.zip --output historical-oracle.json
+uv run python checks/check_pairs.py --oracle historical-oracle.json results.zip
 ```
 
-The script checks request hashes against the upstream statements, distinct
+For that audit, place the four zip files from the [original Oracle run](https://github.com/2018cx/adapters/actions/runs/52245676119)
+in `historical/`. The script checks request hashes against the upstream statements, distinct
 response IDs, task checksums and the full score grid. It also accepts the raw
 ZIPs from the [first pair](https://github.com/2018cx/adapters/actions/runs/52250472817)
 and [remaining 302 trials](https://github.com/2018cx/adapters/actions/runs/52251239589).
@@ -139,8 +182,19 @@ $86.33 at Bedrock list rates ($2.75 and $16.50 per million tokens respectively).
 
 ## Notes & Caveats
 
+The [paper, §4.2](https://aclanthology.org/2026.acl-long.792.pdf#page=8)
+discusses extraction failures for fenced Lean blocks. Here both routes request
+a complete source file so that the delivered bytes are exactly what Lean sees.
+Markdown fences are not stripped and a fenced submission scores zero.
+This measures whole-file delivery under a shared verifier. The revised client
+uses the final assistant message only, excluding intermediate commentary.
+
+A normal Lean compilation error or a candidate compilation timeout scores zero.
+Unexpected compiler termination and interrupted trusted checks yield no score.
+
 The same output-only prefix and token limit apply to both routes. Reaching
-the output limit counts as an attempt, and a missing proof scores zero. The
+the output limit counts as an attempt, and a missing proof at that limit scores
+zero. A completed response with no final message is a protocol error. The
 archive contains receipts with answer hashes, not model-generated proof text.
 
 The [initial screen](https://github.com/2018cx/adapters/actions/runs/52241618839)

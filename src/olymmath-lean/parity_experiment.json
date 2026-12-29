@@ -2,12 +2,12 @@
   {
     "adapter_name": "olymmath-lean",
     "agent": "olymmath-lean-whole-proof@0.1.0",
-    "model": "openai.gpt-5.4-2026-03-05",
-    "date": "2026-12-28",
+    "model": "deepseek-v4.1-flash-1214",
+    "date": "2026-12-29",
     "adapted_benchmark_size": 76,
     "parity_benchmark_size": 76,
-    "number_of_runs": 2,
-    "original_parity_repo": "https://github.com/2018cx/OlymMATH/tree/c1e1c2aee5bafb09bcf77b589c2061b65dbf3a5a/harbor_lean",
+    "number_of_runs": 3,
+    "original_parity_repo": "https://github.com/2018cx/adapters/tree/c94ced95e7be0d70a9bbdadef5125112089fbce3/src/olymmath-lean/src/olymmath_lean",
     "adapter_pr": [
       "https://github.com/harbor-index/adapters/pull/167"
     ],
@@ -17,20 +17,22 @@
     "parity_pr": [
       "https://huggingface.co/datasets/harborframework/parity-experiments/discussions/410"
     ],
-    "notes": "Two full paired rounds (304/304 scored). One whole-proof completion per task, Bedrock Mantle, medium effort, 32768 output tokens, no tools, 1500 s request timeout. Direct: raw upstream statements and Docker. Harbor 0.29.0: generated tasks with a separate verifier. Both use the same Lean 4.24.0 kernel check. Direct: 13/76, 12/76. Harbor: 12/76, 8/76. Mean squared difference of paired run rates: 0.0014716066481994458. Receipts: https://github.com/2018cx/adapters/tree/521cb8b34865d13c93a2714ab450d7f7e500aa48/adapters/olymmath-lean",
+    "notes": "Three paired rounds on the revised verifier. Independent calls, high reasoning, temperature 0.6, 32768 tokens, no tools. Responses frozen and replayed through the direct JSONL runner and Harbor 0.29.0 respectively. All 456 scored. Six identical payloads per task, distinct response IDs. https://github.com/2018cx/adapters/tree/a43caf3cbaab658f00f2a6f17d594cadfbeee2b5/adapters/olymmath-lean",
     "metrics": [
       {
         "benchmark_name": "OlymMATH-LEAN",
         "metric": "pass@1",
-        "original": "0.16447368 ± 0.00657895",
-        "harbor": "0.13157895 ± 0.02631579",
+        "original": "0.33333333 ± 0.01160417",
+        "harbor": "0.30263158 ± 0.02009902",
         "original_runs": [
-          0.17105263157894737,
-          0.15789473684210525
+          0.35526315789473684,
+          0.3157894736842105,
+          0.32894736842105265
         ],
         "harbor_runs": [
-          0.15789473684210525,
-          0.10526315789473684
+          0.3157894736842105,
+          0.2631578947368421,
+          0.32894736842105265
         ]
       }
     ]
