@@ -1,0 +1,68 @@
+name: Frozen Lean response grading
+on:
+  push:
+    branches: [experiment/olymmath-lean]
+    paths: [replay.bin]
+permissions:
+  contents: read
+jobs:
+  plan:
+    if: github.repository == '2018cx/adapters' && github.actor == '2018cx'
+    runs-on: ubuntu-24.04
+    outputs:
+      shards: ${{ steps.split.outputs.shards }}
+      count: ${{ steps.split.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: split
+        run: |
+          python - <<'PY'
+          import os,json
+          n=int(open('replay.count').read())
+          assert 1<=n<=12
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print("shards="+json.dumps(list(range(n))),file=f)
+              print("count="+str(n),file=f)
+          PY
+  grade:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src/olymmath-lean/src:${{ github.workspace }}
+      HARBOR_TELEMETRY_ENABLED: 'false'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      OLYMMATH_MODEL: deepseek-v4.1-flash-1214
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned verifier
+        run: |
+          python -m pip install -q harbor==0.29.0 cryptography
+          python -c 'from olymmath_lean.adapter import URL; import urllib.request; urllib.request.urlretrieve(URL,"lean-pinned.jsonl")'
+          docker build -t lean-offline:verified src/olymmath-lean/src/olymmath_lean/task-template/tests
+      - name: Grade offline
+        env:
+          REPLAY_KEY: ${{ secrets.LEAN167_REPLAY }}
+        run: |
+          python -u replay167.py ${{ matrix.shard }} ${{ needs.plan.outputs.count }} > "$RUNNER_TEMP/grading.log" 2>&1 || {
+            grep -E '^(AssertionError|[a-zA-Z.]+Error|Traceback|  File ".*/replay167.py")' "$RUNNER_TEMP/grading.log" | cut -d: -f1 | head -20
+            exit 1
+          }
+          grep -E '^r[12]-lean-[0-9]+-(direct|harbor) [01]$' "$RUNNER_TEMP/grading.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frozen-${{ matrix.shard }}
+          path: scores/*.json
+          if-no-files-found: error

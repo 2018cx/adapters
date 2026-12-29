@@ -14,7 +14,7 @@ BAD = "import Mathlib\ntheorem to_prove : True := by trivial\n"
 
 def fixture(body):
     req = json.loads(body)
-    assert req["tools"] == [] and req["model"] == MODEL
+    assert not req.get("tools") and req["model"] == MODEL
     return {
         "model": MODEL,
         "id": "offline-fixture",
