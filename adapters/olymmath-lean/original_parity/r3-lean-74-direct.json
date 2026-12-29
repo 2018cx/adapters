@@ -1,0 +1,24 @@
+{
+  "model": "deepseek-v4.1-flash-1214",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 372,
+    "total_tokens": 12994,
+    "completion_tokens": 12622,
+    "prompt_tokens_details": null,
+    "reasoning_tokens": 12029,
+    "completion_tokens_details": {
+      "reasoning_tokens": 12029
+    }
+  },
+  "request_sha256": "ee95f6c4070369c5e30e22532aeb1b39639f404c7b84d2f472d841f5f7fefb4c",
+  "response_id_sha256": "b339a52179729c76e1a5dbbb286ac803391a2506233fd34b32561e9a2b30bcf6",
+  "answer_sha256": "56e0de9e58e537ca7d5dc06cd77e9a5f0e4ded29874c62bde555cfaecc1b49fe",
+  "key": "r3-lean-74-direct",
+  "task": "lean-74",
+  "round": 3,
+  "arm": "direct",
+  "exit": 0,
+  "reward": 0,
+  "workflow_run": 52469931451
+}

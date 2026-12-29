@@ -1,28 +1,26 @@
 {
-  "key": "r2-lean-71-direct",
-  "arm": "direct",
-  "round": 2,
-  "task": "lean-71",
-  "start": 1798446695.9767797,
-  "reward": 0,
-  "exit": 0,
+  "model": "deepseek-v4.1-flash-1214",
+  "status": "completed",
   "usage": {
-    "input_tokens": 286,
-    "input_tokens_details": {
-      "cache_write_tokens": 0,
+    "prompt_tokens": 311,
+    "total_tokens": 12453,
+    "completion_tokens": 12142,
+    "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "output_tokens": 13583,
-    "output_tokens_details": {
-      "reasoning_tokens": 12561
-    },
-    "total_tokens": 13869
+    "reasoning_tokens": 11277,
+    "completion_tokens_details": {
+      "reasoning_tokens": 11277
+    }
   },
-  "model": "openai.gpt-5.4-2026-03-05",
-  "request_sha256": "ed1b0f6de283e1fb53c2638aa6423f720a51ac0bf93a3acc43805ff2f14e5a5f",
-  "response_id_sha256": "2b0912d281936c0a4941922a795aa1330489aeb7c373ddfd695d13d0c4a3aa61",
-  "answer_sha256": "e3549f1cb493822260488109e7610e4ea7aa86015c63530db8d68cf9f20ecee1",
-  "status": "completed",
-  "end": 1798446836.9909353,
-  "workflow_run": 52251239589
+  "request_sha256": "f84d56d6169ad77523f3a968b4b4491e8149851dc38711e8b1e8c1484a03d2a6",
+  "response_id_sha256": "56a9c5be789bf80bbdc3d990a717afe7db7a75662e380aefd74734fff0aa68ef",
+  "answer_sha256": "84bd8c1a3c65a959d60525897445f99d94b06a44fe3d3b06065a16535c714f2c",
+  "key": "r2-lean-71-direct",
+  "task": "lean-71",
+  "round": 2,
+  "arm": "direct",
+  "exit": 0,
+  "reward": 0,
+  "workflow_run": 52469723711
 }

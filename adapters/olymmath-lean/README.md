@@ -1,21 +1,28 @@
-# OlymMATH-LEAN: verified subset
+# OlymMATH-LEAN: revised verifier
 
-[Adapter #167](https://github.com/harbor-index/adapters/pull/167) | [Upstream runner](https://github.com/2018cx/OlymMATH/tree/c1e1c2aee5bafb09bcf77b589c2061b65dbf3a5a/harbor_lean) | [Oracle: 76/76](https://github.com/2018cx/adapters/actions/runs/52245676119)
+[Adapter #167](https://github.com/harbor-index/adapters/pull/167) | [Dataset #420](https://github.com/harbor-framework/harbor-datasets/pull/420) | [Oracle 76/76](https://github.com/2018cx/adapters/actions/runs/52432815407)
 
-We used olymmath-lean-whole-proof@0.1.0 and openai.gpt-5.4-2026-03-05 on Bedrock Mantle. Each arm submitted one independent
-whole-proof completion per task per round, with medium reasoning, no tools, a
-32,768-token output cap and no compiler feedback. Both arms used the same grading
-policy. The direct runner read the pinned upstream JSONL. Harbor used generated tasks.
+Each route received independent whole-proof completions from deepseek-v4.1-flash-1214
+(high reasoning, temperature 0.6, 32,768 tokens, no tools). The direct route used
+the pinned JSONL and Harbor used the generated instructions. We froze responses
+before grading, then replayed each through its own route with the revised verifier.
+The Harbor 0.29.0 agent replaced network transport only. All six request hashes
+match per task, and all 456 response IDs are distinct. All attempts count,
+including 68 direct and 76 Harbor outputs that hit the token limit.
+Round 3 split the 76 pairs evenly between two additional endpoints of the
+same snapshot. Both arms of each pair used the same endpoint.
 
-| Side | Round 1 | Round 2 | pass@1 (mean ± sample SEM) |
-| --- | --- | --- | --- |
-| Direct | 13/76 | 12/76 | 0.16447368 ± 0.00657895 |
-| Harbor | 12/76 | 8/76 | 0.13157895 ± 0.02631579 |
+| Route | R1 | R2 | R3 | pass@1 (mean ± sample SEM) |
+|---|---:|---:|---:|---:|
+| Direct | 27/76 | 24/76 | 25/76 | 0.33333333 ± 0.01160417 |
+| Harbor | 24/76 | 20/76 | 25/76 | 0.30263158 ± 0.02009902 |
 
-Run ranges overlap: True. MSE of paired round rates: 0.0014716066.
-The 304 scored receipts cover the same 76 statements on each arm in each round.
-Unscored attempts: 0. Receipts include hashes, token usage and scores, not raw proofs.
-Each task's four request hashes match. All scored response IDs are distinct.
-See results_collection/analysis.json for disagreements by round and side.
+The mean ± SEM intervals overlap. See results_collection/analysis.json for
+per-round disagreements. Receipts contain hashes, scores and usage, not proofs.
+For fresh calls set OLYMMATH_MODEL=deepseek-v4.1-flash-1214, DEEPSEEK_BASE_URL
+(ending in /v1) and DEEPSEEK_API_KEY on the calling host.
 
-Runs: [52250472817](https://github.com/2018cx/adapters/actions/runs/52250472817) | [52251239589](https://github.com/2018cx/adapters/actions/runs/52251239589)
+[First five pairs](https://github.com/2018cx/adapters/actions/runs/52436794065) | [Rest of R1](https://github.com/2018cx/adapters/actions/runs/52449062374) | [R2](https://github.com/2018cx/adapters/actions/runs/52469723711) | [R3](https://github.com/2018cx/adapters/actions/runs/52469931451)
+
+[Historical GPT-5.4 receipts](https://github.com/2018cx/adapters/tree/521cb8b34865d13c93a2714ab450d7f7e500aa48/adapters/olymmath-lean)
+predate the fixes. Original answers were unavailable for regrading.
