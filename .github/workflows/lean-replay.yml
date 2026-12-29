@@ -53,13 +53,13 @@ jobs:
           docker build -t lean-offline:verified src/olymmath-lean/src/olymmath_lean/task-template/tests
       - name: Grade offline
         env:
-          REPLAY_KEY: ${{ secrets.LEAN167_REPLAY }}
+          REPLAY_KEY: ${{ secrets.LEAN167_REPLAY_R3 }}
         run: |
           python -u replay167.py ${{ matrix.shard }} ${{ needs.plan.outputs.count }} > "$RUNNER_TEMP/grading.log" 2>&1 || {
             grep -E '^(AssertionError|[a-zA-Z.]+Error|Traceback|  File ".*/replay167.py")' "$RUNNER_TEMP/grading.log" | cut -d: -f1 | head -20
             exit 1
           }
-          grep -E '^r[12]-lean-[0-9]+-(direct|harbor) [01]$' "$RUNNER_TEMP/grading.log"
+          grep -E '^r[123]-lean-[0-9]+-(direct|harbor) [01]$' "$RUNNER_TEMP/grading.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
