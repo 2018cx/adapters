@@ -21,13 +21,23 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def audit(archives, oracle, source=None):
+def audit(archives, oracle, source=None, *, archived=False):
     checksums = {r["task"]: r["checksum"] for r in oracle if r["reward"] == 1}
     require(len(oracle) == len(checksums) == len(PARITY_IDS), "Invalid oracle")
     records = load_records(source)
     expected = {}
+    template = (
+        Path(__file__).with_name("archived-instruction.md").read_text(encoding="utf-8")
+        if archived
+        else None
+    )
     for task in PARITY_IDS:
-        payload = request_bytes(prompt(records[task]["formal_statement"]))
+        statement = records[task]["formal_statement"]
+        payload = request_bytes(
+            template.replace("{{statement}}", statement)
+            if template
+            else prompt(statement)
+        )
         expected[task] = hashlib.sha256(payload).hexdigest()
     scores, responses, failures = {}, set(), []
     for archive in archives:
@@ -114,8 +124,16 @@ if __name__ == "__main__":
     parser.add_argument("archives", type=Path, nargs="+")
     parser.add_argument("--oracle", type=Path, required=True)
     parser.add_argument("--source", type=Path)
+    parser.add_argument(
+        "--archived-instruction",
+        action="store_true",
+        help="Use the exact pre-clarification prompt for the published receipts.",
+    )
     args = parser.parse_args()
     scores, failures = audit(
-        args.archives, json.loads(args.oracle.read_bytes()), args.source
+        args.archives,
+        json.loads(args.oracle.read_bytes()),
+        args.source,
+        archived=args.archived_instruction,
     )
     print(json.dumps({"unscored": failures, **summarize(scores)}, indent=2))

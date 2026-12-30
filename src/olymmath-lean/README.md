@@ -101,12 +101,17 @@ checks request and candidate hashes and the artifact delivered through Harbor.
 Round three used two additional endpoints of the same snapshot, with both
 arms of each task assigned to the same endpoint.
 
+Both published runs predate the instruction clarification listing forbidden
+diagnostic commands (such as `#print axioms to_prove`). The grader is unchanged
+by that clarification. Use `--archived-instruction` only for these receipts;
+new runs use the current instructions by default.
+
 Download the [revised results ZIP](https://codeload.github.com/2018cx/adapters/zip/a43caf3cbaab658f00f2a6f17d594cadfbeee2b5)
 as `revised.zip` and its [Oracle receipts](https://raw.githubusercontent.com/2018cx/adapters/a43caf3cbaab658f00f2a6f17d594cadfbeee2b5/adapters/olymmath-lean/oracle/oracle.json)
 as `revised-oracle.json`. Verify offline with the pinned JSONL:
 
 ```sh
-OLYMMATH_MODEL=deepseek-v4.1-flash-1214 uv run python checks/check_pairs.py --source OlymMATH-LEAN.jsonl --oracle revised-oracle.json revised.zip
+OLYMMATH_MODEL=deepseek-v4.1-flash-1214 uv run python checks/check_pairs.py --archived-instruction --source OlymMATH-LEAN.jsonl --oracle revised-oracle.json revised.zip
 ```
 
 For new calls, export `OLYMMATH_MODEL=deepseek-v4.1-flash-1214`,
@@ -170,7 +175,7 @@ as `oracle.json`. Run from this adapter directory:
 ```sh
 # For historical results.zip use the matching original Oracle checksums.
 uv run python checks/check_oracle.py historical/oracle-lean-*.zip --output historical-oracle.json
-uv run python checks/check_pairs.py --oracle historical-oracle.json results.zip
+uv run python checks/check_pairs.py --archived-instruction --oracle historical-oracle.json results.zip
 ```
 
 For that audit, place the four zip files from the [original Oracle run](https://github.com/2018cx/adapters/actions/runs/52245676119)

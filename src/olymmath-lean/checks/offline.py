@@ -44,10 +44,15 @@ def check_prompts(tasks, source=None):
         rendered = request_bytes(
             (tasks / name / "instruction.md").read_text(encoding="utf-8")
         )
-        assert (
-            original == rendered
-            and rows[name]["formal_proof"] not in json.loads(original)["input"]
-        )
+        assert original == rendered, name
+        payload = json.loads(original)
+        if "messages" in payload:
+            (message,) = payload["messages"]
+            assert message["role"] == "user" and "input" not in payload, name
+            content = message["content"]
+        else:
+            content = payload["input"]
+        assert rows[name]["formal_proof"] not in content, name
         print(name, hashlib.sha256(original).hexdigest())
 
 
