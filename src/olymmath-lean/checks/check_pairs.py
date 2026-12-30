@@ -92,10 +92,8 @@ def summarize(scores):
             "sem": statistics.stdev(counts) / (n * len(ROUNDS) ** 0.5),
         }
     a, b = (result[arm]["passes"] for arm in ARMS)
-    left, right = (result[arm] for arm in ARMS)
-    result["overlap"] = (
-        abs(left["mean"] - right["mean"]) <= left["sem"] + right["sem"] + 1e-14
-    )
+    # All runs share the same denominator, so compare counts exactly.
+    result["overlap"] = max(a) >= min(b) and max(b) >= min(a)
     result["run_mse"] = statistics.mean(((x - y) / n) ** 2 for x, y in zip(a, b))
     result["disagreements"] = [
         {

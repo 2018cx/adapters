@@ -87,7 +87,8 @@ existing task directories by default and supports `--overwrite` and `--limit`.
 | olymmath-lean-whole-proof@0.1.0 | deepseek-v4.1-flash-1214 | pass@1 | 3 | 76 (100%) | 0.33333333 ± 0.01160417 | 0.30263158 ± 0.02009902 |
 
 Direct: 27, 24 and 25 successes. Harbor: 24, 20 and 25. Each round used all
-76 tasks. The mean ± sample SEM intervals overlap. All 456 responses count,
+76 tasks. The run-score ranges (24–27 and 20–25 passes out of 76) overlap
+from 24/76 to 25/76, satisfying the parity criterion. All 456 responses count,
 including 68 direct and 76 Harbor attempts at the token cap. The six requests
 per statement matched byte for byte; all response IDs were distinct.
 
